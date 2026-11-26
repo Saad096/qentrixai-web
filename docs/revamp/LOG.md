@@ -4,8 +4,9 @@ Read this first after any context reset, then the latest phase file.
 
 ## Current phase
 
-**Phase 0 — Setup and inventory: done (2026-11-27).** Output: `00-inventory.md`.
-Next: Phase 1 audit (read-only).
+**Phase 1 — Audit: done (2026-11-27).** Outputs: `01-audit.md`, `audit/seo-geo.md`, `audit/copy.md`, `screens/before/`.
+Phase 0 done the same day (`00-inventory.md`).
+Next: Phase 2 research (competitors, search demand, AI-answer baseline).
 
 ## Governing brief
 
@@ -27,17 +28,31 @@ The pasted end-to-end brief of 2026-11-27 (Phases 0–7, STOP gates at the Phase
 - 2026-09-19: keep current URLs (`/blogs`, `/case-studies`). The new brief allows URL changes with 301s, so this gets revisited in Phase 3 IA only if the evidence is strong.
 - 2026-09-24: robots.txt splits AI crawlers: training crawlers blocked, search/answer crawlers allowed.
 
+## Owner answers 2026-11-27
+
+- Legal name **Qentrix Inc**; founded **2026**.
+- ai-search-intelligence-frontend.vercel.app (and qentrixai.com) is **not ours**, so entity disambiguation is needed.
+- Brand decisions (colour, type, identity) are **delegated to research**. The Phase 3 "STOP for my pick" becomes: show the board, recommend, proceed unless the owner objects.
+- Images: polish existing ones or source new ones; the owner wants the site visually richer.
+
+## Method notes
+
+- Live Lighthouse is blocked by the Vercel bot challenge (429 / NO_FCP), so performance is measured on a local `next start` of the same commit.
+- Phase 1 design critique was done by hand from the 112 captures. The impeccable and web-design-guidelines passes run per batch in Phase 6, as the brief specifies for changed files.
+
 ## Assumptions (to confirm)
 
 - None beyond the branch name.
 
 ## Open questions for the owner (batched, asked at the right gate)
 
-1. True founding year. Schema and `company.founded` say 2024, DesignRush says 2026, and the stat says "5+ years in AI and data engineering".
-2. Registered legal entity name (e.g. "QentrixAI LLC"?).
-3. Is ai-search-intelligence-frontend.vercel.app ("QentrixAI", an AI-search visibility platform) yours?
-4. `X-Robots-Tag: noai, noimageai` is sent on every page. Keep it, given goal 1?
-5. Is there a company GitHub org? `sameAs` currently points at the personal `github.com/Saad096`.
+1. ~~Founding year~~ 2026. ~~Legal name~~ Qentrix Inc. ~~Vercel site~~ not ours.
+2. Founders to name (F4 lists Mehar Ullah as co-founder)?
+3. F6S lists "Qentrix, Inc." in Kraków, CEO Dominik Warchoł, described as Minutely. Is that related?
+4. NurturHQ or NurtureHQ?
+5. Any publishable case-study outcome figures?
+6. `X-Robots-Tag: noai, noimageai` is sent on every page. Keep it, given goal 1?
+7. Is there a company GitHub org? `sameAs` currently points at the personal `github.com/Saad096`.
 
 ## Baseline
 
