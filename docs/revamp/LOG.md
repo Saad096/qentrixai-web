@@ -6,7 +6,8 @@ Read this first after any context reset, then the latest phase file.
 
 **Phase 1 — Audit: done (2026-11-27).** Outputs: `01-audit.md`, `audit/seo-geo.md`, `audit/copy.md`, `screens/before/`.
 Phase 0 done the same day (`00-inventory.md`).
-Next: Phase 2 research (competitors, search demand, AI-answer baseline).
+**Phase 2 — Research: done (2026-11-27).** Outputs: `02-research.md`, `02-ai-baseline.md`, `research/*.md`.
+Next: Phase 3 (batched owner questions, then positioning, IA, identity sets).
 
 ## Governing brief
 
@@ -35,6 +36,16 @@ The pasted end-to-end brief of 2026-11-27 (Phases 0–7, STOP gates at the Phase
 - Brand decisions (colour, type, identity) are **delegated to research**. The Phase 3 "STOP for my pick" becomes: show the board, recommend, proceed unless the owner objects.
 - Images: polish existing ones or source new ones; the owner wants the site visually richer.
 
+## Owner answers 2026-11-27 (second round)
+
+- Legal name is written **Qentrix, Inc.**; the site always says **QentrixAI**.
+- **No founders or team names on the website.** Dominik Warchoł is a co-founder (so F6S is legitimate) but is not named. This removes `founder`/Person schema for leadership and the "Led by Saad Alam" pillar line. Author bylines on insights are an open question for Phase 4.
+- Product spelling: **NurtureHQ**.
+- No publishable case-study figures, so outcomes stay qualitative (H-07 resolves to rewording, not new numbers).
+- Some products and screenshots are deliberately hidden (e.g. RoseNode). Don't re-surface them.
+- The owner asked for a better name than "Products"/"Solutions"/"portfolio" if current studio sites use one. Researched in Phase 2.
+- The owner asked for attention to overall wording, alignment and spacing.
+
 ## Method notes
 
 - Live Lighthouse is blocked by the Vercel bot challenge (429 / NO_FCP), so performance is measured on a local `next start` of the same commit.
@@ -47,10 +58,11 @@ The pasted end-to-end brief of 2026-11-27 (Phases 0–7, STOP gates at the Phase
 ## Open questions for the owner (batched, asked at the right gate)
 
 1. ~~Founding year~~ 2026. ~~Legal name~~ Qentrix Inc. ~~Vercel site~~ not ours.
-2. Founders to name (F4 lists Mehar Ullah as co-founder)?
-3. F6S lists "Qentrix, Inc." in Kraków, CEO Dominik Warchoł, described as Minutely. Is that related?
-4. NurturHQ or NurtureHQ?
-5. Any publishable case-study outcome figures?
+2. ~~Founders~~ not on site. ~~F6S~~ legitimate. ~~Spelling~~ NurtureHQ. ~~Figures~~ none.
+3. Author bylines on insights: allowed, given "no people on the site"? (Phase 4)
+4. Products: sold, internal, or mixed? (decides the status chips)
+5. Per-product operating metrics (latency, eval pass rate, cost per task) available?
+6. 6-week MVP: publish a price or range?
 6. `X-Robots-Tag: noai, noimageai` is sent on every page. Keep it, given goal 1?
 7. Is there a company GitHub org? `sameAs` currently points at the personal `github.com/Saad096`.
 
