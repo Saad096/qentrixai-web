@@ -5,6 +5,7 @@ import { SelectedWork } from "@/components/sections/SelectedWork";
 import { MvpOffer } from "@/components/sections/MvpOffer";
 import { ProductsRow } from "@/components/sections/ProductsRow";
 import { InferenceEconomics } from "@/components/sections/InferenceEconomics";
+import { ModelRadar } from "@/components/sections/ModelRadar";
 import { InsightsRow } from "@/components/sections/InsightsRow";
 import { FaqCta } from "@/components/sections/FaqCta";
 import { buildMetadata, faqJsonLd } from "@/lib/seo";
@@ -16,7 +17,9 @@ export const metadata = buildMetadata({ path: "/" });
  * Nine sections in the buyer's order (03-strategy.md §2.7): what we build and
  * the proof, what we build in detail, where it worked, the offer, the
  * products that prove we run things, the cost argument, writing, then FAQ.
- * The radar, industries, sovereign stats and "why us" live on their own pages.
+ * The model radar sits with the cost section: choosing a model and paying for
+ * it are one decision (owner, 2026-11-27). Industries, sovereign stats and
+ * "why us" live on their own pages.
  */
 export default function HomePage() {
   return (
@@ -32,6 +35,7 @@ export default function HomePage() {
       <MvpOffer />
       <ProductsRow />
       <InferenceEconomics />
+      <ModelRadar />
       <InsightsRow />
       <FaqCta />
     </>

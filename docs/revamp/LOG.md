@@ -63,6 +63,8 @@ The pasted end-to-end brief of 2026-11-27 (Phases 0–7, STOP gates at the Phase
 
 - **No pages removed or merged** (owner, 2026-11-27). All 21 services and 16 industries stay, including AEO/GEO, public sector, agritech and logistics. The fix is organisation (groups, proof levels), distinct content per page, and careful wording. No duplicated information: every shared fact has one source. This supersedes the 21→15 and 16→8 merge proposal.
 
+- **Model radar stays on the homepage** (owner, 2026-11-27), next to the inference-cost section. It also stays on /services/inference-engineering. Its data is dated September 2026 and needs a refresh.
+
 ## Method notes
 
 - Live Lighthouse is blocked by the Vercel bot challenge (429 / NO_FCP), so performance is measured on a local `next start` of the same commit.
