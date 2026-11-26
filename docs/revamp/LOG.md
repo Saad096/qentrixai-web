@@ -7,7 +7,7 @@ Read this first after any context reset, then the latest phase file.
 **Phase 1 — Audit: done (2026-11-27).** Outputs: `01-audit.md`, `audit/seo-geo.md`, `audit/copy.md`, `screens/before/`.
 Phase 0 done the same day (`00-inventory.md`).
 **Phase 2 — Research: done (2026-11-27).** Outputs: `02-research.md`, `02-ai-baseline.md`, `research/*.md`.
-Next: Phase 3 (batched owner questions, then positioning, IA, identity sets).
+**Phase 3 — Strategy, brand, design system: in progress.** Positioning, IA and the identity board are done (`03-strategy.md`, `brand/`). Recommended set: **A Logbook** (bottle green #14402F, highlighter lime #C6E05A, porcelain #F2F3EF; Newsreader / Hanken Grotesk / Martian Mono). Next: OKLCH tokens, type scale, spacing/grid, motion, DESIGN.md.
 
 ## Governing brief
 
@@ -45,6 +45,21 @@ The pasted end-to-end brief of 2026-11-27 (Phases 0–7, STOP gates at the Phase
 - Some products and screenshots are deliberately hidden (e.g. RoseNode). Don't re-surface them.
 - The owner asked for a better name than "Products"/"Solutions"/"portfolio" if current studio sites use one. Researched in Phase 2.
 - The owner asked for attention to overall wording, alignment and spacing.
+
+## Owner answers 2026-11-27 (Phase 3 questions)
+
+- **Products are internal / showcase, not sold.** Section label "Built by us", no buying CTA, honest per-product status. Never "Running in production" as a blanket claim.
+- **No per-product operating metrics for now.** Products show status, stack and architecture only. Competitor gap 1 stays open for later.
+- **6-week MVP page:** publish the handover list and timeline, **no price**.
+- **AI crawlers: open to all.** Allow search, answer and training crawlers. Remove `X-Robots-Tag: noai`. Relax Vercel bot protection so verified bots and AI fetchers pass; spam scrapers stay blocked. This supersedes the 2026-09-24 robots decision. The Vercel dashboard change is listed for the owner because it isn't in the repo.
+- **Author bylines (decided by me under "no people on the site"):** insights are authored by the Organization ("QentrixAI Engineering"), with published and updated dates. No Person schema.
+
+## Owner feedback 2026-11-27 (during Phase 3)
+
+- **The palette is not derived from the logo.** No colour constraint from the current teal mark; the mark is recoloured or redrawn to suit the chosen identity.
+- **Competitors are startup AI studios in the same niche** (young, small, AI-native), not large dev shops. `research/competitors-startups.md` replaces `competitors.md` as the primary set for differentiation; the large-firm file stays as background.
+
+- **No pages removed or merged** (owner, 2026-11-27). All 21 services and 16 industries stay, including AEO/GEO, public sector, agritech and logistics. The fix is organisation (groups, proof levels), distinct content per page, and careful wording. No duplicated information: every shared fact has one source. This supersedes the 21→15 and 16→8 merge proposal.
 
 ## Method notes
 

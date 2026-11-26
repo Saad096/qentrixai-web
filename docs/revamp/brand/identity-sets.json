@@ -1,0 +1,471 @@
+{
+ "schema": "brand-identity/sets@1",
+ "sets": [
+  {
+   "identity": {
+    "set": {
+     "id": "A",
+     "name": "Logbook",
+     "recommended": true,
+     "mechanism": "An engineer's logbook: bottle-green cloth, porcelain pages, a serif for what was decided, a mono where something was measured, and one lime highlighter stroke on the line that matters.",
+     "expression_move": "The editorial serif headline; lime appears only as a highlighter mark, never as text.",
+     "differs_by": "The startup set sits on warm off-white with orange, blue or teal accents and Geist/Inter plus JetBrains Mono. Logbook uses a cool porcelain ground, bottle green and a lime highlighter (both at \u0394E2000 > 23 from every competitor colour) and the only serif + mono pairing among them."
+    },
+    "axes": {
+     "warm_cool": 0,
+     "classic_contemporary": -1,
+     "quiet_loud": -1,
+     "friend_authority": 1
+    },
+    "type": {
+     "pairing_mode": "data-face",
+     "display": {
+      "family": "Newsreader",
+      "source": "google",
+      "license": "OFL-1.1",
+      "weights": [
+       500,
+       600
+      ],
+      "location": {
+       "wght": 560,
+       "opsz": 72
+      },
+      "features": [],
+      "case": "as-is",
+      "tracking": -15,
+      "fallback": "Georgia, serif",
+      "file": null
+     },
+     "text": {
+      "family": "Hanken Grotesk",
+      "source": "google",
+      "license": "OFL-1.1",
+      "weights": [
+       400,
+       600
+      ],
+      "location": {
+       "wght": 400
+      },
+      "features": [
+       "tnum"
+      ],
+      "case": "as-is",
+      "tracking": 0,
+      "fallback": "system-ui, sans-serif",
+      "file": null
+     },
+     "mono": {
+      "family": "Martian Mono",
+      "source": "google",
+      "license": "OFL-1.1",
+      "weights": [
+       400
+      ],
+      "location": {
+       "wght": 400,
+       "wdth": 87.5
+      },
+      "features": [
+       "tnum"
+      ],
+      "case": "as-is",
+      "tracking": 0,
+      "fallback": "ui-monospace, monospace",
+      "file": null
+     }
+    },
+    "logo": {
+     "type": "symbol+wordmark",
+     "concept": "Kept mark (owner). A flat vector redraw in the chosen palette is a follow-up.",
+     "symbol": null,
+     "wordmark": {
+      "text": "QentrixAI",
+      "role": "display",
+      "location": null,
+      "tracking": -10,
+      "case": "as-is"
+     },
+     "monogram": null,
+     "lockups": [
+      "horizontal"
+     ],
+     "colors": {},
+     "tags": [],
+     "clear_space": {
+      "unit": "cap-height",
+      "multiple": 1,
+      "inferred": true
+     },
+     "min_size": {
+      "px": 24,
+      "mm": 8
+     }
+    },
+    "palette_build": {
+     "strategy": null,
+     "accent": null,
+     "light_bg": "#F2F3EF",
+     "dark_bg": "#0E1512",
+     "neutral_tint": null,
+     "neutral_chroma": null,
+     "extra": []
+    },
+    "defaults_used": [],
+    "rationale": [
+     {
+      "claim": "No startup competitor uses bottle green; their accents cluster in orange, blue and teal (competitors-startups.md).",
+      "evidence": "measured",
+      "source": "research/competitors-startups.md"
+     },
+     {
+      "claim": "Only one startup competitor (Itamih) uses a serif display, and none pairs serif with mono.",
+      "evidence": "measured",
+      "source": "site competitors scan"
+     },
+     {
+      "claim": "A cool porcelain ground leaves the warm off-white lane five competitors share (#F7F6F3, #FAF8F5\u2026).",
+      "evidence": "measured",
+      "source": "research/competitors-startups.md"
+     },
+     {
+      "claim": "The serif reads as considered and written-down, matching 'exact, candid'.",
+      "evidence": "judgement",
+      "source": ""
+     },
+     {
+      "claim": "Bottle green #14402F and lime #C6E05A sit at \u0394E2000 25.2 and 24.5 from the nearest competitor colours; the first accent tried (brick) was 5.2 from a competitor's red-orange and was dropped.",
+      "evidence": "measured",
+      "source": "colorlib.delta_e2000 vs research/competitors-startups.md"
+     },
+     {
+      "claim": "Dark green with a light yellow-green is a strong lightness step (L 0.34 vs 0.86) in a well-rated green + yellow direction.",
+      "evidence": "strong",
+      "source": "references/color.md (Schloss & Palmer 2011)"
+     }
+    ]
+   },
+   "palette": {
+    "schema": "brand-identity/palette@1",
+    "name": "Logbook",
+    "direction": "Bottle green on porcelain, one lime highlighter.",
+    "brand": [
+     {
+      "id": "brand-1",
+      "name": "Bottle Green",
+      "hex": "#14402F",
+      "source": "chosen",
+      "locked": true,
+      "usage": "brand surfaces, primary buttons, headings on light, footer",
+      "print": {
+       "lab_d50": null,
+       "cmyk": null,
+       "pantone_ref": null
+      }
+     },
+     {
+      "id": "brand-2",
+      "name": "Highlighter Lime",
+      "hex": "#C6E05A",
+      "source": "chosen",
+      "locked": true,
+      "usage": "highlight band behind key phrases and metrics; focus and active states on dark; never text on light",
+      "print": {
+       "lab_d50": null,
+       "cmyk": null,
+       "pantone_ref": null
+      }
+     }
+    ],
+    "feels": [
+     "exact",
+     "settled",
+     "written-down"
+    ]
+   },
+   "symbol_svg": null,
+   "symbol_small_svg": null
+  },
+  {
+   "identity": {
+    "set": {
+     "id": "B",
+     "name": "Oxblood Grid",
+     "recommended": false,
+     "mechanism": "A drafting sheet printed in one ink: oxblood on cool grid paper, one grotesk family set large and tight, ruled hairlines and nothing else.",
+     "expression_move": "Oversized, tightly tracked grotesk headlines.",
+     "differs_by": "Oxblood (\u0394E2000 25.9 from the nearest competitor colour) as the only hue, against a set of orange, blue and teal accents; a single loud grotesk instead of SaaS sans plus mono."
+    },
+    "axes": {
+     "warm_cool": -1,
+     "classic_contemporary": 1,
+     "quiet_loud": 1,
+     "friend_authority": 0
+    },
+    "type": {
+     "pairing_mode": "single-family",
+     "display": {
+      "family": "Familjen Grotesk",
+      "source": "google",
+      "license": "OFL-1.1",
+      "weights": [
+       700
+      ],
+      "location": {
+       "wght": 700
+      },
+      "features": [],
+      "case": "as-is",
+      "tracking": -35,
+      "fallback": "system-ui, sans-serif",
+      "file": null
+     },
+     "text": {
+      "family": "Familjen Grotesk",
+      "source": "google",
+      "license": "OFL-1.1",
+      "weights": [
+       400,
+       600
+      ],
+      "location": {
+       "wght": 400
+      },
+      "features": [
+       "tnum"
+      ],
+      "case": "as-is",
+      "tracking": 0,
+      "fallback": "system-ui, sans-serif",
+      "file": null
+     },
+     "mono": null
+    },
+    "logo": {
+     "type": "symbol+wordmark",
+     "concept": "Kept mark (owner). A flat vector redraw in the chosen palette is a follow-up.",
+     "symbol": null,
+     "wordmark": {
+      "text": "QentrixAI",
+      "role": "display",
+      "location": null,
+      "tracking": -10,
+      "case": "as-is"
+     },
+     "monogram": null,
+     "lockups": [
+      "horizontal"
+     ],
+     "colors": {},
+     "tags": [],
+     "clear_space": {
+      "unit": "cap-height",
+      "multiple": 1,
+      "inferred": true
+     },
+     "min_size": {
+      "px": 24,
+      "mm": 8
+     }
+    },
+    "palette_build": {
+     "strategy": "mono",
+     "accent": null,
+     "light_bg": "#F4F4F2",
+     "dark_bg": "#140F10",
+     "neutral_tint": null,
+     "neutral_chroma": null,
+     "extra": []
+    },
+    "defaults_used": [],
+    "rationale": [
+     {
+      "claim": "Oxblood is absent from the startup set; cobalt was dropped at \u0394E2000 4.7 from a competitor's blue.",
+      "evidence": "measured",
+      "source": "colorlib.delta_e2000"
+     },
+     {
+      "claim": "Oversized grotesk headlines carry the identity; the risk is it reads as a design studio more than an engineering one.",
+      "evidence": "judgement",
+      "source": ""
+     }
+    ]
+   },
+   "palette": {
+    "schema": "brand-identity/palette@1",
+    "name": "Oxblood Grid",
+    "direction": "One oxblood ink on cool grid paper.",
+    "brand": [
+     {
+      "id": "brand-1",
+      "name": "Oxblood",
+      "hex": "#6B1E2A",
+      "source": "chosen",
+      "locked": true,
+      "usage": "brand surfaces, buttons, headings, links (underlined)",
+      "print": {
+       "lab_d50": null,
+       "cmyk": null,
+       "pantone_ref": null
+      }
+     }
+    ],
+    "feels": [
+     "graphic",
+     "confident",
+     "precise"
+    ]
+   },
+   "symbol_svg": null,
+   "symbol_small_svg": null
+  },
+  {
+   "identity": {
+    "set": {
+     "id": "C",
+     "name": "Control Room",
+     "recommended": false,
+     "mechanism": "An operations control room at night: a green-black ground, instrument mono for headlines, one alarm-rose lamp for whatever needs a decision.",
+     "expression_move": "Wide monospace display type, set large.",
+     "differs_by": "Dark-first like a few of the set, but on green-black rather than neutral black, with an alarm rose (\u0394E2000 18.1 from the nearest competitor) instead of their blue, cyan or mint."
+    },
+    "axes": {
+     "warm_cool": 1,
+     "classic_contemporary": 2,
+     "quiet_loud": 1,
+     "friend_authority": 2
+    },
+    "type": {
+     "pairing_mode": "contrast",
+     "display": {
+      "family": "Martian Mono",
+      "source": "google",
+      "license": "OFL-1.1",
+      "weights": [
+       500
+      ],
+      "location": {
+       "wght": 500,
+       "wdth": 112.5
+      },
+      "features": [],
+      "case": "as-is",
+      "tracking": -20,
+      "fallback": "ui-monospace, monospace",
+      "file": null
+     },
+     "text": {
+      "family": "Hanken Grotesk",
+      "source": "google",
+      "license": "OFL-1.1",
+      "weights": [
+       400,
+       600
+      ],
+      "location": {
+       "wght": 400
+      },
+      "features": [
+       "tnum"
+      ],
+      "case": "as-is",
+      "tracking": 0,
+      "fallback": "system-ui, sans-serif",
+      "file": null
+     },
+     "mono": null
+    },
+    "logo": {
+     "type": "symbol+wordmark",
+     "concept": "Kept mark (owner). A flat vector redraw in the chosen palette is a follow-up.",
+     "symbol": null,
+     "wordmark": {
+      "text": "QentrixAI",
+      "role": "display",
+      "location": null,
+      "tracking": -10,
+      "case": "as-is"
+     },
+     "monogram": null,
+     "lockups": [
+      "horizontal"
+     ],
+     "colors": {},
+     "tags": [],
+     "clear_space": {
+      "unit": "cap-height",
+      "multiple": 1,
+      "inferred": true
+     },
+     "min_size": {
+      "px": 24,
+      "mm": 8
+     }
+    },
+    "palette_build": {
+     "strategy": null,
+     "accent": null,
+     "light_bg": "#EEF1EE",
+     "dark_bg": "#0C1411",
+     "neutral_tint": null,
+     "neutral_chroma": null,
+     "extra": []
+    },
+    "defaults_used": [],
+    "rationale": [
+     {
+      "claim": "Most startup studios dress as a terminal; a mono display risks joining them, so colour (green-black + rose) carries the difference.",
+      "evidence": "judgement",
+      "source": ""
+     },
+     {
+      "claim": "Amber was dropped at \u0394E2000 8.1 from Vision Nexera's ochre #C99B3D.",
+      "evidence": "measured",
+      "source": "colorlib.delta_e2000"
+     }
+    ]
+   },
+   "palette": {
+    "schema": "brand-identity/palette@1",
+    "name": "Control Room",
+    "direction": "Green-black panels, bone text, one alarm-rose signal.",
+    "brand": [
+     {
+      "id": "brand-1",
+      "name": "Deep Panel",
+      "hex": "#16302A",
+      "source": "chosen",
+      "locked": true,
+      "usage": "primary fills, raised panels",
+      "print": {
+       "lab_d50": null,
+       "cmyk": null,
+       "pantone_ref": null
+      }
+     },
+     {
+      "id": "brand-2",
+      "name": "Alarm Rose",
+      "hex": "#D64561",
+      "source": "chosen",
+      "locked": true,
+      "usage": "primary action on dark, alerts, active states",
+      "print": {
+       "lab_d50": null,
+       "cmyk": null,
+       "pantone_ref": null
+      }
+     }
+    ],
+    "feels": [
+     "alert",
+     "technical",
+     "calm"
+    ]
+   },
+   "symbol_svg": null,
+   "symbol_small_svg": null
+  }
+ ]
+}
