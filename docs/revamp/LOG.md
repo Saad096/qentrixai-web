@@ -7,7 +7,9 @@ Read this first after any context reset, then the latest phase file.
 **Phase 1 — Audit: done (2026-11-27).** Outputs: `01-audit.md`, `audit/seo-geo.md`, `audit/copy.md`, `screens/before/`.
 Phase 0 done the same day (`00-inventory.md`).
 **Phase 2 — Research: done (2026-11-27).** Outputs: `02-research.md`, `02-ai-baseline.md`, `research/*.md`.
-**Phase 6 — Implementation: batch 1 done (2026-11-27)** at the owner's instruction to build on localhost ("go ahead … on localhost test"). Phases 4 and 5 were compressed into the batch plan in `03-strategy.md` and are logged below. The design is **Runbook** (`DESIGN.md`): the owner asked for reasoning from our own space rather than from competitors, so set A was revised against the frontend-design AI-tell list. The serif display, lime highlighter and mono labels were dropped.
+**Phase 7 — Report written (2026-11-27): `07-report.md`.** Batches 1 and 2 are committed. The owner asked to finish the plan before giving feedback, so the next step is the owner's review, then batch 3 (inner page templates, radar refresh, LCP on a Vercel preview).
+
+Earlier: **Phase 6 — Implementation: batch 1 done (2026-11-27)** at the owner's instruction to build on localhost ("go ahead … on localhost test"). Phases 4 and 5 were compressed into the batch plan in `03-strategy.md` and are logged below. The design is **Runbook** (`DESIGN.md`): the owner asked for reasoning from our own space rather than from competitors, so set A was revised against the frontend-design AI-tell list. The serif display, lime highlighter and mono labels were dropped.
 Batch 1: tokens, fonts (Instrument Sans + Hanken Grotesk), the hero (handover sheet replaces the robot video, `#@$` garbage removed), the proof strip, the MVP offer, a 9-section homepage (9,428 px, was 18,150 px), and nav labels. Build green.
 Next batches: services index as a list, case-study imagery (replace AI-cliché images with original diagrams), products presentation, footer groups, inner pages, then the SEO/AI layer (schema facts, robots, noai header, llms.txt, sitemap lastmod, `/book` hydration fix).
 

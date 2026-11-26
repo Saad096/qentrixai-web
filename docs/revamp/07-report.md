@@ -1,0 +1,146 @@
+# 07 — Report (Phase 7)
+
+Date: 2026-11-27. Branch `revamp/v2`. Nothing has been pushed or deployed.
+
+Commits in this run:
+- `26a2ccb` Phase 0
+- `27879c0` Phase 1
+- `f250e19` Phase 2
+- `515a5c4` Phase 3
+- `4e16476` Batch 1
+- `78d4752` Model radar
+- `c17c1e4` Batch 2
+- the report commit
+
+Screens:
+- `screens/before/{live,local}/*.jpg`: 14 routes × 4 widths.
+- `screens/after/*.jpg`: 14 routes × 4 widths, production build.
+
+## Scorecard
+
+| Area | Before | After | Evidence |
+|---|---|---|---|
+| Design | 5 | **7** | One system (Runbook, `DESIGN.md`): one green, two faces, no decoration. Homepage 9 → 10 sections (radar restored), 18,150 → 12,564 px at 1440. AI-cliché images replaced by original drawings. Inner page templates still carry some of the old card styling. |
+| Accessibility | 7 | **9** | axe: 0 violations on 15 routes, light and dark, 375 and 1280. The stray `#@$` text is gone. The uncaptioned hero video is off the homepage. Heading order, landmarks and focus all pass. The mobile nav traps focus and closes on Escape. The only sub-24 px targets left are links inside sentences (inline exception, WCAG 2.5.8). |
+| Performance | 7 | **7** | Mobile lab on the local production build: Perf 85–87, CLS 0 everywhere, TBT ≤ 60 ms, LCP 2.7–2.9 s (baseline on the same harness 2.5–3.5 s). See the note below. |
+| SEO | 6 | **8** | Query-first titles and H1s on all 21 services. Meta descriptions ending in "…" cut from 32 to 3 (`/services/aeo-and-geo`, `/products/nurturhq`, one post; to rewrite to length in batch 3). Industry titles fixed. Sitemap lastmod is real. Organization, AboutPage, Article, BreadcrumbList, Service and ItemList schema are in place. |
+| AI search | 3 | **6** | Entity facts are correct and identical everywhere: Qentrix, Inc., 2026, Wilmington and Lahore. A disambiguation line and `disambiguatingDescription` are added. robots.txt is open to AI crawlers, the `noai` header is removed, and `llms.txt` is added. The remaining gap is off-site (checklist below) plus the Vercel bot challenge. |
+| Copy | 5 | **8** | The voice rules apply site-wide. The banned-word and AI-tell grep is clean on the data files. No invented numbers. Every product's copy matches its status. |
+
+## Performance note (honest)
+
+- **Below target on this machine.** Lab LCP on this machine is 2.7–2.9 s, above the 2.5 s target. FCP is 0.9 s, so the LCP element (hero text, server-rendered) paints late in Lighthouse's simulation.
+- **Not the fonts.** Switching both faces to `font-display: optional` changed nothing (tested and reverted).
+- **Not the reveal script.** The LCP text isn't hidden by it, and render-blocking CSS is 13 kB (about 150 ms).
+- **The local timings are unreliable.** The runs report an observed TTFB of about 28 s on a static page. When the live baseline wasn't bot-blocked, it measured LCP 1.3–2.2 s on Vercel's CDN.
+- **Next step:** measure on a Vercel preview before calling this done or not done.
+
+## What changed and why
+
+### Facts and entity
+
+| Fix | Was | Now |
+|---|---|---|
+| Founding year | 2024 (schema, About H2) | **2026** everywhere |
+| Legal entity | absent | **Qentrix, Inc.** in schema `legalName`, legal pages and the footer |
+| People | founder name, bio and portrait on About; "Led by Saad Alam"; blog byline | none named; articles are by "QentrixAI Engineering" |
+| "5+ years" stat | read as company age | framed as senior engineers' experience |
+| Look-alike entity | — | disambiguation line on About, in schema and in `llms.txt` |
+| Personal GitHub | in `sameAs` and the footer | removed from both |
+
+### Design (Runbook)
+
+- **Palette:** paper #F4F5F3, ink #17201C, one bottle green #1E4D3B, and a matching dark theme. Every pair is measured (`DESIGN.md`).
+- **Type:** Instrument Sans, narrowed, for headings; Hanken Grotesk for text with tabular figures.
+- **Removed:**
+  - gradients, grain and orbs
+  - monospace labels and all-caps eyebrows
+  - pill buttons
+  - the robot video
+  - AI-generated case-study images
+  - covers with a person's name baked in
+- **New:**
+  - the hero's handover sheet
+  - the proof strip
+  - the MVP offer with the five phases
+  - the services index
+  - "Built by us" with status chips and larger screens
+  - industries split into shipped and ready to build
+
+### Structure
+
+- **Navigation:** Services · Case studies · Built by us · Insights · About.
+- **No pages removed or merged.** All 21 services and 16 industries stay.
+- **Overlap:** handled by giving each page a distinct job and keeping each shared fact in one source.
+
+### Headlines (selection)
+
+| Where | Old | New |
+|---|---|---|
+| Home H1 | AI systems that survive real users, real load, and handover. | AI systems your team can run, at a cost you can see. |
+| Home title | QentrixAI — AI systems that survive production | QentrixAI — AI product studio: agentic AI, RAG, voice AI |
+| /services H1 | What we build | AI development services |
+| agentic-ai | Put agents to work | Agentic AI development |
+| rag-enterprise-search | Make your knowledge answer | RAG development and enterprise search |
+| voice-ai | Automate calls with voice AI | AI voice agent development |
+| sovereign-ai | Keep the model inside your border | Private and sovereign AI deployment |
+| inference-engineering | Make inference cost what it should | LLM inference cost optimisation |
+| ai-mvp-development | Launch an AI MVP in weeks | 6-week AI MVP development |
+| /case-studies H1 | Selected work | Case studies |
+| /products H1 | Products we build and run | Built by us |
+| Home products section | We run the kind of software we sell. | Products we built to test our own engineering. |
+
+The full service list is in commit `c17c1e4` and `audit/copy.md`.
+
+## Remaining issues
+
+| Severity | Issue | Next step |
+|---|---|---|
+| High | The Vercel bot challenge still returns 429 to most automated visitors, so AI fetchers can't read the open robots.txt. | Owner, Vercel dashboard (below). |
+| High | Mobile lab LCP 2.7–2.9 s on the local harness. | Measure on a Vercel preview. If it's still over 2.5 s, trim `globals.css` (about 1,400 lines, much of it retired art and motion) and inline the critical CSS. |
+| Medium | Inner page templates (service, case-study, industry and product detail) still use the earlier card styling in places. | Batch 3: apply the index/rule patterns from the homepage. |
+| Medium | The model radar data is dated September 2026. | Refresh models and prices, and add a visible "Last reviewed" date (owner asked to discuss). |
+| Medium | Blog cover images have a person's name baked in. Pages now show drawn scenes instead, but the covers are still the og:image. | Regenerate the covers without bylines. |
+| Low | The logo is a gradient raster with a four-point spark; no flat or vector version exists. | Owner decision: commission a flat vector redraw. |
+| Low | `next lint` is deprecated in Next 16. `gsap`, `lenis` and `framer-motion` are unused dependencies. | Remove them in a dependency-only commit, after listing them. |
+
+## [NEEDS] (owner input)
+
+- Confirm "25+ production systems shipped" and "12 client geographies" as team history.
+- Any publishable case-study outcome figures (the old "0 to 70%", "200+ hours a month", "100k+ documents", a CV verification latency).
+- Confirm the meeting-intelligence outcome "same day instead of next week" is still accurate.
+- Optional: per-product operating metrics (latency, eval pass rate, cost per task) for "Built by us". This is the proof type no competitor publishes.
+
+## Owner off-site checklist (biggest AI-citation lever)
+
+1. **Vercel → Firewall / Bot Protection:** let verified bots and AI fetchers through, and keep the AI Bots ruleset on Allow. Until this is done, most crawlers get a 429 before they read robots.txt.
+2. **Correct profiles to Qentrix, Inc. / QentrixAI / 2026 / Wilmington DE + Lahore / qentrix-ai.com:**
+   - LinkedIn (founded 2023 → 2026)
+   - F4 Fund (2023 → 2026)
+   - Tracxn (separate it from the qentrixai.com company)
+   - GoodFirms (Wilmington is in Delaware, not California)
+   - F6S (Kraków)
+   - DesignRush (check)
+3. **Ask qentrixai.com to remove its link to our LinkedIn company page.** Legal options are yours.
+4. **Get listed with correct facts on Clutch and GoodFirms**, and in "Top N" lists for agentic AI, RAG and voice AI. Listicles drive about two-thirds of AI citations (`02-research.md` §4). Add each profile URL to `sameAs`.
+5. **Optional:** a Wikidata item, and a company GitHub organisation (add it to `sameAs`).
+6. **AI-answer baseline:** run the 15 prompts in `02-ai-baseline.md` before launch and again 30 days after.
+
+## After deploy: URLs to test in Google's Rich Results Test
+
+- `/`: Organization, WebSite
+- `/about`: AboutPage, Organization
+- `/services/agentic-ai`: Service, BreadcrumbList
+- `/case-studies/multi-agent-ai-platform`: BreadcrumbList
+- `/products/minutely`: SoftwareApplication (no rich result expected without `offers`)
+- `/blogs/mcp-how-agents-reach-your-systems`: Article
+- `/services`: ItemList
+
+FAQPage markup remains on the homepage. Google retired FAQ rich results in May 2026, so expect no SERP feature from it.
+
+## Checks that need a person
+
+- Screen-reader pass (NVDA, VoiceOver) on the booking calendar, the brief dialog and the mobile nav.
+- 400% zoom and the text-spacing override.
+- A real failed form submission, to hear the error announcement.
+- Visual review of dark mode on the inner pages.
