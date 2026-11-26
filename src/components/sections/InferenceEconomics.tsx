@@ -159,7 +159,7 @@ export function InferenceEconomics() {
               />
             </svg>
             <div className="absolute grid place-items-center text-center">
-              <span className="text-3xl font-bold tabular-nums text-text">{delta(cost)}</span>
+              <span className="text-3xl tabular-nums text-text">{delta(cost)}</span>
               <span className="mt-1 font-data text-xs text-muted">cost vs baseline</span>
               <span className="mt-1 font-data text-xs text-muted">
                 index <span className="tabular-nums text-text-2">{cost}</span>

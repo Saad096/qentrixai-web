@@ -4,7 +4,7 @@ import { BrandIcon } from "@/components/ui/BrandIcon";
 import { Logo } from "@/components/ui/Logo";
 import { Container } from "@/components/ui/Container";
 import { PRIMARY_CTA } from "@/data/navigation";
-import { services } from "@/data/services";
+import { services, SERVICE_GROUPS } from "@/data/services";
 import { industries } from "@/data/industries";
 import { company, offices } from "@/data/company";
 import { publicEnv } from "@/lib/env";
@@ -26,19 +26,16 @@ import { formatPhone, telHref } from "@/lib/phone";
  * whose whole argument is that the proof is real).
  */
 const COLUMNS = [
-  {
-    title: "Build",
+  /* The first and third service groups (build, run in production), read
+     from services.ts so the footer can never name a group that no longer
+     exists. */
+  ...[SERVICE_GROUPS[0], SERVICE_GROUPS[2]].map((group) => ({
+    title: group as string,
     links: services
-      .filter((s) => s.group === "Build")
+      .filter((s) => s.group === group)
       .slice(0, 6)
       .map((s) => ({ label: s.title, href: `/services/${s.slug}` })),
-  },
-  {
-    title: "Deploy and operate",
-    links: services
-      .filter((s) => s.group === "Deploy and operate")
-      .map((s) => ({ label: s.title, href: `/services/${s.slug}` })),
-  },
+  })),
   {
     title: "Industries",
     // Every one of these used to point at /#industries -- six labels, one
@@ -51,9 +48,9 @@ const COLUMNS = [
   {
     title: "Company",
     links: [
-      { label: "How we work", href: "/about" },
+      { label: "About", href: "/about" },
       { label: "Case studies", href: "/case-studies" },
-      { label: "Products", href: "/products" },
+      { label: "Built by us", href: "/products" },
       { label: "Insights", href: "/blogs" },
       { label: "Careers", href: "/careers" },
       { label: "Contact", href: "/contact" },
@@ -66,7 +63,6 @@ const SOCIALS = [
      rather than a place to read about us, and on a phone it is one tap. */
   { label: "WhatsApp", href: publicEnv.socials.whatsapp },
   { label: "LinkedIn", href: publicEnv.socials.linkedin },
-  { label: "GitHub", href: publicEnv.socials.github },
   { label: "Instagram", href: publicEnv.socials.instagram },
   { label: "Facebook", href: publicEnv.socials.facebook },
 ].filter((s) => s.href);
@@ -209,7 +205,7 @@ export function Footer() {
 
         <div className="flex flex-col gap-5 border-t border-[color:var(--color-border)] py-7 sm:flex-row sm:items-center sm:justify-between">
           <p className="flex flex-wrap items-center gap-x-6 gap-y-1 text-xs text-text-2">
-            <span>{year} QentrixAI. All rights reserved.</span>
+            <span>© {year} Qentrix, Inc. QentrixAI is a trading name of Qentrix, Inc.</span>
             <Link href="/privacy" className="inline-flex min-h-[44px] items-center hover:text-text">
               Privacy
             </Link>

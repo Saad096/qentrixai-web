@@ -114,3 +114,18 @@ export const CASE_PHOTO: Record<string, { src: string; width: number; height: nu
     alt: "A screening call in progress, with candidate details, CRM updates and a scorecard coming off the transcript",
   },
 };
+
+/**
+ * Case studies are drawn, not photographed (2026-11, Runbook). The renders
+ * that used to fill CASE_PHOTO were AI-generated clichés -- a glowing brain,
+ * a cyborg, a woman in a VR headset -- which the design system bans. Each
+ * case study now uses the original scene for the capability it exercised.
+ */
+export const CASE_SCENE: Record<string, string> = {
+  "multi-agent-ai-platform": "agentic-ai",
+  "enterprise-document-intelligence": "rag-enterprise-search",
+  "voice-recruitment-automation": "voice-ai",
+  "meeting-intelligence-platform": "generative-ai",
+  "ai-ivr-platform": "voice-ai",
+  "computer-vision-systems": "computer-vision",
+};

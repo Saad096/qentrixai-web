@@ -19,7 +19,10 @@ export const publicEnv = {
   siteName: pick(process.env.NEXT_PUBLIC_SITE_NAME, "QentrixAI"),
 
   profile: {
-    name: pick(process.env.NEXT_PUBLIC_PROFILE_NAME, "Saad Alam"),
+    /* No people are named on the site (owner, 2026-11-27). Nothing renders
+       this any more; the default is the brand so a future use cannot put a
+       person's name back by accident. */
+    name: pick(process.env.NEXT_PUBLIC_PROFILE_NAME, "QentrixAI"),
     role: pick(
       process.env.NEXT_PUBLIC_PROFILE_ROLE,
       "AI & Data Science Consultant | GenAI & Agentic AI Specialist"
@@ -68,6 +71,10 @@ export const publicEnv = {
       process.env.NEXT_PUBLIC_PROFILE_LINKEDIN,
       "https://www.linkedin.com/company/qentrixai"
     ),
+    /* A personal account, not a company org. It may be linked in the UI
+       but is deliberately kept out of Organization `sameAs` (lib/seo.ts):
+       sameAs asserts identity, and the company is not a person. Replace
+       with a company org URL if one is created. */
     github: pick(process.env.NEXT_PUBLIC_PROFILE_GITHUB, "https://github.com/Saad096"),
     instagram: pick(
       process.env.NEXT_PUBLIC_PROFILE_INSTAGRAM,

@@ -1,99 +1,78 @@
 import type { MetadataRoute } from "next";
 import { publicEnv } from "@/lib/env";
 
+/**
+ * Owner decision 2026-11-27: AI crawlers are open to all -- search, answer
+ * AND training. This supersedes the 2026-09-24 split that blocked training
+ * crawlers. The reasoning: qentrixai.com (no hyphen) is a different company
+ * using our name, and a model that never trains on our pages learns the
+ * other company's version of "QentrixAI". Being in the corpus is part of
+ * the disambiguation plan (audit/seo-geo.md §5d).
+ *
+ * Robots.txt is honour-system. The other half of "open to AI" is outside
+ * this repo: Vercel Bot Protection / the Firewall challenge must let
+ * verified bots and AI fetchers through (owner action in the Vercel
+ * dashboard). With the challenge on, most of the agents allowed here get a
+ * 429 before they ever read this file.
+ */
+
+/* Named explicitly, not left to the wildcard, so a future edit cannot sweep
+   them up by accident. Grouped by job for the reader; all are allowed. */
+const AI_AGENTS = [
+  // Training crawlers -- allowed since 2026-11-27.
+  "GPTBot",
+  "ClaudeBot",
+  "anthropic-ai",
+  "CCBot",
+  "Google-Extended",
+  "Applebot-Extended",
+  "meta-externalagent",
+  "Amazonbot",
+  "cohere-ai",
+  "cohere-training-data-crawler",
+  "Bytespider", // ByteDance's AI crawler. It is an AI agent, so the owner's
+  //               "all AI crawlers" rule covers it; it is aggressive, and if
+  //               it causes load the place to rate-limit it is the Vercel
+  //               Firewall, not here.
+  // Search indexes behind AI answers.
+  "OAI-SearchBot",
+  "Claude-SearchBot",
+  "PerplexityBot",
+  "DuckAssistBot",
+  "YouBot",
+  // User-initiated fetches: someone asked an assistant about a page.
+  "ChatGPT-User",
+  "Claude-User",
+  "Perplexity-User",
+  "MistralAI-User",
+  "Gemini-Deep-Research",
+  "meta-externalfetcher",
+];
+
+/* Blocked: SEO-data and brand-monitoring harvesters. None of them is a
+   search engine or an AI assistant; they resell crawls of the site to third
+   parties and put nothing back (no index, no citation, no link). PetalBot is
+   deliberately NOT here: it is Huawei's Petal Search engine, not a scraper. */
+const BLOCKED = [
+  "DataForSeoBot", // SEO data reseller
+  "SemrushBot-OCOB", // Semrush content-outline scraper (not its rank crawler)
+  "magpie-crawler", // Brandwatch social/brand monitoring
+  "AwarioRssBot", // Awario brand monitoring
+  "AwarioSmartBot",
+  "peer39_crawler", // ad-targeting content classifier
+  "Scrapy", // the scraping framework's default UA: a bot that never named itself
+];
+
 export default function robots(): MetadataRoute.Robots {
   const base = publicEnv.siteUrl.replace(/\/$/, "");
   return {
     rules: [
-      /* Search engines: allowed, and the reason the sitemap exists.
-         /api is machine surface with nothing to index. */
+      /* Everyone: allowed. /api is machine surface with nothing to index.
+         A named group replaces the wildcard for that agent, so every named
+         group below repeats the /api disallow. */
       { userAgent: "*", allow: "/", disallow: ["/api/"] },
-
-      /* AI crawlers, split by what they are for -- owner's decision
-         2026-09-24, revised from "block everything".
-
-         The distinction matters because the two jobs are done by different
-         agents. A training crawler takes the corpus. A search or
-         user-initiated crawler fetches a page because someone asked an
-         assistant about it, and cites the source. Blocking both is what
-         makes a company invisible in the place buyers increasingly start.
-
-         So: bulk harvesters are disallowed, the ones that put us in an
-         answer with a link are allowed. That is also the position
-         /services/aeo-and-geo sells, so the site now matches its own
-         advice.
-
-         All of it is honour-system. A scraper that ignores robots.txt is
-         unaffected -- verified by fetching this site with curl after these
-         rules went live and getting the full page. Enforcement is the
-         Vercel Bot Protection challenge, not this file.
-
-         The split matches Vercel's own verified-bots directory, which
-         categorises these same agents: the ones allowed below are all
-         `ai_assistant` ("does not crawl content for AI model training"),
-         the ones blocked above are all `ai_crawler`. Because Bot Protection
-         auto-excludes verified bots, the allowed list passes the challenge
-         and the blocked list is refused here first. The two layers agree.
-
-         Vercel's AI Bots managed ruleset must stay on Allow. It is one
-         switch covering "training data, search purposes, or user-generated
-         fetches" with no way to separate them, so Deny would take the
-         citation crawlers out with the training ones. */
-      ...[
-        // Bulk training corpora and harvesters.
-        "GPTBot",
-        "ClaudeBot",
-        "anthropic-ai",
-        "Claude-Web",
-        "CCBot",
-        "Bytespider",
-        "meta-externalagent",
-        "FacebookBot",
-        "Amazonbot",
-        "Applebot-Extended",
-        "cohere-ai",
-        "cohere-training-data-crawler",
-        "Diffbot",
-        "omgili",
-        "omgilibot",
-        "ImagesiftBot",
-        "img2dataset",
-        "Timpibot",
-        "Webzio-Extended",
-        "VelenPublicWebCrawler",
-        // Scraping-as-a-service and SEO harvesters.
-        "Scrapy",
-        "magpie-crawler",
-        "DataForSeoBot",
-        "AwarioRssBot",
-        "AwarioSmartBot",
-        "peer39_crawler",
-        "TurnitinBot",
-        "SemrushBot-OCOB",
-        "PetalBot",
-      ].map((userAgent) => ({ userAgent, disallow: "/" })),
-
-      /* Allowed on purpose: these are how an assistant answers "what is
-         QentrixAI" with a link back here. Named explicitly rather than left
-         to the wildcard, so a future edit cannot sweep them up by accident.
-
-         Google-Extended is in here because it governs Gemini grounding as
-         well as training -- blocking it removes us from Gemini answers.
-         That is the one entry with a real trade attached. */
-      ...[
-        "OAI-SearchBot",     // ChatGPT search index
-        "ChatGPT-User",      // a user asked ChatGPT about a page
-        "Claude-User",       // a user asked Claude about a page
-        "Claude-SearchBot",  // Claude search index
-        "PerplexityBot",     // Perplexity index
-        "Perplexity-User",   // a user asked Perplexity
-        "MistralAI-User",    // a user asked Le Chat
-        "DuckAssistBot",     // DuckDuckGo assist, cites its sources
-        "Gemini-Deep-Research",
-        "meta-externalfetcher", // a user shared a link; bypasses robots anyway
-        "YouBot",
-        "Google-Extended",   // Gemini grounding, and training with it
-      ].map((userAgent) => ({ userAgent, allow: "/", disallow: ["/api/"] })),
+      ...AI_AGENTS.map((userAgent) => ({ userAgent, allow: "/", disallow: ["/api/"] })),
+      ...BLOCKED.map((userAgent) => ({ userAgent, disallow: "/" })),
     ],
     sitemap: `${base}/sitemap.xml`,
     host: base,

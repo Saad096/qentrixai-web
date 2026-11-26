@@ -552,10 +552,8 @@ body > footer {
    gradient still visible. Radials keep the colour around all four edges,
    which is the part you actually see. */
 .product-plate {
+  /* Flat ground under a screenshot: the product is the picture. */
   background-color: rgb(var(--color-surface-2));
-  background-image:
-    radial-gradient(85% 95% at 12% 0%, rgb(var(--color-brand) / 0.55), transparent 62%),
-    radial-gradient(80% 90% at 92% 100%, rgb(var(--color-accent) / 0.50), transparent 64%);
 }
 
 /* Section content always sits above the orb field. */

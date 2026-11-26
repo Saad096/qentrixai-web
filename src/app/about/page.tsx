@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { Check } from "lucide-react";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
@@ -17,14 +16,14 @@ import { products } from "@/data/products";
 import { clients } from "@/data/clients";
 import { publicEnv } from "@/lib/env";
 import { formatPhone } from "@/lib/phone";
-import { buildMetadata, breadcrumbJsonLd } from "@/lib/seo";
+import { buildMetadata, breadcrumbJsonLd, aboutPageJsonLd } from "@/lib/seo";
 import { SectionCta } from "@/components/ui/SectionCta";
 
 export const metadata = buildMetadata({
-  title: "About QentrixAI",
+  title: "About the AI product studio",
   path: "/about",
   description:
-    "An AI product studio in Delaware and Lahore. Eleven products run in-house, six client systems in production, and a handover at the end of every engagement.",
+    "QentrixAI is the trading name of Qentrix, Inc., an AI product studio incorporated in 2026, registered in Delaware, with its engineering hub in Lahore.",
 });
 
 /**
@@ -69,6 +68,13 @@ export default function AboutPage() {
 
   return (
     <>
+      {/* The entity home (03-strategy.md §2.5): this page is the AboutPage
+          whose subject is the Organization declared in the root layout. */}
+      <script
+        id="ld-aboutpage"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutPageJsonLd()) }}
+      />
       <script
         id="ld-breadcrumb"
         type="application/ld+json"
@@ -91,7 +97,7 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
             <div className="lg:col-span-6">
               <p className="font-data text-xs text-muted">About us</p>
-              <h1 className="mt-4 max-w-[20ch] text-hero font-bold text-text">
+              <h1 className="mt-4 max-w-[20ch] text-hero text-text">
                 We build AI products <span className="text-link">and then run them</span>
               </h1>
               <p className="mt-7 max-w-measure text-md text-text-2">{company.mission}</p>
@@ -144,25 +150,26 @@ export default function AboutPage() {
                 ))}
               </ul>
               <figcaption className="mt-4 font-data text-xs text-muted">
-                Interfaces from four of the {products.length} products we build and operate
-                in-house.
+                Interfaces from four of the {products.length} products we built in-house as
+                working showcases.
               </figcaption>
             </figure>
           </div>
         </Container>
       </section>
 
-      <Section eyebrow="How we started" heading="Founded in 2024, in Lahore." ground="base">
+      <Section eyebrow="How we started" heading="Incorporated in 2026, built in Lahore." ground="base">
         <div className="mt-8 max-w-measure space-y-5 text-md text-muted">
           <p>
-            QentrixAI began as a small senior team doing the part of AI work that nobody demos: the
-            evaluation harness, the tracing, the rollback path. The engagements that followed were
-            mostly rescues: systems that answered well in a notebook and fell over under real load.
+            QentrixAI is a small senior team doing the part of AI work that nobody demos: the
+            evaluation harness, the tracing, the rollback path. The company is new; the engineers
+            are not. Each has five or more years shipping AI and data systems, much of it rescuing
+            systems that answered well in a notebook and fell over under real load.
           </p>
           <p>
-            We started building our own products for the same reason. Operating {products.length} of
-            them means living with our own architecture decisions, which is why we argue about them
-            early. It is also why the handover at the end of a client engagement is a deliverable
+            We build our own products for the same reason. Building {products.length} of them as
+            working showcases means living with our own architecture decisions, which is why we
+            argue about them early. It is also why the handover at the end of a client engagement is a deliverable
             rather than a formality.
           </p>
         </div>
@@ -176,7 +183,7 @@ export default function AboutPage() {
           <Card>
             <dl className="grid gap-px sm:grid-cols-2 xl:grid-cols-4">
               {[
-                [`${products.length}`, "products built and operated in-house"],
+                [`${products.length}`, "products built in-house as showcases"],
                 [`${caseStudies.length}`, "client systems in production"],
                 [`${services.length}`, "capabilities across four groups"],
                 ["12", "geographies served from one hub"],
@@ -189,7 +196,7 @@ export default function AboutPage() {
                 >
                   <dt className="sr-only">{k}</dt>
                   <dd>
-                    <span className="block text-2xl font-bold text-text">{v}</span>
+                    <span className="block text-2xl text-text">{v}</span>
                     <span className="mt-2 block text-base text-muted">{k}</span>
                   </dd>
                 </div>
@@ -278,64 +285,69 @@ export default function AboutPage() {
 
       <HowWeWork />
 
-      <Section eyebrow="Who you will work with" heading="Senior people, named." ground="band">
-        <div className="mt-10 grid gap-9 md:grid-cols-12">
-          <div className="md:col-span-4">
-            {/* Line art the owner supplied, not the photograph and not the
-                colour-dodge sketch that stood in for it. Kept on a paper
-                plate for the same reason as before: a near-white image
-                dropped straight onto the dark theme glares, and inverting
-                line art to white-on-black stops reading as a drawing.
+      {/* The canonical facts, in plain server-rendered text so a crawler or
+          an answer engine can quote them. The same facts sit in the
+          Organization JSON-LD and in /llms.txt; if one changes, all three
+          change. No people are named (owner, 2026-11-27). */}
+      <Section
+        id="company-facts"
+        eyebrow="The company"
+        heading="QentrixAI, on the record."
+        ground="band"
+      >
+        <p className="mt-8 max-w-measure text-md text-text-2">
+          QentrixAI is the trading name of {company.legalName}, incorporated in {company.founded}.
+          The registered office is in Wilmington, Delaware. The engineering hub is in Lahore,
+          Pakistan. Our website is qentrix-ai.com, with a hyphen.
+        </p>
+        <p className="mt-5 max-w-measure text-md text-text-2">
+          QentrixAI (qentrix-ai.com) is not affiliated with qentrixai.com, which is a different
+          company.
+        </p>
 
-                The source lives in media/source/ so the derivative can be
-                regenerated. */}
-            <figure className="m-0 w-full max-w-[340px]">
-              <div className="rounded-md bg-[#FCFAF4] p-3 shadow-2 ring-1 ring-[color:var(--color-border)]">
-                <Image
-                  src="/team/saad-alam-portrait.webp"
-                  alt="Saad Alam, drawn in line art"
-                  width={1074}
-                  height={1535}
-                  sizes="(min-width: 768px) 30vw, 100vw"
-                  className="aspect-[3/4] w-full rounded-sm object-cover object-top"
-                />
-              </div>
-            </figure>
+        <dl className="mt-10 grid max-w-measure gap-px">
+          {[
+            ["Trading name", company.name],
+            ["Legal entity", company.legalName],
+            ["Incorporated", company.founded],
+            ["Registered office", offices.find((o) => o.kind === "Registered office")?.lines.join(", ") ?? ""],
+            ["Engineering hub", offices.find((o) => o.kind === "Engineering hub")?.lines.join(", ") ?? ""],
+            ["Website", "qentrix-ai.com"],
+          ].map(([k, v]) => (
+            <div
+              key={k}
+              className="flex flex-wrap justify-between gap-4 border-t border-[color:var(--color-border)] py-4"
+            >
+              <dt className="text-xs font-semibold text-muted">{k}</dt>
+              <dd className="text-base text-text">{v}</dd>
+            </div>
+          ))}
+          <div className="flex flex-wrap justify-between gap-4 border-t border-[color:var(--color-border)] py-4">
+            <dt className="text-xs font-semibold text-muted">Official profiles</dt>
+            <dd>
+              <ul className="flex flex-wrap gap-x-6 gap-y-1">
+                {[
+                  { label: "LinkedIn", href: publicEnv.socials.linkedin },
+                  { label: "Instagram", href: publicEnv.socials.instagram },
+                  { label: "Facebook", href: publicEnv.socials.facebook },
+                ]
+                  .filter((l) => l.href)
+                  .map((l) => (
+                    <li key={l.label}>
+                      <a
+                        href={l.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-[44px] min-w-[44px] items-center font-data text-xs text-link underline underline-offset-4 hover:brightness-110"
+                      >
+                        {l.label}
+                      </a>
+                    </li>
+                  ))}
+              </ul>
+            </dd>
           </div>
-          <div className="md:col-span-8">
-            <h3 className="text-lg font-semibold text-text">{publicEnv.profile.name}</h3>
-            <p className="mt-1 font-data text-xs text-muted">CEO and AI lead</p>
-            <p className="mt-5 max-w-measure text-md text-muted">
-              Five years across enterprise AI delivery: generative and agentic systems, retrieval,
-              voice automation, document intelligence and the MLOps that keeps them running. Saad
-              scopes the work and stays on it through handover.
-            </p>
-            <p className="mt-5 max-w-measure text-md text-muted">
-              Behind him is a senior team across platform engineering, cloud and product. There is
-              no junior bench: the people who scope an engagement are the people who build it.
-            </p>
-            <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-1">
-              {[
-                { label: "LinkedIn", href: publicEnv.team.saadLinkedIn || publicEnv.socials.linkedin },
-                { label: "GitHub", href: publicEnv.socials.github },
-                { label: "Instagram", href: publicEnv.socials.instagram },
-              ]
-                .filter((l) => l.href)
-                .map((l) => (
-                  <li key={l.label}>
-                    <a
-                      href={l.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-[44px] min-w-[44px] items-center font-data text-xs text-link underline underline-offset-4 hover:brightness-110"
-                    >
-                      {l.label}
-                    </a>
-                  </li>
-                ))}
-            </ul>
-          </div>
-        </div>
+        </dl>
       </Section>
 
       <Section

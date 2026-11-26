@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Card } from "@/components/ui/Card";
 import { Section } from "@/components/ui/Section";
 import { services } from "@/data/services";
 import { caseStudies } from "@/data/caseStudies";
@@ -53,50 +52,41 @@ export function CapabilityCards() {
 
   return (
     <Section
-      eyebrow="What we build"
-      heading="Six things that start most engagements."
-      lede={`${services.length} capabilities in total. Each card below points at something we have actually shipped.`}
+      heading="What we build most often"
+      lede={`Six of our ${services.length} services. Each one links to work where we used it.`}
       ground="base"
     >
-      <ul className="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-        {cards.map(({ service, ex }, i) => {
-          const Icon = service.icon;
-          return (
-            <Card as="li" key={service.slug}>
-              <div
-                data-reveal
-                data-reveal-delay={i * 50}
-                className="flex h-full flex-col gap-4 p-7"
+      {/* An index, not a card grid: a title, one sentence, and the proof.
+          Two columns of rows read faster than six boxes with icons. */}
+      <ul className="mt-12 grid grid-cols-1 border-t border-[color:var(--color-border)] md:grid-cols-2 md:gap-x-12">
+        {cards.map(({ service, ex }) => (
+          <li
+            key={service.slug}
+            data-reveal
+            className="border-b border-[color:var(--color-border)] py-7"
+          >
+            <h3 className="text-xl text-text">
+              <Link
+                href={`/services/${service.slug}`}
+                className="underline-offset-4 hover:text-link hover:underline"
               >
-                <span
-                  aria-hidden="true"
-                  className="grid size-11 place-items-center rounded-md bg-brand/12 text-link"
-                >
-                  <Icon className="size-5" />
-                </span>
-
-                <h3 className="text-lg font-semibold text-text">{service.title}</h3>
-                <p className="text-base text-text-2">{service.description.split(". ")[0]}.</p>
-
-                <p className="mt-auto border-t border-[color:var(--color-border)] pt-4 text-base text-muted">
-                  <span className="font-semibold text-text">Example: </span>
-                  <Link href={ex.href} className="text-link underline-offset-4 hover:underline">
-                    {ex.label}
-                  </Link>
-                </p>
-                <Link
-                  href={`/services/${service.slug}`}
-                  className="inline-flex min-h-[44px] items-center text-base font-semibold text-link underline-offset-4 hover:underline"
-                >
-                  {"How we build it →"}
-                </Link>
-              </div>
-            </Card>
-          );
-        })}
+                {service.title}
+              </Link>
+            </h3>
+            <p className="mt-2 max-w-measure text-base text-text-2">
+              {service.description.split(". ")[0]}.
+            </p>
+            <p className="mt-3 text-sm text-muted">
+              Used in{" "}
+              <Link href={ex.href} className="font-semibold text-link underline-offset-4 hover:underline">
+                {ex.label}
+              </Link>
+            </p>
+          </li>
+        ))}
       </ul>
 
-      <SectionCta href="/services">{`All ${services.length} capabilities`}</SectionCta>
+      <SectionCta href="/services">{`All ${services.length} services`}</SectionCta>
     </Section>
   );
 }

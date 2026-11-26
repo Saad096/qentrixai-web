@@ -7,7 +7,7 @@ import { CountUp } from "@/components/motion/CountUp";
 export function Stat({ value, label }: { value: string; label: string }) {
   return (
     <div>
-      <div className="text-2xl font-bold leading-none">
+      <div className="text-2xl leading-none">
         <CountUp value={value} />
       </div>
       <div className="mt-2.5 max-w-[16ch] font-data text-xs leading-snug">{label}</div>

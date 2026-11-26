@@ -3,14 +3,14 @@ import { PageHero } from "@/components/sections/PageHero";
 import { DomainOrbit } from "@/components/art/DomainOrbit";
 import { Section } from "@/components/ui/Section";
 import { CtaBlock } from "@/components/sections/FaqCta";
-import { services } from "@/data/services";
+import { services, SERVICE_GROUPS } from "@/data/services";
 import { buildMetadata, breadcrumbJsonLd, itemListJsonLd } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "AI systems built for production",
+  title: "AI development services: agents, RAG, voice AI",
   path: "/services",
   description:
-    "Twenty-one AI capabilities across build, deploy, models and advice. Each ships with evals, tracing and a handover, not a demo.",
+    "Agentic AI, RAG, voice AI, private LLM deployment and 6-week AI MVPs. 21 services, each delivered with the code, an eval suite, tracing and a runbook.",
 });
 
 export default function ServicesPage() {
@@ -21,7 +21,7 @@ export default function ServicesPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(
-            itemListJsonLd("What we build", services.map((s) => ({ name: s.title, path: `/services/${s.slug}` })))
+            itemListJsonLd("AI development services", services.map((s) => ({ name: s.title, path: `/services/${s.slug}` })))
           ),
         }}
       />
@@ -31,14 +31,14 @@ export default function ServicesPage() {
           __html: JSON.stringify(
             breadcrumbJsonLd([
               { name: "Home", path: "/" },
-              { name: "What we build", path: "/services" },
+              { name: "Services", path: "/services" },
             ])
           ),
         }}
       />
 
       <PageHero
-        title="What we build"
+        title="AI development services"
         /* The orbit rather than a still. The owner's reference for this slot
            was a stock four-quadrant AI diagram; the ring already exists on
            /industries, already carries our palette, and can carry our real
@@ -64,30 +64,34 @@ export default function ServicesPage() {
         }
         lede={
           <>
-            {services.length} capabilities. Each one ships with the same production discipline: evals,
-            tracing, and a handover.
+            {services.length} services in {SERVICE_GROUPS.length} groups, from the first agent to running it
+            in production. Every engagement ends with the same handover: code, evals, tracing and a runbook.
           </>
         }
       />
 
 
-      <Section className="rule">
-        <ul className="grid gap-x-10 gap-y-px sm:grid-cols-2">
-          {services.map((s) => (
-            <li key={s.slug} className="border-t border-[color:var(--color-border)]">
-              <Link href={`/services/${s.slug}`} className="group flex gap-5 py-7">
-                <s.icon className="mt-0.5 size-5 shrink-0 text-link" aria-hidden />
-                <span>
-                  <span className="block text-lg font-semibold text-text group-hover:text-link">
-                    {s.title}
-                  </span>
-                  <span className="mt-2 block text-base text-muted">{s.short}</span>
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </Section>
+      {SERVICE_GROUPS.map((group) => (
+        <Section key={group} className="rule">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
+            <h2 className="text-2xl text-text lg:col-span-4">{group}</h2>
+            <ul className="grid gap-x-10 sm:grid-cols-2 lg:col-span-8">
+              {services
+                .filter((s) => s.group === group)
+                .map((s) => (
+                  <li key={s.slug} className="border-t border-[color:var(--color-border)]">
+                    <Link href={`/services/${s.slug}`} className="group block py-6">
+                      <span className="block text-lg font-semibold text-text group-hover:text-link">
+                        {s.title}
+                      </span>
+                      <span className="mt-2 block text-base text-muted">{s.short}</span>
+                    </Link>
+                  </li>
+                ))}
+            </ul>
+          </div>
+        </Section>
+      ))}
 
       <CtaBlock />
     </>

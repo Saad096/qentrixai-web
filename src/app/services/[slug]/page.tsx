@@ -123,7 +123,7 @@ export default async function ServiceDetail({ params }: { params: Promise<Params
                   { name: service.title },
                 ]}
               />
-              <h1 className="mt-4 max-w-[18ch] text-3xl font-bold text-text">{service.title}</h1>
+              <h1 className="mt-4 max-w-[18ch] text-3xl text-text">{service.title}</h1>
               <p className="mt-6 max-w-measure text-md text-text-2">{service.description}</p>
               <div className="mt-9">
                 <Button href={PRIMARY_CTA.href} size="lg">
@@ -310,7 +310,7 @@ export default async function ServiceDetail({ params }: { params: Promise<Params
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
             <div className="lg:col-span-5" data-reveal>
               <p className="mb-4 font-data text-xs text-muted">Before the call</p>
-              <h2 className="text-3xl font-bold text-text">Two questions that always come up.</h2>
+              <h2 className="text-3xl text-text">Two questions that always come up.</h2>
               <p className="mt-5 text-md text-text-2">
                 The general ones -- ownership, lock-in, run cost, residency -- are answered at the
                 bottom of this page. These two are specific to this capability.

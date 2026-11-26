@@ -14,12 +14,14 @@ export default function TermsPage() {
         <h1 className=" text-4xl font-semibold tracking-tight text-text md:text-5xl">
           Terms of Service
         </h1>
-        <p className="mt-3 text-sm text-muted">Last updated: 16 May 2026</p>
+        <p className="mt-3 text-sm text-muted">Last updated: 27 November 2026</p>
 
         <div className="prose  mt-8 max-w-none text-muted">
           <h2 className=" text-xl font-semibold text-text">Use of this site</h2>
           <p>
-            This website ("Site") is provided by QentrixAI for informational purposes. Content
+            This website ("Site") is provided by Qentrix, Inc., trading as QentrixAI, registered at
+            2810 N Church St, STE 89718, Wilmington, DE 19802, United States, for informational
+            purposes. Content
             is provided "as is" without warranties of any kind. By using the Site you agree to
             these Terms.
           </p>
@@ -33,7 +35,7 @@ export default function TermsPage() {
 
           <h2 className="mt-8  text-xl font-semibold text-text">Intellectual property</h2>
           <p>
-            All Site content, including text, design, code, and graphics, is owned by QentrixAI
+            All Site content, including text, design, code, and graphics, is owned by Qentrix, Inc.
             or licensed to it. Don&rsquo;t reuse it without permission.
           </p>
 
@@ -84,7 +86,7 @@ export default function TermsPage() {
 
           <h2 className="mt-8  text-xl font-semibold text-text">Limitation of liability</h2>
           <p>
-            To the maximum extent allowed by law, QentrixAI is not liable for indirect,
+            To the maximum extent allowed by law, Qentrix, Inc. is not liable for indirect,
             incidental, or consequential damages arising from your use of the Site.
           </p>
 

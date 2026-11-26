@@ -56,7 +56,7 @@ export function ModelRadar() {
     <section id="model-radar" className="section rule">
       <Container>
         <p className="mb-4 font-data text-xs text-muted">How we pick a model</p>
-        <h2 className="max-w-[24ch] text-3xl font-bold text-text">
+        <h2 className="max-w-[24ch] text-3xl text-text">
           There is no best model. There is a best model for your weights.
         </h2>
         <p className="mt-5 max-w-measure text-md text-muted">

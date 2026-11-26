@@ -1,6 +1,15 @@
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import Link from "next/link";
+import type { Metadata } from "next";
+
+/* Its own title, written in full: otherwise a 404 inherits the home
+   page's title. `robots` overrides the layout's "index, follow", which
+   would otherwise sit beside the noindex Next adds to a 404. */
+export const metadata: Metadata = {
+  title: "Page not found | QentrixAI",
+  robots: { index: false, follow: true },
+};
 
 /**
  * The old 404 said "That route hasn't been wired up yet" -- developer voice
@@ -18,7 +27,7 @@ export default function NotFound() {
     <section className="py-24 md:py-32">
       <Container>
         <p className="font-data text-xs text-muted">404</p>
-        <h1 className="mt-4 max-w-[18ch] text-3xl font-bold text-text">
+        <h1 className="mt-4 max-w-[18ch] text-3xl text-text">
           That page has moved or never existed.
         </h1>
         <p className="mt-5 max-w-measure text-md text-muted">Here is where most people are heading.</p>

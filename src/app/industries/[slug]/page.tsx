@@ -26,12 +26,32 @@ export function generateStaticParams() {
   return industries.map((i) => ({ slug: i.slug }));
 }
 
+/**
+ * Audit M-05: titles were `AI for ${name.toLowerCase()}`, which produced
+ * "AI for consumer ai" and "AI for saas and platform engineering".
+ *
+ * Ordinary capitalised words are lowercased; acronyms and mixed-case words
+ * (AI, IT, SaaS) are left alone. The two industries whose names already
+ * contain "AI" get a written title, because "AI for AI automation" says
+ * nothing.
+ */
+const TITLE_OVERRIDES: Record<string, string> = {
+  "consumer-ai": "AI for consumer products",
+  "ai-automation": "AI automation across industries",
+};
+
+function industryTitle(slug: string, name: string): string {
+  if (TITLE_OVERRIDES[slug]) return TITLE_OVERRIDES[slug];
+  const words = name.split(" ").map((w) => (/^[A-Z][a-z]+$/.test(w) ? w.toLowerCase() : w));
+  return `AI for ${words.join(" ")}`;
+}
+
 export async function generateMetadata({ params }: { params: Promise<Params> }) {
   const { slug } = await params;
   const ind = industries.find((i) => i.slug === slug);
   if (!ind) return buildMetadata({ title: "Industry not found", path: `/industries/${slug}` });
   return buildMetadata({
-    title: `AI for ${ind.name.toLowerCase()}`,
+    title: industryTitle(ind.slug, ind.name),
     description: industryDetail[ind.slug]?.intro ?? ind.line,
     path: `/industries/${ind.slug}`,
   });
@@ -89,7 +109,7 @@ export default async function IndustryPage({ params }: { params: Promise<Params>
                   { name: ind.name },
                 ]}
               />
-              <h1 className="mt-4 max-w-[18ch] text-3xl font-bold text-text">{ind.name}</h1>
+              <h1 className="mt-4 max-w-[18ch] text-3xl text-text">{ind.name}</h1>
               <p className="mt-6 max-w-measure text-md text-text-2">{detail.intro}</p>
               <div className="mt-9 flex flex-wrap items-center gap-4">
                 <Button href={PRIMARY_CTA.href} size="lg">
@@ -221,7 +241,7 @@ export default async function IndustryPage({ params }: { params: Promise<Params>
                             : "mt-auto pt-4"
                         }
                       >
-                        <span className="block text-2xl font-bold text-text">{c.metric.value}</span>
+                        <span className="block text-2xl text-text">{c.metric.value}</span>
                         <span className="mt-1 block font-data text-xs text-muted">
                           {c.metric.label}
                         </span>

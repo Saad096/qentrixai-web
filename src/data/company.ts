@@ -42,12 +42,16 @@ export const offices: Office[] = [
 
 export const company = {
   name: "QentrixAI",
-  legalName: "QentrixAI",
+  /* The registered company. Used in schema `legalName` and on the legal
+     pages only; every other surface says QentrixAI. */
+  legalName: "Qentrix, Inc.",
   tagline: "AI product studio",
   promise: "AI systems that survive real users, real load, and handover.",
   mission:
     "We design, build and run agentic systems, retrieval pipelines and voice AI, then hand over the repo, the eval harness and the runbook.",
-  founded: "2024",
+  /* Incorporated 2026 (owner, 2026-11-27). "2024" was wrong and appeared in
+     schema and on /about; it must not come back. */
+  founded: "2026",
   location: "Wilmington, Delaware and Lahore, Pakistan",
   /* Not opening hours. The old line was "Mon to Sat, 9:00-19:00 PKT",
      which tells a buyer in another timezone not to bother -- on a site whose
@@ -66,7 +70,9 @@ export const company = {
     "Cloud & DevOps",
   ],
   stats: [
-    { label: "years in AI and data engineering", value: "5+" },
+    /* About the people, not the company: the company was founded in 2026,
+       so "5+ years" must never read as company age. */
+    { label: "years our senior engineers have shipped AI and data systems", value: "5+" },
     { label: "production systems shipped", value: "25+" },
     { label: "client geographies served", value: "12" },
     { label: "kickoff to working MVP", value: "6wk" },
@@ -165,15 +171,15 @@ export const pillars: Pillar[] = [
     proof: "Langfuse, LangSmith, Grafana, Prometheus",
   },
   {
-    title: "We operate our own products",
-    body: "Eleven of them. We live with our own architecture decisions, which is why we argue about them early.",
+    title: "We build our own products",
+    body: "Eleven, built in-house as working showcases. We live with our own architecture decisions, which is why we argue about them early.",
     proof: "See all eleven products",
     proofHref: "/products",
   },
   {
     title: "Senior-only delivery",
     body: "The people who scope the work are the people who build it. No junior bench, no handoff between vendors.",
-    proof: "Led by Saad Alam, CEO and AI lead",
+    proof: "How we work, phase by phase",
     proofHref: "/about",
   },
 ];
@@ -203,8 +209,8 @@ export const reasons: Reason[] = [
     href: "/about",
   },
   {
-    title: "We run our own products",
-    line: "Eleven of them, in production. We live with our own architecture decisions.",
+    title: "We build our own products",
+    line: "Eleven products built in-house as working showcases. We live with our own architecture decisions.",
     href: "/products",
   },
   {
@@ -214,7 +220,7 @@ export const reasons: Reason[] = [
   },
   {
     title: "25+ systems shipped",
-    line: "Across five years of AI and data engineering, not five years of pilots.",
+    line: "Shipped by engineers with five or more years each in AI and data systems.",
     href: "/case-studies",
   },
   {

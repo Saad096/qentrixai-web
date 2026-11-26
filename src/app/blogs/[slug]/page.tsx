@@ -54,7 +54,8 @@ export default async function BlogDetail({ params }: { params: Promise<Params> }
               excerpt: blog.excerpt,
               slug: blog.slug,
               date: blog.date,
-              author: blog.author,
+              /* blogs.ts has no `updated` field yet; read it if one appears. */
+              updated: (blog as { updated?: string }).updated,
               image: blog.cover || undefined,
             })
           ),
@@ -90,18 +91,24 @@ export default async function BlogDetail({ params }: { params: Promise<Params> }
                   { name: blog.category },
                 ]}
               />
-              <h1 className="mt-4 max-w-[22ch] text-3xl font-bold text-text">{blog.title}</h1>
+              <h1 className="mt-4 max-w-[22ch] text-3xl text-text">{blog.title}</h1>
               <p className="mt-5 text-xs font-semibold text-muted">
-                {formatDate(blog.date)} · {blog.readingTime} · {blog.author}
+                {formatDate(blog.date)}, {blog.readingTime}, by QentrixAI Engineering
               </p>
               <p className="mt-6 max-w-measure text-md text-text-2">{blog.excerpt}</p>
             </div>
 
-            {/* A supplied cover wins over both the drawn scene and the
+            {/* The drawn scene wins (2026-11): the supplied covers carry a
+                person's name baked into the image, and the site names no
+                people. Covers remain the fallback and the og:image. Was: a supplied cover wins over both the drawn scene and the
                 unDraw plate: it is the article's own artwork, it is what
                 the card on the home page shows, and it is what gets shared
                 as the og:image. Anything without one keeps the fallbacks. */}
-            {blog.cover ? (
+            {scene ? (
+              <div className="lg:col-span-5">
+                <Scene name={scene} />
+              </div>
+            ) : blog.cover ? (
               <div className="lg:col-span-5">
                 <Image
                   src={blog.cover}
@@ -112,10 +119,6 @@ export default async function BlogDetail({ params }: { params: Promise<Params> }
                   sizes="(min-width: 1024px) 40vw, 100vw"
                   className="h-auto w-full rounded-lg shadow-2"
                 />
-              </div>
-            ) : scene ? (
-              <div className="lg:col-span-5">
-                <Scene name={scene} />
               </div>
             ) : art ? (
               <div className="lg:col-span-5">

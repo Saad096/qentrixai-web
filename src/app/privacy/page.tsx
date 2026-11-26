@@ -14,13 +14,15 @@ export default function PrivacyPage() {
         <h1 className=" text-4xl font-semibold tracking-tight text-text md:text-5xl">
           Privacy Policy
         </h1>
-        <p className="mt-3 text-sm text-muted">Last updated: 16 May 2026</p>
+        <p className="mt-3 text-sm text-muted">Last updated: 27 November 2026</p>
 
         <div className="prose  mt-8 max-w-none text-muted">
           <h2 className=" text-xl font-semibold text-text">Overview</h2>
           <p>
-            QentrixAI ("we", "us") provides AI engineering services and operates this
-            website. This policy explains what information we collect, why, and how we handle
+            QentrixAI is the trading name of Qentrix, Inc., registered at 2810 N Church St, STE
+            89718, Wilmington, DE 19802, United States. Qentrix, Inc. ("we", "us") provides AI
+            engineering services, operates this website and is the controller of the personal
+            information described here. This policy explains what information we collect, why, and how we handle
             it. We aim for plain language and minimum data collection.
           </p>
 

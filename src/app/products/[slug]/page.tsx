@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }) 
      Minutely's tagline is 68 characters on its own. */
   return buildMetadata({
     title: p.name,
-    description: `${p.tagline} ${p.category} built and operated in-house by QentrixAI.`,
+    description: `${p.tagline} ${p.category}, built in-house by QentrixAI to test the architecture before client work depends on it.`,
     path: `/products/${p.slug}`,
   });
 }
@@ -74,7 +74,7 @@ export default async function ProductDetail({ params }: { params: Promise<Params
           >
             Products
           </Link>
-          <h1 className="mt-3 text-3xl font-bold text-text">{product.name}</h1>
+          <h1 className="mt-3 text-3xl text-text">{product.name}</h1>
           <p className="mt-4 max-w-measure text-md text-muted">{product.tagline}</p>
           <p className="mt-5 font-data text-xs text-muted">
             {product.category} · {product.status}

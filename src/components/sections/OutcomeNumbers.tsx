@@ -37,7 +37,7 @@ export function OutcomeNumbers() {
         {measured.map((m, i) => (
           <Card as="li" key={m.label}>
             <div data-reveal data-reveal-delay={i * 60} className="flex h-full flex-col gap-3 p-7">
-              <span className="text-3xl font-bold leading-none text-text">{m.value}</span>
+              <span className="text-3xl leading-none text-text">{m.value}</span>
               <span className="text-base text-text">{m.label}</span>
               <span className="mt-auto pt-4 font-data text-xs text-muted">{m.context}</span>
             </div>

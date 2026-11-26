@@ -6,10 +6,10 @@ import { caseStudies } from "@/data/caseStudies";
 import { buildMetadata, breadcrumbJsonLd, itemListJsonLd } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "Six AI systems running in production",
+  title: "AI case studies: agents, RAG, voice and vision",
   path: "/case-studies",
   description:
-    "Problem, what we built, what changed. Multi-agent operations, document intelligence, voice screening, meeting intelligence, IVR replacement and computer vision.",
+    "Six AI systems we built: multi-agent operations, document search, voice screening, meeting notes, IVR and computer vision. Problem, system and handover.",
 });
 
 export default function CaseStudiesPage() {
@@ -20,7 +20,7 @@ export default function CaseStudiesPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(
-            itemListJsonLd("Selected work", caseStudies.map((c) => ({ name: c.title, path: `/case-studies/${c.slug}` })))
+            itemListJsonLd("AI case studies", caseStudies.map((c) => ({ name: c.title, path: `/case-studies/${c.slug}` })))
           ),
         }}
       />
@@ -37,7 +37,7 @@ export default function CaseStudiesPage() {
       />
 
       <PageHero
-        title="Selected work"
+        title="Case studies"
         art="index-case-studies"
         lede={
           <>

@@ -313,7 +313,7 @@ export default function SovereignAiPage() {
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
             <div className="lg:col-span-7">
               <p className="font-data text-xs text-muted">For regulated and IP-sensitive teams</p>
-              <h1 className="mt-4 max-w-[17ch] text-hero font-bold text-text">
+              <h1 className="mt-4 max-w-[17ch] text-hero text-text">
                 Sovereign AI: <span className="text-link">private models</span> on infrastructure
                 you own
               </h1>
@@ -354,7 +354,7 @@ export default function SovereignAiPage() {
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-5" data-reveal>
             <p className="mb-4 font-data text-xs text-muted">Why sovereign AI</p>
-            <h2 className="text-3xl font-bold text-text">
+            <h2 className="text-3xl text-text">
               Some data cannot be sent to a public API.
             </h2>
             <p className="mt-6 text-md text-text-2">
@@ -391,7 +391,7 @@ export default function SovereignAiPage() {
           {EVIDENCE.map((e, i) => (
             <Card as="li" key={e.stat}>
               <div data-reveal data-reveal-delay={i * 60} className="flex h-full flex-col gap-3 p-7">
-                <span className="text-3xl font-bold text-link">{e.stat}</span>
+                <span className="text-3xl text-link">{e.stat}</span>
                 <p className="text-base text-text">{e.line}</p>
                 <p className="mt-auto pt-4 font-data text-xs text-muted">{e.source}</p>
               </div>
@@ -464,7 +464,7 @@ export default function SovereignAiPage() {
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-28" data-reveal>
               <p className="mb-4 font-data text-xs text-muted">How it works</p>
-              <h2 className="text-3xl font-bold text-text">
+              <h2 className="text-3xl text-text">
                 Six stages, all of them inside your estate.
               </h2>
               <p className="mt-6 text-md text-text-2">
@@ -660,7 +660,7 @@ export default function SovereignAiPage() {
             <p className="mb-4 font-data text-xs text-muted">
               Questions security and IT teams ask
             </p>
-            <h2 className="text-3xl font-bold text-text">
+            <h2 className="text-3xl text-text">
               Answered before there is a contract.
             </h2>
             <p className="mt-5 text-md text-text-2">
@@ -714,7 +714,7 @@ export default function SovereignAiPage() {
       <Section ground={nextGround()}>
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-7" data-reveal>
-            <h2 className="text-3xl font-bold text-text">Book a private AI assessment.</h2>
+            <h2 className="text-3xl text-text">Book a private AI assessment.</h2>
             <p className="mt-5 max-w-measure text-md text-muted">
               Tell us what you need to run privately, where the data lives and which rules apply.
               An engineer answers, under NDA if you need one first.

@@ -77,7 +77,7 @@ export function Section({
                 </p>
               )}
               {heading && (
-                <Heading className="max-w-measure text-3xl font-bold text-text">{heading}</Heading>
+                <Heading className="max-w-measure text-3xl text-text">{heading}</Heading>
               )}
               {/* Stacked layout keeps the lede under the heading. */}
               {lede && (!heading || headerClassName) && (

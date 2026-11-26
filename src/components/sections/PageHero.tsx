@@ -62,7 +62,7 @@ export function PageHero({
                 {eyebrow}
               </p>
             )}
-            <h1 className="mt-4 max-w-[18ch] text-hero font-bold text-text">{title}</h1>
+            <h1 className="mt-4 max-w-[18ch] text-hero text-text">{title}</h1>
             {lede && <p className="mt-7 max-w-measure text-md text-text-2">{lede}</p>}
             {children}
           </div>

@@ -45,12 +45,63 @@ type State =
   | { status: "success"; message: string }
   | { status: "error"; message: string };
 
+/**
+ * Audit H-08: React #418 on /book. "Today" was computed during render, so
+ * the server (UTC, at build time) and the browser (visitor's timezone, now)
+ * rendered different months, days and disabled states, and hydration threw.
+ *
+ * "Today" now exists only in the browser: the server and the first client
+ * render both output the same skeleton, and the real calendar mounts after
+ * the effect sets the date. The skeleton has the calendar's footprint so
+ * the swap does not shift the layout.
+ */
 export function BookingCalendar() {
-  const today = React.useMemo(() => {
+  const [today, setToday] = React.useState<Date | null>(null);
+
+  React.useEffect(() => {
     const d = new Date();
     d.setHours(0, 0, 0, 0);
-    return d;
+    setToday(d);
   }, []);
+
+  if (!today) return <CalendarSkeleton />;
+  return <Calendar today={today} />;
+}
+
+function CalendarSkeleton() {
+  return (
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-12" aria-busy="true">
+      <div className="lg:col-span-6">
+        <p className="flex min-h-[44px] items-center text-lg font-semibold text-muted">
+          Loading the calendar
+        </p>
+        <div className="mt-4 grid grid-cols-7 gap-1 text-center text-[11px] font-medium text-muted">
+          {WEEKDAYS.map((w) => (
+            <div key={w}>{w}</div>
+          ))}
+        </div>
+        <div
+          aria-hidden="true"
+          className="qx-cal-skeleton mt-1.5"
+          style={{ width: "100%", gap: "6px", marginTop: "6px" }}
+        >
+          {Array.from({ length: 35 }).map((_, i) => (
+            <span
+              key={i}
+              className="aspect-square min-h-[44px] rounded-xl"
+              style={{ height: "auto", animationDelay: `${(i % 7) * 70}ms` }}
+            />
+          ))}
+        </div>
+      </div>
+      <div className="lg:col-span-6">
+        <div className="h-full min-h-[220px] rounded-2xl border border-dashed border-[color:var(--color-border)] bg-surface" />
+      </div>
+    </div>
+  );
+}
+
+function Calendar({ today }: { today: Date }) {
 
   const [viewYear, setViewYear] = React.useState(today.getFullYear());
   const [viewMonth, setViewMonth] = React.useState(today.getMonth());

@@ -63,7 +63,7 @@ export default async function CaseStudyDetail({ params }: { params: Promise<Para
                   { name: study.category },
                 ]}
               />
-              <h1 className="mt-4 max-w-[20ch] text-3xl font-bold text-text">{study.title}</h1>
+              <h1 className="mt-4 max-w-[20ch] text-3xl text-text">{study.title}</h1>
               <p className="mt-4 text-xs font-semibold text-muted">
                 {study.category} · {study.client}
               </p>
@@ -71,7 +71,7 @@ export default async function CaseStudyDetail({ params }: { params: Promise<Para
 
               {study.metric && (
                 <div className="slab-fill mt-9 rounded-lg bg-brand p-7 text-on-brand">
-                  <span className="block text-3xl font-bold leading-none">{study.metric.value}</span>
+                  <span className="block text-3xl leading-none">{study.metric.value}</span>
                   <span className="mt-3 block max-w-[34ch] text-base">{study.metric.label}</span>
                 </div>
               )}

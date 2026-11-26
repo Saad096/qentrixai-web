@@ -26,7 +26,7 @@ export function Faq({ form = true }: { form?: boolean } = {}) {
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-5" data-reveal>
             <p className="mb-4 font-data text-xs text-muted">Before the call</p>
-            <h2 className="text-3xl font-bold text-text">Questions buyers actually ask.</h2>
+            <h2 className="text-3xl text-text">Questions buyers actually ask.</h2>
             <p className="mt-5 text-md text-text-2">
               If yours is not here, ask it on the call. We answer scoping and architecture
               questions before there is a contract.
@@ -97,7 +97,7 @@ export function CtaBlock() {
               on an off-centre ground reads as off-centre copy. The radial
               variant anchors the light stop on the text instead. */}
           <div className="brand-gradient-radial rounded-lg px-9 py-14 text-center text-on-brand md:px-12 md:py-20">
-            <h2 className="mx-auto max-w-[24ch] text-2xl font-bold">
+            <h2 className="mx-auto max-w-[24ch] text-2xl">
               Bring a goal. Leave with an architecture and a timeline.
             </h2>
             <p className="mx-auto mt-5 max-w-[56ch] text-md">

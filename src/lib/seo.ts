@@ -7,8 +7,27 @@ import { publicEnv } from "./env";
  * Product and BreadcrumbList — the previous site emitted Organization alone.
  */
 
+/* Written to length (155 characters) so clamp() never has to touch it. */
 const defaultDescription =
-  "QentrixAI is an AI product studio. We design, build and run agentic systems, retrieval pipelines and voice AI, then hand over the repo, the eval harness and the runbook.";
+  "QentrixAI is an AI product studio. We build agentic AI, RAG and voice AI systems for production, then hand over the code, the eval harness and the runbook.";
+
+/* The home title carries the category, not a slogan: "AI product studio"
+   plus the three capabilities people search for. 56 characters. */
+const defaultTitle = "QentrixAI \u2014 AI product studio: agentic AI, RAG, voice AI";
+
+/**
+ * Entity facts, owner-confirmed 2026-11-27. Stated once here and read by
+ * the Organization node, the /about AboutPage node and (by hand) llms.txt.
+ * qentrixai.com -- no hyphen -- is a different company selling an AI
+ * search-visibility SaaS; the disambiguating line exists because of it.
+ */
+export const entity = {
+  legalName: "Qentrix, Inc.",
+  alternateName: ["QentrixAI", "Qentrix Inc"],
+  foundingDate: "2026",
+  disambiguatingDescription:
+    "QentrixAI (qentrix-ai.com, with a hyphen) is an AI product studio and the trading name of Qentrix, Inc., incorporated in 2026, with a registered office in Wilmington, Delaware and an engineering hub in Lahore, Pakistan. It is not affiliated with qentrixai.com.",
+};
 
 export const defaultKeywords = [
   "AI product studio",
@@ -48,10 +67,22 @@ type SeoInput = {
  * Clamping centrally means every one of the seventy-odd routes is covered
  * and a new data field cannot quietly reintroduce the problem. It trims at
  * a word boundary, never mid-word, and only when it has to.
+ *
+ * Audit M-04: 32 of 78 descriptions ended in "\u2026". Ending on a full
+ * sentence reads as written rather than cut, so that is tried first: the
+ * last sentence end inside the budget wins, provided it keeps at least
+ * 40% of it, because a short complete sentence beats a long cut one.
+ * Only when no sentence fits does it fall back to a word boundary and an
+ * ellipsis. The real fix is writing descriptions to
+ * length; this stays as the safety net.
  */
 function clamp(text: string, max: number): string {
   const t = text.replace(/\s+/g, " ").trim();
   if (t.length <= max) return t;
+  const window = t.slice(0, max + 1);
+  const ends = [...window.matchAll(/[.!?](?=\s|$)/g)].map((m) => m.index ?? -1);
+  const lastEnd = ends.length ? ends[ends.length - 1] : -1;
+  if (lastEnd + 1 >= max * 0.4 && lastEnd + 1 <= max) return t.slice(0, lastEnd + 1);
   const cut = t.slice(0, max - 1);
   const at = cut.lastIndexOf(" ");
   return (at > max * 0.6 ? cut.slice(0, at) : cut).replace(/[ ,;:.\u2014-]+$/, "") + "\u2026";
@@ -69,7 +100,7 @@ export function buildMetadata({
   /* The brand suffix is dropped when the page title already fills the
      budget on its own. A title cut to "...Operational Workflows | Qentri"
      is worse than one with no suffix at all. */
-  const bare = title ?? `${publicEnv.siteName} \u2014 AI systems that survive production`;
+  const bare = title ?? defaultTitle;
   const withBrand = title ? `${title} | ${publicEnv.siteName}` : bare;
   const fullTitle = clamp(withBrand.length <= 60 ? withBrand : bare, 60);
   const url = abs(path);
@@ -154,8 +185,13 @@ export function organizationJsonLd() {
       width: 1200,
       height: 630,
     },
+    legalName: entity.legalName,
+    alternateName: entity.alternateName,
     description: defaultDescription,
-    foundingDate: "2024",
+    disambiguatingDescription: entity.disambiguatingDescription,
+    foundingDate: entity.foundingDate,
+    /* The page that states every fact above in visible text. */
+    mainEntityOfPage: { "@id": `${abs("/about")}#webpage` },
     email: publicEnv.profile.email,
     telephone: publicEnv.profile.phone,
     /* The registered office is the legal address and belongs here; the
@@ -200,14 +236,35 @@ export function organizationJsonLd() {
         availableLanguage: ["en", "ur"],
       },
     ].filter(Boolean),
+    /* Company accounts only. The GitHub URL in env.ts is a personal
+       account, and sameAs asserts "this is the same entity" -- pointing it
+       at a person would tell Google the company is that person. Add
+       directory profiles (DesignRush, GoodFirms, F6S, Crunchbase) here once
+       their facts match this node. */
     sameAs: [
       publicEnv.socials.linkedin,
       publicEnv.socials.instagram,
       publicEnv.socials.facebook,
-      publicEnv.socials.github,
-    ].filter(
-      Boolean
-    ),
+    ].filter(Boolean),
+  };
+}
+
+/**
+ * /about is the entity home (03-strategy.md §2.5). This node says so: the
+ * page is an AboutPage whose subject is the Organization declared in the
+ * root layout, referenced by @id rather than repeated.
+ */
+export function aboutPageJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    "@id": `${abs("/about")}#webpage`,
+    url: abs("/about"),
+    name: `About ${publicEnv.siteName}`,
+    description: entity.disambiguatingDescription,
+    isPartOf: { "@id": `${base()}/#website` },
+    mainEntity: { "@id": `${base()}/#organization` },
+    about: { "@id": `${base()}/#organization` },
   };
 }
 
@@ -285,7 +342,8 @@ export function articleJsonLd(a: {
   excerpt: string;
   slug: string;
   date: string;
-  author: string;
+  /** Optional last-edit date. Falls back to `date`. */
+  updated?: string;
   image?: string;
 }) {
   return {
@@ -295,8 +353,19 @@ export function articleJsonLd(a: {
     description: a.excerpt,
     url: abs(`/blogs/${a.slug}`),
     datePublished: a.date,
-    dateModified: a.date,
-    author: { "@type": "Person", name: a.author },
+    dateModified: a.updated ?? a.date,
+    /* No people are named on the site (owner, 2026-11-27), so articles are
+       authored by the studio itself. The byline is "QentrixAI Engineering";
+       it gets its own @id with parentOrganization pointing at the company,
+       because reusing #organization with a second name would merge two
+       names onto one entity. */
+    author: {
+      "@type": "Organization",
+      "@id": `${base()}/#engineering`,
+      name: `${publicEnv.siteName} Engineering`,
+      url: abs("/about"),
+      parentOrganization: { "@id": `${base()}/#organization` },
+    },
     publisher: { "@id": `${base()}/#organization` },
     ...(a.image ? { image: abs(a.image) } : {}),
     mainEntityOfPage: { "@type": "WebPage", "@id": abs(`/blogs/${a.slug}`) },

@@ -9,11 +9,11 @@
  * architecture, the decisions we took and what we rejected, and what we put
  * instrumentation on. All of that is ours to describe.
  *
- * What is NOT added is numbers. Five of the six engagements have no
- * published figure and inventing one is the single easiest lie on this site
- * to check. `measured` says what we instrumented, never what it read. When
- * the owner supplies figures they go in `caseStudies.metric`, which already
- * has a slot and already renders.
+ * What is NOT added is numbers. None of the six engagements has a
+ * publishable figure, and an invented one is the easiest lie on this site to
+ * check. `measured` says what we instrumented, never what it read. When the
+ * owner supplies figures they go in `caseStudies.metric`, which already has
+ * a slot and already renders.
  *
  * `flow` feeds the drawn architecture diagram, which replaced the
  * illustration. Four stages, because that is the shape it is drawn for.
@@ -34,28 +34,28 @@ export type CaseStudyDetail = {
 export const caseStudyDetail: Record<string, CaseStudyDetail> = {
   "multi-agent-ai-platform": {
     context:
-      "An operations team ran the same process dozens of times a day across a CRM, a helpdesk and two back-office tools, with a human carrying the state between them. It was already documented, which is the signal that it can be automated. What made it a project rather than a script: four of the steps needed judgement and the rest did not.",
+      "An operations team ran the same process many times a day across a CRM, a helpdesk and two back-office tools. A person carried the state between them. The process was already documented, a good sign it could be automated. Four of the steps needed judgement, which made it a project and not a script.",
     constraints: [
-      "Several steps write to systems of record, so a retry could double-charge or double-notify. Idempotency was a requirement, not a refinement.",
+      "Several steps write to systems of record, so a retry could double-charge or double-notify. Idempotency was a hard requirement.",
       "The team needed to know afterwards why a run did what it did, at the level of individual tool calls, months later.",
       "Failure had to be partial. A run that stalls on step four cannot undo steps one to three or leave the record half-written.",
     ],
     flow: [
       { label: "Trigger", sub: "queue or webhook" },
-      { label: "Plan", sub: "graph, not prompt" },
+      { label: "Plan", sub: "explicit graph" },
       { label: "Act", sub: "typed tools" },
       { label: "Settle", sub: "or escalate" },
     ],
     decisions: [
       {
-        choice: "An explicit state graph rather than a free-running agent loop",
-        why: "Most of a reliable agent is not model-driven. Transitions that are rules stay rules, and the model is asked only where judgement is genuinely needed.",
-        rejected: "A single planner prompt with tool access, which demos well and cannot be reasoned about when it misfires at 3am.",
+        choice: "An explicit state graph over a free-running agent loop",
+        why: "Most of a reliable agent is ordinary code. Transitions that are rules stay rules, and the model is asked only where judgement is needed.",
+        rejected: "A single planner prompt with tool access. It looks good in a demo and is impossible to reason about when it misfires at 3am.",
       },
       {
         choice: "A contract per tool, with idempotency keys on anything that writes",
         why: "A retry is normal operation in a queue-driven system. Without keys, the recovery path is the thing that causes the incident.",
-        rejected: "Relying on the model not to retry, which is not a control.",
+        rejected: "Trusting the model not to retry. That isn't a control.",
       },
       {
         choice: "Human approval on the actions with consequences",
@@ -73,7 +73,7 @@ export const caseStudyDetail: Record<string, CaseStudyDetail> = {
 
   "enterprise-document-intelligence": {
     context:
-      "Six figures worth of contracts, SOPs and manuals sat behind a keyword search that could only find documents people already knew existed. The visible symptom was ticket volume to legal and operations, most of it questions the corpus already answered.",
+      "A large corpus of contracts, SOPs and manuals sat behind a keyword search that only found documents people already knew existed. The visible symptom was tickets to legal and operations. Most asked questions the documents already answered.",
     constraints: [
       "Answers had to be checkable. In a regulated setting a fluent summary with no source attached is not usable, however correct it is.",
       "The corpus moves. A document set that is re-indexed quarterly is wrong for most of the quarter.",
@@ -87,24 +87,24 @@ export const caseStudyDetail: Record<string, CaseStudyDetail> = {
     ],
     decisions: [
       {
-        choice: "Chunking that follows document structure rather than a token window",
+        choice: "Chunking that follows document structure",
         why: "Most retrieval quality is decided at ingestion. A clause split across two chunks is a clause the system cannot cite correctly.",
-        rejected: "Fixed-size chunks with overlap, which is faster to build and loses exactly the documents that matter.",
+        rejected: "Fixed-size chunks with overlap. Faster to build, and it breaks exactly the documents that matter.",
       },
       {
         choice: "Hybrid retrieval with a reranker over dense-only search",
         why: "Dense and keyword search fail on different queries. Identifiers, clause numbers and rare terms are where dense-only search quietly degrades.",
-        rejected: "Vector search alone, which benchmarks well and misses the lookup-shaped questions users actually ask.",
+        rejected: "Vector search alone. It benchmarks well and misses the lookup questions users actually ask.",
       },
       {
-        choice: "Permission filtering at retrieval, not after generation",
+        choice: "Permission filtering at retrieval, before the model sees anything",
         why: "Filtering the answer afterwards means the model already saw the passage. That is not a control anyone will sign off.",
         rejected: "Post-generation redaction.",
       },
     ],
     measured: [
       "Retrieval recall against a labelled question set, reported separately from answer quality",
-      "Citation coverage, so an uncited answer is a failure rather than a style choice",
+      "Citation coverage, with an uncited answer counted as a failure",
       "Index freshness per source",
       "Escalations to subject-matter experts, as the number the system exists to move",
     ],
@@ -112,11 +112,11 @@ export const caseStudyDetail: Record<string, CaseStudyDetail> = {
 
   "voice-recruitment-automation": {
     context:
-      "First-round screening is the same ten questions, asked hundreds of times a month, followed by note-taking that arrives in the applicant tracking system hours later if at all. The recruiters were not short of judgement, they were short of the time that the repetitive half consumed.",
+      "First-round screening is the same short list of questions, asked over and over. The notes reach the applicant tracking system hours later, if at all. The recruiters had the judgement. The repetitive half of the job was using up their time.",
     constraints: [
       "Latency is the product. A pause that would pass unnoticed in chat reads as a broken line on a phone call.",
-      "Candidates interrupt, restate and talk over the agent, so turn-taking had to be designed rather than assumed.",
-      "A screening call is a candidate's first impression of the employer, so the handoff to a human had to be clean rather than apologetic.",
+      "Candidates interrupt, restate and talk over the agent, so turn-taking had to be designed.",
+      "A screening call is the candidate's first impression of the employer, so the handoff to a person had to be clean.",
     ],
     flow: [
       { label: "Call", sub: "SIP via Twilio" },
@@ -128,17 +128,17 @@ export const caseStudyDetail: Record<string, CaseStudyDetail> = {
       {
         choice: "Streaming speech throughout, with barge-in as a first-class case",
         why: "Anything that waits for a complete utterance has already spent the latency budget. Handling interruption is most of what makes an agent feel like a conversation.",
-        rejected: "Turn-based request and response, which is far simpler and sounds like an IVR.",
+        rejected: "Turn-based request and response. Far simpler, and it sounds like an IVR.",
       },
       {
-        choice: "Two ASR paths rather than one",
+        choice: "Two ASR paths",
         why: "Accent and line quality vary more than any single model handles well, and the cost of a mis-transcribed name in recruitment is not symmetric.",
         rejected: "A single hosted transcription endpoint chosen on headline benchmark accuracy.",
       },
       {
-        choice: "Structured output into the ATS, not a transcript attachment",
-        why: "A transcript moves the reading problem rather than solving it. Typed fields are what let a recruiter triage a morning's calls in minutes.",
-        rejected: "Summaries as free text, which nobody can filter or sort.",
+        choice: "Structured fields written to the ATS",
+        why: "A transcript only moves the reading somewhere else. Typed fields let a recruiter sort a morning's calls quickly.",
+        rejected: "Free-text summaries or a transcript attachment, which nobody can filter or sort.",
       },
     ],
     measured: [
@@ -151,7 +151,7 @@ export const caseStudyDetail: Record<string, CaseStudyDetail> = {
 
   "meeting-intelligence-platform": {
     context:
-      "A consulting firm was losing decisions between the call and the file. Notes were scattered, minutes arrived days late, and when a commitment was disputed there was no record anyone trusted. The work is not transcription, which is solved, but attribution and approval, which are not.",
+      "A consulting firm was losing decisions between the call and the file. Notes were scattered and minutes arrived days late. When a commitment was disputed, nobody trusted the record. Transcription was the easy part. Attribution and approval were the hard ones.",
     constraints: [
       "Attribution matters more than accuracy. A summary that assigns a commitment to the wrong person is worse than no summary.",
       "Nothing client-facing could publish automatically, because anything leaving the firm carries the firm's name.",
@@ -170,13 +170,13 @@ export const caseStudyDetail: Record<string, CaseStudyDetail> = {
         rejected: "Generic diarisation accepted at its published accuracy.",
       },
       {
-        choice: "Decisions and actions as typed records, not prose",
-        why: "A system of record can accept a typed action. It cannot accept a paragraph, so a human ends up retyping it, which is the work we were asked to remove.",
-        rejected: "A well-written summary, which is what most tools in this category ship.",
+        choice: "Decisions and actions as typed records",
+        why: "A system of record accepts a typed action. Given a paragraph, a person ends up retyping it, which is the work we were asked to remove.",
+        rejected: "A well-written prose summary, which is what most tools in this category produce.",
       },
       {
         choice: "An explicit approval gate before anything publishes",
-        why: "The reviewer is the product here. The system drafts and waits; the trail records who released it.",
+        why: "The reviewer is the point. The system drafts and waits, and the trail records who released it.",
         rejected: "Auto-publish with an undo.",
       },
     ],
@@ -190,11 +190,11 @@ export const caseStudyDetail: Record<string, CaseStudyDetail> = {
 
   "ai-ivr-platform": {
     context:
-      "A legacy IVR was containing a small fraction of calls, and the live agents behind it spent their day repeating the same handful of resolutions. The opportunity was not clever conversation, it was that most calls were one of ten known intents and the tree in front of them was not.",
+      "A legacy IVR resolved few calls on its own, and the live agents behind it repeated the same handful of resolutions all day. Most calls fell into a short list of known intents. The menu in front of them wasn't built around those intents.",
     constraints: [
       "Callers press zero. Any system that makes escaping harder than the old tree fails regardless of its containment rate.",
-      "Peak load is the hour nobody is rostered for, so capacity had to absorb spikes rather than queue them.",
-      "The business needed containment reported by intent, not in aggregate, or improvements are invisible.",
+      "Peak load hits the hour nobody is rostered for, so capacity had to absorb spikes without queueing callers.",
+      "Containment had to be reported per intent. A single total hides every improvement.",
     ],
     flow: [
       { label: "Answer", sub: "intent first" },
@@ -205,7 +205,7 @@ export const caseStudyDetail: Record<string, CaseStudyDetail> = {
     decisions: [
       {
         choice: "Intent classification before conversation",
-        why: "Most calls are one of ten things. Routing them in the first turn is cheaper and faster than letting a general model discover it over four.",
+        why: "Most calls are one of a few known things. Routing them in the first turn is cheaper and faster than letting a general model work it out over four.",
         rejected: "A single conversational agent handling everything, which costs more per call and is harder to measure.",
       },
       {
@@ -220,7 +220,7 @@ export const caseStudyDetail: Record<string, CaseStudyDetail> = {
       },
     ],
     measured: [
-      "Containment by intent, not in aggregate",
+      "Containment per intent",
       "Zero-press rate, as the honest counter-metric to containment",
       "Time to resolution against the previous tree",
       "Per-intent cost per call",
@@ -229,7 +229,7 @@ export const caseStudyDetail: Record<string, CaseStudyDetail> = {
 
   "computer-vision-systems": {
     context:
-      "Attendance across multiple sites was verified by people looking at people, which is slow, inconsistent and almost impossible to audit after the fact. The interesting constraint was not recognition accuracy, it was that the data involved is biometric and most of the obvious architectures move it somewhere it should not go.",
+      "Attendance across several sites was checked by people looking at people. That was slow, inconsistent and almost impossible to audit. The hard constraint was the data: it's biometric, and most obvious designs send it somewhere it shouldn't go.",
     constraints: [
       "Biometric templates must not cross the network, which rules out the straightforward client-server design before anything else is decided.",
       "Sites lose connectivity, and attendance cannot stop because the link did.",
@@ -239,12 +239,12 @@ export const caseStudyDetail: Record<string, CaseStudyDetail> = {
       { label: "Capture", sub: "on device" },
       { label: "Verify", sub: "local match" },
       { label: "Attest", sub: "liveness check" },
-      { label: "Log", sub: "event, not face" },
+      { label: "Log", sub: "event only" },
     ],
     decisions: [
       {
         choice: "Matching on the device, templates encrypted at rest",
-        why: "If the biometric never leaves, most of the regulatory surface disappears with it. This is a design decision, not a configuration one.",
+        why: "If the biometric never leaves the device, most of the regulatory exposure goes with it. That has to be decided in the design.",
         rejected: "Central matching with encrypted transit, which is easier to build and leaves the template in a database.",
       },
       {
@@ -259,7 +259,7 @@ export const caseStudyDetail: Record<string, CaseStudyDetail> = {
       },
     ],
     measured: [
-      "False accept and false reject rates on site footage, not a public dataset",
+      "False accept and false reject rates on site footage",
       "Spoof detection rate against printed and screen replays",
       "Sync lag after an outage",
       "An audit trail of events with no biometric in it",

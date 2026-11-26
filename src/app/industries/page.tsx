@@ -9,7 +9,6 @@ import { Button } from "@/components/ui/Button";
 import { CtaBlock } from "@/components/sections/FaqCta";
 import { industries } from "@/data/industries";
 import { caseStudies } from "@/data/caseStudies";
-import { products } from "@/data/products";
 import { PRIMARY_CTA } from "@/data/navigation";
 import { buildMetadata, breadcrumbJsonLd, itemListJsonLd } from "@/lib/seo";
 
@@ -59,9 +58,8 @@ export default function IndustriesPage() {
         <Container>
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
             <div className="lg:col-span-7">
-              <p className="font-data text-xs text-muted">Industries</p>
-              <h1 className="mt-4 max-w-[20ch] text-hero font-bold text-text">
-                Domain shapes the system, not just the wording
+                            <h1 className="max-w-[20ch] text-hero text-text">
+                AI systems by industry
               </h1>
               <p className="mt-7 max-w-measure text-md text-text-2">
                 A retrieval system for a hospital and one for a sales team share a diagram and
@@ -87,7 +85,7 @@ export default function IndustriesPage() {
                   <div key={k}>
                     <dt className="sr-only">{k}</dt>
                     <dd>
-                      <span className="block text-2xl font-bold text-text">{v}</span>
+                      <span className="block text-2xl text-text">{v}</span>
                       <span className="mt-1.5 block text-base text-muted">{k}</span>
                     </dd>
                   </div>
@@ -102,61 +100,60 @@ export default function IndustriesPage() {
         </Container>
       </section>
 
-      <Section ground="band">
-        <ul className="grid gap-5 sm:grid-cols-2">
-          {industries.map((ind, i) => {
-            const evidence =
-              ind.cases.length + (ind.products?.length ?? 0) > 0
-                ? `${ind.cases.length + (ind.products?.length ?? 0)} shipped`
-                : "No published engagement";
-            return (
-              <Card
-                as="li"
-                key={ind.slug}
-                interactive
-                className={`overflow-hidden${
-                  i === industries.length - 1 && industries.length % 2 === 1 ? " sm:col-span-2" : ""
-                }`}
-              >
-                <Link
-                  href={`/industries/${ind.slug}`}
-                  data-reveal
-                  data-reveal-delay={i * 50}
-                  className="flex h-full flex-col"
-                >
-                  {ind.image ? (
-                    <div className="relative aspect-[16/9] w-full">
-                      <Image
-                        src={ind.image}
-                        alt={ind.imageAlt ?? ""}
-                        fill
-                        sizes="(min-width: 640px) 50vw, 100vw"
-                        className="object-cover"
-                      />
-                    </div>
-                  ) : (
-                    <DomainFlow stages={ind.flow ?? []} className="rounded-none" />
-                  )}
-                  <div className="flex flex-1 flex-col gap-3 p-7">
-                    <span className="font-data text-xs text-link">{evidence}</span>
-                    <h2 className="text-lg font-semibold text-text">{ind.name}</h2>
-                    {/* `line` and not pressures[0], which is written to be
-                        read under a heading and reads as a fragment here. */}
-                    <p className="text-base text-text-2">{ind.line}</p>
-                  </div>
-                </Link>
-              </Card>
-            );
-          })}
-        </ul>
-
-        <p className="mt-10 max-w-measure text-base text-muted">
-          Two of the ten carry no published engagement. Those pages say so in the first
-          paragraph and describe what we would build instead of implying we already have.
-          Across the rest there are {caseStudies.length} case studies and {products.length}{" "}
-          products we operate ourselves.
-        </p>
-      </Section>
+      {[
+        {
+          title: "Where we've shipped",
+          lede: "Each of these has a case study or an internal product behind it.",
+          items: industries.filter((ind) => ind.cases.length + (ind.products?.length ?? 0) > 0),
+        },
+        {
+          title: "Where we're ready to build",
+          lede: "Sectors where we're taking first engagements. Each page describes the system we'd build and links to the closest work we've shipped.",
+          items: industries.filter((ind) => ind.cases.length + (ind.products?.length ?? 0) === 0),
+        },
+      ]
+        .filter((g) => g.items.length > 0)
+        .map((g, gi) => (
+          <Section key={g.title} ground={gi === 0 ? "band" : "base"} heading={g.title} lede={g.lede}>
+            <ul className="mt-10 grid gap-5 sm:grid-cols-2">
+              {g.items.map((ind, i) => {
+                const n = ind.cases.length + (ind.products?.length ?? 0);
+                const evidence = n > 0 ? `${n} shipped ${n === 1 ? "project" : "projects"}` : "Taking first engagements";
+                return (
+                  <Card
+                    as="li"
+                    key={ind.slug}
+                    interactive
+                    className={`overflow-hidden${
+                      i === g.items.length - 1 && g.items.length % 2 === 1 ? " sm:col-span-2" : ""
+                    }`}
+                  >
+                    <Link href={`/industries/${ind.slug}`} data-reveal className="flex h-full flex-col">
+                      {ind.image ? (
+                        <div className="relative aspect-[16/9] w-full">
+                          <Image
+                            src={ind.image}
+                            alt={ind.imageAlt ?? ""}
+                            fill
+                            sizes="(min-width: 640px) 50vw, 100vw"
+                            className="object-cover"
+                          />
+                        </div>
+                      ) : (
+                        <DomainFlow stages={ind.flow ?? []} className="rounded-none" />
+                      )}
+                      <div className="flex flex-1 flex-col gap-3 p-7">
+                        <span className="text-sm text-muted">{evidence}</span>
+                        <h3 className="text-xl text-text">{ind.name}</h3>
+                        <p className="text-base text-text-2">{ind.line}</p>
+                      </div>
+                    </Link>
+                  </Card>
+                );
+              })}
+            </ul>
+          </Section>
+        ))}
 
       <CtaBlock />
     </>

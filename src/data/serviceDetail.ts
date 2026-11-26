@@ -1,24 +1,20 @@
 /**
  * Page-length copy for /services/[slug].
  *
- * The capability pages rendered about 95 words each: a description, three
- * outcomes, five build bullets and a row of tool chips. That is a spec
- * sheet, not a page, and twenty of them read as one spec sheet printed
- * twenty times.
+ * Four fields, in the order a buyer reads them:
  *
- * Four fields, in the order a buyer actually reads:
- *
- *   problem  -- what goes wrong without this, in their words not ours
+ *   problem  -- what goes wrong without this, in the reader's terms
  *   signals  -- how they know this is the page they wanted
  *   stages   -- what the work is, in sequence
- *   faqs     -- the two questions that always come up, answered here
+ *   faqs     -- the two questions specific to this service
  *
- * `problem` is about the reader's situation and never about us. A
- * capability page that opens with what we offer is a brochure; one that
- * opens by describing the failure the reader is living with is worth the
- * scroll.
+ * Only page-specific content lives here. Shared facts have one source each
+ * and are not re-worded per page: the five phases (company.ts), the stack
+ * (services.ts `technologies`), and the buyer-risk FAQ (faqs.ts: ownership,
+ * lock-in, regression, run cost, residency, clouds, pricing). A page FAQ that
+ * repeats one of those is replaced by a question only this page can answer.
  *
- * Sovereign AI is absent on purpose -- it has its own hand-built page at
+ * Sovereign AI is absent on purpose: it has its own page at
  * /services/sovereign-ai, which supersedes this template.
  *
  * Nothing here states a client result. Figures belong on case studies,
@@ -34,407 +30,407 @@ export type ServiceDetail = {
 export const serviceDetail: Record<string, ServiceDetail> = {
   "generative-ai": {
     problem:
-      "A wrapper around a chat API demos beautifully and then meets real inputs. The failure is rarely the model. It is that nobody defined what a correct answer looks like, so nothing can tell you whether a prompt change helped. Six weeks later the team is tuning by vibes and nobody will sign off on a release.",
+      "A wrapper around a chat API looks fine until it meets real inputs. The model is rarely the problem. Nobody defined what a correct answer looks like, so nobody can tell whether a prompt change helped. Six weeks later the team is tuning by feel and nobody will sign off a release.",
     signals: [
-      "The prototype works and nobody can say by how much",
+      "The prototype works and nobody can say how well",
       "Prompt changes fix one case and quietly break two others",
       "Token spend is a single line on a monthly invoice",
     ],
     stages: [
       {
         title: "Define correct before building",
-        body: "An eval set drawn from your real inputs, with the failure modes that actually matter labelled. This is the artifact the rest of the work is measured against, and it is yours.",
+        body: "We build an eval set from your real inputs and label the failures that matter. Everything after is measured against it, and it's yours.",
       },
       {
         title: "Build the system around the model",
-        body: "Structured output, retrieval where the model needs grounding, and a fallback path for the cases it should refuse. The model is one component, not the architecture.",
+        body: "Structured output, retrieval where the model needs grounding, and a fallback for cases it should refuse. The model is one component of the architecture.",
       },
       {
         title: "Ship it with the instruments attached",
-        body: "Tracing on every call, cost attributed per route, and the eval suite running in your CI so a regression fails the build rather than the user.",
+        body: "Tracing on every call, cost per route, and the eval suite in your CI. A regression fails the build before it reaches a user.",
       },
     ],
     faqs: [
       {
         question: "Which model do you use?",
         answer:
-          "Whichever one clears your accuracy bar at the lowest cost, decided by the eval set rather than by preference. Model access sits behind an interface, so changing it later is configuration rather than a rewrite.",
+          "The cheapest one that clears your accuracy bar on the eval set. We test two or three candidates on your data and show you the scores side by side.",
       },
       {
-        question: "Can this run on our own infrastructure?",
+        question: "What happens when the model gets an answer wrong?",
         answer:
-          "Yes. Open-weight models served on your hardware or in your VPC, which is a separate capability in its own right -- see sovereign AI for how that is built.",
+          "Some cases are designed to refuse or hand off, and those paths are tested like any other. The rest show up in tracing and become new eval cases, so the same mistake fails CI next time.",
       },
     ],
   },
 
   "agentic-ai": {
     problem:
-      "An agent that can call tools can also call them wrongly, in a loop, at three in the morning. Most agent projects stall at the same place. The happy path works. Then a step fails, or the model picks the wrong tool, and there is no answer for what happens next or for how anyone finds out afterwards.",
+      "An agent that can call tools can also call them wrongly, in a loop, at three in the morning. Most agent projects stall at the same point. The happy path works. Then a step fails or the model picks the wrong tool, and nobody knows what should happen next or how they'd find out.",
     signals: [
-      "A multi-step process where each step is simple and the sequence is not",
-      "Work that already has a runbook a human follows",
-      "A prototype agent that nobody will let near production data",
+      "A multi-step process where each step is simple and the sequence isn't",
+      "Work that already has a runbook a person follows",
+      "A prototype agent nobody will let near production data",
     ],
     stages: [
       {
         title: "Draw the graph before the prompt",
-        body: "Explicit state, explicit transitions, and the boundary between what the model decides and what code decides. Most of a reliable agent is not model-driven at all.",
+        body: "Explicit state, explicit transitions, and a clear line between what the model decides and what code decides. Most of a reliable agent is ordinary code.",
       },
       {
         title: "Give every tool a contract",
-        body: "Typed inputs and outputs, idempotency where a retry could double-charge something, and a permission scope per tool rather than one key that opens everything.",
+        body: "Typed inputs and outputs, idempotency keys where a retry could double-charge, and a permission scope for each tool.",
       },
       {
-        title: "Make the run inspectable",
-        body: "A trace per run showing every decision, tool call and result, plus a replay path. When it does something surprising, you read the trace instead of guessing.",
+        title: "Make every run inspectable",
+        body: "A trace per run with every decision, tool call and result, plus a replay path. When it surprises you, you read the trace.",
       },
     ],
     faqs: [
       {
         question: "How do you stop it looping or running up a bill?",
         answer:
-          "Step budgets, a cost ceiling per run, and a supervisor that ends the run rather than letting it retry indefinitely. Both are enforced in code, not asked for in a prompt.",
+          "Step budgets, a cost ceiling per run, and a supervisor that ends a run once its retries are spent. All three are enforced in code. None of them depends on the prompt.",
       },
       {
         question: "Where does a human sit in this?",
         answer:
-          "At the actions with consequences. Reversible steps run unattended; anything that spends money, contacts a customer or changes a record of account waits for approval, and the approval is logged.",
+          "At the actions with consequences. Reversible steps run unattended. Anything that spends money, contacts a customer or changes a record of account waits for approval, and the approval is logged.",
       },
     ],
   },
 
   "rag-enterprise-search": {
     problem:
-      "Retrieval systems fail quietly. The answer looks plausible, the source it cites is the wrong document, and nobody notices until a decision has been made on it. The usual cause is that the system was evaluated on whether it produced fluent text rather than on whether it retrieved the right passage.",
+      "Retrieval systems fail quietly. The answer reads well, the cited source is the wrong document, and nobody notices until someone acts on it. Usually the system was judged on fluent text. Nobody checked whether it found the right passage.",
     signals: [
-      "Knowledge spread across a wiki, a drive and six years of PDFs",
-      "An existing search tool that people have stopped using",
+      "Knowledge spread across a wiki, a shared drive and years of PDFs",
+      "An existing search tool people have stopped using",
       "Answers that need a citation someone can open and check",
     ],
     stages: [
       {
         title: "Fix the ingestion first",
-        body: "Chunking that respects document structure, metadata that survives the pipeline, and a handling path for the scans and tables that break naive extraction. Most retrieval quality is decided here.",
+        body: "Chunking that follows document structure, metadata that survives the pipeline, and handling for scans and tables. Most retrieval quality is decided here.",
       },
       {
-        title: "Hybrid retrieval, then rerank",
-        body: "Dense and keyword search together, because each fails on cases the other handles, with a reranker on top. Measured against a labelled question set, not judged by reading a few answers.",
+        title: "Hybrid retrieval, then re-rank",
+        body: "Dense and keyword search together, because each misses cases the other catches, with a re-ranker on top. Scored on a labelled question set.",
       },
       {
         title: "Cite, scope and measure",
-        body: "Every answer carries its passage. Retrieval is scoped to the identity asking. Recall and answer accuracy run as a suite on every change.",
+        body: "Every answer carries its passage. Retrieval is scoped to the person asking. Recall and answer accuracy run as a suite on every change.",
       },
     ],
     faqs: [
       {
-        question: "How do you know retrieval is actually working?",
+        question: "How do you know retrieval is working?",
         answer:
-          "A question set built from your documents with the correct passages labelled, run on every change. It reports retrieval recall separately from answer quality, because a fluent answer over the wrong passage is the failure mode that matters.",
+          "We build a question set from your documents and label the correct passages. It runs on every change and reports retrieval recall separately from answer quality. A fluent answer over the wrong passage is the failure we're looking for.",
       },
       {
         question: "What about permissions?",
         answer:
-          "Filtering happens at retrieval, against your identity provider, so a passage the asker cannot open never reaches the model. Filtering the answer afterwards is not the same thing and does not hold up.",
+          "We filter at retrieval, against your identity provider, so a passage the user can't open never reaches the model. Redacting the answer afterwards doesn't hold up, because the model has already read the passage.",
       },
     ],
   },
 
   "voice-ai": {
     problem:
-      "Voice is the one interface where latency is the product. A pause that would be invisible in chat reads as a broken system on a phone call, and a model that cannot be interrupted feels like an IVR with a larger vocabulary. Most voice projects fail on the turn-taking, not on the transcription.",
+      "On a phone call, latency is the product. A pause nobody would notice in chat sounds like a dropped line. An agent that can't be interrupted feels like an IVR with a bigger vocabulary. Most voice projects fail on turn-taking. Transcription is the easier part.",
     signals: [
       "A phone queue where most calls are a handful of intents",
-      "An IVR tree customers press zero to escape",
-      "Screening or intake calls that follow a script a person reads",
+      "An IVR menu customers press zero to escape",
+      "Screening or intake calls that follow a script",
     ],
     stages: [
       {
         title: "Budget the latency end to end",
-        body: "Speech in, model, speech out, each with a target. Streaming throughout, because anything that waits for a complete utterance has already lost the budget.",
+        body: "Speech in, model, speech out, each with a target. Everything streams, because waiting for a full utterance spends the budget.",
       },
       {
-        title: "Handle interruption as a first-class case",
-        body: "Barge-in, partial transcripts and recovery when the caller talks over the agent. This is most of what makes a voice agent feel like a conversation.",
+        title: "Treat interruption as a core case",
+        body: "Barge-in, partial transcripts and recovery when the caller talks over the agent. This is most of what makes a call feel like a conversation.",
       },
       {
-        title: "Design the handoff, not just the deflection",
-        body: "A confidence threshold that transfers to a human and carries the transcript and the intent with it, so the caller does not repeat themselves.",
+        title: "Design the handoff",
+        body: "A confidence threshold that transfers to a person with the transcript and intent attached, so the caller doesn't repeat themselves.",
       },
     ],
     faqs: [
       {
         question: "What latency is achievable?",
         answer:
-          "It depends on the model, the hosting and the telephony path, so we measure it on your setup during the design phase and give you the number rather than quoting someone else's benchmark.",
+          "It depends on the model, the hosting and the telephony path. We measure it on your setup during design and give you that number. Someone else's benchmark won't predict your line.",
       },
       {
-        question: "Does it integrate with our telephony?",
+        question: "Does it work with our telephony?",
         answer:
-          "Typically through Twilio or SIP into whatever you run today. The agent is a participant on the call, not a replacement for the stack around it.",
+          "Usually through Twilio or SIP into what you run today. The agent joins the call as a participant, and the stack around it stays as it is.",
       },
     ],
   },
 
   "computer-vision": {
     problem:
-      "A vision model that scores well on a public benchmark can be useless on your cameras, because your cameras have your lighting, your angles and your occlusion. The gap between benchmark accuracy and site accuracy is where most of these projects are lost, and it is only visible if you measure on footage from the actual deployment.",
+      "A model that scores well on a public benchmark can fail on your cameras. Your cameras have your lighting, your angles and your occlusion. Most vision projects are lost in the gap between benchmark and site accuracy. You only see that gap by measuring on footage from the real deployment.",
     signals: [
-      "Cameras already installed and generating footage nobody watches",
-      "Manual inspection or counting that a person does by eye",
-      "A requirement that video not leave the site",
+      "Cameras already installed, recording footage nobody watches",
+      "Inspection or counting a person does by eye",
+      "A requirement that video stays on site",
     ],
     stages: [
       {
         title: "Measure on your footage",
-        body: "A labelled set from the real cameras, in the real conditions, including night, glare and the awkward angle. Accuracy claims mean nothing anywhere else.",
+        body: "A labelled set from the real cameras in real conditions, including night, glare and the awkward angle. That's the only accuracy figure worth quoting.",
       },
       {
-        title: "Optimise for the hardware it will run on",
-        body: "Quantisation and compilation targeted at the device, with the quality cost measured rather than assumed. A model that needs a datacentre GPU is not deployable to a factory line.",
+        title: "Choose the model for the task",
+        body: "Detection, tracking, recognition or OCR, compared on your labelled set. We pick the smallest model that meets the accuracy target.",
       },
       {
         title: "Build for the failure case",
-        body: "What happens when the camera is knocked, the lens fogs or the stream drops. Detection of the degraded state matters as much as detection of the object.",
+        body: "A knocked camera, a fogged lens, a dropped stream. Detecting the degraded state matters as much as detecting the object.",
       },
     ],
     faqs: [
       {
         question: "Does the video have to leave the site?",
         answer:
-          "No. Edge deployment runs the model on the device or on a local box, sending events rather than footage. For biometric work that is the only architecture we recommend.",
+          "No. The model can run on the camera or a local box and send events instead of footage. For biometric work it's the only design we recommend. Edge AI covers the hardware side.",
       },
       {
-        question: "How many streams can one device handle?",
+        question: "How much labelled footage do we need?",
         answer:
-          "It depends on resolution, frame rate and the model size, so it is sized against your actual streams during design. Quantisation usually moves the answer up.",
+          "It depends on how varied your scenes are. We start with a small labelled sample, measure, and tell you whether more labelling will move the number before you pay for it.",
       },
     ],
   },
 
   "nlp-document-ai": {
     problem:
-      "Document extraction is usually reported as one accuracy number, and that number hides everything. A 96% average across twenty fields can mean nineteen fields are perfect and one is coin-flip, and it is always the one that matters. Meanwhile the documents that make up the volume are the scans, the photographs and the forms filled in by hand.",
+      "Extraction is usually reported as one accuracy number, and that number hides the problem. A 96% average across twenty fields can mean nineteen are perfect and one is a coin flip. It's always the one that matters. Meanwhile most of the volume is scans, photos and handwritten forms.",
     signals: [
-      "A team keying values from PDFs into another system",
-      "Invoices, contracts or forms arriving in formats you do not control",
-      "An existing OCR tool that handles the clean documents only",
+      "A team typing values from PDFs into another system",
+      "Invoices, contracts or forms in formats you don't control",
+      "An OCR tool that only handles the clean documents",
     ],
     stages: [
       {
         title: "Score every field separately",
-        body: "Per-field accuracy and per-field confidence, so the one that fails is visible on day one rather than after an audit.",
+        body: "Accuracy and confidence per field, so the weak one is visible on day one. Nobody should find it in an audit.",
       },
       {
-        title: "Route the uncertain to a human",
-        body: "Low-confidence values go to review instead of downstream. The system's job is to make a reviewer faster, and the review queue is part of the design, not an admission of failure.",
+        title: "Route the uncertain to a person",
+        body: "Low-confidence values go to review before anything moves downstream. The goal is a faster reviewer, so the review queue is part of the design.",
       },
       {
         title: "Ship the eval corpus with it",
-        body: "Your own labelled documents in your CI, so a model or prompt change that drops a field fails the build.",
+        body: "Your own labelled documents run in your CI. A model or prompt change that drops a field fails the build.",
       },
     ],
     faqs: [
       {
         question: "Can it handle scans and photographs?",
         answer:
-          "Yes, and those are usually the volume rather than the exception. The pipeline treats layout as a variable rather than an assumption, and the eval corpus includes the bad inputs deliberately.",
+          "Yes, and they're usually most of the volume. The pipeline treats layout as a variable, and the eval corpus includes bad inputs on purpose.",
       },
       {
         question: "What accuracy can we expect?",
         answer:
-          "Not quotable in advance honestly, because it depends on your documents. We measure against a labelled sample of your own paperwork during the design phase and tell you the per-field number before you commit to the build.",
+          "We can't quote it honestly before seeing your documents. During design we measure on a labelled sample of your paperwork and give you the per-field numbers before you commit to the build.",
       },
     ],
   },
 
   "ai-mvp-development": {
     problem:
-      "Most AI MVPs are prototypes with a deployment URL. They have no tests, no tracing, no rollback and no cost ceiling, which means the first real user is also the first load test. The point of a six-week MVP is not to build less; it is to build the smallest thing that can survive contact with production.",
+      "Most AI MVPs are prototypes with a URL. They have no tests, tracing, rollback or cost ceiling, so the first real user is also the first load test. A six-week MVP should still be small. It should also be able to survive production.",
     signals: [
-      "A funding milestone or a board demo with a date on it",
-      "An idea that needs to be proven with real users, not a deck",
-      "A team who will have to own the code afterwards",
+      "A funding milestone or board demo with a date on it",
+      "An idea that needs real users to prove it",
+      "A team who will own the code afterwards",
     ],
     stages: [
       {
         title: "Weeks 1 and 2: framing and architecture",
-        body: "The success metric agreed in writing, the data audited, the architecture chosen and the rejected options recorded. Scope is cut here, where cutting is cheap.",
+        body: "The success metric agreed in writing, the data audited, the architecture chosen and the rejected options recorded. Scope gets cut here, where cutting is cheap.",
       },
       {
         title: "Weeks 3 and 4: build against the metric",
-        body: "Weekly demos on real data. Typed code, clean repo, evaluation harness for prompts and agents from the first week rather than the last.",
+        body: "Weekly demos on real data, typed code in your repo, and an eval harness for prompts and agents from the first week.",
       },
       {
-        title: "Weeks 5 and 6: make it production",
-        body: "Docker, CI/CD, monitoring, secrets, cost ceilings and the runbook. You end with something deployed and a team who can deploy it again.",
+        title: "Weeks 5 and 6: production",
+        body: "Docker, CI/CD, monitoring, secrets, cost ceilings and the runbook. You finish with a deployed system and a team who can deploy it again.",
       },
     ],
     faqs: [
       {
-        question: "What is not in a six-week MVP?",
+        question: "What isn't in a six-week MVP?",
         answer:
-          "Breadth. One workflow done properly rather than four done partially. Admin tooling, second integrations and edge-case coverage are the things we cut first, and we say which in week one.",
+          "Breadth. We build one workflow properly. Admin tooling, second integrations and edge-case coverage are cut first, and we say which ones in week one.",
       },
       {
-        question: "What do we have at the end?",
+        question: "What do you need from us?",
         answer:
-          "A deployed system, the repo, the eval suite running in your CI, the architecture decision record and a runbook. Everything is yours and none of it requires us to keep running.",
+          "Access to real data in week one, one person who can make scope calls, and that person at the weekly demo. Most MVPs that slip are waiting on one of those three.",
       },
     ],
   },
 
   "ai-saas-and-mobile": {
     problem:
-      "The model is usually the part that works. What sinks an AI product is everything around it: auth, billing, quotas, the streaming UI that has to stay responsive while a response is generated, and the mobile client that has to behave when the network is bad. That is ordinary product engineering, and it is most of the build.",
+      "The model is usually the part that works. AI products fail on everything around it: auth, billing, quotas, a streaming UI that stays responsive, and a mobile client on a bad network. That's ordinary product engineering, and it's most of the build.",
     signals: [
-      "A working model and no product around it",
-      "A SaaS or mobile app that needs AI as a feature, not as the pitch",
+      "A working model or MVP and no product around it",
+      "A SaaS or mobile app that needs AI as one feature",
       "Usage-based pricing that has to be metered accurately",
     ],
     stages: [
       {
-        title: "Product surface first",
-        body: "Auth, tenancy, roles, billing and quotas. These decide the data model, and retrofitting tenancy into a product that shipped without it is a rewrite.",
+        title: "Product foundations first",
+        body: "Auth, tenancy, roles, billing and quotas. They shape the data model, and adding tenancy to a shipped product means a rewrite.",
       },
       {
         title: "Streaming as a UI problem",
-        body: "Token streaming, optimistic states, cancellation and a sensible failure message. A response that takes eight seconds is fine if the interface is honest about it.",
+        body: "Token streaming, optimistic states, cancellation and a clear failure message. An eight-second response is fine if the interface shows what's happening.",
       },
       {
         title: "Mobile that survives a bad network",
-        body: "Offline states, retry, and background work that does not assume a connection. Flutter or React Native depending on what your team can maintain.",
+        body: "Offline states, retries and background work that doesn't assume a connection. Flutter or React Native, whichever your team can maintain.",
       },
     ],
     faqs: [
       {
         question: "Flutter or React Native?",
         answer:
-          "Whichever your team can maintain after we leave. If there is no in-house mobile experience either way, we will recommend one and say why rather than defaulting to the one we prefer.",
+          "Whichever your team can maintain after we leave. If nobody in-house has mobile experience, we'll recommend one and explain why.",
       },
       {
-        question: "Can you work in our existing codebase?",
+        question: "We already have an MVP. Can you build on it?",
         answer:
-          "Yes, and it is usually better. We work in your repo, your review process and your CI, and we are explicit about which parts your team should own from the first week.",
+          "Usually, yes. We start with a short code review and say which parts we'd keep and which need rebuilding before they carry paying users.",
       },
     ],
   },
 
   "inference-engineering": {
     problem:
-      "Past a certain volume the API bill overtakes the cost of running the model yourself, and most teams find out from an invoice rather than from a dashboard. The bill is also usually reported in aggregate, which hides the fact that one route with a large model is carrying a cost the traffic never justified.",
+      "Past a certain volume, the API bill overtakes the cost of running the model yourself. Most teams learn this from an invoice. The bill is also reported in total, which hides the one route sending easy requests to an expensive model.",
     signals: [
       "A token bill growing faster than usage",
-      "P99 latency that nobody can explain",
-      "One large model serving every request regardless of difficulty",
+      "P99 latency nobody can explain",
+      "One large model serving every request, easy or hard",
     ],
     stages: [
       {
         title: "Measure before optimising",
-        body: "Throughput, p50 and p99, and cost per thousand requests, attributed per route. Optimising without this is guesswork that occasionally works.",
+        body: "Throughput, p50, p99 and cost per thousand requests, broken down by route. Without these, optimisation is guesswork.",
       },
       {
         title: "Serve it properly",
-        body: "Continuous batching, KV-cache reuse and speculative decoding where the traffic shape supports it. Quantisation behind a quality gate on the eval suite, so a cheaper model that got worse does not ship.",
+        body: "Continuous batching, KV-cache reuse and speculative decoding where the traffic suits them. Quantised models pass a quality gate on the eval suite before they ship.",
       },
       {
         title: "Route by difficulty",
-        body: "A small model takes the requests that do not need a large one, escalating on a measured trigger. This is usually the single largest saving and the easiest one to get wrong.",
+        body: "A small model takes the requests that don't need a large one and escalates on a measured trigger. This is often the biggest saving, and the easiest to get wrong.",
       },
     ],
     faqs: [
       {
         question: "At what volume does self-hosting pay?",
         answer:
-          "It depends on your traffic shape, your latency target and what hardware you can get. We model the crossover during the design phase with your numbers, and sometimes the answer is that you are not there yet.",
+          "It depends on your traffic shape, latency target and the hardware you can get. We model the crossover with your numbers during design. Sometimes the answer is that you're not there yet.",
       },
       {
         question: "Does quantisation hurt quality?",
         answer:
-          "Sometimes, which is why it goes through a quality gate. The eval suite runs before and after, and if the drop is outside the agreed tolerance the quantised model does not ship.",
+          "Sometimes, so it goes through a quality gate. The eval suite runs before and after. If the drop is outside the agreed tolerance, the quantised model doesn't ship.",
       },
     ],
   },
 
   "managed-ai-services": {
     problem:
-      "AI systems degrade in ways ordinary software does not. The code is unchanged, the traffic looks normal, and the answers have quietly got worse because the underlying data moved. Without drift detection and an eval suite running on a schedule, the first signal is a complaint.",
+      "AI systems degrade in ways ordinary software doesn't. The code hasn't changed and traffic looks normal, but answers have got worse because the data moved. Without drift detection and scheduled evals, the first signal is a complaint.",
     signals: [
-      "A system live for months with nobody watching its quality",
+      "A system that's been live for months with nobody watching quality",
       "No in-house MLOps capacity and no plan to hire it",
-      "A model provider deprecating a version you depend on",
+      "A model provider retiring a version you depend on",
     ],
     stages: [
       {
-        title: "Instrument what is already running",
-        body: "Tracing, cost attribution and quality metrics on the live system, plus alerting with thresholds that mean something rather than defaults.",
+        title: "Instrument what's already running",
+        body: "Tracing, cost attribution and quality metrics on the live system, with alert thresholds set from its real traffic.",
       },
       {
         title: "Run the evals on a schedule",
-        body: "The suite runs against production traffic samples, not only in CI, so drift is caught by a report rather than by a user.",
+        body: "The suite runs on samples of production traffic as well as in CI, so a report catches drift before a user does.",
       },
       {
         title: "Own the on-call path",
-        body: "A runbook, a rollback that has been tested, and a named response window. The point is that a bad deploy is reversible in minutes.",
+        body: "A runbook, a tested rollback and an agreed response window. A bad deploy should be reversible in minutes.",
       },
     ],
     faqs: [
       {
         question: "Do you have to have built it?",
         answer:
-          "No. We take over systems we did not write, and the first two weeks are usually instrumentation and a written assessment of what is fragile.",
+          "No. We take over systems we didn't write. The first two weeks are usually instrumentation and a written assessment of what's fragile.",
       },
       {
         question: "Can we take it back in-house later?",
         answer:
-          "That is the intended outcome. Everything runs in your accounts under your keys, the runbook is yours, and the handover is a scheduled piece of work rather than a negotiation.",
+          "That's the intended end state. Everything runs in your accounts under your keys, the runbook is yours, and the handover is scheduled work.",
       },
     ],
   },
 
   "edge-ai": {
     problem:
-      "Cloud inference assumes a connection, a round trip and a per-request cost. On a factory line, a camera or a phone, at least one of those assumptions is wrong. Edge work is mostly about making a model small enough and robust enough to run where the data is, without pretending the quality cost is zero.",
+      "Cloud inference assumes a connection, a round trip and a per-request cost. On a factory line, a camera or a phone, at least one of those is false. Edge work means making a model small and sturdy enough to run where the data is. The accuracy cost of shrinking it has to be measured.",
     signals: [
       "Data that must not leave the device or the site",
-      "A latency requirement a round trip cannot meet",
+      "A latency target a network round trip can't meet",
       "Sites that lose connectivity and still have to work",
     ],
     stages: [
       {
         title: "Size the model to the hardware",
-        body: "Quantisation, pruning and compilation targeted at the actual device, with the accuracy cost measured against your own data rather than a published figure.",
+        body: "Quantisation, pruning and compilation for the actual device, with the accuracy cost measured on your own data.",
       },
       {
         title: "Design offline-first",
-        body: "Local decisions, queued events and reconciliation when the link returns. A dropped connection should degrade nothing the operator can see.",
+        body: "Local decisions, queued events and reconciliation when the link returns. A dropped connection shouldn't change anything the operator sees.",
       },
       {
         title: "Solve updates before launch",
-        body: "Signed over-the-air model updates with a rollback, because a fleet you cannot update is a fleet frozen at version one.",
+        body: "Signed over-the-air model updates with a rollback. A fleet you can't update stays on version one.",
       },
     ],
     faqs: [
       {
         question: "Which hardware do you target?",
         answer:
-          "Commonly NVIDIA Jetson for vision, plus phones and ordinary on-prem boxes. The target is chosen against your latency, stream count and budget rather than assumed up front.",
+          "Often NVIDIA Jetson for vision, plus phones and ordinary on-prem boxes. We choose against your latency, stream count and budget.",
       },
       {
         question: "How much accuracy does quantisation cost?",
         answer:
-          "Measurable and usually small, but it is measured rather than assumed, on your data, and the result is a number you see before committing to the hardware.",
+          "Usually a small amount, but we measure it on your data. You see the number before you commit to the hardware.",
       },
     ],
   },
 
   "cloud-devops-mlops": {
     problem:
-      "A model in a notebook and a model in production are different artifacts with different failure modes. The gap is usually filled at the last minute by one person who knows how the deploy works, which is a single point of failure disguised as a capability.",
+      "A model in a notebook and a model in production fail in different ways. The gap is usually closed at the last minute by the one person who knows how the deploy works. That person is a single point of failure.",
     signals: [
       "A deploy only one person can do",
-      "No rollback path anyone has tested",
-      "Model versions tracked in a spreadsheet or in someone's memory",
+      "A rollback path nobody has tested",
+      "Model versions tracked in a spreadsheet or someone's memory",
     ],
     stages: [
       {
@@ -443,311 +439,311 @@ export const serviceDetail: Record<string, ServiceDetail> = {
       },
       {
         title: "Wire the pipeline",
-        body: "CI that runs the eval suite, CD that can deploy and revert, secrets managed properly, and infrastructure described in code rather than in a wiki.",
+        body: "CI that runs the eval suite, CD that can deploy and revert, managed secrets, and infrastructure described in code.",
       },
       {
         title: "Make failure visible",
-        body: "Tracing, dashboards, alerting on the metrics that matter, and a runbook that someone other than the author can follow at 2am.",
+        body: "Tracing, dashboards, alerts on the metrics that matter, and a runbook someone other than the author can follow at 2am.",
       },
     ],
     faqs: [
       {
-        question: "Which cloud?",
+        question: "How is this different from managed AI services?",
         answer:
-          "AWS, GCP or Azure, plus on-prem and private VPC. Everything is Dockerised, so the target is a deployment decision rather than an architectural one.",
+          "Here we build the pipeline and your team runs it. With managed AI services, we run it for you. Many clients start with this and add a retainer only for on-call.",
       },
       {
-        question: "Can you work with our platform team?",
+        question: "What does an LLM eval in CI check?",
         answer:
-          "Yes, and it is the better outcome. We follow your conventions rather than importing ours, and we are explicit about what your team should own from the start.",
+          "A fixed set of real inputs with expected behaviour: correct answers, required citations, refusals and output format. Each merge is scored against it, and a drop below the agreed threshold blocks the merge.",
       },
     ],
   },
 
   "model-training": {
     problem:
-      "Fine-tuning gets reached for too early. Most of the time the problem is retrieval, prompting or data quality, and a fine-tune on top of those makes a bad system expensive as well as bad. When training is the right answer it is because you need a behaviour or a domain a general model does not have, and that case is worth doing properly.",
+      "Teams reach for fine-tuning too early. The real problem is often retrieval, prompting or data quality. Fine-tuning on top of those makes a bad system expensive as well. Training is the right answer when you need a behaviour or domain a general model doesn't have.",
     signals: [
-      "A domain vocabulary general models consistently get wrong",
-      "A latency or cost target a large model cannot meet",
-      "Labelled data you already own and are not using",
+      "Domain vocabulary that general models keep getting wrong",
+      "A latency or cost target a large model can't meet",
+      "Labelled data you already own and aren't using",
     ],
     stages: [
       {
         title: "Decide whether to train at all",
-        body: "Baselines with retrieval and prompting first. If those clear the bar, we say so and the training work does not happen.",
+        body: "We baseline with retrieval and prompting first. If those clear the bar, we say so and skip the training.",
       },
       {
-        title: "Build the dataset honestly",
-        body: "Splits that do not leak, labels checked rather than assumed, and a held-out set that stays held out. Most training failures are dataset failures.",
+        title: "Build the dataset carefully",
+        body: "Splits that don't leak, labels that are checked, and a held-out set that stays held out. Most training failures are dataset failures.",
       },
       {
-        title: "Train, evaluate, and keep the artifacts",
-        body: "Fine-tuning or adapters against a measured baseline, with the weights, the dataset and the training config handed over as yours.",
+        title: "Train, evaluate and hand over",
+        body: "Fine-tuning or adapters measured against the baseline. The weights, dataset and training config are handed over.",
       },
     ],
     faqs: [
       {
-        question: "Who owns the resulting model?",
+        question: "Should we fine-tune or use retrieval?",
         answer:
-          "You do, including the weights, the dataset and anything derived from your data. We keep no licence to reuse them.",
+          "Retrieval for facts that change or need a citation. Fine-tuning for behaviour, format, tone or vocabulary the model keeps missing. Many systems need both, and the baseline shows which.",
       },
       {
         question: "How much data do we need?",
         answer:
-          "Less than most people expect for adapters, more than most expect for full fine-tuning, and the honest answer depends on the task. We size it against a baseline rather than quoting a rule of thumb.",
+          "Less than most people expect for adapters, more for full fine-tuning. It depends on the task, so we size it against a baseline.",
       },
     ],
   },
 
   "data-science-ml": {
     problem:
-      "Not every prediction problem needs a language model, and a lot of them are actively worse with one. Forecasting, churn, anomaly detection and scoring are classical problems with decades of well-understood methods, and reaching for an LLM makes them slower, more expensive and harder to explain.",
+      "Not every prediction problem needs a language model, and many get worse with one. Forecasting, churn, anomaly detection and scoring have well-understood methods. An LLM makes them slower, dearer and harder to explain.",
     signals: [
-      "A forecasting or scoring problem currently done in spreadsheets",
+      "A forecast or score currently built in spreadsheets",
       "A requirement to explain why a prediction was made",
-      "Tabular or time-series data rather than text",
+      "Tabular or time-series data, with little free text",
     ],
     stages: [
       {
-        title: "Establish a baseline worth beating",
-        body: "The naive forecast, the current spreadsheet, the existing rule. A model that does not beat the baseline is a finding, and we report it.",
+        title: "Set a baseline worth beating",
+        body: "The naive forecast, the current spreadsheet or the existing rule. If a model doesn't beat it, that's a finding and we report it.",
       },
       {
-        title: "Model with the simplest thing that works",
-        body: "Gradient boosting before deep learning, and interpretable before opaque, because a model someone has to defend in a meeting needs to be defensible.",
+        title: "Use the simplest model that works",
+        body: "Gradient boosting before deep learning, and interpretable models first. Someone will have to defend the prediction in a meeting.",
       },
       {
         title: "Monitor for drift",
-        body: "Data distributions move. The system reports when the inputs stop looking like the training set, rather than silently getting worse.",
+        body: "Data distributions move. The system reports when inputs stop looking like the training data, so accuracy doesn't slide unnoticed.",
       },
     ],
     faqs: [
       {
         question: "Why not just use an LLM?",
         answer:
-          "On tabular and time-series problems a gradient-boosted model is usually more accurate, far cheaper and explainable. We use the right tool and will tell you when the fashionable one is wrong.",
+          "On tabular and time-series problems, a gradient-boosted model is usually more accurate, far cheaper and explainable. We'll tell you when the fashionable tool is the wrong one.",
       },
       {
         question: "Can you explain the predictions?",
         answer:
-          "Yes, with feature attributions per prediction, which matters when a decision affects a customer and has to be justified.",
+          "Yes, with feature attributions for each prediction. That matters when a decision affects a customer and has to be justified.",
       },
     ],
   },
 
   "responsible-ai": {
     problem:
-      "Safety and evaluation get treated as a pre-launch checklist, which is the one time they are least useful. A system that was fair and accurate at launch drifts, and without ongoing measurement the first evidence is an incident. The work is building the measurement in, not writing a policy document about it.",
+      "Safety and evaluation often get treated as a pre-launch checklist, which is when they help least. A system that was fair and accurate at launch drifts. Without ongoing measurement, the first evidence is an incident. The work is building the measurement into the system.",
     signals: [
       "A procurement or compliance review asking for evidence",
       "A model making decisions that affect people",
-      "No current way to answer why did it do that",
+      "No way today to answer \"why did it do that?\"",
     ],
     stages: [
       {
         title: "Define the harms specifically",
-        body: "Not a generic policy. Which failure, for which group, at which point in the system, and what the acceptable rate is.",
+        body: "Which failure, for which group, at which point in the system, and what rate is acceptable. A generic policy can't be measured.",
       },
       {
         title: "Measure them continuously",
-        body: "Bias and safety checks in the eval suite alongside accuracy, running in CI and on production samples rather than once before launch.",
+        body: "Bias and safety checks sit in the eval suite next to accuracy. They run in CI and on production samples.",
       },
       {
         title: "Produce the evidence",
-        body: "Model cards, decision traces and audit logs that answer a reviewer's question with a query rather than a reconstruction.",
+        body: "Model cards, decision traces and audit logs, so a reviewer's question is answered with a query.",
       },
     ],
     faqs: [
       {
         question: "Does this map to the EU AI Act?",
         answer:
-          "The documentation and logging we produce are built to answer that class of question, and we map obligations to your specific use case during design rather than claiming blanket compliance.",
+          "The documentation and logging we produce are built for that kind of question. We map obligations to your specific use case during design. We don't claim blanket compliance.",
       },
       {
         question: "Is this a separate engagement?",
         answer:
-          "It can be, but it is better built in. Retrofitting evaluation into a system that shipped without it usually means rebuilding the parts that made it unmeasurable.",
+          "It can be, but it works better built in. Adding evaluation to a system that shipped without it usually means rebuilding the parts that made it hard to measure.",
       },
     ],
   },
 
   "hire-ai-engineers": {
     problem:
-      "Hiring senior AI engineers takes months and the market is thin, so teams either wait or hire someone who interviews well on model theory and has never taken a system to production. Augmentation solves the timing problem, but only if the people arriving actually transfer what they know instead of building something nobody else can maintain.",
+      "Hiring senior AI engineers takes months, and the market is thin. Teams either wait or hire someone strong on theory who has never run a system in production. Augmentation fixes the timing. It only works if the engineers pass on what they know.",
     signals: [
-      "A roadmap blocked on capacity rather than on clarity",
-      "An open senior role that has been open for a quarter",
+      "A roadmap blocked on capacity, with the plan already clear",
+      "A senior role that's been open for a quarter",
       "A team who can build the product but not the AI layer",
     ],
     stages: [
       {
-        title: "Scope the gap, not the headcount",
-        body: "What the work actually needs. Sometimes that is one senior engineer for eight weeks rather than a pod for six months, and we will say so.",
+        title: "Scope the gap",
+        body: "What the work needs, which may be less than you planned. Sometimes that's one senior engineer for eight weeks, and we'll say so.",
       },
       {
         title: "Work in your process",
-        body: "Your repo, your review, your CI, your standups. Engineers who operate as a separate team produce a codebase your team inherits rather than owns.",
+        body: "Your repo, your reviews, your CI, your standups. Engineers who work as a separate team leave code your team inherits but doesn't own.",
       },
       {
         title: "Transfer as you go",
-        body: "Pairing, written decisions and an explicit list of what your team owns from week one. The engagement should be shorter than you expect.",
+        body: "Pairing, written decisions and a list of what your team owns from week one.",
       },
     ],
     faqs: [
       {
         question: "How senior is senior?",
         answer:
-          "People who have operated AI systems in production, not only built them. There is no junior bench: the people who scope the work are the people who do it.",
+          "Engineers who have operated AI systems in production. The people who scope the work are the people who do it.",
       },
       {
         question: "What happens when the engagement ends?",
         answer:
-          "Your team keeps the code, the decisions and the runbook. If knowledge transfer did not happen, the engagement failed regardless of what shipped.",
+          "Your team keeps the code, the decision records and the runbook. If the knowledge didn't transfer, we count the engagement as failed.",
       },
     ],
   },
 
   "aeo-and-geo": {
     problem:
-      "A growing share of buyers now get an answer from an assistant rather than a results page, and never see the site that supplied it. Being the source that gets cited is a different problem from ranking: it depends on whether your content is structured, attributable and specific enough for a model to quote with confidence.",
+      "More buyers now get their answer from an assistant and never visit the site it came from. Getting cited is a different problem from ranking. An assistant quotes content that's structured, attributable and specific enough to repeat with confidence.",
     signals: [
-      "Traffic falling while brand searches hold steady",
-      "Competitors named in assistant answers and you are not",
-      "Content written for keyword density rather than for a question",
+      "Organic traffic falling while brand searches hold steady",
+      "Competitors named in assistant answers, and you aren't",
+      "Pages written around keywords, with no clear answer to a question",
     ],
     stages: [
       {
-        title: "Find out what is said about you now",
-        body: "What the assistants actually answer for your category and your name, recorded as a baseline rather than assumed.",
+        title: "Record what's said about you now",
+        body: "What the main assistants answer for your category and your name, saved as a baseline.",
       },
       {
         title: "Make the content quotable",
-        body: "Question-shaped headings, specific and checkable claims, structured data, and a clear entity for the organisation. Vague copy does not get cited because it cannot be.",
+        body: "Question-led headings, specific and checkable claims, structured data, and one clear entity for the organisation. Vague copy can't be cited.",
       },
       {
-        title: "Measure citation, not position",
-        body: "Tracking whether you appear in answers over time. Rank is the wrong metric for a surface that has no ranks.",
+        title: "Measure citation over time",
+        body: "We track whether you appear in answers. Assistant answers have no rank position to watch.",
       },
     ],
     faqs: [
       {
         question: "Is this just SEO with a new name?",
         answer:
-          "It overlaps and it is not the same. Ranking rewards coverage; citation rewards specificity and structure. A page that ranks well can be entirely unquotable.",
+          "They overlap. Ranking rewards coverage, while citation rewards specificity and structure. A page can rank well and still be impossible to quote.",
       },
       {
         question: "Can you guarantee we get cited?",
         answer:
-          "No, and nobody honestly can. What is controllable is whether your content is structured, specific and attributable enough to be a good source, and whether you are measuring it.",
+          "No, and nobody honestly can. We can make your content a good source and measure whether assistants use it.",
       },
     ],
   },
 
   "blockchain-web3": {
     problem:
-      "Most things described as needing a blockchain need a database and an audit log. When a chain genuinely is the right answer -- shared state between parties who do not trust each other -- the engineering bar is unusually high, because the bugs are public, permanent and directly monetisable.",
+      "Most projects described as needing a blockchain need a database and an audit log. A chain is the right answer when parties who don't trust each other share state. Then the engineering bar is high, because the bugs are public, permanent and worth money to an attacker.",
     signals: [
-      "Multiple parties who need one record and do not trust one operator",
-      "An existing contract that has never been audited",
+      "Several parties who need one record and won't trust one operator",
+      "A live contract that has never been audited",
       "A token or settlement flow with real value moving through it",
     ],
     stages: [
       {
         title: "Challenge the premise first",
-        body: "If a database and a signed audit log solve it, we will say so before taking the work. That conversation is cheaper than the alternative.",
+        body: "If a database and a signed audit log solve it, we say so before taking the work. That conversation is cheaper than the build.",
       },
       {
         title: "Write contracts to be reviewed",
-        body: "Small, readable, tested to the edge cases, with the upgrade path and the failure path designed rather than discovered.",
+        body: "Small, readable contracts, tested to the edge cases, with the upgrade and failure paths designed up front.",
       },
       {
-        title: "Test like the bugs are permanent",
-        body: "Property-based tests, fork testing against mainnet state, and an external audit before anything holds value.",
+        title: "Test as if bugs are permanent",
+        body: "Property-based tests, fork tests against mainnet state, and an external audit before anything holds value.",
       },
     ],
     faqs: [
       {
         question: "Do we actually need a blockchain?",
         answer:
-          "Usually not, and we would rather tell you in the first call than after the build. The cases where the answer is yes are real but narrower than the market suggests.",
+          "Usually not, and we'll tell you on the first call. The cases where the answer is yes are real but narrower than the market suggests.",
       },
       {
         question: "Do you audit existing contracts?",
         answer:
-          "We review them and we are clear about the limits of a review. Anything holding significant value should also go through a dedicated audit firm, and we will say when that line is crossed.",
+          "We review them and are clear about a review's limits. Anything holding significant value should also go to a dedicated audit firm, and we'll say when you've reached that point.",
       },
     ],
   },
 
   "no-code-automation": {
     problem:
-      "There is a layer of work that is too small for a project and too repetitive to keep doing by hand: the handoff between two systems, the weekly report, the ticket that always gets routed the same way. Building custom software for it is disproportionate, and leaving it manual is a tax nobody measures.",
+      "Some work is too small for a project and too repetitive to keep doing by hand. Think of the handoff between two systems, the weekly report, the ticket that's always routed the same way. Custom software is overkill for it. Leaving it manual costs hours nobody counts.",
     signals: [
-      "A process documented in a shared doc that a person follows weekly",
+      "A process in a shared doc that someone follows every week",
       "Two systems someone copies data between",
       "Requests too small to reach the engineering backlog",
     ],
     stages: [
       {
         title: "Map what actually happens",
-        body: "Not the documented process, the real one, including the exceptions people handle silently. That is usually where the value is.",
+        body: "The real process, including the exceptions people handle without writing down. That's usually where the value is.",
       },
       {
         title: "Automate the deterministic parts",
-        body: "Workflow tooling for the steps that are rules, with a model only where judgement is genuinely required. Most of this work needs no model at all.",
+        body: "Workflow tools for the steps that are rules, and a model only where judgement is needed. Most of this work needs no model.",
       },
       {
-        title: "Make it visible when it breaks",
-        body: "Alerting and a manual fallback, because a silent automation failure is worse than the manual process it replaced.",
+        title: "Make it loud when it breaks",
+        body: "Alerts and a manual fallback. An automation that fails silently is worse than the manual process it replaced.",
       },
     ],
     faqs: [
       {
         question: "Will this need rebuilding later?",
         answer:
-          "Some of it, and that is fine. The point is to find out what the process should be before committing engineering time to it. We flag which parts are disposable when we build them.",
+          "Some of it, and that's fine. It shows what the process should be before engineering time goes in. We mark which parts are disposable as we build them.",
       },
       {
         question: "Which tools?",
         answer:
-          "Whatever your team already administers, where possible. Introducing a new platform for one workflow is how organisations end up with six of them.",
+          "Whatever your team already runs, where possible. Adding a new platform for one workflow is how companies end up with six.",
       },
     ],
   },
 
   "ai-strategy-consulting": {
     problem:
-      "The expensive mistake is not picking the wrong model, it is spending two quarters building the wrong thing. That usually happens because the problem was never framed in terms of a measurable outcome, so there was no point at which anyone could say this is not working.",
+      "The expensive mistake is spending two quarters building the wrong thing. Model choice matters far less. It happens when nobody framed the problem as a measurable outcome. With no target, nobody can say the project isn't working.",
     signals: [
-      "A mandate to do something with AI and no specific problem",
+      "A mandate to \"do something with AI\" and no specific problem",
       "Several candidate projects and no way to compare them",
       "A previous AI project that quietly stopped",
     ],
     stages: [
       {
         title: "Frame the problem in numbers",
-        body: "What would have to change, by how much, for this to be worth doing. If that cannot be written down, that is the finding.",
+        body: "What has to change, and by how much, for this to be worth doing. If nobody can write that down, that's the finding.",
       },
       {
-        title: "Audit the data and the constraints",
-        body: "What exists, what is usable, where it may be processed and what that rules out. This is where most roadmaps get shorter and more realistic.",
+        title: "Audit the data and constraints",
+        body: "What exists, what's usable, where it may be processed and what that rules out. This is where most roadmaps get shorter.",
       },
       {
         title: "Sequence by evidence",
-        body: "A roadmap ordered so the cheapest thing that could invalidate the plan happens first, with the rejected options recorded and why.",
+        body: "A roadmap that tests the cheapest thing that could sink the plan first. Rejected options are recorded with the reason.",
       },
     ],
     faqs: [
       {
         question: "Do we have to build with you afterwards?",
         answer:
-          "No. The output is a document you own and can hand to anyone, including your own team or another firm. A strategy sprint that only works if we do the build is a sales process.",
+          "No. You own the document and can hand it to your own team or another firm. A strategy sprint that only works if we do the build is a sales pitch.",
       },
       {
         question: "How long does it take?",
         answer:
-          "Usually two to three weeks. Longer than that and it is a project rather than a decision, which means the framing question was not the blocker.",
+          "Usually two to three weeks. If it needs longer, the decision is waiting on something other than framing.",
       },
     ],
   },

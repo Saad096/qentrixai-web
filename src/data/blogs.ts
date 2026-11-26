@@ -20,7 +20,7 @@ export const blogs: Blog[] = [
     date: "2026-09-22",
     readingTime: "7 min read",
     cover: "/images/insights/jev-typed-decisions-not-text.webp",
-    author: "Saad Alam",
+    author: "QentrixAI Engineering",
     content: [
       "TypeSafe AI released Jev on 15 September and dropped the waitlist five days later. It is a transformer that does not generate text. You hand it unstructured input plus a schema you defined in advance, and it hands back a typed value with a calibrated confidence score. It cannot write an article, generate code, or explain itself.",
       "That sounds like a limitation until you count how much of a production system is not a conversation. Three primitives cover most of it. Choice picks one option from up to 255. Score rates against ordered levels. Noul returns a probability between zero and one. Every answer carries a confidence derived from the shape of the probability distribution, which is the part that matters.",
@@ -42,7 +42,7 @@ export const blogs: Blog[] = [
     date: "2026-07-15",
     readingTime: "8 min read",
     cover: "/images/insights/mcp-how-agents-reach-your-systems.webp",
-    author: "Saad Alam",
+    author: "QentrixAI Engineering",
     content: [
       "In December 2025 Anthropic donated MCP to the Agentic AI Foundation under the Linux Foundation, and adoption followed fast. There are now more than 10,000 public MCP servers, the SDKs see close to 100 million downloads a month, and around 4 in 10 software organisations report MCP servers in production.",
       "The July 2026 specification is the one that matters for enterprises. The protocol core is now stateless, so gateways, load balancers and rate limiters can route MCP traffic like any other API traffic. Tasks, Extensions and a formal deprecation policy landed alongside it.",
@@ -59,7 +59,7 @@ export const blogs: Blog[] = [
     date: "2026-07-02",
     readingTime: "7 min read",
     cover: "/images/insights/context-engineering-beat-prompting.webp",
-    author: "Saad Alam",
+    author: "QentrixAI Engineering",
     content: [
       "Prompt engineering optimised a single message. Context engineering architects the entire information environment an agent operates in: what it remembers, what it retrieves, which tools it sees, and what state it carries between steps.",
       "The practical levers are unglamorous. Compress aggressively so long sessions do not drown the model in stale history. Scope tool lists per task instead of exposing everything. Separate durable memory from working context, and be deliberate about what earns a place in each.",
@@ -76,7 +76,7 @@ export const blogs: Blog[] = [
     date: "2026-06-18",
     readingTime: "6 min read",
     cover: "",
-    author: "Saad Alam",
+    author: "QentrixAI Engineering",
     content: [
       "Computer-use agents click, type and read screens the way a person does. The leading platforms now score above 85 percent on OSWorld-style benchmarks, up from roughly half that two years ago.",
       "The honest use case is the ugly middle of enterprise work: legacy desktop tools, portals without APIs, and vendor systems you will never be allowed to integrate with properly. If an API exists, use the API. The screen is the integration of last resort, and it is finally a workable one.",
@@ -93,7 +93,7 @@ export const blogs: Blog[] = [
     date: "2026-04-22",
     readingTime: "7 min read",
     cover: "",
-    author: "Saad Alam",
+    author: "QentrixAI Engineering",
     content: [
       "Most failed AI projects don't fail because the model is bad. They fail because no one designed the path from a notebook to a service that survives Monday morning traffic.",
       "Production-ready means four things: a clean data path with monitoring, evaluation that runs on every change, observability that catches drift, and a rollback plan that is rehearsed, not theoretical.",
@@ -110,7 +110,7 @@ export const blogs: Blog[] = [
     date: "2026-04-08",
     readingTime: "9 min read",
     cover: "",
-    author: "Saad Alam",
+    author: "QentrixAI Engineering",
     content: [
       "A useful definition of an agent: a system that can plan, pick tools, take actions, observe results, and decide what to do next, repeatedly, with state.",
       "Where it works today: structured operational workflows with clear success signals. Lead routing, ticket triage, recruitment screening, expense categorisation.",
@@ -127,7 +127,7 @@ export const blogs: Blog[] = [
     date: "2026-03-26",
     readingTime: "8 min read",
     cover: "",
-    author: "Saad Alam",
+    author: "QentrixAI Engineering",
     content: [
       "If your RAG system can't answer 'how good is retrieval today vs last week' with numbers, you don't have a system, you have a pipeline.",
       "Hybrid search (BM25 + dense + re-rank) consistently outperforms pure vector search on enterprise content. The bias toward exact-token matching matters in legal, finance and engineering docs.",
@@ -144,7 +144,7 @@ export const blogs: Blog[] = [
     date: "2026-03-12",
     readingTime: "6 min read",
     cover: "",
-    author: "Saad Alam",
+    author: "QentrixAI Engineering",
     content: [
       "The unlock for voice AI in 2026 was streaming ASR + streaming TTS + interruption handling. Without those three together, conversations feel robotic.",
       "Phone-line audio is messy: codec compression, packet loss, noise. Build for that: train and eval on phone-grade audio, not studio recordings.",
@@ -161,7 +161,7 @@ export const blogs: Blog[] = [
     date: "2026-02-28",
     readingTime: "10 min read",
     cover: "",
-    author: "Saad Alam",
+    author: "QentrixAI Engineering",
     content: [
       "Classic MLOps assumed batch training and offline eval. LLM workloads are online, prompt-driven, and dependent on third-party model APIs.",
       "What changes: every prompt is a versioned artifact. Every tool call is an observable span. Every output gets an eval, automated where possible and human-graded where it matters.",
@@ -178,7 +178,7 @@ export const blogs: Blog[] = [
     date: "2026-02-14",
     readingTime: "7 min read",
     cover: "",
-    author: "Saad Alam",
+    author: "QentrixAI Engineering",
     content: [
       "Week 1 is discovery: stakeholders, success metric, data audit, risk map. Skip this and you'll rebuild in week 6.",
       "Weeks 2-4 are vertical slices: end-to-end working features (UI + backend + model + deploy), one at a time. Avoid building the entire backend before any model integration.",
@@ -195,7 +195,7 @@ export const blogs: Blog[] = [
     date: "2026-01-30",
     readingTime: "8 min read",
     cover: "",
-    author: "Saad Alam",
+    author: "QentrixAI Engineering",
     content: [
       "Month 1: pick one painful workflow you understand cold. Build the dumbest possible AI solution for it. Ship it to 5 users.",
       "Month 2-3: instrument everything. Add an eval set. Tighten the loop between user behaviour and model behaviour.",
@@ -212,7 +212,7 @@ export const blogs: Blog[] = [
     date: "2026-01-16",
     readingTime: "6 min read",
     cover: "",
-    author: "Saad Alam",
+    author: "QentrixAI Engineering",
     content: [
       "Edge AI isn't 'AI but slower'. It's a deployment topology where models run close to the data: phones, kiosks, cameras, factory floors, vehicles.",
       "Three reasons to choose edge: hard latency budgets (under 100ms), strict privacy/compliance, or expensive/unreliable connectivity.",

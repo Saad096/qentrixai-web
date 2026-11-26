@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Scene, SCENES, type SceneKey } from "@/components/art/scenes";
 import Link from "next/link";
 import { Card } from "@/components/ui/Card";
 import { Section } from "@/components/ui/Section";
@@ -54,13 +55,15 @@ export function InsightsRow() {
   const latest = [...blogs].sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 3);
 
   return (
-    <Section eyebrow="Insights" heading="Field notes from the work." ground="base">
+    <Section heading="Insights from the work" lede="Notes on agents, retrieval, voice and running AI in production, written by our engineers." ground="base">
       <ul className="mt-11 grid gap-5 md:grid-cols-3">
         {latest.map((post, i) => (
           <Card as="li" key={post.slug} interactive className="overflow-hidden">
             <div data-reveal data-reveal-delay={i * 70} className="h-full">
               <Link href={`/blogs/${post.slug}`} className="flex h-full flex-col">
-                {post.cover ? (
+                {post.slug in SCENES ? (
+                  <Scene name={post.slug as SceneKey} />
+                ) : post.cover ? (
                   <div className="relative aspect-[16/9] w-full overflow-hidden bg-surface-2">
                     <Image
                       src={post.cover}
@@ -94,7 +97,7 @@ export function InsightsRow() {
 
                 <div className="flex flex-1 flex-col gap-3 p-7">
                   <span className="font-data text-xs text-muted">
-                    {formatDate(post.date)} · {post.readingTime}
+                    {formatDate(post.date)}, {post.readingTime}
                   </span>
                   <h3 className="text-lg font-semibold text-text">{post.title}</h3>
                   <p className="text-base text-text-2">{post.excerpt}</p>

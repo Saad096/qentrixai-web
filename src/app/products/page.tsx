@@ -8,10 +8,10 @@ import { products } from "@/data/products";
 import { buildMetadata, breadcrumbJsonLd, itemListJsonLd } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "Products we build and run ourselves",
+  title: "Built by us: internal AI products",
   path: "/products",
   description:
-    "Minutely, NeuroMesh, SalesPire, ALA, DocumentAI, VoxRoute and more, operated in-house on the same evals, tracing and on-call discipline we hand to clients.",
+    "Minutely, NeuroMesh, SalesPire, VoxRoute, DocumentAI and more: internal AI products we built to test our architectures before a client depends on them.",
 });
 
 export default function ProductsPage() {
@@ -39,12 +39,13 @@ export default function ProductsPage() {
       />
 
       <PageHero
-        title="Products we build and run"
+        title="Built by us"
         visual={<ProductsFlow />}
         lede={
           <>
-            {products.length} products, operated in-house on the same discipline we sell.
-            Several started as client work and earned their own roadmap.
+            {products.length} internal products across meetings, agents, voice, sales and documents.
+            They aren&apos;t for sale. We build them to test an architecture before a client depends on
+            it, and each one shows its real status.
           </>
         }
       />
@@ -66,17 +67,18 @@ export default function ProductsPage() {
                       orientation={p.orientation}
                       alt={`${p.name} interface`}
                       sizes="(min-width: 1280px) 33vw, (min-width: 768px) 50vw, 100vw"
-                      className="lift"
+                     
                     />
                   ) : (
-                    <DevicePlaceholder name={p.name} className="lift" />
+                    <DevicePlaceholder name={p.name} />
                   )}
-                  <div className="mt-5 flex items-baseline gap-3">
-                    <h2 className="text-lg font-semibold text-text group-hover:text-link">
-                      {p.name}
-                    </h2>
-                    <span className="font-data text-xs text-muted">{p.category}</span>
+                  <div className="mt-5 flex flex-wrap items-center gap-3">
+                    <h2 className="text-xl text-text group-hover:text-link">{p.name}</h2>
+                    <span className="inline-flex items-center rounded-full border border-[color:var(--color-border-strong)] px-2.5 py-0.5 text-xs text-text-2">
+                      {p.status}
+                    </span>
                   </div>
+                  <p className="mt-1 text-sm text-muted">{p.category}</p>
                   <p className="mt-2 text-base text-text-2">{p.tagline}</p>
                 </Link>
               </li>

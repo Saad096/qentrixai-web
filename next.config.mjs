@@ -39,6 +39,12 @@ const nextConfig = {
    *
    * X-Frame-Options is the legacy twin of frame-ancestors and is kept for
    * older engines that ignore CSP.
+   *
+   * `X-Robots-Tag: noai, noimageai` was removed on 2026-11-27: the owner
+   * opened the site to all AI crawlers (search, answer and training), and
+   * the header said the opposite of robots.ts. Owner action outside the
+   * repo: relax Vercel Bot Protection / Firewall so verified bots and AI
+   * fetchers pass the challenge; otherwise they still get a 429.
    */
   /**
    * RoseNode was removed from the catalogue on 2026-10-16 and replaced by
@@ -61,7 +67,6 @@ const nextConfig = {
           { key: "X-Frame-Options", value: "DENY" },
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-          { key: "X-Robots-Tag", value: "noai, noimageai" },
         ],
       },
     ];
