@@ -55,7 +55,7 @@ export function ModelRadar() {
   return (
     <section id="model-radar" className="section rule">
       <Container>
-        <p className="mb-4 font-mono text-xs text-muted">How we pick a model</p>
+        <p className="mb-4 font-data text-xs text-muted">How we pick a model</p>
         <h2 className="max-w-[24ch] text-3xl font-bold text-text">
           There is no best model. There is a best model for your weights.
         </h2>
@@ -96,7 +96,7 @@ export function ModelRadar() {
 
         <div className="mt-11 grid gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-4">
-            <h3 className="font-mono text-xs uppercase tracking-[0.1em] text-muted">
+            <h3 className="font-data text-xs text-muted">
               Start from a stance
             </h3>
             <div className="mt-3 flex flex-wrap gap-2">
@@ -126,7 +126,7 @@ export function ModelRadar() {
               })}
             </div>
 
-            <h3 className="mt-9 font-mono text-xs uppercase tracking-[0.1em] text-muted">
+            <h3 className="mt-9 font-data text-xs text-muted">
               Then argue with it
             </h3>
             <div className="mt-4 space-y-6">
@@ -134,7 +134,7 @@ export function ModelRadar() {
                 <div key={a.key}>
                   <label htmlFor={`w-${a.key}`} className="flex items-baseline justify-between gap-4">
                     <span className="text-base font-semibold text-text">{a.label}</span>
-                    <span className="font-mono text-xs tabular-nums text-link">{weights[a.key]}</span>
+                    <span className="font-data text-xs tabular-nums text-link">{weights[a.key]}</span>
                   </label>
                   <input
                     id={`w-${a.key}`}
@@ -147,12 +147,12 @@ export function ModelRadar() {
                     }
                     className="mt-2 h-11 w-full accent-[color:rgb(var(--color-link))]"
                   />
-                  <p className="font-mono text-xs text-muted">{a.hint[modality]}</p>
+                  <p className="font-data text-xs text-muted">{a.hint[modality]}</p>
                 </div>
               ))}
             </div>
 
-            <p className="mt-8 border-t border-[color:var(--color-border)] pt-5 font-mono text-xs leading-relaxed text-muted">
+            <p className="mt-8 border-t border-[color:var(--color-border)] pt-5 font-data text-xs leading-relaxed text-muted">
               Our read as of {RADAR_UPDATED}, from published benchmarks, list pricing and what
               practitioners report in production. Not a benchmark run of our own. Every axis points
               the same way, so cost and latency are inverted: cheaper and faster score higher.
@@ -165,24 +165,24 @@ export function ModelRadar() {
                 <li key={band.name}>
                   <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-[color:var(--color-border)] pb-2">
                     <span className="text-md font-semibold text-text">{band.name}</span>
-                    <span className="font-mono text-xs text-muted">{band.blurb}</span>
+                    <span className="font-data text-xs text-muted">{band.blurb}</span>
                   </div>
 
                   {models.length === 0 ? (
-                    <p className="pt-3 font-mono text-xs text-muted">Nothing at these weights.</p>
+                    <p className="pt-3 font-data text-xs text-muted">Nothing at these weights.</p>
                   ) : (
                     <ul className="pt-2">
                       {models.map((m) => (
                         <li key={m.name} className="py-3">
                           <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                            <span className="w-[3.5rem] shrink-0 font-mono text-sm tabular-nums text-link">
+                            <span className="w-[3.5rem] shrink-0 font-data text-sm tabular-nums text-link">
                               {m.score}
                             </span>
                             <span className="text-base font-semibold text-text">{m.name}</span>
-                            <span className="font-mono text-xs text-muted">{m.vendor}</span>
+                            <span className="font-data text-xs text-muted">{m.vendor}</span>
                             <span
                               className={cn(
-                                "rounded-full border px-2 py-0.5 font-mono text-xs",
+                                "rounded-full border px-2 py-0.5 font-data text-xs",
                                 m.access === "hosted"
                                   ? "border-transparent text-muted"
                                   : "border-[color:var(--color-border)] text-text"

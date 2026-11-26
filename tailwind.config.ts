@@ -50,9 +50,12 @@ const config: Config = {
         DEFAULT: "var(--color-border)",
       },
       fontFamily: {
-        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
-        display: ["var(--font-sans)", "system-ui", "sans-serif"],
-        mono: ["var(--font-dm-mono)", "ui-monospace", "monospace"],
+        sans: ["var(--font-text)", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "system-ui", "sans-serif"],
+        /* Figures, identifiers and stats: the text face with tabular numbers
+           (see .font-data in globals.css). Real code uses font-code. */
+        data: ["var(--font-text)", "system-ui", "sans-serif"],
+        code: ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
       },
       fontSize: {
         xs: ["var(--text-xs)", { lineHeight: "1.45" }],
@@ -60,12 +63,12 @@ const config: Config = {
         base: ["var(--text-base)", { lineHeight: "1.6" }],
         md: ["var(--text-md)", { lineHeight: "1.6" }],
         lg: ["var(--text-lg)", { lineHeight: "1.5" }],
-        xl: ["var(--text-xl)", { lineHeight: "1.32", letterSpacing: "-0.02em" }],
-        "2xl": ["var(--text-2xl)", { lineHeight: "1.2", letterSpacing: "-0.025em" }],
+        xl: ["var(--text-xl)", { lineHeight: "1.3", letterSpacing: "-0.01em" }],
+        "2xl": ["var(--text-2xl)", { lineHeight: "1.18", letterSpacing: "-0.015em" }],
         // 1.05 was set for a single-line heading and nearly every heading on
         // the site wraps to two or three. At that leading the lines touch.
-        "3xl": ["var(--text-3xl)", { lineHeight: "1.14", letterSpacing: "-0.03em" }],
-        hero: ["var(--text-hero)", { lineHeight: "1.04", letterSpacing: "-0.035em" }],
+        "3xl": ["var(--text-3xl)", { lineHeight: "1.1", letterSpacing: "-0.02em" }],
+        hero: ["var(--text-hero)", { lineHeight: "1.02", letterSpacing: "-0.025em" }],
       },
       borderRadius: {
         sm: "var(--radius-sm)",
@@ -90,7 +93,7 @@ const config: Config = {
         // short of its own right edge. 1520 keeps every label on one line
         // with about 40px to spare on the longest.
         footer: "1520px",
-        measure: "62ch",
+        measure: "64ch",
       },
     },
   },

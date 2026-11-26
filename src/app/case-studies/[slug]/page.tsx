@@ -64,7 +64,7 @@ export default async function CaseStudyDetail({ params }: { params: Promise<Para
                 ]}
               />
               <h1 className="mt-4 max-w-[20ch] text-3xl font-bold text-text">{study.title}</h1>
-              <p className="mt-4 text-xs font-semibold uppercase tracking-[0.08em] text-muted">
+              <p className="mt-4 text-xs font-semibold text-muted">
                 {study.category} · {study.client}
               </p>
               {detail && <p className="mt-7 max-w-measure text-md text-text-2">{detail.context}</p>}
@@ -100,7 +100,7 @@ export default async function CaseStudyDetail({ params }: { params: Promise<Para
           <p className="text-md text-text-2 lg:col-span-6">{study.problem}</p>
           {detail && (
             <div className="lg:col-span-6">
-              <p className="text-xs font-semibold uppercase tracking-[0.08em] text-muted">
+              <p className="text-xs font-semibold text-muted">
                 What made it hard
               </p>
               <ul className="mt-4 space-y-4">
@@ -122,12 +122,12 @@ export default async function CaseStudyDetail({ params }: { params: Promise<Para
           <div className="lg:col-span-5">
             <Card>
               <div className="p-7">
-                <p className="text-xs font-semibold uppercase tracking-[0.08em] text-muted">Stack</p>
+                <p className="text-xs font-semibold text-muted">Stack</p>
                 <ul className="mt-4 flex flex-wrap gap-2">
                   {study.stack.map((t) => (
                     <li
                       key={t}
-                      className="rounded-full border border-[color:var(--color-border)] px-3.5 py-1.5 font-mono text-xs text-text-2"
+                      className="rounded-full border border-[color:var(--color-border)] px-3.5 py-1.5 font-data text-xs text-text-2"
                     >
                       {t}
                     </li>
@@ -150,13 +150,13 @@ export default async function CaseStudyDetail({ params }: { params: Promise<Para
             {detail.decisions.map((d, i) => (
               <Card as="li" key={d.choice}>
                 <div data-reveal data-reveal-delay={i * 60} className="flex h-full flex-col gap-3 p-7">
-                  <span className="text-xs font-semibold uppercase tracking-[0.08em] text-muted">
+                  <span className="text-xs font-semibold text-muted">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <h3 className="text-md font-semibold text-text">{d.choice}</h3>
                   <p className="text-base text-text-2">{d.why}</p>
                   <p className="mt-auto border-t border-[color:var(--color-border)] pt-4 text-base text-text-2">
-                    <span className="text-xs font-semibold uppercase tracking-[0.08em] text-muted">
+                    <span className="text-xs font-semibold text-muted">
                       Instead of{" "}
                     </span>
                     {d.rejected}
@@ -173,7 +173,7 @@ export default async function CaseStudyDetail({ params }: { params: Promise<Para
           <p className="text-md text-text-2 lg:col-span-6">{study.outcome}</p>
           {detail && (
             <div className="lg:col-span-6">
-              <p className="text-xs font-semibold uppercase tracking-[0.08em] text-muted">
+              <p className="text-xs font-semibold text-muted">
                 What carries instrumentation
               </p>
               <ul className="mt-4 space-y-3">
@@ -207,7 +207,7 @@ export default async function CaseStudyDetail({ params }: { params: Promise<Para
                 className="flex min-h-[72px] flex-col justify-center py-4 hover:text-link"
               >
                 <span className="text-md font-semibold text-text">{c.title}</span>
-                <span className="mt-1 font-mono text-xs text-muted">{c.client}</span>
+                <span className="mt-1 font-data text-xs text-muted">{c.client}</span>
               </Link>
             </li>
           ))}

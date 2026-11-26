@@ -59,7 +59,7 @@ export default function IndustriesPage() {
         <Container>
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
             <div className="lg:col-span-7">
-              <p className="font-mono text-xs text-muted">Industries</p>
+              <p className="font-data text-xs text-muted">Industries</p>
               <h1 className="mt-4 max-w-[20ch] text-hero font-bold text-text">
                 Domain shapes the system, not just the wording
               </h1>
@@ -138,7 +138,7 @@ export default function IndustriesPage() {
                     <DomainFlow stages={ind.flow ?? []} className="rounded-none" />
                   )}
                   <div className="flex flex-1 flex-col gap-3 p-7">
-                    <span className="font-mono text-xs text-link">{evidence}</span>
+                    <span className="font-data text-xs text-link">{evidence}</span>
                     <h2 className="text-lg font-semibold text-text">{ind.name}</h2>
                     {/* `line` and not pressures[0], which is written to be
                         read under a heading and reads as a fragment here. */}

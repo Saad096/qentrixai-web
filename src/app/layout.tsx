@@ -1,13 +1,10 @@
 /**
- * Kiln (2026-09 revamp). Schibsted Grotesk carries display and text; DM Mono
- * is reserved for numbers, identifiers and machine strings.
- *
- * Dropped from the previous layout: Lenis smooth scroll, GSAP ScrollTrigger
- * and the magnetic cursor. All three shipped on every page and cost ~1.1s of
- * blocking time on mobile; none of them sold anything.
+ * Runbook (2026-11 revamp, see DESIGN.md). Instrument Sans sets headings,
+ * narrowed on its width axis; Hanken Grotesk sets everything people read,
+ * with tabular figures for numbers. No monospace for labels.
  */
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans, DM_Mono } from "next/font/google";
+import { Instrument_Sans, Hanken_Grotesk } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
@@ -17,27 +14,25 @@ import { DialogHost } from "@/components/dialog/DialogHost";
 import { buildMetadata, organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 import { publicEnv } from "@/lib/env";
 
-const jakarta = Plus_Jakarta_Sans({
+const display = Instrument_Sans({
   subsets: ["latin"],
-  variable: "--font-sans",
+  axes: ["wdth"],
+  variable: "--font-display",
   display: "swap",
 });
 
-const dmMono = DM_Mono({
+const text = Hanken_Grotesk({
   subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-dm-mono",
+  variable: "--font-text",
   display: "swap",
 });
 
 export const metadata: Metadata = buildMetadata();
 
 export const viewport: Viewport = {
-  // Aurora. These were still the Kiln values, so the browser chrome did not
-  // match the page it framed.
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#E3E1D8" },
-    { media: "(prefers-color-scheme: dark)", color: "#1A1A1C" },
+    { media: "(prefers-color-scheme: light)", color: "#F4F5F3" },
+    { media: "(prefers-color-scheme: dark)", color: "#0F1412" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -55,7 +50,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const gaId = publicEnv.analytics.gaId;
 
   return (
-    <html lang="en" className={`light ${jakarta.variable} ${dmMono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`light ${display.variable} ${text.variable}`} suppressHydrationWarning>
       <body className="min-h-screen font-sans antialiased" suppressHydrationWarning>
         <Script id="theme-bootstrap" strategy="beforeInteractive">
           {themeBootstrap}

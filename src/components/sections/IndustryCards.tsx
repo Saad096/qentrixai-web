@@ -67,7 +67,7 @@ export function IndustryCards() {
                     <li key={c.href}>
                       <Link
                         href={c.href}
-                        className="inline-flex min-h-[44px] items-center rounded-full border border-[color:var(--color-border)] px-3.5 font-mono text-xs text-link hover:border-brand"
+                        className="inline-flex min-h-[44px] items-center rounded-full border border-[color:var(--color-border)] px-3.5 font-data text-xs text-link hover:border-brand"
                       >
                         {c.label}
                       </Link>
@@ -75,7 +75,7 @@ export function IndustryCards() {
                   ))}
                 </ul>
               ) : (
-                <p className="mt-auto pt-4 font-mono text-xs text-muted">
+                <p className="mt-auto pt-4 font-data text-xs text-muted">
                   No published engagement yet
                 </p>
               )}

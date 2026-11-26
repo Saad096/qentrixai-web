@@ -27,14 +27,14 @@ export function Testimonials() {
           <Card as="li" key={t.quote}>
             <figure data-reveal data-reveal-delay={i * 70} className="flex h-full flex-col gap-5 p-7">
               {t.placeholder && (
-                <span className="inline-flex w-fit items-center rounded-full border border-[color:var(--color-border)] px-2.5 py-1 font-mono text-xs text-muted">
+                <span className="inline-flex w-fit items-center rounded-full border border-[color:var(--color-border)] px-2.5 py-1 font-data text-xs text-muted">
                   Placeholder
                 </span>
               )}
               <blockquote className="text-md text-text">{t.quote}</blockquote>
               <figcaption className="mt-auto border-t border-[color:var(--color-border)] pt-4">
                 <span className="block text-base font-semibold text-text">{t.author}</span>
-                <span className="mt-0.5 block font-mono text-xs text-muted">{t.role}</span>
+                <span className="mt-0.5 block font-data text-xs text-muted">{t.role}</span>
               </figcaption>
             </figure>
           </Card>

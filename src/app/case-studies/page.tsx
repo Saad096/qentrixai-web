@@ -54,8 +54,8 @@ export default function CaseStudiesPage() {
             <li key={c.slug} className="border-t border-[color:var(--color-border)]">
               <Link href={`/case-studies/${c.slug}`} className="group grid gap-5 py-9 md:grid-cols-12">
                 <div className="md:col-span-3">
-                  <span className="font-mono text-xs text-link">{c.category}</span>
-                  <span className="mt-2 block font-mono text-xs text-muted">{c.client}</span>
+                  <span className="font-data text-xs text-link">{c.category}</span>
+                  <span className="mt-2 block font-data text-xs text-muted">{c.client}</span>
                 </div>
                 <div className="md:col-span-6">
                   <h2 className="text-lg font-semibold text-text group-hover:text-link">
@@ -67,7 +67,7 @@ export default function CaseStudiesPage() {
                   {c.metric ? (
                     <>
                       <span className="block text-xl font-bold text-text">{c.metric.value}</span>
-                      <span className="mt-1 block font-mono text-xs text-muted">
+                      <span className="mt-1 block font-data text-xs text-muted">
                         {c.metric.label}
                       </span>
                     </>

@@ -75,7 +75,7 @@ export default function ProductsPage() {
                     <h2 className="text-lg font-semibold text-text group-hover:text-link">
                       {p.name}
                     </h2>
-                    <span className="font-mono text-xs text-muted">{p.category}</span>
+                    <span className="font-data text-xs text-muted">{p.category}</span>
                   </div>
                   <p className="mt-2 text-base text-text-2">{p.tagline}</p>
                 </Link>

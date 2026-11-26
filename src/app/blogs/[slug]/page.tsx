@@ -91,7 +91,7 @@ export default async function BlogDetail({ params }: { params: Promise<Params> }
                 ]}
               />
               <h1 className="mt-4 max-w-[22ch] text-3xl font-bold text-text">{blog.title}</h1>
-              <p className="mt-5 text-xs font-semibold uppercase tracking-[0.08em] text-muted">
+              <p className="mt-5 text-xs font-semibold text-muted">
                 {formatDate(blog.date)} · {blog.readingTime} · {blog.author}
               </p>
               <p className="mt-6 max-w-measure text-md text-text-2">{blog.excerpt}</p>
@@ -161,7 +161,7 @@ export default async function BlogDetail({ params }: { params: Promise<Params> }
                 className="flex min-h-[72px] flex-col justify-center py-4 hover:text-link"
               >
                 <span className="text-md font-semibold text-text">{b.title}</span>
-                <span className="mt-1 font-mono text-xs text-muted">{formatDate(b.date)}</span>
+                <span className="mt-1 font-data text-xs text-muted">{formatDate(b.date)}</span>
               </Link>
             </li>
           ))}

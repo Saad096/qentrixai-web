@@ -1,24 +1,14 @@
 /*
  * ===========================================================================
- * QentrixAI design system — Aurora (2026-09-20)
+ * QentrixAI design system: Runbook (2026-11-27)
  * ===========================================================================
- * Owner direction: take the colour scheme from the two reference sites.
- * Light follows VamTam "AI FusionX", dark follows Quixlab "Optim AI".
- * This supersedes Kiln and overrides the violet ban in CLAUDE.md 1.8/6.1 at
- * the owner's explicit instruction.
+ * Source of truth: DESIGN.md. Values are authored in OKLCH there and stored
+ * here as RGB triplets so Tailwind 3's `rgb(var(--x) / <alpha>)` keeps working.
  *
- * Values were sampled from the live sites rather than eyeballed:
- *   Superseded 2026-09-21. The sampled reference palette is kept in the
- *   ramp below for the neutral steps only; the brand colours moved to
- *   warm graphite + amber. See the dark-theme block for the reasoning.
- *   Quixlab  blue-black #0D1017, surface #252A32, deepest #040406,
- *            violet #9B31FF with a blue #144C99 in the same gradient
- *
- * Contrast work on top of those samples:
- *   #6904F2 measures 7.24:1 on white and 5.09:1 on the lavender tint, so it
- *   serves as both fill and text in light.
- *   #9B31FF measures only 3.88:1 on the dark base and 2.94:1 on its surface,
- *   so in dark it is a FILL ONLY. Text uses #B57DFF (6.65 / 5.04).
+ * One idea: a runbook is the document engineers trust at 3am. Ink on paper,
+ * one green for the thing you act on, nothing decorative. Every contrast
+ * pair below was measured (WCAG 2.2): body text 14-16:1, muted 5.4:1 or more,
+ * the green fill 8.8:1 against its label, in both themes.
  * ===========================================================================
  */
 
@@ -26,256 +16,133 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ------------------------------------------------------------------ */
-/* Ramp. Warm white through lavender into Quixlab's blue-blacks.       */
-/* ------------------------------------------------------------------ */
+/* Neutral ramp, tinted toward the brand green (OKLCH chroma <= 0.015). */
 :root {
   --n-0: 255 255 255;    /* #FFFFFF */
-  --n-50: 250 249 247;   /* #FAF9F7 VamTam warm band */
-  --n-100: 241 239 251;  /* #F1EFFB lavender tint */
-  --n-200: 219 211 255;  /* #DBD3FF lavender, gradient stop */
-  --n-300: 188 175 252;  /* #BCAFFC lavender, deeper stop */
-  --n-400: 154 163 178;  /* #9AA3B2 */
-  --n-500: 106 112 124;  /* #6A707C */
-  --n-600: 82 86 94;     /* #52565E */
-  --n-700: 51 58 70;     /* #333A46 */
-  --n-800: 37 42 50;     /* #252A32 Quixlab surface */
-  --n-850: 25 29 42;     /* #191D2A */
-  --n-900: 13 16 23;     /* #0D1017 Quixlab base */
-  --n-950: 4 4 6;        /* #040406 Quixlab deepest */
-  --n-1000: 0 0 0;       /* #000000 */
+  --n-50: 244 245 243;   /* #F4F5F3 paper */
+  --n-100: 232 236 233;  /* #E8ECE9 */
+  --n-200: 211 217 213;  /* #D3D9D5 */
+  --n-300: 183 192 187;  /* #B7C0BB */
+  --n-400: 151 162 156;  /* #97A29C */
+  --n-500: 118 129 123;  /* #76817B */
+  --n-600: 86 97 91;     /* #56615B */
+  --n-700: 62 72 67;     /* #3E4843 */
+  --n-800: 44 54 49;     /* #2C3631 */
+  --n-850: 28 36 32;     /* #1C2420 */
+  --n-900: 23 32 28;     /* #17201C ink */
+  --n-950: 15 20 18;     /* #0F1412 */
+  --n-1000: 0 0 0;
 }
 
-/* ------------------------------------------------------------------ */
-/* Dark is the default theme.                                           */
-/*                                                                      */
-/* Repalette 2026-09-21 (second pass). Sampled from axcelerate.ai at the  */
-/* owner's direction: navy grounds, cool paper light theme, one blue.     */
-/*                                                                      */
-/* Measured: text 18.16 on base / 17.02 on card, muted 7.80 / 7.31,     */
-/* amber-as-text 9.91 / 9.28, emerald 9.92. Ink on an amber fill is     */
-/* 9.91 -- white on it is 2:1, so button labels are ink, never white.   */
-/* ------------------------------------------------------------------ */
-/*
- * Grounds went near-black on 2026-09-21 at the owner's instruction: the
- * sampled Quixlab surface #252A32 read as grey plastic wherever it was used
- * as a card, and it was the weakest ground on the page for reading off.
- * These are theme values rather than ramp steps, because the ramp holds the
- * sampled reference colours and these deliberately depart from them.
- *
- * Every foreground gets *more* contrast on the new grounds, so nothing here
- * can regress accessibility:
- *
- *   on card surface   text 13.68 -> 18.29   muted 5.67 -> 7.58   link 5.04 -> 6.74
- *   on page base      text 18.05 -> 19.22   muted 7.48 -> 7.97   link 6.65 -> 7.08
- *
- * `brand` as text is still banned in dark -- it measures 3.93:1 on the new
- * card surface, no better than before. Fills only, `link` for text.
- */
+/* Dark theme (selected with the toggle; light is the default). */
 :root {
-  /* Kiln, neutral pass (2026-09-22). The owner asked for a clean grey in
-     dark mode rather than the warm graphite, and left the light theme
-     alone. So the tint comes out: these are true neutrals, R = G with B one
-     or two points above, which reads as grey rather than as brown or as
-     blue. The verdigris is unchanged and now sits on a neutral ground,
-     which is what makes it read as the only colour on the page.
+  --color-bg: 15 20 18;          /* #0F1412 */
+  --color-surface: 22 28 25;     /* #161C19 */
+  --color-surface-2: 28 36 32;   /* #1C2420 */
+  --art-ground: 18 24 21;        /* #121815 */
+  --color-text: 232 236 233;     /* #E8ECE9 15.6:1 bg, 13.3:1 band */
+  --color-text-2: 199 207 202;   /* #C7CFCA 11.7:1 bg */
+  --color-muted: 151 162 156;    /* #97A29C 7.1:1 bg, 6.0:1 band */
 
-     The light theme is untouched. It is stone, it is warm, and it was not
-     the thing being complained about. */
-  --color-bg: 26 26 28;          /* #1A1A1C page */
-  --color-surface: 35 35 38;     /* #232326 card, lifted off the page */
-  --color-surface-2: 44 44 48;   /* #2C2C30 band, lifted further */
-  --art-ground: 20 20 22;        /* #141416 deepest, artwork sits on it */
-  --color-text: 244 244 245;     /* #F4F4F5 15.81:1 on the base */
-  --color-muted: 166 166 171;    /* #A6A6AB 7.17:1 base, 6.47:1 card, 5.74:1 band */
-  --color-text-2: 207 207 212;   /* #CFCFD4 11.20:1 base, 10.10:1 card, 8.96:1 band */
+  --color-brand: 140 201 166;    /* #8CC9A6 fill; label is ink, 9.8:1 */
+  --color-link: 158 214 182;     /* #9ED6B6 11.3:1 bg */
+  --color-accent: 158 214 182;
+  --color-on-brand: 15 20 18;
 
-  /* The reference blue #1F5FD1 works as a FILL here -- white on it clears
-     5.81:1 -- but measures only 2.51:1 as text on the navy, so text gets a
-     lighter step. The same split the amber needed, in reverse. */
-  /* brand is a FILL. Verdigris clears 5.07:1 as text on the page but only
-     4.49:1 on a card and 3.82:1 on a band, and most of our type sits on
-     cards -- so the rule survives the repalette unchanged. Foregrounds use
-     `link`, which is the same hue two steps up. */
-  --color-brand: 15 168 140;     /* #0FA88C verdigris fill */
-  --color-link: 47 192 165;      /* #2FC0A5 text, 6.66 base / 5.90 card / 5.03 band */
-  --color-accent: 47 192 165;    /* #2FC0A5 */
-  /* Ink, not white. White on verdigris is 3.00:1 -- exactly the failure the
-     first audit found on the live site. */
-  --color-on-brand: 11 43 36;    /* #0B2B24 on #0FA88C, 5.05:1 */
+  --color-success: 95 194 138;   /* #5FC28A 8.5:1 */
+  --color-warn: 224 163 63;      /* #E0A33F 8.4:1 */
+  --color-danger: 239 122 102;   /* #EF7A66 6.8:1 */
+  --color-info: 158 214 182;
 
-  --color-success: 63 207 142;   /* #3FCF8E 7.62:1 */
-  --color-warn: 224 163 63;      /* #E0A33F 6.86:1 */
-  --color-danger: 239 111 92;    /* #EF6F5C 5.14:1 */
-  --color-info: 47 192 165;      /* #2FC0A5 6.66:1 */
-
-  /* WhatsApp's own green, which is a brand colour and not ours, so it is
-     not on the neutral ramp. It still has to be legible on both themes:
-     #25D366 is 9.65:1 on the footer and 1.90:1 on a light card, so the
-     light theme gets WhatsApp's dark green instead. */
   --brand-whatsapp: #25D366;
+  --color-border: rgb(232 236 233 / 0.14);
+  --color-border-strong: rgb(232 236 233 / 0.32);
 
-  --color-border: rgb(244 244 245 / 0.14);
-
-  /* Elevation. The old single inset hairline is why cards read as outlines:
-     there was no depth to read, only an edge. */
-  --shadow-1:
-    0 0 0 1px rgb(255 255 255 / 0.07),
-    0 1px 0 0 rgb(255 255 255 / 0.05) inset;
-  --shadow-2:
-    0 0 0 1px rgb(255 255 255 / 0.09),
-    0 1px 0 0 rgb(255 255 255 / 0.06) inset,
-    0 18px 40px -24px rgb(0 0 0 / 0.9);
-  --shadow-3:
-    0 0 0 1px rgb(var(--color-brand) / 0.38),
-    0 1px 0 0 rgb(255 255 255 / 0.08) inset,
-    0 24px 60px -28px rgb(var(--color-brand) / 0.42);
+  --shadow-1: 0 0 0 1px var(--color-border);
+  --shadow-2: 0 0 0 1px var(--color-border), 0 12px 32px -20px rgb(0 0 0 / 0.7);
+  --shadow-3: 0 0 0 1px rgb(var(--color-brand) / 0.5), 0 16px 40px -24px rgb(0 0 0 / 0.8);
   --shadow-card: var(--shadow-1);
 
-  /* Ambient orb field */
-  /* All three stops stay inside the warm half of the wheel. The first pass
-     paired amber with the emerald and the overlap mixed to olive -- a warm
-     and a cool wash at this size and blur make mud, not depth. Alpha is well
-     down from the violet era too: amber is a far brighter hue, so the same
-     0.30 washed the page and fought the copy. */
-  /* On graphite the wash is atmosphere, not colour. Blue against a neutral
-     base is a different hue rather than the same one, so the same alpha that
-     merely lifted navy would read here as a blue stain on grey. Two brand
-     stops well down in opacity plus one neutral lift, blurred further so no
-     edge of an orb is ever findable. */
-  --orb-1: 15 168 140;   /* verdigris */
-  --orb-2: 47 192 165;   /* pale verdigris */
-  --orb-3: 58 58 50;     /* the warm stone, no second hue */
-  --orb-alpha: 0.12;
-  --orb-blur: 130px;
+  /* Ambient orbs are retired: decoration with no job. Kept at zero so old
+     markup renders nothing until it is removed. */
+  --orb-1: 0 0 0; --orb-2: 0 0 0; --orb-3: 0 0 0;
+  --orb-alpha: 0;
+  --orb-blur: 0px;
 
-  /* How hard the section grounds are tinted. On navy a brand wash was the
-     same hue as the page and simply lifted it; on graphite it is a
-     different hue and the same value reads as a blue stain on grey. Halved
-     for the dark theme, unchanged for light. */
-  /* Illustration palette. Separate from the UI tokens on purpose: artwork
-     needs more than one accent to read as a scene rather than a diagram,
-     but those extra hues must never leak into buttons or type. They are
-     scoped to the drawings and nothing else reads them.
+  /* Illustration palette: the green family plus two quiet neutrals and one
+     warm marker. Scoped to drawings; never used for UI or type. */
+  --ill-1: 140 201 166;   /* green      */
+  --ill-2: 94 160 124;    /* deep green */
+  --ill-3: 214 186 120;   /* marker     */
+  --ill-4: 167 180 190;   /* slate      */
+  --ill-5: 120 156 176;   /* steel      */
+  --ill-6: 151 162 156;   /* stone      */
+  --ill-panel: 28 36 32;
+  --ill-line: 232 236 233;
 
-     Measured against the art ground they sit on, #0A090C here, so every
-     hue clears 3:1 as a non-text element. The light theme uses deeper
-     versions of the same hues for the same reason in reverse. */
-  --ill-1: 47 192 165;    /* #2FC0A5 verdigris   8.71 */
-  --ill-2: 15 168 140;    /* #0FA88C brand       6.62 */
-  --ill-3: 232 201 138;   /* #E8C98A sand       12.44 */
-  --ill-4: 224 144 107;   /* #E0906B clay        7.92 */
-  --ill-5: 131 180 222;   /* #83B4DE sky         9.03 */
-  --ill-6: 184 181 170;   /* #B8B5AA stone       9.67 */
-  --ill-panel: 32 32 35;  /* #202023 panels inside a scene */
-  --ill-line: 244 244 245;/* strokes, used at low opacity */
+  --wash-alpha: 0;
+  --band-glow: 0;
 
-  --wash-alpha: 0.09;
-  --band-glow: 0.08;
-
-  /* Scale raised one step across the board (2026-09-21), on the owner's
-     readability note. 15px body is the size a design tool shows you and a
-     reader squints at; 16px is the floor a browser defaults to for a reason.
-     The mono labels move 12 -> 13 because DM Mono runs small for its point
-     size and they carry real information, not decoration.
-
-     The display sizes move the other way. The hero was capped at 78px,
-     which put four words on a line and made every h1 break badly; 68px
-     fits the same headline in fewer, better lines. */
+  /* Type scale: about 1.25 between steps, fluid only where it has to be. */
   --text-xs: 13px;
   --text-sm: 14px;
   --text-base: 16px;
   --text-md: 18px;
-  --text-lg: 21px;
-  --text-xl: clamp(23px, 2.4vw, 27px);
-  --text-2xl: clamp(27px, 3.2vw, 35px);
-  --text-3xl: clamp(31px, 4.2vw, 44px);
-  --text-hero: clamp(38px, 5.2vw, 68px);
+  --text-lg: 20px;
+  --text-xl: clamp(22px, 2.2vw, 26px);
+  --text-2xl: clamp(26px, 3vw, 34px);
+  --text-3xl: clamp(30px, 4vw, 46px);
+  --text-hero: clamp(40px, 5.8vw, 76px);
 
-  --radius-sm: 10px;
-  --radius-md: 18px;
-  --radius-lg: 24px;
-  /* Motion, slowed and given one easing curve (2026-09-21).
+  /* Radius by role: controls 6, panels 10, media 14. No pills. */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
 
-     Everything used to run at 140-260ms on an ease that snaps hard at the
-     end, which is why the site felt clipped rather than calm. These are the
-     durations that read as deliberate at this scale: a hover still answers
-     immediately, but anything that moves a whole element takes long enough
-     to be followed.
-
-     One curve, named once. `ease-out` is the standard expo-out: fast
-     departure, long settle, nothing overshoots. */
-  --motion-fast: 180ms;
-  --motion-base: 420ms;
-  --motion-slow: 720ms;
+  --motion-fast: 160ms;
+  --motion-base: 320ms;
+  --motion-slow: 560ms;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-soft: cubic-bezier(0.33, 1, 0.68, 1);
 }
 
-/* ------------------------------------------------------------------ */
-/* Light theme: warm bone and sand, deep amber. Pure white is out for    */
-/* the same reason cold grey is -- 2026's neutral is warm and tactile.   */
-/* ------------------------------------------------------------------ */
+/* Light theme: the default. */
 .light {
-  /* Kiln light: stone, not paper. Pure white is out for the same reason
-     pure black is -- 2026's neutral is warm and has a material to it. */
-  --color-bg: 227 225 216;       /* #E3E1D8 stone */
-  --color-surface: 242 241 234;  /* #F2F1EA card, a shade above the page */
-  --color-surface-2: 213 211 200;/* #D5D3C8 band, a shade below */
-  --art-ground: 237 236 228;     /* #EDECE4 */
-  --color-text: 35 35 31;        /* #23231F 12.04:1 on the base */
-  --color-muted: 85 85 77;       /* #55554D 5.74:1 base, 6.64:1 card, 5.01:1 band */
-  --color-text-2: 53 53 47;      /* #35352F 9.42:1 base, 10.90:1 card, 8.22:1 band */
+  --color-bg: 244 245 243;       /* #F4F5F3 paper */
+  --color-surface: 251 252 251;  /* #FBFCFB */
+  --color-surface-2: 232 236 233;/* #E8ECE9 band */
+  --art-ground: 238 241 238;     /* #EEF1EE */
+  --color-text: 23 32 28;        /* #17201C 15.2:1 bg, 14.0:1 band */
+  --color-text-2: 44 54 49;      /* #2C3631 11.4:1 bg */
+  --color-muted: 86 97 91;       /* #56615B 5.9:1 bg, 5.4:1 band */
 
-  /* Same split as dark, and for the same reason: the fill matches the slab
-     in the mock, and #0B6B5C as text on a band is 4.27:1 -- under the floor.
-     `link` is one step darker so it clears everywhere. */
-  --color-brand: 11 107 92;      /* #0B6B5C pine fill */
-  --color-link: 10 97 82;        /* #0A6152 text, 5.63 base / 6.52 card / 4.91 band */
-  --color-accent: 10 97 82;
-  --color-on-brand: 242 241 234; /* bone on #0B6B5C, 5.67:1 */
+  --color-brand: 30 77 59;       /* #1E4D3B bottle green fill, 8.8:1 */
+  --color-link: 27 90 67;        /* #1B5A43 7.4:1 bg, 6.8:1 band */
+  --color-accent: 27 90 67;
+  --color-on-brand: 244 245 243;
 
-  --color-success: 11 107 78;    /* #0B6B4E 4.97:1 */
-  --color-warn: 138 90 18;       /* #8A5A12 4.51:1 */
-  --color-danger: 163 58 41;     /* #A33A29 5.02:1 */
-  --color-info: 10 97 82;        /* #0A6152 5.63:1 */
+  --color-success: 31 107 70;    /* #1F6B46 5.9:1 */
+  --color-warn: 138 90 18;       /* #8A5A12 5.4:1 */
+  --color-danger: 163 58 41;     /* #A33A29 6.0:1 */
+  --color-info: 27 90 67;
 
-  /* WhatsApp dark green, 3.66:1 on the bone card -- clear of the 3:1 floor
-     for a non-text mark, where their #25D366 is 1.90:1. */
   --brand-whatsapp: #128C7E;
+  --color-border: rgb(23 32 28 / 0.13);
+  --color-border-strong: rgb(23 32 28 / 0.3);
 
-  --color-border: rgb(35 35 31 / 0.20);
-
-  --shadow-1:
-    0 0 0 1px var(--color-border),
-    0 1px 2px 0 rgb(20 30 25 / 0.06),
-    0 6px 16px -10px rgb(20 30 25 / 0.14);
-  --shadow-2:
-    0 0 0 1px var(--color-border),
-    0 2px 4px 0 rgb(20 30 25 / 0.07),
-    0 18px 40px -22px rgb(20 30 25 / 0.26);
-  --shadow-3:
-    0 0 0 1px rgb(var(--color-brand) / 0.45),
-    0 2px 4px 0 rgb(20 30 25 / 0.08),
-    0 24px 60px -26px rgb(20 30 25 / 0.32);
+  --shadow-1: 0 0 0 1px var(--color-border);
+  --shadow-2: 0 0 0 1px var(--color-border), 0 10px 28px -18px rgb(23 32 28 / 0.22);
+  --shadow-3: 0 0 0 1px rgb(var(--color-brand) / 0.55), 0 14px 34px -20px rgb(23 32 28 / 0.28);
   --shadow-card: var(--shadow-1);
 
-  --orb-1: 180 206 196;  /* pale verdigris wash on stone */
-  --orb-2: 208 222 214;
-  --orb-3: 237 236 228;
-  --orb-alpha: 0.65;
-  --orb-blur: 90px;
-  --ill-1: 11 107 92;     /* #0B6B5C pine        5.42 */
-  --ill-2: 10 140 118;    /* #0A8C76             3.53 */
-  --ill-3: 154 107 21;    /* #9A6B15 deep sand   3.95 */
-  --ill-4: 176 86 47;     /* #B0562F deep clay   4.20 */
-  --ill-5: 42 102 144;    /* #2A6690 deep sky    5.21 */
-  --ill-6: 110 108 98;    /* #6E6C62 stone       4.45 */
-  --ill-panel: 250 249 243;
-  --ill-line: 35 35 31;
-
-  --wash-alpha: 0.16;
-  --band-glow: 0.14;
+  --ill-1: 30 77 59;      /* bottle green */
+  --ill-2: 62 122 92;     /* green        */
+  --ill-3: 154 110 32;    /* marker       */
+  --ill-4: 92 110 122;    /* slate        */
+  --ill-5: 64 104 128;    /* steel        */
+  --ill-6: 118 129 123;   /* stone        */
+  --ill-panel: 251 252 251;
+  --ill-line: 23 32 28;
 }
 
 /* Kills the one-word last line: "Here are / three.", "Sovereign by default,
@@ -285,6 +152,23 @@ h1,
 h2,
 h3 {
   text-wrap: balance;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-stretch: 88%;
+  font-weight: 600;
+}
+
+h4,
+h5,
+h6 {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 600;
+}
+
+/* Numbers that get compared line up. */
+.font-data,
+table,
+[data-figures] {
+  font-variant-numeric: tabular-nums;
 }
 
 p {
@@ -476,30 +360,16 @@ body > footer {
 /* white.                                                               */
 /* ------------------------------------------------------------------ */
 :root {
-  /* The slab runs lighter, not darker: on-brand is ink here, and ink on a
-     darker verdigris fails. #0B2B24 clears 5.05 on the first stop and 6.05
-     on the second. */
-  --grad-a: 15 168 140;  /* #0FA88C */
-  --grad-b: 31 184 154;  /* #1FB89A */
-
-  /* Band grounds: the page run to near-black with a little warmth. */
-  --band-a: 44 44 48;    /* #2C2C30 — above the page, not below it */
-  --band-b: 51 51 56;    /* #333338 */
+  --grad-a: 140 201 166;
+  --grad-b: 140 201 166;
+  --band-a: 28 36 32;
+  --band-b: 28 36 32;
 }
-
 .light {
-  --grad-a: 11 107 92;   /* #0B6B5C — bone clears 5.67:1 */
-  --grad-b: 9 90 76;     /* #095A4C — bone clears 7.19:1 */
-
-  /* Black is not an option on the light theme, so the band gets the same
-     treatment in kind: a gradient rather than one flat fill. */
-  /* Was #DCDAD1 / #E9E7DF, seven RGB units below the #E3E1D8 page. On a
-     stone palette that is invisible, so the light theme read as one flat
-     sheet while the dark theme had rhythm. Seventeen units now, matching
-     the separation the dark theme already had. Contrast re-checked: muted
-     text clears 4.5:1 on the new band. */
-  --band-a: 210 207 194; /* #D2CFC2 */
-  --band-b: 219 216 204; /* #DBD8CC */
+  --grad-a: 30 77 59;
+  --grad-b: 30 77 59;
+  --band-a: 232 236 233;
+  --band-b: 232 236 233;
 }
 
 .brand-gradient {
@@ -535,11 +405,7 @@ body > footer {
    clean and the weight sits at the bottom, agreeing with the drop shadow
    underneath rather than fighting it. */
 .surface-sheen {
-  background-image: linear-gradient(
-    0deg,
-    rgb(var(--color-brand) / 0.07) 0%,
-    rgb(var(--color-brand) / 0) 55%
-  );
+  background-image: none;
 }
 
 /* A rail that scrolls sideways should not also show a scrollbar; the pills
@@ -823,16 +689,16 @@ body > footer {
    to include the one place navy was load-bearing. On the dark theme this is
    a near no-op -- a shade below the page, which is what a footer wants. */
 .footer-deep {
-  --color-bg: 15 15 17;          /* #0F0F11 */
-  --color-surface: 26 26 28;     /* #1A1A1C */
-  --color-surface-2: 35 35 38;
-  --color-text: 244 244 245;     /* 17.42:1 on #0F0F11 */
-  --color-muted: 166 166 171;    /* #A6A6AB 7.90:1 */
-  --color-text-2: 207 207 212;
-  --color-link: 47 192 165;      /* #2FC0A5 8.39:1 */
-  --color-border: rgb(244 244 245 / 0.14);
-  /* Dark in both themes, so the mark takes its dark-theme value here even
-     when the page around it is light. */
+  --color-bg: 23 32 28;          /* #17201C ink */
+  --color-surface: 28 36 32;
+  --color-surface-2: 44 54 49;
+  --color-text: 232 236 233;     /* 14.0:1 */
+  --color-muted: 167 178 172;    /* #A7B2AC 7.6:1 */
+  --color-text-2: 199 207 202;
+  --color-link: 158 214 182;     /* 10.2:1 */
+  --color-brand: 140 201 166;
+  --color-on-brand: 15 20 18;
+  --color-border: rgb(232 236 233 / 0.14);
   --brand-whatsapp: #25D366;
 
   background-color: rgb(var(--color-bg));
@@ -1213,7 +1079,7 @@ body > footer {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  opacity: 0.035;
+  opacity: 0;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 

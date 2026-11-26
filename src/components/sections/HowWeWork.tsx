@@ -83,7 +83,7 @@ export function HowWeWork() {
                     return <Mark className="size-[18px]" />;
                   })()}
                 </span>
-                <span className="font-mono text-xs text-link">{p.step}</span>
+                <span className="font-data text-xs text-link">{p.step}</span>
                 <h3 className="text-lg font-semibold text-text">{p.title}</h3>
               </span>
 
@@ -98,7 +98,7 @@ export function HowWeWork() {
                   like a footnote. mt-auto pins it to the bottom edge so the
                   pair in a row line up whatever length the body runs to. */}
               <p className="mt-auto border-t border-[color:var(--color-border)] pt-4">
-                <span className="block text-xs font-semibold uppercase tracking-[0.1em] text-muted">
+                <span className="block text-xs font-semibold text-muted">
                   You own
                 </span>
                 <span className="mt-1.5 block text-base font-semibold text-link">{p.artifact}</span>

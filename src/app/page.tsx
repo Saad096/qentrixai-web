@@ -1,16 +1,10 @@
 import { Hero } from "@/components/sections/Hero";
-import { SelectedWork } from "@/components/sections/SelectedWork";
-import { TheGap } from "@/components/sections/TheGap";
+import { ProofStrip } from "@/components/sections/ProofStrip";
 import { CapabilityCards } from "@/components/sections/CapabilityCards";
-import { Sovereign } from "@/components/sections/Sovereign";
-import { InferenceEconomics } from "@/components/sections/InferenceEconomics";
-import { ModelRadar } from "@/components/sections/ModelRadar";
+import { SelectedWork } from "@/components/sections/SelectedWork";
+import { MvpOffer } from "@/components/sections/MvpOffer";
 import { ProductsRow } from "@/components/sections/ProductsRow";
-import { HowWeWork } from "@/components/sections/HowWeWork";
-import { IndustryCards } from "@/components/sections/IndustryCards";
-import { WhyUs } from "@/components/sections/WhyUs";
-import { Testimonials } from "@/components/sections/Testimonials";
-import { OutcomeNumbers } from "@/components/sections/OutcomeNumbers";
+import { InferenceEconomics } from "@/components/sections/InferenceEconomics";
 import { InsightsRow } from "@/components/sections/InsightsRow";
 import { FaqCta } from "@/components/sections/FaqCta";
 import { buildMetadata, faqJsonLd } from "@/lib/seo";
@@ -19,8 +13,10 @@ import { faqs } from "@/data/faqs";
 export const metadata = buildMetadata({ path: "/" });
 
 /**
- * Ten sections, down from seventeen. Order is the buyer's order: claim and
- * proof, then evidence, then the problem, then the offer.
+ * Nine sections in the buyer's order (03-strategy.md §2.7): what we build and
+ * the proof, what we build in detail, where it worked, the offer, the
+ * products that prove we run things, the cost argument, writing, then FAQ.
+ * The radar, industries, sovereign stats and "why us" live on their own pages.
  */
 export default function HomePage() {
   return (
@@ -30,18 +26,12 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(faqs)) }}
       />
       <Hero />
-      <SelectedWork />
-      <TheGap />
+      <ProofStrip />
       <CapabilityCards />
-      <Sovereign />
-      <InferenceEconomics />
-      <ModelRadar />
+      <SelectedWork />
+      <MvpOffer />
       <ProductsRow />
-      <HowWeWork />
-      <IndustryCards />
-      <OutcomeNumbers />
-      <WhyUs />
-      <Testimonials />
+      <InferenceEconomics />
       <InsightsRow />
       <FaqCta />
     </>

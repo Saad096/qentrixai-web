@@ -162,7 +162,7 @@ export function NavMenu({
 export function NavColumn({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div>
-      <p className="text-xs font-bold uppercase tracking-[0.1em] text-link">{title}</p>
+      <p className="text-xs font-bold text-link">{title}</p>
       <ul className="mt-3">{children}</ul>
     </div>
   );

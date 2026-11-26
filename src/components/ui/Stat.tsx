@@ -10,7 +10,7 @@ export function Stat({ value, label }: { value: string; label: string }) {
       <div className="text-2xl font-bold leading-none">
         <CountUp value={value} />
       </div>
-      <div className="mt-2.5 max-w-[16ch] font-mono text-xs leading-snug">{label}</div>
+      <div className="mt-2.5 max-w-[16ch] font-data text-xs leading-snug">{label}</div>
     </div>
   );
 }

@@ -4,6 +4,18 @@
 
 ---
 
+## Project facts and rules (read first; current as of 2026-11-27)
+
+- **Design system:** `DESIGN.md` (Runbook) is the single source of truth for colour, type, spacing, motion and banned patterns. It supersedes the palette and font guidance in §6 below.
+- **Revamp state:** `docs/revamp/LOG.md` holds the current phase, the decisions and the open questions. Read it after any context reset.
+- **Company facts:** the brand is **QentrixAI** in all copy. The legal entity is **Qentrix, Inc.** (schema `legalName` and legal pages only), founded **2026**, registered office in Wilmington DE, engineering hub in Lahore. The 2024 founding year is wrong and must not reappear. qentrixai.com / ai-search-intelligence-frontend.vercel.app is **not** ours.
+- **No people named on the site.** No founders or team names, and no Person schema.
+- **Pages:** never remove or merge services or industries. Organise them and keep each page's content distinct. Hidden products (e.g. RoseNode) stay hidden.
+- **Products** are internal showcases ("Built by us"), not for sale. Their status must be honest.
+- **No invented numbers.** Case-study outcomes are qualitative unless the owner supplies figures; mark gaps `[NEEDS: …]`.
+- **AI crawlers:** allow search, answer and training crawlers (owner, 2026-11-27).
+- **Branch** `revamp/v2`. Never push or deploy without the owner's go-ahead.
+
 ## 0. Who you are and what you are doing
 
 You are acting as a combined **Senior Solutions Architect, CTO, CEO-level product owner, brand designer, and conversion copywriter** for QentrixAI, an AI product studio (GenAI, agentic AI / LangGraph, RAG, voice AI, computer vision, edge AI, responsible AI, blockchain, cloud/MLOps).

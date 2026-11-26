@@ -70,13 +70,13 @@ export default async function ProductDetail({ params }: { params: Promise<Params
         <Container>
           <Link
             href="/products"
-            className="inline-flex min-h-[44px] items-center font-mono text-xs text-muted hover:text-text"
+            className="inline-flex min-h-[44px] items-center font-data text-xs text-muted hover:text-text"
           >
             Products
           </Link>
           <h1 className="mt-3 text-3xl font-bold text-text">{product.name}</h1>
           <p className="mt-4 max-w-measure text-md text-muted">{product.tagline}</p>
-          <p className="mt-5 font-mono text-xs text-muted">
+          <p className="mt-5 font-data text-xs text-muted">
             {product.category} · {product.status}
           </p>
 
@@ -128,18 +128,18 @@ export default async function ProductDetail({ params }: { params: Promise<Params
           {product.targetUsers.map((u) => (
             <li
               key={u}
-              className="rounded-full border border-[color:var(--color-border)] px-3.5 py-1.5 font-mono text-xs text-muted"
+              className="rounded-full border border-[color:var(--color-border)] px-3.5 py-1.5 font-data text-xs text-muted"
             >
               {u}
             </li>
           ))}
         </ul>
-        <p className="mt-10 font-mono text-xs text-muted">Under the hood</p>
+        <p className="mt-10 font-data text-xs text-muted">Under the hood</p>
         <ul className="mt-3 flex flex-wrap gap-2">
           {product.techStack.map((t) => (
             <li
               key={t}
-              className="rounded-full border border-[color:var(--color-border)] px-3.5 py-1.5 font-mono text-xs text-muted"
+              className="rounded-full border border-[color:var(--color-border)] px-3.5 py-1.5 font-data text-xs text-muted"
             >
               {t}
             </li>

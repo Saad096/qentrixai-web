@@ -25,8 +25,8 @@ export function SovereignBoundary() {
     <figure className="m-0">
       <div className="rounded-lg bg-surface p-5 shadow-2 ring-1 ring-[color:var(--color-border)] md:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <span className="font-mono text-xs text-muted">Request path</span>
-          <span className="rounded-full bg-brand/12 px-3 py-1 font-mono text-xs text-link">
+          <span className="font-data text-xs text-muted">Request path</span>
+          <span className="rounded-full bg-brand/12 px-3 py-1 font-data text-xs text-link">
             In-region
           </span>
         </div>
@@ -34,7 +34,7 @@ export function SovereignBoundary() {
         {/* The dashed rule is the whole point of the picture, so it is the
             only dashed thing on the page. */}
         <div className="mt-4 rounded-md border border-dashed border-[color:rgb(var(--color-link))] p-4">
-          <p className="font-mono text-xs text-link">Inside the boundary you own</p>
+          <p className="font-data text-xs text-link">Inside the boundary you own</p>
           <ul className="mt-3 space-y-2">
             {INSIDE.map(({ Icon, label, note }) => (
               <li
@@ -43,7 +43,7 @@ export function SovereignBoundary() {
               >
                 <Icon aria-hidden className="size-[18px] shrink-0 text-link" />
                 <span className="flex-1 text-base text-text">{label}</span>
-                <span className="shrink-0 font-mono text-xs text-muted">{note}</span>
+                <span className="shrink-0 font-data text-xs text-muted">{note}</span>
               </li>
             ))}
           </ul>
@@ -54,11 +54,11 @@ export function SovereignBoundary() {
           <span className="flex-1 text-base text-muted line-through">
             Third-party model API
           </span>
-          <span className="shrink-0 font-mono text-xs text-muted">Not in the path</span>
+          <span className="shrink-0 font-data text-xs text-muted">Not in the path</span>
         </div>
       </div>
 
-      <figcaption className="mt-3 font-mono text-xs text-muted">
+      <figcaption className="mt-3 font-data text-xs text-muted">
         Illustrative diagram, not a screenshot of a client system.
       </figcaption>
     </figure>

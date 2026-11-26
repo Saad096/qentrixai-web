@@ -39,7 +39,7 @@ export function OutcomeNumbers() {
             <div data-reveal data-reveal-delay={i * 60} className="flex h-full flex-col gap-3 p-7">
               <span className="text-3xl font-bold leading-none text-text">{m.value}</span>
               <span className="text-base text-text">{m.label}</span>
-              <span className="mt-auto pt-4 font-mono text-xs text-muted">{m.context}</span>
+              <span className="mt-auto pt-4 font-data text-xs text-muted">{m.context}</span>
             </div>
           </Card>
         ))}

@@ -90,7 +90,7 @@ export default function AboutPage() {
         <Container>
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
             <div className="lg:col-span-6">
-              <p className="font-mono text-xs text-muted">About us</p>
+              <p className="font-data text-xs text-muted">About us</p>
               <h1 className="mt-4 max-w-[20ch] text-hero font-bold text-text">
                 We build AI products <span className="text-link">and then run them</span>
               </h1>
@@ -136,14 +136,14 @@ export default function AboutPage() {
                         sizes="(min-width: 1024px) 25vw, 45vw"
                         priority={i < 2}
                       />
-                      <span className="absolute bottom-3 left-3 rounded-full bg-surface px-3 py-1 font-mono text-xs text-text shadow-1 group-hover:text-link">
+                      <span className="absolute bottom-3 left-3 rounded-full bg-surface px-3 py-1 font-data text-xs text-text shadow-1 group-hover:text-link">
                         {p.name}
                       </span>
                     </Link>
                   </li>
                 ))}
               </ul>
-              <figcaption className="mt-4 font-mono text-xs text-muted">
+              <figcaption className="mt-4 font-data text-xs text-muted">
                 Interfaces from four of the {products.length} products we build and operate
                 in-house.
               </figcaption>
@@ -211,7 +211,7 @@ export default function AboutPage() {
               <div data-reveal data-reveal-delay={i * 60} className="p-7">
                 <span className="block text-xl font-bold text-text">{c.name}</span>
                 {c.industry && (
-                  <span className="mt-2 block font-mono text-xs text-muted">{c.industry}</span>
+                  <span className="mt-2 block font-data text-xs text-muted">{c.industry}</span>
                 )}
               </div>
             </Card>
@@ -236,7 +236,7 @@ export default function AboutPage() {
               <Card as="li" key={group}>
                 <div data-reveal data-reveal-delay={i * 60} className="flex h-full flex-col gap-3 p-7">
                   <h3 className="text-lg font-semibold text-text">{group}</h3>
-                  <p className="font-mono text-xs text-muted">{inGroup.length} capabilities</p>
+                  <p className="font-data text-xs text-muted">{inGroup.length} capabilities</p>
                   <ul className="mt-2 space-y-1">
                     {inGroup.slice(0, 4).map((s) => (
                       <li key={s.slug} className="text-base text-text-2">
@@ -304,7 +304,7 @@ export default function AboutPage() {
           </div>
           <div className="md:col-span-8">
             <h3 className="text-lg font-semibold text-text">{publicEnv.profile.name}</h3>
-            <p className="mt-1 font-mono text-xs text-muted">CEO and AI lead</p>
+            <p className="mt-1 font-data text-xs text-muted">CEO and AI lead</p>
             <p className="mt-5 max-w-measure text-md text-muted">
               Five years across enterprise AI delivery: generative and agentic systems, retrieval,
               voice automation, document intelligence and the MLOps that keeps them running. Saad
@@ -327,7 +327,7 @@ export default function AboutPage() {
                       href={l.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-[44px] min-w-[44px] items-center font-mono text-xs text-link underline underline-offset-4 hover:brightness-110"
+                      className="inline-flex min-h-[44px] min-w-[44px] items-center font-data text-xs text-link underline underline-offset-4 hover:brightness-110"
                     >
                       {l.label}
                     </a>
@@ -348,7 +348,7 @@ export default function AboutPage() {
           {offices.map((o, i) => (
             <Card as="div" key={o.city}>
               <div data-reveal data-reveal-delay={i * 60} className="flex h-full flex-col gap-3 p-7">
-                <span className="text-xs font-semibold uppercase tracking-[0.1em] text-muted">
+                <span className="text-xs font-semibold text-muted">
                   {o.kind}
                 </span>
                 <h3 className="text-lg font-semibold text-text">
@@ -378,7 +378,7 @@ export default function AboutPage() {
               key={k}
               className="flex flex-wrap justify-between gap-4 border-t border-[color:var(--color-border)] py-4"
             >
-              <dt className="text-xs font-semibold uppercase tracking-[0.08em] text-muted">{k}</dt>
+              <dt className="text-xs font-semibold text-muted">{k}</dt>
               <dd className="text-base text-text">{v}</dd>
             </div>
           ))}

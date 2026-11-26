@@ -157,7 +157,7 @@ export default async function IndustryPage({ params }: { params: Promise<Params>
           {detail.pressures.map((p, i) => (
             <Card as="li" key={p.title}>
               <div data-reveal data-reveal-delay={i * 60} className="flex h-full flex-col gap-3 p-7">
-                <span className="font-mono text-xs text-link">
+                <span className="font-data text-xs text-link">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <h2 className="text-lg font-semibold text-text">{p.title}</h2>
@@ -209,7 +209,7 @@ export default async function IndustryPage({ params }: { params: Promise<Params>
                     }
                   >
                     <span className={cases.length === 1 ? "flex flex-col gap-3 md:flex-1" : "contents"}>
-                      <span className="font-mono text-xs text-link">{c.category}</span>
+                      <span className="font-data text-xs text-link">{c.category}</span>
                       <h3 className="text-md font-semibold text-text">{c.title}</h3>
                       <p className="text-base text-text-2">{c.problem}</p>
                     </span>
@@ -222,7 +222,7 @@ export default async function IndustryPage({ params }: { params: Promise<Params>
                         }
                       >
                         <span className="block text-2xl font-bold text-text">{c.metric.value}</span>
-                        <span className="mt-1 block font-mono text-xs text-muted">
+                        <span className="mt-1 block font-data text-xs text-muted">
                           {c.metric.label}
                         </span>
                       </p>
@@ -235,7 +235,7 @@ export default async function IndustryPage({ params }: { params: Promise<Params>
 
           {owned.length > 0 && (
             <>
-              <p className="mt-14 font-mono text-xs text-muted">
+              <p className="mt-14 font-data text-xs text-muted">
                 Products we built and operate in this domain
               </p>
               <ul className={`mt-5 grid gap-9 ${gridCols(owned.length)}`}>
@@ -310,7 +310,7 @@ export default async function IndustryPage({ params }: { params: Promise<Params>
                 data-reveal-delay={i * 60}
                 className="flex h-full flex-col gap-3 p-7"
               >
-                <span className="font-mono text-xs text-link">{s.group}</span>
+                <span className="font-data text-xs text-link">{s.group}</span>
                 <h2 className="text-lg font-semibold text-text">{s.title}</h2>
                 <p className="text-base text-text-2">{s.short}</p>
               </Link>

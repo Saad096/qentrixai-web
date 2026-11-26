@@ -67,7 +67,7 @@ function Overview({ href, title, blurb }: { href: string; title: string; blurb: 
         <span className="block text-md font-bold text-text">{title}</span>
         <span className="mt-0.5 block text-base text-text-2">{blurb}</span>
       </span>
-      <span className="shrink-0 whitespace-nowrap text-xs font-semibold uppercase tracking-[0.08em] text-link">
+      <span className="shrink-0 whitespace-nowrap text-xs font-semibold text-link">
         {"Overview \u2192"}
       </span>
     </Link>
@@ -84,7 +84,7 @@ function PanelFoot({ children }: { children: React.ReactNode }) {
 
 export function ServicesMenu({ active }: { active: boolean }) {
   return (
-    <NavMenu id="menu-services" label="What we build" active={active} width="w-[min(94vw,980px)]">
+    <NavMenu id="menu-services" label="Services" active={active} width="w-[min(94vw,980px)]">
       <div className="grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
         {SERVICE_GROUPS.map((group) => (
           <NavColumn key={group} title={group}>
@@ -117,7 +117,7 @@ export function ServicesMenu({ active }: { active: boolean }) {
             edge. Inference stays inside your boundary, not just storage.
           </span>
         </span>
-        <span className="shrink-0 whitespace-nowrap font-mono text-xs">{"Read more →"}</span>
+        <span className="shrink-0 whitespace-nowrap font-data text-xs">{"Read more →"}</span>
       </Link>
 
       <PanelFoot>
@@ -127,7 +127,7 @@ export function ServicesMenu({ active }: { active: boolean }) {
         <Link href="/industries" className={footClass}>
           {"Browse by industry →"}
         </Link>
-        <Link href="/#model-radar" className={footClass}>
+        <Link href="/services/inference-engineering#model-radar" className={footClass}>
           {"Compare models interactively →"}
         </Link>
       </PanelFoot>
@@ -147,7 +147,7 @@ export function CaseStudiesMenu({ active }: { active: boolean }) {
         {caseStudies.map((c) => (
           <li key={c.slug}>
             <Link href={`/case-studies/${c.slug}`} className="-mx-2.5 block rounded-md px-2.5 py-2 transition-[background-color,box-shadow] hover:bg-surface-2 hover:shadow-1">
-              <span className="block text-xs font-semibold uppercase tracking-[0.08em] text-link">
+              <span className="block text-xs font-semibold text-link">
                 {c.category}
               </span>
               <span className="mt-0.5 block text-base font-medium text-text">{c.title}</span>
@@ -166,14 +166,14 @@ export function CaseStudiesMenu({ active }: { active: boolean }) {
 
 export function SolutionsMenu({ active }: { active: boolean }) {
   return (
-    <NavMenu id="menu-solutions" label="Solutions" active={active} width="w-[min(94vw,860px)]">
+    <NavMenu id="menu-solutions" label="Built by us" active={active} width="w-[min(94vw,860px)]">
       <Overview
         href="/products"
-        title="Products and industries"
-        blurb={`${products.length} products we run, across ${industries.length} domains`}
+        title="Products we built to prove the work"
+        blurb={`${products.length} internal products, across ${industries.length} industries`}
       />
       <div className="grid gap-x-8 gap-y-7 sm:grid-cols-3">
-        <NavColumn title="Products we run">
+        <NavColumn title="Products">
           {products.slice(0, 6).map((p) => (
             <li key={p.slug}>
               <Link href={`/products/${p.slug}`} className={itemClass}>
@@ -182,7 +182,7 @@ export function SolutionsMenu({ active }: { active: boolean }) {
             </li>
           ))}
         </NavColumn>
-        <NavColumn title="Also ours">
+        <NavColumn title="More products">
           {products.slice(6).map((p) => (
             <li key={p.slug}>
               <Link href={`/products/${p.slug}`} className={itemClass}>
@@ -215,17 +215,17 @@ export function SolutionsMenu({ active }: { active: boolean }) {
 
 export function HowWeWorkMenu({ active }: { active: boolean }) {
   return (
-    <NavMenu id="menu-how" label="How we work" active={active} width="w-[min(94vw,820px)]">
+    <NavMenu id="menu-how" label="About" active={active} width="w-[min(94vw,820px)]">
       <Overview
         href="/about"
-        title="How we work"
+        title="About QentrixAI"
         blurb={`${phases.length} phases, and what you own after each one`}
       />
       <ol className="grid gap-x-8 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
         {phases.map((p) => (
           <li key={p.step}>
             <Link href="/about#how-we-work" className="-mx-2.5 block rounded-md px-2.5 py-1 transition-[background-color,box-shadow] hover:bg-surface-2 hover:shadow-1">
-              <span className="text-xs font-semibold uppercase tracking-[0.08em] text-link">
+              <span className="text-xs font-semibold text-link">
                 {p.step}
               </span>
               <span className="mt-0.5 block text-base font-medium text-text">{p.title}</span>
@@ -264,7 +264,7 @@ export function InsightsMenu({ active }: { active: boolean }) {
         {recent.map((b) => (
           <li key={b.slug}>
             <Link href={`/blogs/${b.slug}`} className="-mx-2.5 block rounded-md px-2.5 py-2 transition-[background-color,box-shadow] hover:bg-surface-2 hover:shadow-1">
-              <span className="block text-xs font-semibold uppercase tracking-[0.08em] text-link">
+              <span className="block text-xs font-semibold text-link">
                 {b.category}
               </span>
               <span className="mt-0.5 block text-base font-medium text-text">{b.title}</span>

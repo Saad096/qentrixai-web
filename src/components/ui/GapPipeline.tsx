@@ -65,7 +65,7 @@ export function GapPipeline() {
               className="pipe-node block size-[27px] rounded-full border-[7px] border-brand bg-bg"
               style={{ "--pipe-delay": `${(0.45 + i * 1.75).toFixed(2)}s` } as React.CSSProperties}
             />
-            <p className="mt-5 text-xs font-semibold uppercase tracking-[0.08em] text-text">{stage.name}</p>
+            <p className="mt-5 text-xs font-semibold text-text">{stage.name}</p>
             <p className="mt-2 text-base text-text-2">{stage.note}</p>
           </li>
         ))}

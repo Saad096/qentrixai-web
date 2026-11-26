@@ -64,15 +64,15 @@ export default function BlogsPage() {
             <li key={post.slug} className="border-t border-[color:var(--color-border)]">
               <Link href={`/blogs/${post.slug}`} className="group grid gap-4 py-8 md:grid-cols-12">
                 <div className="md:col-span-3">
-                  <span className="font-mono text-xs text-muted">{formatDate(post.date)}</span>
-                  <span className="mt-2 block font-mono text-xs text-link">{post.category}</span>
+                  <span className="font-data text-xs text-muted">{formatDate(post.date)}</span>
+                  <span className="mt-2 block font-data text-xs text-link">{post.category}</span>
                 </div>
                 <div className="md:col-span-9">
                   <h2 className="text-lg font-semibold text-text group-hover:text-link">
                     {post.title}
                   </h2>
                   <p className="mt-2 max-w-measure text-base text-muted">{post.excerpt}</p>
-                  <span className="mt-3 block font-mono text-xs text-muted">{post.readingTime}</span>
+                  <span className="mt-3 block font-data text-xs text-muted">{post.readingTime}</span>
                 </div>
               </Link>
             </li>

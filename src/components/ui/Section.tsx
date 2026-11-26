@@ -72,7 +72,7 @@ export function Section({
                   strings. Uppercase sans with tracking reads as a label
                   without any of that. */}
               {eyebrow && (
-                <p className="mb-4 text-xs font-semibold uppercase tracking-[0.1em] text-text-2">
+                <p className="mb-4 text-xs font-semibold text-text-2">
                   {eyebrow}
                 </p>
               )}

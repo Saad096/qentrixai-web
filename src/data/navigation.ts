@@ -9,11 +9,11 @@
 export type NavItem = { label: string; href: string };
 
 export const primaryNav: NavItem[] = [
-  { label: "What we build", href: "/services" },
+  { label: "Services", href: "/services" },
   { label: "Case studies", href: "/case-studies" },
-  { label: "Solutions", href: "/products" },
-  { label: "How we work", href: "/about" },
+  { label: "Built by us", href: "/products" },
   { label: "Insights", href: "/blogs" },
+  { label: "About", href: "/about" },
 ];
 
 export const PRIMARY_CTA = { label: "Book a strategy call", href: "/book" } as const;
@@ -22,7 +22,7 @@ export const footerSections: { title: string; links: NavItem[] }[] = [
   {
     title: "Company",
     links: [
-      { label: "How we work", href: "/about" },
+      { label: "About", href: "/about" },
       { label: "Careers", href: "/careers" },
       { label: "Case studies", href: "/case-studies" },
     ],
@@ -30,8 +30,8 @@ export const footerSections: { title: string; links: NavItem[] }[] = [
   {
     title: "Work",
     links: [
-      { label: "What we build", href: "/services" },
-      { label: "Products", href: "/products" },
+      { label: "Services", href: "/services" },
+      { label: "Built by us", href: "/products" },
       { label: "Insights", href: "/blogs" },
       { label: "Contact", href: "/contact" },
     ],

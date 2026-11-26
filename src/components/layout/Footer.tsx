@@ -139,7 +139,7 @@ export function Footer() {
           <div className="mt-14 grid grid-cols-2 gap-x-10 gap-y-8 text-left lg:grid-cols-4">
             {COLUMNS.map((col) => (
               <div key={col.title}>
-                <h2 className="text-xs font-semibold uppercase tracking-[0.1em] text-text">
+                <h2 className="text-xs font-semibold text-text">
                   {col.title}
                 </h2>
                 <ul className="mt-3">
@@ -164,7 +164,7 @@ export function Footer() {
         <div className="grid grid-cols-2 gap-x-10 gap-y-8 border-t border-[color:var(--color-border)] py-10 lg:grid-cols-4">
           {offices.map((o) => (
             <div key={o.city}>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.1em] text-text">
+              <h2 className="text-xs font-semibold text-text">
                 {o.kind}
               </h2>
               <address className="mt-2 not-italic text-base text-text-2">
@@ -177,11 +177,11 @@ export function Footer() {
             </div>
           ))}
           <div>
-            <h2 className="text-xs font-semibold uppercase tracking-[0.1em] text-text">Response time</h2>
+            <h2 className="text-xs font-semibold text-text">Response time</h2>
             <p className="mt-2 max-w-[24ch] text-base text-text-2">{company.hours}</p>
           </div>
           <div>
-            <h2 className="text-xs font-semibold uppercase tracking-[0.1em] text-text">Talk to us</h2>
+            <h2 className="text-xs font-semibold text-text">Talk to us</h2>
             <p className="mt-2 text-base text-text-2">
               {/* min-h rather than a bare line box. These were 26px tall,
                   which is a thumb-sized miss on a phone. */}

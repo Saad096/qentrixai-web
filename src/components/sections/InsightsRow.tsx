@@ -76,7 +76,7 @@ export function InsightsRow() {
                     {/* Solid, not a 45% black scrim. Over a photograph a translucent
                         chip has whatever contrast the photograph happens to
                         give it -- measured at 1.13:1 against a light frame. */}
-                    <span className="absolute bottom-3 left-3 rounded-full bg-surface px-3 py-1 font-mono text-xs text-text shadow-1">
+                    <span className="absolute bottom-3 left-3 rounded-full bg-surface px-3 py-1 font-data text-xs text-text shadow-1">
                       {post.category}
                     </span>
                   </div>
@@ -86,14 +86,14 @@ export function InsightsRow() {
                     className="grain relative flex aspect-[16/9] w-full items-end p-5"
                     style={artStyle(CATEGORY_ART[post.category] ?? DEFAULT_ART)}
                   >
-                    <span className="rounded-full bg-black/35 px-2.5 py-1 font-mono text-xs text-white backdrop-blur-sm">
+                    <span className="rounded-full bg-black/35 px-2.5 py-1 font-data text-xs text-white backdrop-blur-sm">
                       {post.category}
                     </span>
                   </div>
                 )}
 
                 <div className="flex flex-1 flex-col gap-3 p-7">
-                  <span className="font-mono text-xs text-muted">
+                  <span className="font-data text-xs text-muted">
                     {formatDate(post.date)} · {post.readingTime}
                   </span>
                   <h3 className="text-lg font-semibold text-text">{post.title}</h3>

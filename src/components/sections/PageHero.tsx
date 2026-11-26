@@ -55,7 +55,7 @@ export function PageHero({
             {trail && <Breadcrumb trail={trail} />}
             {eyebrow && (
               <p
-                className={`text-xs font-semibold uppercase tracking-[0.1em] text-text-2 ${
+                className={`text-xs font-semibold text-text-2 ${
                   trail ? "mt-4" : ""
                 }`}
               >

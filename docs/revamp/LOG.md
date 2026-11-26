@@ -7,7 +7,9 @@ Read this first after any context reset, then the latest phase file.
 **Phase 1 — Audit: done (2026-11-27).** Outputs: `01-audit.md`, `audit/seo-geo.md`, `audit/copy.md`, `screens/before/`.
 Phase 0 done the same day (`00-inventory.md`).
 **Phase 2 — Research: done (2026-11-27).** Outputs: `02-research.md`, `02-ai-baseline.md`, `research/*.md`.
-**Phase 3 — Strategy, brand, design system: in progress.** Positioning, IA and the identity board are done (`03-strategy.md`, `brand/`). Recommended set: **A Logbook** (bottle green #14402F, highlighter lime #C6E05A, porcelain #F2F3EF; Newsreader / Hanken Grotesk / Martian Mono). Next: OKLCH tokens, type scale, spacing/grid, motion, DESIGN.md.
+**Phase 6 — Implementation: batch 1 done (2026-11-27)** at the owner's instruction to build on localhost ("go ahead … on localhost test"). Phases 4 and 5 were compressed into the batch plan in `03-strategy.md` and are logged below. The design is **Runbook** (`DESIGN.md`): the owner asked for reasoning from our own space rather than from competitors, so set A was revised against the frontend-design AI-tell list. The serif display, lime highlighter and mono labels were dropped.
+Batch 1: tokens, fonts (Instrument Sans + Hanken Grotesk), the hero (handover sheet replaces the robot video, `#@$` garbage removed), the proof strip, the MVP offer, a 9-section homepage (9,428 px, was 18,150 px), and nav labels. Build green.
+Next batches: services index as a list, case-study imagery (replace AI-cliché images with original diagrams), products presentation, footer groups, inner pages, then the SEO/AI layer (schema facts, robots, noai header, llms.txt, sitemap lastmod, `/book` hydration fix).
 
 ## Governing brief
 

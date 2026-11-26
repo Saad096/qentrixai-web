@@ -164,7 +164,7 @@ export default async function ServiceDetail({ params }: { params: Promise<Params
           <div className="mt-10 grid gap-12 lg:grid-cols-12 lg:gap-14">
             <p className="text-md text-muted lg:col-span-7">{detail.problem}</p>
             <div className="lg:col-span-5">
-              <p className="font-mono text-xs text-muted">You are probably here because</p>
+              <p className="font-data text-xs text-muted">You are probably here because</p>
               <ul className="mt-4 space-y-3">
                 {detail.signals.map((sig) => (
                   <li key={sig} className="flex gap-3 text-base text-text">
@@ -196,7 +196,7 @@ export default async function ServiceDetail({ params }: { params: Promise<Params
               >
                 <span
                   aria-hidden
-                  className="mt-0.5 text-xs font-semibold uppercase tracking-[0.08em] text-muted"
+                  className="mt-0.5 text-xs font-semibold text-muted"
                 >
                   {String(i + 1).padStart(2, "0")}
                 </span>
@@ -208,14 +208,14 @@ export default async function ServiceDetail({ params }: { params: Promise<Params
           <div className="lg:col-span-5">
             <Card>
               <div className="p-7">
-                <p className="text-xs font-semibold uppercase tracking-[0.08em] text-muted">
+                <p className="text-xs font-semibold text-muted">
                   Tools we reach for
                 </p>
                 <ul className="mt-4 flex flex-wrap gap-2">
                   {service.technologies.map((t) => (
                     <li
                       key={t}
-                      className="rounded-full border border-[color:var(--color-border)] px-3.5 py-1.5 font-mono text-xs text-text-2"
+                      className="rounded-full border border-[color:var(--color-border)] px-3.5 py-1.5 font-data text-xs text-text-2"
                     >
                       {t}
                     </li>
@@ -238,7 +238,7 @@ export default async function ServiceDetail({ params }: { params: Promise<Params
             {detail.stages.map((st, i) => (
               <Card as="li" key={st.title}>
                 <div data-reveal data-reveal-delay={i * 60} className="flex h-full flex-col gap-3 p-7">
-                  <span className="font-mono text-xs text-link">
+                  <span className="font-data text-xs text-link">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <h3 className="text-lg font-semibold text-text">{st.title}</h3>
@@ -271,7 +271,7 @@ export default async function ServiceDetail({ params }: { params: Promise<Params
                   className="flex min-h-[72px] flex-col justify-center py-4 hover:text-link"
                 >
                   <span className="text-md font-semibold text-text">{c.title}</span>
-                  <span className="mt-1 font-mono text-xs text-muted">{c.client}</span>
+                  <span className="mt-1 font-data text-xs text-muted">{c.client}</span>
                 </Link>
               </li>
             ))}
@@ -309,7 +309,7 @@ export default async function ServiceDetail({ params }: { params: Promise<Params
         <Section ground={nextGround()}>
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
             <div className="lg:col-span-5" data-reveal>
-              <p className="mb-4 font-mono text-xs text-muted">Before the call</p>
+              <p className="mb-4 font-data text-xs text-muted">Before the call</p>
               <h2 className="text-3xl font-bold text-text">Two questions that always come up.</h2>
               <p className="mt-5 text-md text-text-2">
                 The general ones -- ownership, lock-in, run cost, residency -- are answered at the
@@ -322,10 +322,10 @@ export default async function ServiceDetail({ params }: { params: Promise<Params
                   <details className="group">
                     <summary className="flex min-h-[60px] cursor-pointer list-none items-center justify-between gap-6 py-4 text-md font-semibold text-text marker:content-none">
                       {f.question}
-                      <span aria-hidden className="shrink-0 font-mono text-lg text-muted group-open:hidden">
+                      <span aria-hidden className="shrink-0 font-data text-lg text-muted group-open:hidden">
                         +
                       </span>
-                      <span aria-hidden className="hidden shrink-0 font-mono text-lg text-muted group-open:block">
+                      <span aria-hidden className="hidden shrink-0 font-data text-lg text-muted group-open:block">
                         -
                       </span>
                     </summary>

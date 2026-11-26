@@ -25,7 +25,7 @@ export function Faq({ form = true }: { form?: boolean } = {}) {
       <Section id="faq" ground="band">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-5" data-reveal>
-            <p className="mb-4 font-mono text-xs text-muted">Before the call</p>
+            <p className="mb-4 font-data text-xs text-muted">Before the call</p>
             <h2 className="text-3xl font-bold text-text">Questions buyers actually ask.</h2>
             <p className="mt-5 text-md text-text-2">
               If yours is not here, ask it on the call. We answer scoping and architecture
@@ -60,13 +60,13 @@ export function Faq({ form = true }: { form?: boolean } = {}) {
                   {faq.question}
                   <span
                     aria-hidden
-                    className="shrink-0 font-mono text-lg text-muted group-open:hidden"
+                    className="shrink-0 font-data text-lg text-muted group-open:hidden"
                   >
                     +
                   </span>
                   <span
                     aria-hidden
-                    className="hidden shrink-0 font-mono text-lg text-muted group-open:block"
+                    className="hidden shrink-0 font-data text-lg text-muted group-open:block"
                   >
                     -
                   </span>
@@ -115,7 +115,7 @@ export function CtaBlock() {
               >
                 {PRIMARY_CTA.label}
               </Button>
-              <span className="font-mono text-xs">30 min, no deck</span>
+              <span className="font-data text-xs">30 min, no deck</span>
             </div>
           </div>
         </Container>

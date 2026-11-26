@@ -17,7 +17,7 @@ export default function NotFound() {
   return (
     <section className="py-24 md:py-32">
       <Container>
-        <p className="font-mono text-xs text-muted">404</p>
+        <p className="font-data text-xs text-muted">404</p>
         <h1 className="mt-4 max-w-[18ch] text-3xl font-bold text-text">
           That page has moved or never existed.
         </h1>

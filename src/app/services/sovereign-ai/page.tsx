@@ -312,7 +312,7 @@ export default function SovereignAiPage() {
         <Container>
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
             <div className="lg:col-span-7">
-              <p className="font-mono text-xs text-muted">For regulated and IP-sensitive teams</p>
+              <p className="font-data text-xs text-muted">For regulated and IP-sensitive teams</p>
               <h1 className="mt-4 max-w-[17ch] text-hero font-bold text-text">
                 Sovereign AI: <span className="text-link">private models</span> on infrastructure
                 you own
@@ -353,7 +353,7 @@ export default function SovereignAiPage() {
       <Section ground={nextGround()}>
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-5" data-reveal>
-            <p className="mb-4 font-mono text-xs text-muted">Why sovereign AI</p>
+            <p className="mb-4 font-data text-xs text-muted">Why sovereign AI</p>
             <h2 className="text-3xl font-bold text-text">
               Some data cannot be sent to a public API.
             </h2>
@@ -393,7 +393,7 @@ export default function SovereignAiPage() {
               <div data-reveal data-reveal-delay={i * 60} className="flex h-full flex-col gap-3 p-7">
                 <span className="text-3xl font-bold text-link">{e.stat}</span>
                 <p className="text-base text-text">{e.line}</p>
-                <p className="mt-auto pt-4 font-mono text-xs text-muted">{e.source}</p>
+                <p className="mt-auto pt-4 font-data text-xs text-muted">{e.source}</p>
               </div>
             </Card>
           ))}
@@ -422,7 +422,7 @@ export default function SovereignAiPage() {
             </caption>
             <thead>
               <tr>
-                <th scope="col" className="w-[22%] py-4 pr-6 font-mono text-xs font-normal text-muted">
+                <th scope="col" className="w-[22%] py-4 pr-6 font-data text-xs font-normal text-muted">
                   &nbsp;
                 </th>
                 <th scope="col" className="w-[39%] py-4 pr-6 text-base font-semibold text-muted">
@@ -463,7 +463,7 @@ export default function SovereignAiPage() {
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-28" data-reveal>
-              <p className="mb-4 font-mono text-xs text-muted">How it works</p>
+              <p className="mb-4 font-data text-xs text-muted">How it works</p>
               <h2 className="text-3xl font-bold text-text">
                 Six stages, all of them inside your estate.
               </h2>
@@ -487,7 +487,7 @@ export default function SovereignAiPage() {
             {STAGES.map((s, i) => (
               <Card as="li" key={s.title}>
                 <div data-reveal data-reveal-delay={i * 50} className="flex flex-col gap-3 p-7">
-                  <span className="font-mono text-xs text-link">
+                  <span className="font-data text-xs text-link">
                     {`Stage ${String(i + 1).padStart(2, "0")}`}
                   </span>
                   <h3 className="text-lg font-semibold text-text">{s.title}</h3>
@@ -496,7 +496,7 @@ export default function SovereignAiPage() {
                     {s.chips.map((c) => (
                       <li
                         key={c}
-                        className="rounded-full border border-[color:var(--color-border)] px-3 py-1 font-mono text-xs text-muted"
+                        className="rounded-full border border-[color:var(--color-border)] px-3 py-1 font-data text-xs text-muted"
                       >
                         {c}
                       </li>
@@ -528,7 +528,7 @@ export default function SovereignAiPage() {
                 <h3 className="mt-1 text-lg font-semibold text-text">{title}</h3>
                 <p className="text-base text-text-2">{body}</p>
                 <p className="mt-auto border-t border-[color:var(--color-border)] pt-4 text-base text-text">
-                  <span className="font-mono text-xs text-muted">Good fit </span>
+                  <span className="font-data text-xs text-muted">Good fit </span>
                   {fit}
                 </p>
                 {href && (
@@ -566,7 +566,7 @@ export default function SovereignAiPage() {
                 <p className="mt-auto border-t border-[color:var(--color-border)] pt-4 text-base text-text-2">
                   {note}
                 </p>
-                <p className="text-xs font-semibold uppercase tracking-[0.08em] text-muted">
+                <p className="text-xs font-semibold text-muted">
                   {source}
                 </p>
               </div>
@@ -605,7 +605,7 @@ export default function SovereignAiPage() {
       >
         <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-7">
-            <p className="font-mono text-xs text-link">{shipped.category}</p>
+            <p className="font-data text-xs text-link">{shipped.category}</p>
             <h3 className="mt-3 text-lg font-semibold text-text">{shipped.title}</h3>
             <dl className="mt-6 max-w-measure space-y-5">
               {[
@@ -614,7 +614,7 @@ export default function SovereignAiPage() {
                 ["The result", shipped.outcome],
               ].map(([k, v]) => (
                 <div key={k}>
-                  <dt className="font-mono text-xs text-muted">{k}</dt>
+                  <dt className="font-data text-xs text-muted">{k}</dt>
                   <dd className="mt-1.5 text-base text-text">{v}</dd>
                 </div>
               ))}
@@ -632,12 +632,12 @@ export default function SovereignAiPage() {
           <div className="lg:col-span-5">
             <Card>
               <div data-reveal className="p-7">
-                <p className="font-mono text-xs text-muted">What it runs on</p>
+                <p className="font-data text-xs text-muted">What it runs on</p>
                 <ul className="mt-4 flex flex-wrap gap-2">
                   {shipped.stack.map((t) => (
                     <li
                       key={t}
-                      className="rounded-full border border-[color:var(--color-border)] px-3.5 py-1.5 font-mono text-xs text-muted"
+                      className="rounded-full border border-[color:var(--color-border)] px-3.5 py-1.5 font-data text-xs text-muted"
                     >
                       {t}
                     </li>
@@ -657,7 +657,7 @@ export default function SovereignAiPage() {
       <Section ground={nextGround()}>
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-5" data-reveal>
-            <p className="mb-4 font-mono text-xs text-muted">
+            <p className="mb-4 font-data text-xs text-muted">
               Questions security and IT teams ask
             </p>
             <h2 className="text-3xl font-bold text-text">
@@ -675,10 +675,10 @@ export default function SovereignAiPage() {
               <details className="group">
                 <summary className="flex min-h-[60px] cursor-pointer list-none items-center justify-between gap-6 py-4 text-md font-semibold text-text marker:content-none">
                   {faq.question}
-                  <span aria-hidden className="shrink-0 font-mono text-lg text-muted group-open:hidden">
+                  <span aria-hidden className="shrink-0 font-data text-lg text-muted group-open:hidden">
                     +
                   </span>
-                  <span aria-hidden className="hidden shrink-0 font-mono text-lg text-muted group-open:block">
+                  <span aria-hidden className="hidden shrink-0 font-data text-lg text-muted group-open:block">
                     -
                   </span>
                 </summary>
@@ -702,7 +702,7 @@ export default function SovereignAiPage() {
                   data-reveal-delay={i * 60}
                   className="flex h-full flex-col gap-3 p-7"
                 >
-                  <span className="font-mono text-xs text-link">{s.group}</span>
+                  <span className="font-data text-xs text-link">{s.group}</span>
                   <h3 className="text-lg font-semibold text-text">{s.title}</h3>
                   <p className="text-base text-text-2">{s.short}</p>
                 </Link>

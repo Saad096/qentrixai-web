@@ -160,16 +160,16 @@ export function InferenceEconomics() {
             </svg>
             <div className="absolute grid place-items-center text-center">
               <span className="text-3xl font-bold tabular-nums text-text">{delta(cost)}</span>
-              <span className="mt-1 font-mono text-xs text-muted">cost vs baseline</span>
-              <span className="mt-1 font-mono text-xs text-muted">
+              <span className="mt-1 font-data text-xs text-muted">cost vs baseline</span>
+              <span className="mt-1 font-data text-xs text-muted">
                 index <span className="tabular-nums text-text-2">{cost}</span>
               </span>
-              <span className="mt-4 font-mono text-xs text-muted">
+              <span className="mt-4 font-data text-xs text-muted">
                 p99 latency <span className="tabular-nums text-text">{delta(p99)}</span>
               </span>
             </div>
           </div>
-          <p className="mt-6 font-mono text-xs text-muted">
+          <p className="mt-6 font-data text-xs text-muted">
             Illustrative. Indexed to a baseline of 100, not a measured client result.
           </p>
         </div>
@@ -189,12 +189,12 @@ export function InferenceEconomics() {
                   i === active ? "text-text" : "text-muted hover:text-text"
                 )}
               >
-                <span className="font-mono text-xs tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                <span className="font-data text-xs tabular-nums">{String(i + 1).padStart(2, "0")}</span>
                 <span className="flex-1">
                   <span className="block text-md font-semibold">{s.technique}</span>
                   {i === active && <span className="mt-2 block text-base text-muted">{s.detail}</span>}
                 </span>
-                <span className="text-right font-mono text-xs tabular-nums">
+                <span className="text-right font-data text-xs tabular-nums">
                   <span className="block text-link">{delta(s.cost)}</span>
                   <span className="mt-1 block text-muted">p99 {delta(s.p99)}</span>
                 </span>

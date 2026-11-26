@@ -74,7 +74,7 @@ export function SelectedWork() {
                 )}
 
                 <div className="flex flex-1 flex-col gap-4 p-7">
-                <span className="font-mono text-xs text-link">{study.category}</span>
+                <span className="font-data text-xs text-link">{study.category}</span>
                 <h3 className="text-lg font-semibold text-text">{study.title}</h3>
                 <p className="text-base text-text-2">{study.problem}</p>
                 {/* No metric slot here. One of the three has a published

@@ -39,7 +39,7 @@ type Common = {
 };
 
 const shell =
-  "inline-flex items-center justify-center gap-2 rounded-full font-semibold leading-none transition-[filter,border-color,color,background-color] duration-[var(--motion-fast)]";
+  "inline-flex items-center justify-center gap-2 rounded-sm font-semibold leading-none transition-[filter,border-color,color,background-color] duration-[var(--motion-fast)]";
 
 export function Button(
   props: (Common & { href: string }) | (Common & React.ButtonHTMLAttributes<HTMLButtonElement>)

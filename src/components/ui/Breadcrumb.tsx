@@ -19,7 +19,7 @@ export function Breadcrumb({
 }) {
   return (
     <nav aria-label="Breadcrumb">
-      <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs text-muted">
+      <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 font-data text-xs text-muted">
         {trail.map((c, i) => {
           const last = i === trail.length - 1;
           return (
