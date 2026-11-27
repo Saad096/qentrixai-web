@@ -1,19 +1,29 @@
 import Link from "next/link";
 import { Check, X } from "lucide-react";
-import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
-import { Button } from "@/components/ui/Button";
-import { Breadcrumb } from "@/components/ui/Breadcrumb";
-import { SovereignBoundary } from "@/components/art/SovereignBoundary";
+import { CtaBlock } from "@/components/sections/FaqCta";
+import { DetailHero } from "@/components/sections/detail/DetailHero";
+import { photoPicker } from "@/components/sections/detail/photoPicker";
+import {
+  FitSection,
+  ProblemsSection,
+  ProofSection,
+  EngagementSection,
+  CostSection,
+  StackSection,
+  FaqSection,
+  RelatedSection,
+  LastUpdated,
+} from "@/components/sections/service/ServiceSections";
 import { services } from "@/data/services";
 import { caseStudies } from "@/data/caseStudies";
 import { products } from "@/data/products";
 import { industries } from "@/data/industries";
 import { industryDetail } from "@/data/industryDetail";
 import { faqs } from "@/data/faqs";
-import { PRIMARY_CTA } from "@/data/navigation";
+import { SERVICE_PHOTOS, SUPPORT_PHOTOS, CASE_PHOTOS } from "@/data/servicePhotos";
+import { allInsights } from "@/lib/insights";
 import { buildMetadata, serviceJsonLd, breadcrumbJsonLd, faqJsonLd } from "@/lib/seo";
-import { SectionCta } from "@/components/ui/SectionCta";
 
 /**
  * Sovereign AI gets a hand-built page instead of the /services/[slug]
@@ -29,31 +39,14 @@ import { SectionCta } from "@/components/ui/SectionCta";
  */
 const service = services.find((s) => s.slug === "sovereign-ai")!;
 
+const H1 = "On-premise LLM deployment and sovereign AI";
+
 export const metadata = buildMetadata({
-  title: "Sovereign AI: private models on infrastructure you own",
+  title: "On-premise LLM deployment and sovereign AI",
   path: "/services/sovereign-ai",
   description:
     "Open-weight models served inside your own estate: air-gapped, in your VPC or in an in-country region. Inference stays in your jurisdiction as well as storage.",
 });
-
-const WHY = [
-  {
-    title: "Regulated data",
-    body: "Health, financial and personal records carry rules about where they're stored and who may process them.",
-  },
-  {
-    title: "Proprietary knowledge",
-    body: "Pricing models, research and internal reports are the material a competitor would most like to read.",
-  },
-  {
-    title: "Disconnected sites",
-    body: "Factories, hospitals and field sites can't make a system's availability depend on a link to a model provider.",
-  },
-  {
-    title: "Jurisdiction risk",
-    body: "A hosted platform can change its terms, its region or its owner. Your workflow then sits on someone else's roadmap.",
-  },
-];
 
 /** Attributed on the page, because they are other people's research. */
 const EVIDENCE = [
@@ -222,28 +215,70 @@ const EXTRA_FAQ = [
   },
 ];
 
+/** Template sections (research/keywords-2026.md §4.2). */
+const FITS = [
+  "Health, financial or personal records with rules on where they may be processed",
+  "Documents, research or pricing you won't send to an external API",
+  "Sites that must keep answering when the outside network is down",
+];
+const NOT_FIT = [
+  { text: "Your data may legally go to a hosted API and volumes are low. The API will cost less, and we'll say so." },
+  { text: "Nobody will operate the hardware after launch.", href: "/services/managed-ai-services", link: "Managed AI services" },
+];
+const PROBLEMS = [
+  {
+    q: "We don't want internal documents going to an external API. What are the options?",
+    a: "Open-weight models served inside your estate: air-gapped, in your VPC or in an in-country region. Nothing leaves the boundary you choose.",
+  },
+  {
+    q: "Is self-hosting an LLM cheaper than the API?",
+    a: "Only when the hardware stays busy. We measure your traffic and show where the break-even sits before you buy anything.",
+  },
+  {
+    q: "Our clients need guarantees that their data stays in the country. Can we give one?",
+    a: "Yes, for storage and for processing. Every sub-processor in the request path is named, so the guarantee holds up in a contract.",
+  },
+  {
+    q: "What if a hosted provider changes its terms, its region or its owner?",
+    a: "Your workflow runs on your weights and your hardware, with an exit plan written before the build starts.",
+  },
+];
+const COST_DRIVERS = [
+  "Model size, and the GPUs it needs at your latency target",
+  "Concurrent users or video streams at peak",
+  "Air-gapped, private VPC or in-country region",
+  "Who operates it after launch",
+];
+const TOOLS = ["vLLM", "Kubernetes", "Llama", "Mistral", "Qwen", "Postgres", "Langfuse", "Docker"];
+
 const rule = "border-[color:var(--color-border)]";
 
 export default function SovereignAiPage() {
-  /* Grounds alternate in render order, so inserting a section can't put two
-     of the same next to each other. */
-  let groundIndex = 0;
-  const nextGround = (): "band" | "base" => (groundIndex++ % 2 === 0 ? "band" : "base");
-
   const pageFaqs = [
-    ...PAGE_FAQ_SLUGS.map((q) => faqs.find((f) => f.question === q)!),
+    ...PAGE_FAQ_SLUGS.map((q) => faqs.find((f) => f.question === q)).filter(
+      (f): f is (typeof faqs)[number] => Boolean(f)
+    ),
     ...EXTRA_FAQ,
   ];
-  const shipped = caseStudies.find((c) => c.slug === "computer-vision-systems")!;
 
-  const related = ["inference-engineering", "edge-ai", "responsible-ai"]
+  const photos = photoPicker();
+  const heroPhoto = photos.pick(SERVICE_PHOTOS["sovereign-ai"]);
+  const shipped = caseStudies.find((c) => c.slug === "computer-vision-systems");
+  const shippedPhoto = shipped ? photos.pick(CASE_PHOTOS[shipped.slug] ?? []) : undefined;
+  const supportPhoto = photos.pick(SUPPORT_PHOTOS);
+
+  const related = ["inference-engineering", "edge-ai", "responsible-ai", "model-training"]
     .map((slug) => services.find((s) => s.slug === slug))
     .filter((s): s is (typeof services)[number] => Boolean(s));
   // Industries whose page names this service, and the products we built there.
   const domains = industries.filter((i) => industryDetail[i.slug]?.services.includes("sovereign-ai"));
   const built = Array.from(new Set(domains.flatMap((d) => d.products ?? [])))
     .map((slug) => products.find((p) => p.slug === slug))
-    .filter((p): p is (typeof products)[number] => Boolean(p));
+    .filter((p): p is (typeof products)[number] => Boolean(p))
+    .slice(0, 3);
+  const reading = allInsights()
+    .filter((p) => p.external && p.scene === "sovereign-ai")
+    .slice(0, 4);
 
   return (
     <>
@@ -253,9 +288,10 @@ export default function SovereignAiPage() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(
             serviceJsonLd({
-              title: "Sovereign AI",
+              title: H1,
               description: service.description,
               slug: "sovereign-ai",
+              group: service.group,
             })
           ),
         }}
@@ -279,67 +315,28 @@ export default function SovereignAiPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(pageFaqs)) }}
       />
 
-      {/* Hero: the answer on the left, the boundary drawn on the right. */}
-      <section className="py-16 md:py-24">
-        <Container>
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-12">
-            <div className="lg:col-span-7">
-              <Breadcrumb
-                trail={[
-                  { name: "Home", href: "/" },
-                  { name: "Services", href: "/services" },
-                  { name: "Sovereign AI" },
-                ]}
-              />
-              <p className="mt-6 text-sm text-text-2">For regulated and IP-sensitive teams</p>
-              <h1 className="mt-2 max-w-[18ch] text-hero text-text">
-                Sovereign AI: private models on infrastructure you own
-              </h1>
-              <p className="mt-7 max-w-measure text-md text-text-2">{service.description}</p>
-              <p className="mt-4 max-w-measure text-md text-text-2">
-                We build on open-weight models and deploy them air-gapped, inside your VPC or in an
-                in-country region.
-              </p>
+      <DetailHero
+        trail={[
+          { name: "Home", href: "/" },
+          { name: "Services", href: "/services" },
+          { name: "Sovereign AI" },
+        ]}
+        title={H1}
+        sub="Open-weight models on hardware you control: air-gapped, in your VPC or in an in-country region, so inference stays in your jurisdiction as well as storage."
+        photo={heroPhoto}
+        secondary={{ label: "See case studies", href: "#work" }}
+      />
 
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <Button href={PRIMARY_CTA.href} size="lg">
-                  Book a private AI assessment
-                </Button>
-                <Button href={`/case-studies/${shipped.slug}`} size="lg" variant="secondary">
-                  See the case study
-                </Button>
-              </div>
-            </div>
+      <FitSection fits={FITS} notFit={NOT_FIT} ground="base" />
 
-            <div className="lg:col-span-5">
-              <SovereignBoundary />
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      <Section ground={nextGround()}>
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-5" data-reveal>
-            <h2 className="text-3xl text-text">Why run AI privately?</h2>
-            <p className="mt-6 max-w-measure text-md text-text-2">
-              Patient records, unreleased research, contracts and engineering drawings come with
-              legal or competitive limits on where they can be processed. A hosted chatbot is the
-              wrong tool for that data, whatever its settings.
-            </p>
-          </div>
-
-          <ul className={`grid border-t ${rule} sm:grid-cols-2 sm:gap-x-10 lg:col-span-7`}>
-            {WHY.map(({ title, body }) => (
-              <li key={title} className={`border-b ${rule} py-6`}>
-                <h3 className="text-lg text-text">{title}</h3>
-                <p className="mt-2 text-base text-text-2">{body}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <dl className={`mt-14 grid grid-cols-1 border-y ${rule} md:grid-cols-3`}>
+      <ProblemsSection
+        intro="Patient records, unreleased research, contracts and engineering drawings come with legal or competitive limits on where they can be processed. A hosted chatbot is the wrong tool for that data, whatever its settings."
+        problems={PROBLEMS}
+        photo={supportPhoto}
+        ground="band"
+      >
+        {/* Other people's research, attributed on the page. */}
+        <dl className={`mt-16 grid grid-cols-1 border-y ${rule} md:grid-cols-3`}>
           {EVIDENCE.map((e, i) => (
             <div
               key={e.stat}
@@ -347,21 +344,74 @@ export default function SovereignAiPage() {
             >
               <dt className="sr-only">{e.line}</dt>
               <dd>
-                <span className="font-data block text-3xl text-text">{e.stat}</span>
+                <span className="font-data block font-display text-3xl font-semibold text-text">{e.stat}</span>
                 <span className="mt-2 block text-base text-text-2">{e.line}</span>
                 <span className="mt-3 block text-sm text-muted">{e.source}</span>
               </dd>
             </div>
           ))}
         </dl>
+      </ProblemsSection>
+
+      <Section
+        ground="base"
+        heading="What we build"
+        lede="Most sovereign projects are retrieval systems: an open model that reads your documents at question time and cites where each answer came from. Every stage runs on hardware you control."
+      >
+        {/* Six stages in order, so they carry numbers. */}
+        <ol className="mt-12 grid gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
+          {STAGES.map((st, i) => (
+            <li key={st.title} className="border-t-2 border-[color:var(--color-border-strong)] pt-6">
+              <span className="font-data text-sm font-semibold text-link">Step {i + 1}</span>
+              <h3 className="mt-2 text-xl text-text">{st.title}</h3>
+              <p className="mt-3 text-base text-text-2">{st.body}</p>
+              <p className="mt-4 text-sm text-muted">
+                <span className="text-text-2">Uses </span>
+                {st.tools.join(", ")}
+              </p>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-10">
+          <Link
+            href="/services/rag-enterprise-search"
+            className="inline-flex min-h-[44px] items-center text-base font-semibold text-link underline underline-offset-4 hover:no-underline"
+          >
+            Read how we build retrieval
+          </Link>
+        </p>
       </Section>
 
-      <Section heading="How is it different from a public AI API?" ground={nextGround()}>
-        {/* The table scrolls sideways below ~720px, and a scroll container
-            with no focusable child is unreachable from the keyboard. tabIndex
-            makes it a stop; the role and label say what the stop is. */}
+      <Section
+        ground="band"
+        heading="Where it can run, and how that differs from an API"
+        lede="The right option depends on your rules, your latency target and who will operate it. Teams often mix them: train in a private cloud, serve on-premises or at the edge."
+      >
+        <ul className="mt-10 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+          {DEPLOYMENTS.map(({ title, body, fit, href }) => (
+            <li key={title} className="flex flex-col rounded-lg bg-bg p-7 shadow-1">
+              <h3 className="text-xl text-text">{title}</h3>
+              <p className="mt-3 text-base text-text-2">{body}</p>
+              <p className="mt-4 text-sm text-muted">
+                <span className="text-text-2">Good fit: </span>
+                {fit}
+              </p>
+              {href && (
+                <Link
+                  href={href}
+                  className="mt-auto inline-flex min-h-[44px] items-center pt-3 text-base font-semibold text-link underline underline-offset-4 hover:no-underline"
+                >
+                  Read about edge AI
+                </Link>
+              )}
+            </li>
+          ))}
+        </ul>
+
+        {/* The table scrolls sideways below ~720px; tabIndex makes the
+            scroll container reachable from the keyboard. */}
         <div
-          className="mt-10 overflow-x-auto"
+          className="mt-14 overflow-x-auto rounded-lg bg-bg p-2 shadow-1 md:p-6"
           tabIndex={0}
           role="region"
           aria-label="Public AI API compared with a sovereign deployment"
@@ -372,13 +422,13 @@ export default function SovereignAiPage() {
             </caption>
             <thead>
               <tr>
-                <th scope="col" className="w-[22%] py-4 pr-6">
+                <th scope="col" className="w-[22%] px-4 py-4">
                   <span className="sr-only">Dimension</span>
                 </th>
-                <th scope="col" className="w-[39%] py-4 pr-6 text-base font-semibold text-muted">
+                <th scope="col" className="w-[39%] px-4 py-4 text-base font-semibold text-muted">
                   Public AI API
                 </th>
-                <th scope="col" className="w-[39%] py-4 text-base font-semibold text-text">
+                <th scope="col" className="w-[39%] px-4 py-4 text-base font-semibold text-text">
                   Sovereign deployment
                 </th>
               </tr>
@@ -386,16 +436,16 @@ export default function SovereignAiPage() {
             <tbody>
               {COMPARE.map((r) => (
                 <tr key={r.row} className={`border-t ${rule} align-top`}>
-                  <th scope="row" className="py-5 pr-6 text-base font-semibold text-text">
+                  <th scope="row" className="px-4 py-5 text-base font-semibold text-text">
                     {r.row}
                   </th>
-                  <td className="py-5 pr-6 text-base text-muted">
+                  <td className="px-4 py-5 text-base text-muted">
                     <span className="flex gap-2.5">
                       <X aria-hidden className="mt-1 size-4 shrink-0 text-muted" />
                       {r.api}
                     </span>
                   </td>
-                  <td className="py-5 text-base text-text">
+                  <td className="px-4 py-5 text-base text-text">
                     <span className="flex gap-2.5">
                       <Check aria-hidden className="mt-1 size-4 shrink-0 text-link" />
                       {r.sov}
@@ -408,147 +458,51 @@ export default function SovereignAiPage() {
         </div>
       </Section>
 
-      <Section ground={nextGround()}>
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-5">
-            <div className="lg:sticky lg:top-28" data-reveal>
-              <h2 className="text-3xl text-text">How does a private deployment run?</h2>
-              <p className="mt-6 max-w-measure text-md text-text-2">
-                Most sovereign projects are retrieval systems: an open model that reads your
-                documents at question time and cites where each answer came from. Every stage runs
-                on hardware you control.
-              </p>
-              <p className="mt-6">
-                <Link
-                  href="/services/rag-enterprise-search"
-                  className="inline-flex min-h-[44px] items-center text-base font-semibold text-link underline-offset-4 hover:underline"
-                >
-                  Read how we build retrieval
-                </Link>
-              </p>
-            </div>
-          </div>
+      <ProofSection
+        cases={shipped ? [{ study: shipped, photo: shippedPhoto }] : []}
+        products={built}
+        ground="base"
+        lede="One shipped system is sovereign-shaped: biometrics that never leave the device. The products are internal showcases from the industries where private deployment matters, not for sale."
+      />
 
-          {/* Six stages in order, so they carry numbers. */}
-          <ol className="lg:col-span-7">
-            {STAGES.map((s, i) => (
-              <li
-                key={s.title}
-                className={`grid grid-cols-[2.5rem_1fr] gap-x-4 border-t ${rule} py-6 first:border-t-0 first:pt-0`}
-              >
-                <span className="font-data text-sm text-muted">{i + 1}</span>
-                <div>
-                  <h3 className="text-lg text-text">{s.title}</h3>
-                  <p className="mt-2 max-w-measure text-base text-text-2">{s.body}</p>
-                  <p className="mt-3 text-sm text-muted">
-                    <span className="text-text-2">Uses </span>
-                    {s.tools.join(", ")}
-                  </p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </Section>
+      <EngagementSection ground="band" />
 
-      <Section
-        heading="Where can it run?"
-        lede="The right option depends on your rules, your latency target and who will operate it. Teams often mix them: train in a private cloud, serve on-premises or at the edge."
-        ground={nextGround()}
-      >
-        <ul className={`mt-10 grid grid-cols-1 border-t ${rule} sm:grid-cols-2 sm:gap-x-10 xl:grid-cols-4`}>
-          {DEPLOYMENTS.map(({ title, body, fit, href }) => (
-            <li key={title} className={`flex flex-col border-b ${rule} py-6 xl:border-b-0`}>
-              <h3 className="text-lg text-text">{title}</h3>
-              <p className="mt-2 text-base text-text-2">{body}</p>
-              <p className="mt-4 text-sm text-muted">
-                <span className="text-text-2">Good fit: </span>
-                {fit}
-              </p>
-              {href && (
-                <Link
-                  href={href}
-                  className="mt-2 inline-flex min-h-[44px] items-center text-base font-semibold text-link underline-offset-4 hover:underline"
-                >
-                  Read about edge deployment
-                </Link>
-              )}
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      <Section
-        heading="What does it cost to run?"
-        lede="Owning the hardware only pays if the serving layer is engineered. These four levers decide whether it does, each with the published work behind it."
-        ground={nextGround()}
-      >
-        <ul className={`mt-10 grid grid-cols-1 border-t ${rule} md:grid-cols-2 md:gap-x-12`}>
+      <CostSection drivers={COST_DRIVERS} ground="base">
+        <h3 className="mt-16 text-xl text-text">What decides whether owning the hardware pays</h3>
+        <p className="mt-2 max-w-measure text-base text-text-2">
+          Four serving levers, each with the published work behind it. None of these figures are our
+          results.
+        </p>
+        <ul className={`mt-6 grid grid-cols-1 border-t ${rule} md:grid-cols-2 md:gap-x-12`}>
           {ECONOMICS.map(({ title, body, note, source }) => (
             <li key={title} className={`border-b ${rule} py-7`}>
-              <h3 className="text-lg text-text">{title}</h3>
+              <h4 className="text-lg text-text">{title}</h4>
               <p className="mt-2 max-w-measure text-base text-text-2">{body}</p>
               <p className="mt-4 max-w-measure text-base text-text">{note}</p>
               <p className="mt-1 text-sm text-muted">Source: {source}</p>
             </li>
           ))}
         </ul>
+        <p className="mt-8">
+          <Link
+            href="/services/inference-engineering"
+            className="inline-flex min-h-[44px] items-center text-base font-semibold text-link underline underline-offset-4 hover:no-underline"
+          >
+            Read how we cut inference cost
+          </Link>
+        </p>
+      </CostSection>
 
-        <SectionCta href="/services/inference-engineering">
-          Read how we cut inference cost
-        </SectionCta>
-      </Section>
+      <StackSection tools={TOOLS} ground="band" />
 
-      {/* One case study, because one is how many shipped systems are
-          sovereign-shaped. The wording is the case study's own. */}
-      <Section heading="What private AI have we shipped?" ground={nextGround()}>
-        <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-7">
-            <p className="text-sm text-muted">{shipped.category}</p>
-            <h3 className="mt-2 text-xl text-text">
-              <Link
-                href={`/case-studies/${shipped.slug}`}
-                className="underline-offset-4 hover:text-link hover:underline"
-              >
-                {shipped.title}
-              </Link>
-            </h3>
-            <dl className={`mt-6 max-w-measure border-t ${rule}`}>
-              {[
-                ["The constraint", shipped.problem],
-                ["What we built", shipped.solution],
-                ["The result", shipped.outcome],
-              ].map(([k, v]) => (
-                <div key={k} className={`border-b ${rule} py-4`}>
-                  <dt className="text-sm font-semibold text-text-2">{k}</dt>
-                  <dd className="mt-1 text-base text-text">{v}</dd>
-                </div>
-              ))}
-            </dl>
-            <div className="mt-8">
-              <Button href={`/case-studies/${shipped.slug}`} variant="secondary">
-                See the case study
-              </Button>
-            </div>
-          </div>
-
-          <div className="lg:col-span-5">
-            <h3 className="text-lg text-text">What it runs on</h3>
-            <p className="mt-3 max-w-measure text-base text-text-2">{shipped.stack.join(", ")}</p>
-            <p className="mt-4 max-w-measure text-sm text-muted">
-              No hosted model API appears in that stack.
-            </p>
-          </div>
-        </div>
-      </Section>
-
-      <Section ground={nextGround()}>
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-5" data-reveal>
-            <h2 className="text-3xl text-text">What do security teams ask?</h2>
+      <FaqSection
+        heading="What do security teams ask?"
+        faqs={pageFaqs}
+        ground="base"
+        aside={
+          <>
             <p className="mt-5 max-w-measure text-md text-text-2">
-              We answer architecture and data-handling questions before anyone signs anything. If a
-              reviewer needs something that isn&rsquo;t here, bring it to the call.
+              We answer architecture and data-handling questions before anyone signs anything.
             </p>
             <dl className={`mt-8 max-w-measure border-t ${rule}`}>
               {TERMS.map((t) => (
@@ -558,106 +512,19 @@ export default function SovereignAiPage() {
                 </div>
               ))}
             </dl>
-          </div>
+          </>
+        }
+      />
 
-          <ul className="lg:col-span-7">
-            {pageFaqs.map((faq) => (
-              <li key={faq.question} className={`border-t ${rule} last:border-b`}>
-                <details className="group">
-                  <summary className="flex min-h-[60px] cursor-pointer list-none items-center justify-between gap-6 py-4 text-md font-semibold text-text marker:content-none [&::-webkit-details-marker]:hidden">
-                    {faq.question}
-                    <span aria-hidden className="shrink-0 text-lg text-muted group-open:hidden">
-                      +
-                    </span>
-                    <span aria-hidden className="hidden shrink-0 text-lg text-muted group-open:block">
-                      &minus;
-                    </span>
-                  </summary>
-                  <p className="max-w-measure pb-6 pr-10 text-base text-text-2">{faq.answer}</p>
-                </details>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </Section>
+      <RelatedSection
+        services={related}
+        industries={domains.slice(0, 5).map((d) => ({ slug: d.slug, name: d.name, photo: photos.pick([`ind-${d.slug}`]) }))}
+        insights={reading}
+        ground="band"
+      />
 
-      <Section heading="Related services, industries and products" ground={nextGround()}>
-        <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-12">
-          <ul className={`border-t ${rule} lg:col-span-7`}>
-            {related.map((s) => (
-              <li key={s.slug} className={`border-b ${rule} py-6`}>
-                <h3 className="text-xl text-text">
-                  <Link
-                    href={`/services/${s.slug}`}
-                    className="underline-offset-4 hover:text-link hover:underline"
-                  >
-                    {s.title}
-                  </Link>
-                </h3>
-                <p className="mt-2 max-w-measure text-base text-text-2">{s.short}</p>
-              </li>
-            ))}
-          </ul>
-          <div className="space-y-10 lg:col-span-5">
-            {domains.length > 0 && (
-              <div>
-                <h3 className="text-lg text-text">Industries that rely on it</h3>
-                <ul className={`mt-4 border-t ${rule}`}>
-                  {domains.map((d) => (
-                    <li key={d.slug} className={`border-b ${rule}`}>
-                      <Link
-                        href={`/industries/${d.slug}`}
-                        className="flex min-h-[48px] items-center py-2 text-base font-semibold text-link underline-offset-4 hover:underline"
-                      >
-                        {d.name}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-            {built.length > 0 && (
-              <div>
-                <h3 className="text-lg text-text">Built by us in those industries</h3>
-                <ul className={`mt-4 border-t ${rule}`}>
-                  {built.map((p) => (
-                    <li key={p.slug} className={`border-b ${rule}`}>
-                      <Link href={`/products/${p.slug}`} className="group block py-4">
-                        <span className="flex flex-wrap items-center gap-3">
-                          <span className="text-base font-semibold text-link group-hover:underline group-hover:underline-offset-4">
-                            {p.name}
-                          </span>
-                          <span className="inline-flex items-center rounded-full border border-[color:var(--color-border-strong)] px-2.5 py-0.5 text-xs text-text-2">
-                            {p.status}
-                          </span>
-                        </span>
-                        <span className="mt-1 block text-sm text-text-2">{p.tagline}</span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-          </div>
-        </div>
-      </Section>
-
-      <Section ground={nextGround()}>
-        <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-7" data-reveal>
-            <h2 className="text-3xl text-text">Need a model inside your own boundary?</h2>
-            <p className="mt-5 max-w-measure text-md text-text-2">
-              Tell us what you need to run privately, where the data lives and which rules apply.
-              An engineer answers, under NDA if you need one first.
-            </p>
-          </div>
-          <div className="lg:col-span-5">
-            <Button href={PRIMARY_CTA.href} size="lg">
-              Book a private AI assessment
-            </Button>
-          </div>
-        </div>
-      </Section>
+      <CtaBlock />
+      <LastUpdated />
     </>
   );
 }
