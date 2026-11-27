@@ -82,8 +82,8 @@ export function LiveRun({ className = "" }: { className?: string }) {
           return (
             <li
               key={s.label}
-              className={`flex items-center gap-3 border-b border-[color:var(--color-border)] py-3 last:border-b-0 transition-opacity duration-[var(--motion-base)] ${
-                isDone ? "opacity-100" : isNext ? "opacity-70" : "opacity-30"
+              className={`flex items-center gap-3 border-b border-[color:var(--color-border)] py-3 last:border-b-0 transition-colors duration-[var(--motion-base)] ${
+                isDone ? "text-text" : "text-muted"
               }`}
             >
               <span
@@ -100,7 +100,7 @@ export function LiveRun({ className = "" }: { className?: string }) {
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-sm font-semibold">{s.label}</span>
-                <span className="block truncate text-xs text-muted">{s.detail}</span>
+                <span className={`block truncate text-xs ${isDone ? "text-text-2" : "text-muted"}`}>{s.detail}</span>
               </span>
               <span className="font-data shrink-0 text-right text-xs text-text-2">
                 {s.kind === "review" ? (isDone ? "waiting" : "") : isDone ? fmtMs(s.ms) : isNext ? "running" : ""}

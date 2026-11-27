@@ -1,5 +1,55 @@
 # 07 — Report (Phase 7)
 
+## Petrol redesign (2026-11-27, third update)
+
+The owner reviewed the Runbook pass and asked for more:
+- a visibly new colour scheme
+- real photography in place of the vector scenes
+- animation that does something
+- no empty half-pages
+- buyer-language copy from keyword research
+- a site that would impress a YC partner
+
+| Area | What changed |
+|---|---|
+| Colour | **Petrol + copper**, picked by the owner from four measured options. White and stone pages, petrol hero, feature bands and footer, copper actions. Every pair passes WCAG AA (DESIGN.md). |
+| Type | Funnel Display (headings) and Funnel Sans (text). |
+| Imagery | 28 real photos, all under the free Unsplash License (credits in `06-images.md`), used through one `<Photo>` treatment. The vector scenes are retired as primary imagery. |
+| Motion | `LiveRun`, a working agent-trace panel (steps, latency, cost), loops only on screen and is still under reduced motion. Photos settle in once; the MVP timeline fills when revealed. |
+| Homepage | 13 sections in buyer order, H1 from keyword research: "Custom AI agents your team can run, audit and afford." Client logos sit in the hero. |
+| Inner pages | Every hero is a split with a real photo or a compact full-width title; no dead halves. Service pages follow the 12-part buyer template with a "What it costs" section (cost drivers, no prices) and a visible last-updated date. H1s carry the searched term ("AI agent development company", "RAG development company"…). |
+| **Privacy fixes in product screenshots** | 10 images redacted, 1 deleted. **The live site currently serves screenshots containing real client recruitment data (candidate names, a hospital, an email), the founder's name and email, and a transcript naming the hidden RoseNode product.** Fixed in this branch. The originals remain in git history and on production until this is deployed. |
+
+### Measurements (local production build)
+
+**QA matrix:** 19 routes × 4 widths in light, plus 2 widths in dark (114 page views): 0 axe violations, 0 overflow, 0 h1 or heading-order faults, 0 console errors.
+
+**Lighthouse mobile:**
+
+| Page | Perf / A11y / BP / SEO | LCP |
+|---|---|---|
+| Home | 87–97 / 100 / 100 / 100 | 2.5–2.6 s |
+| /services | 97 / 100 / 100 / 100 | 2.5 s |
+| /services/agentic-ai | 91 / 100 / 100 / 100 | 2.5 s |
+| /case-studies | 90 / 100 / 100 / 100 | 2.6 s |
+| /case-studies/multi-agent-ai-platform | 98 / 100 / 100 / 100 | 2.5 s |
+| /products | 97 / 100 / 100 / 100 | 2.7 s |
+| /about | 99 / 100 / 100 / 100 | 2.2 s |
+| /blogs | 98 / 100 / 100 / 100 | 2.4 s |
+| /contact | 97 / 100 / 100 / 100 | 2.5 s |
+
+CLS ≤ 0.014 everywhere.
+
+### New owner items
+
+1. **Deploy soon, and decide on git history.** The production site serves the unredacted screenshots. Rewriting history to purge them is a separate, destructive step that needs your go-ahead.
+2. **NurtureHQ screenshots** show AI-generated fake people with names. Keep them, or redraw the screenshots?
+3. **SalesPire seed posts:** confirm the sample company names and handles are invented, not scraped.
+4. **Grow9X logo file** has heavy padding and renders small; please send a tightly cropped version.
+5. **Nav label:** keyword research suggests "Products" in place of "Built by us". Your call.
+
+---
+
 ## Final pass (2026-11-27, second update)
 
 The owner asked to close every open item. Done in commits:

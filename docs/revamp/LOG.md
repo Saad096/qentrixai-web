@@ -7,7 +7,9 @@ Read this first after any context reset, then the latest phase file.
 **Phase 1 — Audit: done (2026-11-27).** Outputs: `01-audit.md`, `audit/seo-geo.md`, `audit/copy.md`, `screens/before/`.
 Phase 0 done the same day (`00-inventory.md`).
 **Phase 2 — Research: done (2026-11-27).** Outputs: `02-research.md`, `02-ai-baseline.md`, `research/*.md`.
-**Final pass done (2026-11-27).** Every open item is closed or handed to the owner (`07-report.md` › Final pass). 114 page views pass all checks; Lighthouse mobile is 86–97 performance and 100 on the other three categories.
+**Petrol redesign done (2026-11-27).** The owner picked Petrol + copper and asked for real photos. See `07-report.md` › Petrol redesign. **Urgent:** the live site serves product screenshots with real client data, fixed on this branch.
+
+Earlier: **Final pass done (2026-11-27).** Every open item is closed or handed to the owner (`07-report.md` › Final pass). 114 page views pass all checks; Lighthouse mobile is 86–97 performance and 100 on the other three categories.
 
 Earlier: **Phase 7 — Report written (2026-11-27): `07-report.md`.** Batches 1 and 2 are committed. The owner asked to finish the plan before giving feedback, so the next step is the owner's review, then batch 3 (inner page templates, radar refresh, LCP on a Vercel preview).
 

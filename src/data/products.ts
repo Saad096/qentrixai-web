@@ -63,7 +63,6 @@ export const products: Product[] = [
     gallery: [
       "/images/products/minutely-1.webp",
       "/images/products/minutely-2.webp",
-      "/images/products/minutely-3.webp",
       "/images/products/minutely-4.webp",
     ],
     problem:
