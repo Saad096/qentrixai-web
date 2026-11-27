@@ -29,30 +29,19 @@ export const metadata: Metadata = buildMetadata();
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#FFFFFF" },
-    { media: "(prefers-color-scheme: dark)", color: "#0E2E33" },
+    { color: "#FFFFFF" },
   ],
   width: "device-width",
   initialScale: 1,
 };
-
-/**
- * Applies the stored theme before hydration. Dark is the default, so the
- * bootstrap only ever adds `.light` — a failure leaves the page on the
- * default rather than flashing.
- */
-const themeBootstrap = `(function(){try{var t=localStorage.getItem("qx-theme");if(t!=="light"&&t!=="dark"){t="light";}document.documentElement.classList.toggle("light",t==="light");}catch(e){document.documentElement.classList.add("light");}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const plausible = publicEnv.analytics.plausibleDomain;
   const gaId = publicEnv.analytics.gaId;
 
   return (
-    <html lang="en" className={`light ${display.variable} ${text.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${display.variable} ${text.variable}`}>
       <body className="min-h-screen font-sans antialiased" suppressHydrationWarning>
-        <Script id="theme-bootstrap" strategy="beforeInteractive">
-          {themeBootstrap}
-        </Script>
         <script id="ld-org"
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd()) }}

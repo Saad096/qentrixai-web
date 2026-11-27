@@ -5,12 +5,10 @@
  * docked over it, the kind of interface a client gets at handover.
  * The <h1> is the LCP element and is server-rendered, never animated.
  */
-import Image from "next/image";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { Photo } from "@/components/ui/Photo";
 import { LiveRun } from "@/components/sections/LiveRun";
-import { clients } from "@/data/clients";
 import { PRIMARY_CTA } from "@/data/navigation";
 
 export function Hero() {
@@ -37,19 +35,6 @@ export function Hero() {
               </Button>
             </div>
 
-            <div className="hero-in hero-in-3 mt-12">
-              <p className="text-sm text-muted">Shipped for</p>
-              {/* Logos keep their own colours on a white chip: two of the three
-                  files have filled backgrounds, so recolouring them turns them
-                  into blank blocks. */}
-              <ul className="mt-3 flex flex-wrap items-center gap-3">
-                {clients.map((c) => (
-                  <li key={c.name} className="flex h-12 items-center rounded-sm bg-white px-4">
-                    <Image src={c.logo} alt={c.name} width={120} height={32} className="h-6 w-auto max-w-[110px] object-contain" />
-                  </li>
-                ))}
-              </ul>
-            </div>
           </div>
 
           <div className="relative lg:col-span-6">

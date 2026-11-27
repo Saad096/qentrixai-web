@@ -46,6 +46,9 @@ export const publicEnv = {
        first version of this change did. A new name makes the stale one
        inert instead of wrong. */
     whatsapp: pick(process.env.NEXT_PUBLIC_PROFILE_WHATSAPP_NUMBER, "+923196828506"),
+    /* Second phone line, shown as a plain tel: link wherever the first one
+       appears (owner, 2026-11-27). Same Lahore number as WhatsApp. */
+    phone2: pick(process.env.NEXT_PUBLIC_PROFILE_PHONE_2, "+923196828506"),
     location: pick(process.env.NEXT_PUBLIC_PROFILE_LOCATION, "Wilmington, Delaware and Lahore, Pakistan"),
     availability: pick(
       process.env.NEXT_PUBLIC_PROFILE_AVAILABILITY,

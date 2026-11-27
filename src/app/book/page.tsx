@@ -131,6 +131,12 @@ export default function BookPage() {
                     {formatPhone(p.phone)}
                   </a>
                 </li>
+                <li className="flex items-center gap-3">
+                  <Phone aria-hidden="true" className="size-4 shrink-0 text-muted" />
+                  <a href={telHref(p.phone2)} className={LINE}>
+                    {formatPhone(p.phone2)}
+                  </a>
+                </li>
                 {p.whatsapp && (
                   <li className="flex items-center gap-3">
                     <BrandIcon name="WhatsApp" className="size-4 shrink-0" />

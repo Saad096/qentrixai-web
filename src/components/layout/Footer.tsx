@@ -159,10 +159,12 @@ export function Footer() {
               >
                 {formatPhone(publicEnv.profile.phone)}
               </a>
-              {/* No WhatsApp line here. The mark in the social row below
-                  already carries that number, and a second number under
-                  "Talk to us" reads as a choice to make rather than a way
-                  to get in touch. */}
+              <a
+                href={telHref(publicEnv.profile.phone2)}
+                className={LINK}
+              >
+                {formatPhone(publicEnv.profile.phone2)}
+              </a>
             </p>
           </div>
         </div>

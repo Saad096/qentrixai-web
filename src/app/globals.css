@@ -31,71 +31,9 @@
   --n-1000: 0 0 0;
 }
 
-/* Dark theme (toggle): petrol surfaces everywhere. */
 :root {
-  --color-bg: 14 46 51;          /* #0E2E33 deep petrol */
-  --color-surface: 19 56 64;     /* #133840 */
-  --color-surface-2: 24 66 73;   /* #184249 */
-  --art-ground: 17 52 58;
-  --color-text: 243 241 236;     /* #F3F1EC 12.8:1 */
-  --color-text-2: 207 216 214;   /* #CFD8D6 9.9:1 */
-  --color-muted: 163 180 179;    /* #A3B4B3 6.7:1, 5.1:1 on band */
-  --color-brand: 226 134 90;     /* #E2865A copper fill; petrol label 5.4:1 */
-  --color-link: 240 167 127;     /* #F0A77F 7.2:1 */
-  --color-accent: 240 167 127;
-  --color-on-brand: 14 46 51;
-  --color-success: 91 214 154;   /* #5BD69A */
-  --color-warn: 242 182 90;      /* #F2B65A */
-  --color-danger: 255 143 126;   /* #FF8F7E */
-  --color-info: 240 167 127;
-  --brand-whatsapp: #25D366;
-  --color-border: rgb(243 241 236 / 0.14);
-  --color-border-strong: rgb(243 241 236 / 0.34);
+  /* One theme (owner, 2026-11-27): white and stone pages, ink text, copper actions. */
 
-  --shadow-1: 0 0 0 1px var(--color-border);
-  --shadow-2: 0 0 0 1px var(--color-border), 0 18px 48px -24px rgb(0 0 0 / 0.6);
-  --shadow-3: 0 0 0 1px rgb(var(--color-brand) / 0.6), 0 22px 54px -26px rgb(0 0 0 / 0.65);
-  --shadow-card: var(--shadow-1);
-
-  --orb-1: 0 0 0; --orb-2: 0 0 0; --orb-3: 0 0 0;
-  --orb-alpha: 0;
-  --orb-blur: 0px;
-
-  --ill-1: 226 134 90;
-  --ill-2: 120 190 186;
-  --ill-3: 242 182 90;
-  --ill-4: 163 180 179;
-  --ill-5: 92 160 168;
-  --ill-6: 124 136 137;
-  --ill-panel: 24 66 73;
-  --ill-line: 243 241 236;
-
-  --wash-alpha: 0;
-  --band-glow: 0;
-
-  --text-xs: 13px;
-  --text-sm: 14px;
-  --text-base: 16px;
-  --text-md: 18px;
-  --text-lg: 20px;
-  --text-xl: clamp(22px, 2.2vw, 26px);
-  --text-2xl: clamp(27px, 3vw, 36px);
-  --text-3xl: clamp(32px, 4.2vw, 52px);
-  --text-hero: clamp(42px, 6.4vw, 88px);
-
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
-
-  --motion-fast: 160ms;
-  --motion-base: 320ms;
-  --motion-slow: 640ms;
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-soft: cubic-bezier(0.33, 1, 0.68, 1);
-}
-
-/* Light theme: the default. White pages, ink text, copper actions. */
-.light {
   --color-bg: 255 255 255;       /* #FFFFFF */
   --color-surface: 246 244 240;  /* #F6F4F0 stone */
   --color-surface-2: 239 235 228;/* #EFEBE4 band */
@@ -128,10 +66,35 @@
   --ill-6: 163 180 179;
   --ill-panel: 255 255 255;
   --ill-line: 18 25 27;
+
+  --orb-1: 0 0 0; --orb-2: 0 0 0; --orb-3: 0 0 0;
+  --orb-alpha: 0;
+  --orb-blur: 0px;
+  --wash-alpha: 0;
+  --band-glow: 0;
+  --text-xs: 13px;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-md: 18px;
+  --text-lg: 20px;
+  --text-xl: clamp(22px, 2.2vw, 26px);
+  --text-2xl: clamp(27px, 3vw, 36px);
+  --text-3xl: clamp(32px, 4.2vw, 52px);
+  --text-hero: clamp(42px, 6.4vw, 88px);
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --motion-fast: 160ms;
+  --motion-base: 320ms;
+  --motion-slow: 640ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft: cubic-bezier(0.33, 1, 0.68, 1);
 }
 
+
 /* Petrol surfaces inside the light theme: hero, feature bands, footer.
-   Any subtree with .on-petrol reads the petrol roles. */
+   Any subtree with .on-petrol reads the petrol roles. Not a theme: these
+   are brand bands that are always petrol. */
 .on-petrol,
 .footer-deep {
   --color-bg: 14 46 51;          /* #0E2E33 deep petrol */
@@ -230,12 +193,8 @@ body > footer {
 
 /* Band stops for .ground-band, per theme. */
 :root {
-  --band-a: 28 36 32;
-  --band-b: 28 36 32;
-}
-.light {
-  --band-a: 232 236 233;
-  --band-b: 232 236 233;
+  --band-a: 239 235 228;
+  --band-b: 239 235 228;
 }
 
 /* A rail that scrolls sideways should not also show a scrollbar; the pills
@@ -254,8 +213,8 @@ body > footer {
    theme resolves is ever fetched. */
 .illus-plate {
   background-color: rgb(var(--art-ground));
-  background-image: var(--illus-dark),
-    radial-gradient(82% 74% at 50% 6%, rgb(var(--color-brand) / 0.16), transparent 72%);
+  background-image: var(--illus-light),
+    radial-gradient(82% 74% at 50% 6%, rgb(var(--color-brand) / 0.10), transparent 72%);
   background-repeat: no-repeat, no-repeat;
   background-position: center, center;
   /* Height-based, with an auto width: sizing both axes in percent squashes
@@ -264,10 +223,6 @@ body > footer {
   border-bottom: 1px solid var(--color-border);
 }
 
-.light .illus-plate {
-  background-image: var(--illus-light),
-    radial-gradient(82% 74% at 50% 6%, rgb(var(--color-brand) / 0.10), transparent 72%);
-}
 
 /* The gradient plate a product screenshot is inset on. Two offset radials
    rather than a linear ramp: a 135deg ramp puts its bright end in one corner,

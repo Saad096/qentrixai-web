@@ -1,4 +1,4 @@
-import { Boxes, Clock4, Globe2, Rocket, ShieldCheck, UserCheck } from "lucide-react";
+import { Boxes, Clock4, ShieldCheck, UserCheck } from "lucide-react";
 import Link from "next/link";
 import { Section } from "@/components/ui/Section";
 import { reasons } from "@/data/company";
@@ -23,8 +23,6 @@ const MARKS: Record<string, typeof Boxes> = {
   "Senior-only delivery": UserCheck,
   "We run our own products": Boxes,
   "Evals before launch": ShieldCheck,
-  "25+ systems shipped": Rocket,
-  "12 client geographies": Globe2,
   "Six weeks to an MVP": Clock4,
 };
 

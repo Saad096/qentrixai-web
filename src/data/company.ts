@@ -69,14 +69,10 @@ export const company = {
     "Blockchain",
     "Cloud & DevOps",
   ],
-  stats: [
-    /* About the people, not the company: the company was founded in 2026,
-       so "5+ years" must never read as company age. */
-    { label: "years our senior engineers have shipped AI and data systems", value: "5+" },
-    { label: "production systems shipped", value: "25+" },
-    { label: "client geographies served", value: "12" },
-    { label: "kickoff to working MVP", value: "6wk" },
-  ],
+  /* Only facts we can stand behind (owner, 2026-11-27): unverified counts
+     such as systems shipped or countries served were removed. The six-week
+     first release is an offer term, not a claimed result. */
+  stats: [{ label: "kickoff to a first working release", value: "6 weeks" }],
 };
 
 export type Phase = {
@@ -217,15 +213,6 @@ export const reasons: Reason[] = [
     title: "Evals before launch",
     line: "Tracing, eval suites and a rollback path wired up front, not after an incident.",
     href: "/services/cloud-devops-mlops",
-  },
-  {
-    title: "25+ systems shipped",
-    line: "Shipped by engineers with five or more years each in AI and data systems.",
-    href: "/case-studies",
-  },
-  {
-    title: "12 client geographies",
-    line: "Delivered remotely into twelve countries, working in your timezone.",
   },
   {
     title: "Six weeks to an MVP",

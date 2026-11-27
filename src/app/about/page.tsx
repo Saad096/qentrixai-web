@@ -14,7 +14,6 @@ import { company, offices } from "@/data/company";
 import { services, SERVICE_GROUPS } from "@/data/services";
 import { caseStudies } from "@/data/caseStudies";
 import { products } from "@/data/products";
-import { clients } from "@/data/clients";
 import { publicEnv } from "@/lib/env";
 import { PRIMARY_CTA } from "@/data/navigation";
 import { buildMetadata, breadcrumbJsonLd, aboutPageJsonLd } from "@/lib/seo";
@@ -117,28 +116,6 @@ export default function AboutPage() {
                 </Button>
               </div>
 
-              <div className="mt-10">
-                <p className="text-sm text-muted">Shipped for</p>
-                {/* Logos keep their own colours on a white chip, as in the
-                    homepage hero: two of the three files have filled
-                    backgrounds. */}
-                <ul className="mt-3 flex flex-wrap items-center gap-3">
-                  {clients.map((c) => (
-                    <li
-                      key={c.name}
-                      className="flex h-12 items-center rounded-sm bg-white px-4 shadow-1"
-                    >
-                      <Image
-                        src={c.logo}
-                        alt={c.name}
-                        width={120}
-                        height={32}
-                        className="h-6 w-auto max-w-[110px] object-contain"
-                      />
-                    </li>
-                  ))}
-                </ul>
-              </div>
             </div>
 
             <div className="lg:col-span-6">
@@ -166,7 +143,7 @@ export default function AboutPage() {
                 "client case studies, problem to outcome",
               ],
               [`${services.length}`, "services across four groups"],
-              ["12", "client geographies served"],
+              ["6 weeks", "to a first working release"],
             ].map(([v, k], i) => (
               <div
                 key={k}
@@ -215,7 +192,7 @@ export default function AboutPage() {
             <ul className="mt-8 space-y-3">
               {[
                 "Senior engineers on every engagement",
-                "Clients in 12 geographies",
+                "Contracts with a US company, Qentrix, Inc.",
                 "You own the code, the prompts and the weights",
               ].map((c) => (
                 <li
@@ -243,40 +220,6 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      <Section heading="Teams we have built for" ground="band">
-        <ul className="mt-10 grid gap-4 sm:grid-cols-3">
-          {clients.map((c) => (
-            <li
-              key={c.name}
-              className="flex flex-col gap-4 rounded-lg bg-bg p-6 shadow-1"
-            >
-              <span className="flex h-14 items-center rounded-sm bg-white px-4 shadow-1 w-fit">
-                <Image
-                  src={c.logo}
-                  alt=""
-                  width={140}
-                  height={36}
-                  className="h-7 w-auto max-w-[130px] object-contain"
-                />
-              </span>
-              <span>
-                <span className="block text-xl font-semibold text-text">
-                  {c.name}
-                </span>
-                {c.industry && (
-                  <span className="mt-1 block text-base text-muted">
-                    {c.industry}
-                  </span>
-                )}
-              </span>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-6 max-w-measure text-base text-muted">
-          More engagements are under NDA. The case studies describe them by
-          sector.
-        </p>
-      </Section>
 
       <Testimonials />
 

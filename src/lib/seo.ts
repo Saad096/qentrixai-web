@@ -245,6 +245,13 @@ export function organizationJsonLd() {
         email: publicEnv.profile.email,
         availableLanguage: ["en"],
       },
+      {
+        "@type": "ContactPoint",
+        contactType: "sales",
+        telephone: publicEnv.profile.phone2,
+        email: publicEnv.profile.email,
+        availableLanguage: ["en"],
+      },
       publicEnv.profile.whatsapp && {
         "@type": "ContactPoint",
         contactType: "customer support",

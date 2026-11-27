@@ -37,7 +37,6 @@ import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
 import { Button } from "@/components/ui/Button";
-import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { primaryNav, PRIMARY_CTA } from "@/data/navigation";
 import { NAV_MENUS } from "./NavPanels";
 import { cn } from "@/lib/utils";
@@ -147,7 +146,6 @@ export function Header() {
           </nav>
 
           <div className="ml-auto flex items-center gap-1.5 lg:ml-0">
-            <ThemeToggle />
             <Button
               href={PRIMARY_CTA.href}
               size="sm"
