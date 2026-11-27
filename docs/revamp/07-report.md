@@ -1,5 +1,67 @@
 # 07 — Report (Phase 7)
 
+## Final pass (2026-11-27, second update)
+
+The owner asked to close every open item. Done in commits:
+
+| Commit | What it did |
+|---|---|
+| `667dbe6` | blog.qentrix-ai.com articles listed in Insights |
+| `0572ef7` | Model radar refreshed to November 2026 with sources; a share card per page; last cut-off metas fixed; `globals.css` −30%; `lenis` and `framer-motion` removed |
+| `1aa0434` | Detail templates restyled |
+| `6dc54eb` | Company pages, navigation, footer, forms and shared components restyled |
+| this commit | Final screenshots and report |
+
+### Final measurements (local production build)
+
+**QA matrix:** 19 routes × 4 widths in light (375/768/1280/1440), plus 375 and 1280 in dark, for 114 page views.
+
+| Check | Result |
+|---|---|
+| axe (WCAG 2.2 AA) violations | 0 |
+| Horizontal overflow | 0 |
+| Pages without exactly one h1 | 0 |
+| Heading-level skips | 0 |
+| Console errors | 0 |
+| Stray symbol text | 0 |
+
+**Lighthouse mobile:**
+
+| Page | Perf / A11y / BP / SEO | LCP | CLS | TBT |
+|---|---|---|---|---|
+| / | 96 / 100 / 100 / 100 | 2.8 s | 0 | 70 ms |
+| /services | 96 / 100 / 100 / 100 | 2.8 s | 0 | 40 ms |
+| /services/agentic-ai | 86 / 100 / 100 / 100 | 2.8 s | 0 | 40 ms |
+| /case-studies/multi-agent-ai-platform | 86 / 100 / 100 / 100 | 2.7 s | 0 | 0 ms |
+| /products/minutely | 96 / 100 / 100 / 100 | 2.8 s | 0 | 0 ms |
+| /about | 97 / 100 / 100 / 100 | 2.6 s | 0 | 50 ms |
+| /contact | 96 / 100 / 100 / 100 | 2.7 s | 0 | 30 ms |
+| /blogs | 96 / 100 / 100 / 100 | 2.7 s | 0 | 0 ms |
+
+The baseline was 81–88 performance. Lab LCP on this machine is still 2.6–2.8 s, against a 2.5 s target. It needs confirming on a Vercel preview (see the performance note below).
+
+**Build:** typecheck 0, lint 0, `next build` with 154 static pages and no warnings. The edge-runtime warning is gone.
+
+**Homepage height:** 12,874 px at 1440 (was 18,150) and 23,012 px at 375 (was 35,983). The model radar is back at your request.
+
+### Still open
+
+| Item | Owner of the fix |
+|---|---|
+| Vercel Bot Protection still challenges AI fetchers | Owner: Vercel dashboard |
+| Lab LCP 2.6–2.8 s; verify on a Vercel preview | After deploy |
+| **The /terms automated-access clause was rewritten** to match the "allow all AI crawlers" decision; the old text banned AI training use and said robots.txt disallowed AI crawlers | **Owner/legal: please review** |
+| blog.qentrix-ai.com says "104 systems" (the site says 25+), writes the brand as "Qentrix"/"Qentrix-ai", and signs an article "— Dominik" | Owner: that site isn't in this repo |
+| Logo: gradient raster with a four-point spark, no vector version | Owner decision: flat redraw |
+| Blog cover images have a byline baked in. They're no longer shown, but they're still in `/public` | Regenerate or delete |
+| `OrbField.tsx`, `HeroVideo.tsx`, `TheGap.tsx`, `GapPipeline.tsx`, `IndustryCards.tsx`, `OutcomeNumbers.tsx`, `Sovereign.tsx` and `Testimonials.tsx` are no longer used on any page | Delete in a cleanup commit if you agree |
+| The booking calendar's success and error copy is older wording | Next copy pass |
+| `[NEEDS]` facts (below) | Owner |
+
+---
+
+## First pass (earlier the same day)
+
 Date: 2026-11-27. Branch `revamp/v2`. Nothing has been pushed or deployed.
 
 Commits in this run:

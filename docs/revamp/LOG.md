@@ -7,7 +7,9 @@ Read this first after any context reset, then the latest phase file.
 **Phase 1 — Audit: done (2026-11-27).** Outputs: `01-audit.md`, `audit/seo-geo.md`, `audit/copy.md`, `screens/before/`.
 Phase 0 done the same day (`00-inventory.md`).
 **Phase 2 — Research: done (2026-11-27).** Outputs: `02-research.md`, `02-ai-baseline.md`, `research/*.md`.
-**Phase 7 — Report written (2026-11-27): `07-report.md`.** Batches 1 and 2 are committed. The owner asked to finish the plan before giving feedback, so the next step is the owner's review, then batch 3 (inner page templates, radar refresh, LCP on a Vercel preview).
+**Final pass done (2026-11-27).** Every open item is closed or handed to the owner (`07-report.md` › Final pass). 114 page views pass all checks; Lighthouse mobile is 86–97 performance and 100 on the other three categories.
+
+Earlier: **Phase 7 — Report written (2026-11-27): `07-report.md`.** Batches 1 and 2 are committed. The owner asked to finish the plan before giving feedback, so the next step is the owner's review, then batch 3 (inner page templates, radar refresh, LCP on a Vercel preview).
 
 Earlier: **Phase 6 — Implementation: batch 1 done (2026-11-27)** at the owner's instruction to build on localhost ("go ahead … on localhost test"). Phases 4 and 5 were compressed into the batch plan in `03-strategy.md` and are logged below. The design is **Runbook** (`DESIGN.md`): the owner asked for reasoning from our own space rather than from competitors, so set A was revised against the frontend-design AI-tell list. The serif display, lime highlighter and mono labels were dropped.
 Batch 1: tokens, fonts (Instrument Sans + Hanken Grotesk), the hero (handover sheet replaces the robot video, `#@$` garbage removed), the proof strip, the MVP offer, a 9-section homepage (9,428 px, was 18,150 px), and nav labels. Build green.
@@ -66,6 +68,11 @@ The pasted end-to-end brief of 2026-11-27 (Phases 0–7, STOP gates at the Phase
 - **No pages removed or merged** (owner, 2026-11-27). All 21 services and 16 industries stay, including AEO/GEO, public sector, agritech and logistics. The fix is organisation (groups, proof levels), distinct content per page, and careful wording. No duplicated information: every shared fact has one source. This supersedes the 21→15 and 16→8 merge proposal.
 
 - **Model radar stays on the homepage** (owner, 2026-11-27), next to the inference-cost section. It also stays on /services/inference-engineering. Its data is dated September 2026 and needs a refresh.
+
+- **blog.qentrix-ai.com** (owner, 2026-11-27: "keep that"): its 11 articles are listed in Insights and the homepage row via `src/data/externalPosts.ts`, linking out to the canonical subdomain URLs. No content is copied, so there are no duplicate URLs. The subdomain site is not in this repo, and its content conflicts with the main site in three ways for the owner to fix there:
+  - "104 systems" vs the site's "25+".
+  - The brand is written "Qentrix" / "Qentrix-ai" in places.
+  - One article is signed "— Dominik", which conflicts with the no-people rule on the main site.
 
 ## Method notes
 
