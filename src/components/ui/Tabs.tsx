@@ -62,14 +62,12 @@ export function useTabs(count: number) {
 }
 
 /**
- * Pill styling for a tab.
+ * Tab styling (the export keeps its old name; other files import it).
  *
- * The previous 2px underline was near-invisible against a dark ground, so the
- * tablist did not read as a control at all. A filled pill says which one is
- * active at a glance.
- *
- * The fill is `bg-brand` with `text-on-brand`: brand as a fill is the one legal
- * use of #9B31FF in the dark theme, where it measures 3.88:1 as text.
+ * A control, so it takes the control radius (rounded-sm), not a pill: pills
+ * are for status chips only. Unselected tabs carry a hairline so the set
+ * reads as buttons; the selected one is the brand fill with the on-brand
+ * label, which clears 8.8:1 (light) and 9.8:1 (dark).
  */
 export function TabPill({
   selected,
@@ -84,10 +82,10 @@ export function TabPill({
   return (
     <span
       className={cn(
-        "inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-full px-4 text-base transition-colors",
+        "inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-sm px-4 text-base transition-[background-color,color,box-shadow] duration-[var(--motion-fast)]",
         selected
-          ? "bg-brand text-on-brand shadow-1"
-          : "text-muted hover:bg-surface hover:text-text"
+          ? "bg-brand font-semibold text-on-brand"
+          : "text-text-2 shadow-1 hover:bg-text/[0.06] hover:text-text"
       )}
     >
       {children}
@@ -122,9 +120,9 @@ export function TabRail({
         // wraps into a centred group instead and every tab is visible; the
         // scrolling rail is kept for narrow screens, where sideways scroll
         // is an understood gesture.
-        "tab-rail no-scrollbar -mx-1 flex gap-1 rounded-full bg-surface-2 p-1.5",
+        "tab-rail no-scrollbar -mx-1 flex gap-1 rounded-md bg-surface-2 p-1.5",
         "snap-x snap-mandatory overflow-x-auto",
-        "lg:flex-wrap lg:justify-center lg:gap-1.5 lg:overflow-visible lg:rounded-[1.75rem]",
+        "lg:flex-wrap lg:gap-1.5 lg:overflow-visible",
         "ring-1 ring-[color:var(--color-border)]",
         className
       )}

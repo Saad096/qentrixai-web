@@ -54,11 +54,7 @@ export function PageHero({
           <div className={art || photo || visual ? "lg:col-span-6" : undefined}>
             {trail && <Breadcrumb trail={trail} />}
             {eyebrow && (
-              <p
-                className={`text-xs font-semibold text-text-2 ${
-                  trail ? "mt-4" : ""
-                }`}
-              >
+              <p className={`text-sm font-semibold text-muted ${trail ? "mt-4" : ""}`}>
                 {eyebrow}
               </p>
             )}

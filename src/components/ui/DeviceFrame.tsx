@@ -2,11 +2,11 @@ import Image from "next/image";
 import { cn } from "@/lib/utils";
 
 /**
- * A product screenshot on a gradient plate.
+ * A product screenshot on a plate.
  *
  * Two layers, and each does a job:
  *
- * The plate is a brand gradient with padding, so the shot sits inset rather
+ * The plate is a flat band-coloured ground with padding, so the shot sits inset rather
  * than running to the card edge. Flush to the edge a screenshot reads as "an
  * image we had lying around"; floating on a coloured ground with air around
  * it reads as a product shot. The inset is also what lets the shot have its
@@ -92,7 +92,7 @@ export function DeviceFrame({
  * The same plate for a product with no screenshot yet (`coverMode: "dark"`).
  *
  * It has to be the same object as DeviceFrame or the grid goes ragged: a
- * flat panel beside two gradient plates reads as one that failed to load.
+ * bare panel beside two plated shots reads as one that failed to load.
  */
 export function DevicePlaceholder({
   name,
@@ -104,7 +104,7 @@ export function DevicePlaceholder({
   return (
     <div className={cn("product-plate rounded-lg p-3 md:p-4", className)}>
       <div className="grid aspect-[16/10] w-full place-items-center rounded-md bg-surface shadow-2">
-        <span className="text-xl font-bold text-muted">{name}</span>
+        <span className="text-xl text-muted">{name}</span>
       </div>
     </div>
   );

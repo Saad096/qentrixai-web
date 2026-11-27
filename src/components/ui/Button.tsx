@@ -1,11 +1,18 @@
 /**
- * Kiln button. Two rules worth keeping in mind:
+ * Runbook button (DESIGN.md › Components).
  *
- * 1. The label colour follows the base, not habit. In the dark theme the
- *    brand hue is light, so the label is ink. White-on-brand is exactly the
- *    3.96:1 failure the old site shipped.
- * 2. Every size clears a 44px hit area even when it looks smaller, because
- *    the audit found 20-40 sub-44px controls per page.
+ * - primary: the bottle-green fill. The one colour on the site that means
+ *   "act here". Hover moves to the link green, which is a step lighter in
+ *   both themes, so the change reads without a glow or a lift.
+ * - secondary: a hairline outline (border-strong, the 3:1 token) that fills
+ *   with a faint ink wash on hover. The wash is ink at 6%, not a fixed
+ *   colour, so it shows on paper, on a band and in the ink footer alike.
+ * - ghost: a link-coloured label with no box, for tertiary actions.
+ *
+ * Every variant presses: scale(0.97) on :active over 160ms, removed under
+ * prefers-reduced-motion. Focus is the global :focus-visible ring in
+ * globals.css. Every size clears a 44px target. No arrows in labels: the
+ * label says what happens.
  */
 import Link from "next/link";
 import { cn } from "@/lib/utils";
@@ -14,15 +21,10 @@ type Variant = "primary" | "secondary" | "ghost";
 type Size = "sm" | "md" | "lg";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-brand text-on-brand hover:brightness-110",
-  // Fills on hover rather than only tinting its border and label. An
-  // outline button that answers a hover with a 1px colour change does not
-  // read as pressable, which is what the owner meant by "it does not feel
-  // like a button". on-brand is the ink token, not white: white on verdigris
-  // is 3.00:1.
+  primary: "bg-brand text-on-brand hover:bg-link",
   secondary:
-    "border border-[color:var(--color-border)] text-text hover:border-brand hover:bg-brand hover:text-on-brand",
-  ghost: "text-text hover:text-link",
+    "border border-[color:var(--color-border-strong)] text-text hover:border-text/50 hover:bg-text/[0.06]",
+  ghost: "text-link underline-offset-4 hover:underline hover:bg-text/[0.04]",
 };
 
 const sizes: Record<Size, string> = {
@@ -38,8 +40,12 @@ type Common = {
   children: React.ReactNode;
 };
 
-const shell =
-  "inline-flex items-center justify-center gap-2 rounded-sm font-semibold leading-none transition-[filter,border-color,color,background-color] duration-[var(--motion-fast)]";
+const shell = cn(
+  "inline-flex select-none items-center justify-center gap-2 rounded-sm font-semibold leading-none",
+  "transition-[background-color,border-color,color,transform] duration-[var(--motion-fast)] ease-[var(--ease-out)]",
+  "active:scale-[0.97] motion-reduce:transition-colors motion-reduce:active:scale-100",
+  "disabled:cursor-default disabled:active:scale-100"
+);
 
 export function Button(
   props: (Common & { href: string }) | (Common & React.ButtonHTMLAttributes<HTMLButtonElement>)

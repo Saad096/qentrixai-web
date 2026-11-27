@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/Button";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { faqs } from "@/data/faqs";
 import { PRIMARY_CTA } from "@/data/navigation";
+import { Plus } from "lucide-react";
 
 /**
  * Split in two on 2026-09-22.
@@ -22,104 +23,90 @@ import { PRIMARY_CTA } from "@/data/navigation";
  */
 export function Faq({ form = true }: { form?: boolean } = {}) {
   return (
-      <Section id="faq" ground="band">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
-          <div className="lg:col-span-5" data-reveal>
-            <p className="mb-4 font-data text-xs text-muted">Before the call</p>
-            <h2 className="text-3xl text-text">Questions buyers actually ask.</h2>
-            <p className="mt-5 text-md text-text-2">
-              If yours is not here, ask it on the call. We answer scoping and architecture
-              questions before there is a contract.
-            </p>
-            {/* The form, not a second booking button.
-                CtaBlock sits directly below this section and already carries
-                the booking ask, so a card repeating it here was the same
-                request twice in one screen -- and it left the column mostly
-                empty, because the accordion beside it is three times taller.
-                A form fills that space with something useful and gives the
-                reader the other way to make contact: the one that does not
-                require picking a time. */}
-            {form && (
-              <div className="mt-8 rounded-md bg-surface p-6 shadow-1 md:p-7">
-                <p className="text-base font-semibold text-text">
-                  Rather write than book a slot?
-                </p>
-                <div className="mt-4">
-                  <ContactForm compact />
-                </div>
+    <Section id="faq" ground="band">
+      <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
+        <div className="lg:col-span-5" data-reveal>
+          <h2 className="text-3xl text-text">What buyers ask us before a first call.</h2>
+          <p className="mt-5 max-w-measure text-md text-text-2">
+            If your question isn&rsquo;t here, ask it on the call. We answer scoping and
+            architecture questions before there&rsquo;s a contract.
+          </p>
+          {/* The form, not a second booking button: CtaBlock below already
+              carries the booking ask, and this gives the other way in. */}
+          {form && (
+            <div className="mt-8 rounded-md bg-surface p-6 shadow-1 md:p-7">
+              <h3 className="text-lg text-text">Send a brief</h3>
+              <p className="mt-1 text-base text-muted">
+                For when writing it down suits you better than a call.
+              </p>
+              <div className="mt-5">
+                <ContactForm compact />
               </div>
-            )}
-          </div>
+            </div>
+          )}
+        </div>
 
-          <ul className="lg:col-span-7">
+        {/* Answers come from src/data/faqs.ts, the single source that also
+            feeds the FAQPage JSON-LD. */}
+        <ul className="lg:col-span-7">
           {faqs.map((faq, i) => (
-            <li key={faq.question} className="border-t border-[color:var(--color-border)]">
+            <li key={faq.question} className="border-t border-[color:var(--color-border)] last:border-b">
               {/* First one open, so the pattern is visible without a click. */}
               <details className="group" open={i === 0}>
-                <summary className="flex min-h-[60px] cursor-pointer list-none items-center justify-between gap-6 py-4 text-md font-semibold text-text marker:content-none">
+                <summary className="-mx-3 flex min-h-[60px] cursor-pointer list-none items-center justify-between gap-6 rounded-sm px-3 py-4 text-md font-semibold text-text transition-colors duration-[var(--motion-fast)] marker:content-none hover:bg-text/[0.04] [&::-webkit-details-marker]:hidden">
                   {faq.question}
-                  <span
-                    aria-hidden
-                    className="shrink-0 font-data text-lg text-muted group-open:hidden"
-                  >
-                    +
-                  </span>
-                  <span
-                    aria-hidden
-                    className="hidden shrink-0 font-data text-lg text-muted group-open:block"
-                  >
-                    -
-                  </span>
+                  <Plus
+                    aria-hidden="true"
+                    className="size-5 shrink-0 text-muted transition-transform duration-[var(--motion-fast)] ease-[var(--ease-out)] group-open:rotate-45 motion-reduce:transition-none"
+                  />
                 </summary>
-                <p className="pb-6 pr-10 text-base text-muted">{faq.answer}</p>
+                <p className="max-w-measure pb-6 pr-10 text-base text-text-2">{faq.answer}</p>
               </details>
             </li>
           ))}
-          </ul>
-        </div>
-      </Section>
+        </ul>
+      </div>
+    </Section>
   );
 }
 
+/**
+ * The closing ask. The one centred block on the site, on a flat brand fill:
+ * no gradient, no glow (DESIGN.md › Banned). The button inverts to paper on
+ * green so it stays the strongest thing in the band.
+ */
 export function CtaBlock() {
   return (
-      <section className="relative isolate overflow-hidden py-12 md:py-16">
-        <Container className="above-orbs">
-          {/* Full container width. It was capped at 880px so the panel would
-              not read as an empty slab, but the copy inside is what was
-              narrow, not the panel -- and a card that stops short of the
-              grid every other section lines up to is the thing that reads as
-              misplaced. The copy stays capped by its own measure; the ground
-              runs edge to edge with the page.
-
-              `.brand-gradient` is a 135deg ramp, so its bright end sat in the
-              top-left corner while the text sat in the middle. Centred copy
-              on an off-centre ground reads as off-centre copy. The radial
-              variant anchors the light stop on the text instead. */}
-          <div className="brand-gradient-radial rounded-lg px-9 py-14 text-center text-on-brand md:px-12 md:py-20">
-            <h2 className="mx-auto max-w-[24ch] text-2xl">
-              Bring a goal. Leave with an architecture and a timeline.
-            </h2>
-            <p className="mx-auto mt-5 max-w-[56ch] text-md">
-              Thirty minutes, no pitch deck. If we are not the right fit, we will say so on the call.
-            </p>
-            {/* The caption sits under the button, not beside it. Laid out as a
-                row the pair centres as a group, which leaves the button itself
-                visibly left of centre — the exact thing this block is meant to
-                fix. */}
-            <div className="mt-9 flex flex-col items-center gap-3">
-              <Button
-                href={PRIMARY_CTA.href}
-                size="lg"
-                className="bg-on-brand text-brand hover:brightness-100"
-              >
-                {PRIMARY_CTA.label}
-              </Button>
-              <span className="font-data text-xs">30 min, no deck</span>
-            </div>
+    <section className="py-12 md:py-16">
+      <Container>
+        <div className="rounded-md bg-brand px-6 py-14 text-center text-on-brand sm:px-9 md:px-12 md:py-20">
+          <h2 className="mx-auto max-w-[26ch] text-2xl">
+            Bring the problem. Leave with an architecture and a timeline.
+          </h2>
+          <p className="mx-auto mt-5 max-w-[56ch] text-md">
+            Thirty minutes on your problem, with no pitch deck. If we&rsquo;re the wrong fit,
+            we&rsquo;ll say so on the call.
+          </p>
+          <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <Button
+              href={PRIMARY_CTA.href}
+              size="lg"
+              className="w-full bg-on-brand text-brand hover:bg-on-brand/90 sm:w-auto"
+            >
+              {PRIMARY_CTA.label}
+            </Button>
+            <Button
+              href="/contact"
+              size="lg"
+              variant="secondary"
+              className="w-full border-on-brand/50 text-on-brand hover:border-on-brand hover:bg-on-brand/10 sm:w-auto"
+            >
+              Send a brief
+            </Button>
           </div>
-        </Container>
-      </section>
+        </div>
+      </Container>
+    </section>
   );
 }
 

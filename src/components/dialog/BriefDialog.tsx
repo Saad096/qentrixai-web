@@ -12,8 +12,8 @@ export function BriefDialog({ open, onClose }: { open: boolean; onClose: () => v
     <Modal
       open={open}
       onClose={onClose}
-      title="Send us a brief"
-      description="What you are building and what is in the way. We read every one and reply ourselves."
+      title="Send a brief"
+      description="Tell us what you're building and what's in the way. A person replies within one business day."
     >
       <div className="px-6 py-6 md:px-8">
         <ContactForm />

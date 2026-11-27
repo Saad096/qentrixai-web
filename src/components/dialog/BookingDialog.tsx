@@ -80,7 +80,7 @@ export function BookingDialog({ open, onClose }: { open: boolean; onClose: () =>
       onClose={onClose}
       size="lg"
       title="Book a strategy call"
-      description="Thirty minutes, no pitch deck. If we are not the right fit, we will say so on the call."
+      description="Thirty minutes on your problem. Pick a time below and the meeting link arrives by email. If we're the wrong fit, we'll say so on the call."
     >
       <div className="relative">
         {/* Behind the frame, not instead of it: the iframe is in the DOM and
@@ -91,10 +91,9 @@ export function BookingDialog({ open, onClose }: { open: boolean; onClose: () =>
           <div className="qx-calendly absolute inset-0 grid place-items-center gap-4 p-6">
             <div className="flex flex-col items-center gap-4 text-center">
               <span className="qx-spinner" aria-hidden="true" />
-              <p className="text-base font-semibold text-text">Loading the calendar</p>
+              <p className="text-base font-semibold text-text">Loading available times</p>
               <p className="max-w-[34ch] text-base text-muted">
-                Fetching live availability from Calendly. This takes a moment on a slow
-                connection.
+                The calendar comes from Calendly and can take a few seconds on a slow connection.
               </p>
               {/* Skeleton of the month grid underneath, so the wait reads as
                   a calendar arriving rather than as a blank box. */}

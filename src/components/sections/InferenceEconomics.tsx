@@ -33,21 +33,21 @@ const STEPS: Step[] = [
   {
     technique: "Continuous batching",
     detail:
-      "Requests share a forward pass instead of queueing behind one another. The GPU stops idling -- and queued requests wait a little longer, so tail latency goes up before it comes down.",
+      "Requests share a forward pass instead of queueing one behind another, so the GPU stops idling. Queued requests wait a little longer, which is why tail latency rises here before it falls.",
     cost: 62,
     p99: 118,
   },
   {
     technique: "KV-cache reuse",
     detail:
-      "Shared prefixes -- system prompts, retrieved context -- are computed once and reused across requests.",
+      "Shared prefixes, such as system prompts and retrieved context, are computed once and reused across requests.",
     cost: 48,
     p99: 86,
   },
   {
     technique: "Quantisation",
     detail:
-      "Weights served at lower precision, gated on the eval suite. If quality drops below the bar, the change does not ship.",
+      "Weights are served at lower precision, gated on the eval suite. If quality drops below the bar, the change doesn't ship.",
     cost: 31,
     p99: 64,
   },
@@ -136,9 +136,8 @@ export function InferenceEconomics() {
   return (
     <Section
       id="inference"
-      eyebrow="What we actually do to the bill"
-      heading="Inference cost is engineering, not a pricing tier."
-      lede="Past a certain volume the API bill overtakes the cost of running it yourself. This is the work that makes the crossover pay."
+      heading="Four engineering changes that cut the inference bill."
+      lede="Past a certain volume, the API bill overtakes the cost of running models yourself. These are the changes that make self-hosting pay, in the order we usually make them."
       ground="base"
     >
       <div ref={rootRef} className="mt-12 grid items-center gap-12 lg:grid-cols-12">
@@ -159,18 +158,19 @@ export function InferenceEconomics() {
               />
             </svg>
             <div className="absolute grid place-items-center text-center">
-              <span className="text-3xl tabular-nums text-text">{delta(cost)}</span>
-              <span className="mt-1 font-data text-xs text-muted">cost vs baseline</span>
-              <span className="mt-1 font-data text-xs text-muted">
-                index <span className="tabular-nums text-text-2">{cost}</span>
+              <span className="font-data text-3xl text-text">{delta(cost)}</span>
+              <span className="mt-1 text-sm text-muted">cost against baseline</span>
+              <span className="mt-1 text-sm text-muted">
+                index <span className="font-data text-text-2">{cost}</span>
               </span>
-              <span className="mt-4 font-data text-xs text-muted">
-                p99 latency <span className="tabular-nums text-text">{delta(p99)}</span>
+              <span className="mt-4 text-sm text-muted">
+                p99 latency <span className="font-data text-text">{delta(p99)}</span>
               </span>
             </div>
           </div>
-          <p className="mt-6 font-data text-xs text-muted">
-            Illustrative. Indexed to a baseline of 100, not a measured client result.
+          <p className="mx-auto mt-6 max-w-[40ch] text-sm text-muted">
+            Illustrative figures, indexed to a baseline of 100. They show the shape of the
+            change. They are not a measured client result.
           </p>
         </div>
 
@@ -185,18 +185,20 @@ export function InferenceEconomics() {
                 }}
                 aria-current={i === active ? "step" : undefined}
                 className={cn(
-                  "flex w-full items-baseline gap-4 py-4 text-left transition-colors",
-                  i === active ? "text-text" : "text-muted hover:text-text"
+                  "-mx-3 flex min-h-[60px] w-[calc(100%+1.5rem)] items-baseline gap-4 rounded-sm px-3 py-4 text-left transition-colors duration-[var(--motion-fast)]",
+                  i === active ? "text-text" : "text-text-2 hover:bg-text/[0.04] hover:text-text"
                 )}
               >
-                <span className="font-data text-xs tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                <span className="font-data text-sm text-muted">{String(i + 1).padStart(2, "0")}</span>
                 <span className="flex-1">
                   <span className="block text-md font-semibold">{s.technique}</span>
-                  {i === active && <span className="mt-2 block text-base text-muted">{s.detail}</span>}
+                  {i === active && <span className="mt-2 block text-base text-text-2">{s.detail}</span>}
                 </span>
-                <span className="text-right font-data text-xs tabular-nums">
-                  <span className="block text-link">{delta(s.cost)}</span>
-                  <span className="mt-1 block text-muted">p99 {delta(s.p99)}</span>
+                <span className="shrink-0 text-right text-sm">
+                  <span className="block font-data font-semibold text-link">{delta(s.cost)}</span>
+                  <span className="mt-1 block text-muted">
+                    p99 <span className="font-data">{delta(s.p99)}</span>
+                  </span>
                 </span>
               </button>
             </li>

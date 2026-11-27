@@ -1,17 +1,12 @@
 import { Button } from "./Button";
 
 /**
- * The link that closes a section: "All six case studies", "All 21
- * capabilities", "All industries".
+ * The link that closes a section: "All 6 case studies", "All 21 services".
  *
- * These were six near-identical inline Links, left-aligned under the grid
- * and styled as coloured text. The owner read them as headings rather than
- * as something to click, which is fair -- a bare coloured phrase sitting at
- * the bottom of a section has no affordance at all, and at the left edge it
- * lines up with the h2 above it.
- *
- * One centred secondary button now, identical on every section, so the end
- * of a section always looks the same and always looks pressable.
+ * A secondary button rather than coloured text, so it reads as something to
+ * press. Left-aligned with the section's heading: Runbook content is never
+ * centred except in the final CTA band (DESIGN.md › Space, grid and shape).
+ * The label names the destination; no arrow is appended.
  */
 export function SectionCta({
   href,
@@ -21,7 +16,7 @@ export function SectionCta({
   children: React.ReactNode;
 }) {
   return (
-    <div className="mt-11 flex justify-center">
+    <div className="mt-10 flex">
       <Button href={href} variant="secondary">
         {children}
       </Button>

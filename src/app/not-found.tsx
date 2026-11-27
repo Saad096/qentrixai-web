@@ -17,27 +17,28 @@ export const metadata: Metadata = {
  */
 export default function NotFound() {
   const links = [
+    { label: "Services", href: "/services" },
     { label: "Case studies", href: "/case-studies" },
-    { label: "Products", href: "/products" },
-    { label: "What we build", href: "/services" },
-    { label: "Contact", href: "/contact" },
+    { label: "Built by us", href: "/products" },
+    { label: "Insights", href: "/blogs" },
+    { label: "About", href: "/about" },
   ];
 
   return (
     <section className="py-24 md:py-32">
       <Container>
-        <p className="font-data text-xs text-muted">404</p>
-        <h1 className="mt-4 max-w-[18ch] text-3xl text-text">
-          That page has moved or never existed.
-        </h1>
-        <p className="mt-5 max-w-measure text-md text-muted">Here is where most people are heading.</p>
+        <p className="text-sm font-semibold text-muted">Error 404</p>
+        <h1 className="mt-4 max-w-[18ch] text-hero text-text">This page doesn&rsquo;t exist.</h1>
+        <p className="mt-6 max-w-measure text-md text-text-2">
+          The link may be old, or the address mistyped. These pages cover most of the site.
+        </p>
 
-        <ul className="mt-9 max-w-measure">
+        <ul className="mt-10 max-w-measure border-b border-[color:var(--color-border)]">
           {links.map((l) => (
             <li key={l.href} className="border-t border-[color:var(--color-border)]">
               <Link
                 href={l.href}
-                className="flex min-h-[60px] items-center text-md text-text hover:text-link"
+                className="flex min-h-[56px] items-center text-md text-link underline-offset-4 transition-colors duration-[var(--motion-fast)] hover:underline"
               >
                 {l.label}
               </Link>
@@ -45,8 +46,11 @@ export default function NotFound() {
           ))}
         </ul>
 
-        <div className="mt-10">
-          <Button href="/">Back to the homepage</Button>
+        <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+          <Button href="/">Go to the homepage</Button>
+          <Button href="/contact" variant="secondary">
+            Send a brief
+          </Button>
         </div>
       </Container>
     </section>

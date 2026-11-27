@@ -75,7 +75,7 @@ function CalendarSkeleton() {
         <p className="flex min-h-[44px] items-center text-lg font-semibold text-muted">
           Loading the calendar
         </p>
-        <div className="mt-4 grid grid-cols-7 gap-1 text-center text-[11px] font-medium text-muted">
+        <div className="mt-4 grid grid-cols-7 gap-1 text-center text-xs font-semibold text-muted">
           {WEEKDAYS.map((w) => (
             <div key={w}>{w}</div>
           ))}
@@ -88,14 +88,14 @@ function CalendarSkeleton() {
           {Array.from({ length: 35 }).map((_, i) => (
             <span
               key={i}
-              className="aspect-square min-h-[44px] rounded-xl"
+              className="aspect-square min-h-[44px] rounded-sm"
               style={{ height: "auto", animationDelay: `${(i % 7) * 70}ms` }}
             />
           ))}
         </div>
       </div>
       <div className="lg:col-span-6">
-        <div className="h-full min-h-[220px] rounded-2xl border border-dashed border-[color:var(--color-border)] bg-surface" />
+        <div className="h-full min-h-[220px] rounded-md border border-dashed border-[color:var(--color-border-strong)] bg-bg" />
       </div>
     </div>
   );
@@ -190,7 +190,7 @@ function Calendar({ today }: { today: Date }) {
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
       <div className="lg:col-span-6">
         <div className="flex items-center justify-between">
-          <h3 className="font-display text-lg font-semibold text-text">
+          <h3 className="text-lg text-text">
             {MONTH_NAMES[viewMonth]} {viewYear}
           </h3>
           <div className="flex items-center gap-1.5">
@@ -199,7 +199,7 @@ function Calendar({ today }: { today: Date }) {
               onClick={goPrevMonth}
               disabled={isCurrentMonth}
               aria-label="Previous month"
-              className="grid size-11 place-items-center rounded-full border border-[color:var(--color-border)] text-text transition-colors hover:border-brand hover:text-link disabled:cursor-not-allowed disabled:opacity-30"
+              className="grid size-11 place-items-center rounded-sm border border-[color:var(--color-border-strong)] text-text transition-[background-color,transform] duration-[var(--motion-fast)] hover:bg-text/[0.06] active:scale-[0.94] disabled:cursor-not-allowed disabled:opacity-30 disabled:active:scale-100 motion-reduce:active:scale-100"
             >
               <ChevronLeft className="size-4" />
             </button>
@@ -207,14 +207,14 @@ function Calendar({ today }: { today: Date }) {
               type="button"
               onClick={goNextMonth}
               aria-label="Next month"
-              className="grid size-11 place-items-center rounded-full border border-[color:var(--color-border)] text-text transition-colors hover:border-brand hover:text-link"
+              className="grid size-11 place-items-center rounded-sm border border-[color:var(--color-border-strong)] text-text transition-[background-color,transform] duration-[var(--motion-fast)] hover:bg-text/[0.06] active:scale-[0.94] motion-reduce:active:scale-100"
             >
               <ChevronRight className="size-4" />
             </button>
           </div>
         </div>
 
-        <div className="mt-4 grid grid-cols-7 gap-1 text-center text-[11px] font-medium text-muted">
+        <div className="mt-4 grid grid-cols-7 gap-1 text-center text-xs font-semibold text-muted">
           {WEEKDAYS.map((w) => (
             <div key={w}>{w}</div>
           ))}
@@ -235,11 +235,11 @@ function Calendar({ today }: { today: Date }) {
                 disabled={disabled}
                 onClick={() => selectDate(d)}
                 className={cn(
- "aspect-square min-h-[44px] min-w-[44px] rounded-xl text-[13.5px] font-medium transition-all duration-150",
+                  "aspect-square min-h-[44px] min-w-[44px] rounded-sm font-data text-sm transition-[background-color,color] duration-[var(--motion-fast)]",
                   disabled && "cursor-not-allowed text-muted",
-                  !disabled && !selected && "text-text hover:bg-brand/10 hover:text-link",
-                  selected && "bg-gradient-to-br from-brand to-brand text-white ",
-                  !selected && isToday && !disabled && "ring-1 ring-accent/40"
+                  !disabled && !selected && "text-text hover:bg-text/[0.06]",
+                  selected && "bg-brand font-semibold text-on-brand",
+                  !selected && isToday && !disabled && "shadow-1"
                 )}
               >
                 {d.getDate()}
@@ -248,13 +248,13 @@ function Calendar({ today }: { today: Date }) {
           })}
         </div>
 
-        <p className="mt-4 text-xs text-muted">
-          Mon – Sat · 9:00 AM – 7:00 PM PKT. Sundays are off.
+        <p className="mt-4 text-sm text-muted">
+          Monday to Saturday, 9:00 AM to 7:00 PM Pakistan time (PKT). No calls on Sundays.
         </p>
 
         {selectedDate && (
           <div className="mt-6">
-            <p className="flex items-center gap-2 text-xs font-medium text-muted">
+            <p className="flex items-center gap-2 text-sm font-semibold text-text">
               <Clock className="size-3.5" /> Pick a time on {formatDateLabel(selectedDate)}
             </p>
             <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-4">
@@ -266,10 +266,10 @@ function Calendar({ today }: { today: Date }) {
                     type="button"
                     onClick={() => setSelectedTime(t)}
                     className={cn(
- "min-h-[44px] rounded-full border px-4 text-[13px] font-medium transition-all duration-150",
+                      "min-h-[44px] rounded-sm border px-3 font-data text-sm transition-[background-color,border-color,color,transform] duration-[var(--motion-fast)] active:scale-[0.97] motion-reduce:active:scale-100",
                       selected
-                        ? "border-transparent bg-gradient-to-r from-brand to-brand text-white "
-                        : "border-[color:var(--color-border)] text-text hover:border-brand hover:text-link"
+                        ? "border-transparent bg-brand font-semibold text-on-brand"
+                        : "border-[color:var(--color-border-strong)] text-text hover:bg-text/[0.06]"
                     )}
                   >
                     {formatTime12h(t)}
@@ -283,17 +283,17 @@ function Calendar({ today }: { today: Date }) {
 
       <div className="lg:col-span-6">
         {!selectedDate || !selectedTime ? (
-          <div className="flex h-full min-h-[220px] flex-col items-center justify-center rounded-2xl border border-dashed border-[color:var(--color-border)] bg-surface p-8 text-center">
+          <div className="flex h-full min-h-[220px] flex-col items-center justify-center rounded-md border border-dashed border-[color:var(--color-border-strong)] bg-bg p-8 text-center">
             <Clock className="size-6 text-muted" />
-            <p className="mt-3 text-[14px] text-muted">
+            <p className="mt-3 max-w-[32ch] text-base text-text-2">
               Pick a date and time on the left, then leave your details here.
             </p>
           </div>
         ) : (
           <form onSubmit={onSubmit} className="grid gap-4">
-            <div className="rounded-2xl border border-brand bg-gradient-to-br from-brand/10 via-transparent to-brand/5 px-4 py-3">
-              <p className="text-xs font-semibold text-link">Your slot</p>
-              <p className="mt-1 text-[14.5px] font-medium text-text">
+            <div className="rounded-sm border-l-[3px] border-brand bg-surface-2 px-4 py-3">
+              <p className="text-sm font-semibold text-muted">Your slot</p>
+              <p className="mt-1 text-base font-semibold text-text">
                 {formatDateLabel(selectedDate)} · {formatTime12h(selectedTime)} PKT
               </p>
             </div>
@@ -329,17 +329,17 @@ function Calendar({ today }: { today: Date }) {
             </Button>
 
             {state.status === "success" && (
-              <div className="rounded-md border border-success/40 bg-success/10 px-4 py-3 text-base text-text">
+              <div className="rounded-sm border-l-[3px] border-success bg-success/10 px-4 py-3 text-base text-text">
                 {state.message}
               </div>
             )}
             {state.status === "error" && (
-              <div className="rounded-md border border-warn/40 bg-warn/10 px-4 py-3 text-base text-text">
+              <div className="rounded-sm border-l-[3px] border-danger bg-danger/10 px-4 py-3 text-base text-text">
                 <p>{state.message}</p>
                 <div className="mt-2 flex flex-wrap gap-3">
                   <a
                     href={`mailto:${publicEnv.profile.email}`}
-                    className="inline-flex items-center gap-2 rounded-full border border-[color:var(--color-border)] bg-surface px-3 py-1.5 text-[13px] text-text"
+                    className="inline-flex min-h-[44px] items-center gap-2 rounded-sm border border-[color:var(--color-border-strong)] px-4 text-sm font-semibold text-text transition-colors duration-[var(--motion-fast)] hover:bg-text/[0.06]"
                   >
                     <Mail className="size-3.5" /> Email
                   </a>
@@ -348,7 +348,7 @@ function Calendar({ today }: { today: Date }) {
                       href={publicEnv.socials.whatsapp}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full border border-[color:var(--color-border)] bg-surface px-3 py-1.5 text-[13px] text-text"
+                      className="inline-flex min-h-[44px] items-center gap-2 rounded-sm border border-[color:var(--color-border-strong)] px-4 text-sm font-semibold text-text transition-colors duration-[var(--motion-fast)] hover:bg-text/[0.06]"
                     >
                       <BrandIcon name="WhatsApp" tone="current" className="size-3.5" /> WhatsApp
                     </a>
@@ -364,7 +364,7 @@ function Calendar({ today }: { today: Date }) {
 }
 
 const inputClass =
- "w-full rounded-xl border border-[color:var(--color-border)] bg-surface/60 px-4 py-3 text-[14.5px] text-text placeholder-ink/35 outline-none transition duration-200 focus:border-brand focus:shadow-[0_0_0_3px_rgb(var(--color-accent-rgb)/0.2)]";
+  "w-full min-h-[48px] rounded-sm border border-[color:var(--color-border-strong)] bg-surface px-3.5 py-3 text-base text-text placeholder:text-muted transition-[border-color,box-shadow] duration-[var(--motion-fast)] hover:border-text/50 focus:border-brand focus-visible:shadow-[0_0_0_1px_rgb(var(--color-brand))]";
 
 function Field({
   label,
@@ -381,7 +381,7 @@ function Field({
 }) {
   return (
     <label className="block">
-      <span className="block text-xs font-medium text-muted">
+      <span className="block text-sm font-semibold text-text">
         {label}
         {required && <span className="text-link"> *</span>}
       </span>
@@ -391,7 +391,7 @@ function Field({
           required={required}
           rows={3}
           placeholder={placeholder}
-          className={cn(inputClass, "mt-2 resize-none")}
+          className={cn(inputClass, "mt-2 resize-y")}
         />
       ) : (
         <input

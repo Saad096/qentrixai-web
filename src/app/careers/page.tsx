@@ -1,5 +1,4 @@
-import { ArrowRight, Sparkles } from "lucide-react";
-import { Container } from "@/components/ui/Container";
+import { Section } from "@/components/ui/Section";
 import { PageHeading } from "@/components/ui/PageHeading";
 import { Button } from "@/components/ui/Button";
 import { CtaBlock } from "@/components/sections/FaqCta";
@@ -10,52 +9,56 @@ export const metadata = buildMetadata({
   title: "Careers",
   path: "/careers",
   description:
-    "Join QentrixAI. We hire senior AI engineers, platform engineers, and product operators who care about shipping production-grade systems.",
+    "Open roles at QentrixAI: senior AI, voice AI, cloud and product design roles on a small senior team building production AI systems.",
 });
 
 const principles = [
   {
-    title: "Senior-only bench",
-    body: "We keep the team small and senior on purpose. If you've shipped production AI systems and want a clean engineering culture, we'll talk.",
+    title: "A small, senior team",
+    body: "We keep the team small and senior on purpose. If you've shipped AI systems to production and want a clean engineering culture, we should talk.",
   },
   {
-    title: "Production over polish",
-    body: "Demos are easy. Surviving Monday morning is hard. We hire people who think about eval, observability, and rollback as features, not chores.",
+    title: "Production first",
+    body: "A demo takes a week. Keeping a system working on Monday morning takes the rest of the year. We treat evals, observability and rollback as part of the feature.",
   },
   {
-    title: "Async-first, remote-friendly",
-    body: "We work async by default, meet on purpose, and document everything. Time-zone tolerant. Lahore-based core team, global collaborators.",
+    title: "Async by default",
+    body: "We write things down, meet when a meeting is the fastest way to decide, and work across time zones. The core team is in Lahore; collaborators are remote.",
   },
   {
-    title: "Skin in the game",
-    body: "Senior engineers and product operators have access to project-level upside on partnership-style engagements.",
+    title: "A share of the upside",
+    body: "Senior engineers and product operators can share in project-level upside on partnership-style engagements.",
   },
 ];
 
 const openRoles = [
   {
-    title: "Senior AI Engineer (GenAI / Agentic)",
-    location: "Remote / Lahore · Full-time",
+    title: "Senior AI Engineer (GenAI and agentic)",
+    location: "Remote or Lahore",
+    type: "Full-time",
     summary:
-      "Lead delivery on agentic and GenAI client engagements. Strong LangChain / LangGraph, eval, and production deployment background expected.",
+      "Lead delivery on agentic and GenAI client engagements. You've used LangChain or LangGraph in production, written evals, and deployed what you built.",
   },
   {
     title: "Voice AI Engineer",
-    location: "Remote · Full-time or Contract",
+    location: "Remote",
+    type: "Full-time or contract",
     summary:
-      "Build streaming ASR + TTS systems on phone-grade audio. Whisper / WhisperX / Parakeet experience strongly preferred.",
+      "Build streaming speech-to-text and text-to-speech systems on phone-grade audio. Experience with Whisper, WhisperX or Parakeet is a strong plus.",
   },
   {
-    title: "Cloud & DevOps Engineer",
-    location: "Remote / Lahore · Full-time",
+    title: "Cloud and DevOps Engineer",
+    location: "Remote or Lahore",
+    type: "Full-time",
     summary:
-      "Own the deployment layer across client engagements. Docker, Kubernetes-ready architecture, CI/CD and observability.",
+      "Own the deployment layer across client engagements: Docker, Kubernetes-ready architecture, CI/CD and observability.",
   },
   {
     title: "Product Designer (UI/UX)",
-    location: "Remote · Contract",
+    location: "Remote",
+    type: "Contract",
     summary:
-      "Design product surfaces for AI applications. Comfortable with bento layouts, dense data UI, and motion that respects users.",
+      "Design product surfaces for AI applications: dense data views, review queues, and motion that respects the person using it.",
   },
 ];
 
@@ -74,74 +77,66 @@ export default function CareersPage() {
           ),
         }}
       />
-      <section className="pt-16 md:pt-24 pb-12">
-        <Container>
-          <PageHeading
-            eyebrow="Careers"
-            title="Work with senior people on AI systems that ship."
-            lede="No army-of-juniors model, no busywork. Real engineering, real outcomes, real upside."
-            art="index-careers"
-          />
-        </Container>
-      </section>
+      <PageHeading
+        eyebrow="Careers"
+        title="Build AI systems that stay in production."
+        lede="We're a small senior team building agentic, retrieval and voice systems for clients and for our own products. Apply by email; a person reads every application."
+        art="index-careers"
+      />
 
-      <section className="pb-12">
-        <Container>
-          <h2 className="text-2xl font-semibold tracking-tight text-text">How we hire</h2>
-          <div className="mt-8 grid gap-4 md:grid-cols-2">
-            {principles.map((p) => (
-              <div
-                key={p.title}
-                className="rounded-lg border border-[color:var(--color-border)] bg-surface p-6"
-              >
-                <div className="inline-flex size-9 items-center justify-center rounded-lg border border-[color:var(--color-border)] bg-brand/10 text-link">
-                  <Sparkles className="size-4" />
-                </div>
-                <h3 className="mt-4  text-base font-semibold text-text">
-                  {p.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{p.body}</p>
-              </div>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      <section className="pb-20">
-        <Container>
-          <h2 className=" text-2xl font-semibold tracking-tight text-text md:text-3xl">
-            Open roles
-          </h2>
-          <div className="mt-6 divide-y divide-[color:var(--color-border)] rounded-lg border border-[color:var(--color-border)] bg-surface">
-            {openRoles.map((r) => (
-              <div
-                key={r.title}
-                className="flex flex-col items-start gap-3 p-6 md:flex-row md:items-center md:justify-between"
-              >
-                <div>
-                  <h3 className=" text-base font-semibold text-text">{r.title}</h3>
-                  <p className="mt-1 text-[13.5px] text-muted">{r.location}</p>
-                  <p className="mt-2 max-w-2xl text-sm text-muted">{r.summary}</p>
-                </div>
-                <Button
-                  href={`mailto:${publicEnv.profile.email}?subject=Career: ${encodeURIComponent(r.title)}`}
-                  variant="secondary"
-                  size="sm"
-                >
-                  Apply <ArrowRight className="size-4" />
-                </Button>
-              </div>
-            ))}
-            <div className="p-6 text-[13.5px] text-muted">
-              Don't see the right fit? Email{" "}
-              <a href={`mailto:${publicEnv.profile.email}`} className="text-link underline underline-offset-4">
-                {publicEnv.profile.email}
-              </a>{" "}
-              with what you do best and a few links.
+      <Section heading="How we work together" ground="base" className="!pt-0">
+        <dl className="mt-10 grid gap-x-12 md:grid-cols-2">
+          {principles.map((p) => (
+            <div key={p.title} className="border-t border-[color:var(--color-border)] py-6">
+              <dt className="text-lg font-semibold text-text">{p.title}</dt>
+              <dd className="mt-2 max-w-measure text-base text-text-2">{p.body}</dd>
             </div>
-          </div>
-        </Container>
-      </section>
+          ))}
+        </dl>
+      </Section>
+
+      <Section id="open-roles" heading="Open roles" ground="band">
+        <ul className="mt-10 border-b border-[color:var(--color-border)]">
+          {openRoles.map((r) => (
+            <li
+              key={r.title}
+              className="flex flex-col items-start gap-4 border-t border-[color:var(--color-border)] py-7 md:flex-row md:items-center md:justify-between md:gap-10"
+            >
+              <div>
+                <h3 className="text-xl text-text">{r.title}</h3>
+                <dl className="mt-2 flex flex-wrap gap-x-6 gap-y-1 text-sm">
+                  <div className="flex gap-1.5">
+                    <dt className="text-muted">Location</dt>
+                    <dd className="text-text">{r.location}</dd>
+                  </div>
+                  <div className="flex gap-1.5">
+                    <dt className="text-muted">Type</dt>
+                    <dd className="text-text">{r.type}</dd>
+                  </div>
+                </dl>
+                <p className="mt-3 max-w-measure text-base text-text-2">{r.summary}</p>
+              </div>
+              <Button
+                href={`mailto:${publicEnv.profile.email}?subject=${encodeURIComponent(`Application: ${r.title}`)}`}
+                variant="secondary"
+                className="shrink-0"
+              >
+                Apply by email
+              </Button>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-6 max-w-measure text-base text-text-2">
+          Don&rsquo;t see your role? Email{" "}
+          <a
+            href={`mailto:${publicEnv.profile.email}`}
+            className="text-link underline underline-offset-4 hover:text-text"
+          >
+            {publicEnv.profile.email}
+          </a>{" "}
+          with what you do best and links to work you&rsquo;ve shipped.
+        </p>
+      </Section>
 
       <CtaBlock />
     </>

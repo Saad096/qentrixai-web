@@ -1,16 +1,16 @@
 "use client";
 
 /**
- * Dark is the default, so the class we toggle is `.light`. Preference persists
- * under "qx-theme" and is applied pre-paint by the bootstrap in layout.tsx.
- * 44px hit area: the old 36x36 button failed the touch-target check.
+ * Light is the default (Runbook). The class toggled is `.light`; dark is the
+ * :root palette. Preference persists under "qx-theme" and is applied
+ * pre-paint by the bootstrap in layout.tsx. 44px hit area, control radius.
  */
 import * as React from "react";
 import { Sun, Moon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export function ThemeToggle({ className }: { className?: string }) {
-  const [theme, setTheme] = React.useState<"light" | "dark">("dark");
+  const [theme, setTheme] = React.useState<"light" | "dark">("light");
 
   React.useEffect(() => {
     setTheme(document.documentElement.classList.contains("light") ? "light" : "dark");
@@ -33,7 +33,7 @@ export function ThemeToggle({ className }: { className?: string }) {
       onClick={toggle}
       aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
       className={cn(
-        "grid size-11 shrink-0 place-items-center rounded-full text-muted transition-colors hover:text-text",
+        "grid size-11 shrink-0 place-items-center rounded-sm text-text-2 transition-[background-color,color,transform] duration-[var(--motion-fast)] hover:bg-text/[0.06] hover:text-text active:scale-[0.94] motion-reduce:active:scale-100",
         className
       )}
     >

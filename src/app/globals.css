@@ -372,6 +372,7 @@ body > footer {
   --color-brand: 140 201 166;
   --color-on-brand: 15 20 18;
   --color-border: rgb(232 236 233 / 0.14);
+  --color-border-strong: rgb(232 236 233 / 0.32);
   --brand-whatsapp: #25D366;
 
   background-color: rgb(var(--color-bg));
@@ -848,7 +849,7 @@ body > footer {
   max-width: 560px;
   max-height: calc(100dvh - 32px);
   overflow: hidden;
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
   background-color: rgb(var(--color-surface));
   box-shadow: var(--shadow-2);
   animation: qx-modal-in var(--motion-base) var(--ease-out) both;

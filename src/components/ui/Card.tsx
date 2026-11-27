@@ -11,10 +11,8 @@ import { cn } from "@/lib/utils";
  * link or a button: a lift on something you cannot click is a lie about
  * affordance.
  *
- * `surface-sheen` is on the base, not opt-in. The card ground went near-black
- * on 2026-09-21 and a flat near-black rectangle reads as a hole punched in
- * the page rather than an object sitting on it. The sheen gives it a light
- * direction. Every card wants that, so none of them should have to ask.
+ * Runbook rule: a card is for something you open (a case study, a product,
+ * an article). Hairline (`shadow-1`), panel radius, no sheen or gradient.
  */
 export function Card({
   as: Tag = "div",
@@ -37,7 +35,7 @@ export function Card({
     <Tag
       {...rest}
       className={cn(
-        "rounded-md bg-surface surface-sheen",
+        "rounded-md bg-surface",
         elevation === 1 ? "shadow-1" : "shadow-2",
         interactive && "lift",
         className

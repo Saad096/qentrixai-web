@@ -117,7 +117,7 @@ export function DomainFlow({
       </ul>
 
       <p className="mt-6 rounded-lg border border-dashed border-[color:var(--color-border)] py-2.5 text-center text-xs text-muted">
-        traces · evals · rollback
+        traces, evals and a rollback path
       </p>
     </div>
   );

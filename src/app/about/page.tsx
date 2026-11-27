@@ -15,7 +15,7 @@ import { caseStudies } from "@/data/caseStudies";
 import { products } from "@/data/products";
 import { clients } from "@/data/clients";
 import { publicEnv } from "@/lib/env";
-import { formatPhone } from "@/lib/phone";
+import { PRIMARY_CTA } from "@/data/navigation";
 import { buildMetadata, breadcrumbJsonLd, aboutPageJsonLd } from "@/lib/seo";
 import { SectionCta } from "@/components/ui/SectionCta";
 
@@ -27,35 +27,31 @@ export const metadata = buildMetadata({
 });
 
 /**
- * Structured on the reference the owner supplied, filled with our own facts.
- *
- * Two sections from that structure are deliberately absent. It has an
- * open-source section built around a project with 580+ GitHub stars -- we do
- * not have one, and inventing a repo is the easiest lie on this page to
- * check, so the handover artifacts take that slot instead. And its client
- * wall is fourteen named logos; ours is three, because three is how many we
- * can name.
+ * The entity home (03-strategy.md §2.5). It answers "what is QentrixAI" in
+ * the first screen, then backs each claim with something on the site.
+ * No people are named (owner, 2026-11-27). Client names appear only where
+ * the client agreed; the rest stay under NDA and are described by sector.
  */
 const FOCUS = [
   {
     slug: "sovereign-ai",
     title: "Sovereign and private deployment",
-    line: "The whole lifecycle inside a boundary you own, inference included, not just storage residency.",
+    line: "The whole lifecycle inside a boundary you own, inference included.",
   },
   {
     slug: "inference-engineering",
     title: "Inference economics",
-    line: "Batching, cache reuse, quantisation and routing, for the point where the API bill overtakes self-hosting.",
+    line: "Batching, cache reuse, quantisation and routing, for when the API bill passes the cost of self-hosting.",
   },
   {
     slug: "voice-ai",
     title: "Voice AI in production",
-    line: "Streaming agents that hold a real conversation and hand to a human when confidence drops.",
+    line: "Streaming agents that hold a real conversation and hand over to a person when confidence drops.",
   },
   {
     slug: "rag-enterprise-search",
     title: "Retrieval you can audit",
-    line: "Hybrid retrieval with citations, measured against an eval set on every change.",
+    line: "Hybrid retrieval with citations, checked against an eval set on every change.",
   },
 ];
 
@@ -88,37 +84,41 @@ export default function AboutPage() {
         }}
       />
 
-      {/* Split hero, on the reference's pattern: the argument on the left,
-          the evidence on the right. The four tiles are real interfaces from
-          products we operate, which is why they can sit in the first
-          viewport -- there is nothing to caption around. */}
+      {/* Answer first: what the company is, where it is, what it does. The
+          four screens are real interfaces from products we built, each a
+          link to its page. */}
       <section className="py-16 md:py-24">
         <Container>
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
             <div className="lg:col-span-6">
-              <p className="font-data text-xs text-muted">About us</p>
-              <h1 className="mt-4 max-w-[20ch] text-hero text-text">
-                We build AI products <span className="text-link">and then run them</span>
+              <p className="text-sm font-semibold text-muted">About QentrixAI</p>
+              <h1 className="mt-4 max-w-[18ch] text-hero text-text">
+                An AI product studio that hands over what it builds.
               </h1>
-              <p className="mt-7 max-w-measure text-md text-text-2">{company.mission}</p>
+              <p className="mt-7 max-w-measure text-md text-text-2">
+                QentrixAI is the trading name of {company.legalName}, a US company incorporated in
+                Delaware in {company.founded}, with its engineering hub in Lahore. We design, build
+                and run agentic AI, RAG and voice AI systems for startups and mid-market teams. Then
+                we hand over the repo, the eval harness and the runbook.
+              </p>
 
-              <div className="mt-9 flex flex-wrap items-center gap-4">
-                <Button href="/book" size="lg">
-                  Book a strategy call
+              <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+                <Button href={PRIMARY_CTA.href} size="lg">
+                  {PRIMARY_CTA.label}
                 </Button>
                 <Button href="/case-studies" size="lg" variant="secondary">
-                  See the work
+                  See case studies
                 </Button>
               </div>
 
-              <ul className="mt-9 flex flex-wrap gap-x-8 gap-y-3">
+              <ul className="mt-9 space-y-3">
                 {[
-                  "Senior engineers only, no junior bench",
-                  "Two offices, 12 geographies served",
-                  "You own the code and the weights",
+                  "Senior engineers on every engagement",
+                  "Clients in 12 geographies",
+                  "You own the code, the prompts and the weights",
                 ].map((c) => (
-                  <li key={c} className="flex items-center gap-2.5 text-base text-text">
-                    <Check aria-hidden className="size-4 shrink-0 text-link" />
+                  <li key={c} className="flex items-start gap-3 text-base text-text">
+                    <Check aria-hidden="true" className="mt-1 size-4 shrink-0 text-link" />
                     {c}
                   </li>
                 ))}
@@ -131,9 +131,7 @@ export default function AboutPage() {
                   <li key={p.slug}>
                     <Link
                       href={`/products/${p.slug}`}
-                      data-reveal
-                      data-reveal-delay={i * 60}
-                      className="group relative block overflow-hidden rounded-md"
+                      className="group block rounded-lg transition-transform duration-[var(--motion-fast)] active:scale-[0.98] motion-reduce:active:scale-100"
                     >
                       <DeviceFrame
                         src={p.cover}
@@ -142,140 +140,131 @@ export default function AboutPage() {
                         sizes="(min-width: 1024px) 25vw, 45vw"
                         priority={i < 2}
                       />
-                      <span className="absolute bottom-3 left-3 rounded-full bg-surface px-3 py-1 font-data text-xs text-text shadow-1 group-hover:text-link">
+                      <span className="mt-2 block text-sm font-semibold text-text underline-offset-4 group-hover:underline">
                         {p.name}
                       </span>
                     </Link>
                   </li>
                 ))}
               </ul>
-              <figcaption className="mt-4 font-data text-xs text-muted">
-                Interfaces from four of the {products.length} products we built in-house as
-                working showcases.
+              <figcaption className="mt-4 text-sm text-muted">
+                Four of the {products.length} products we built in-house as working showcases.
               </figcaption>
             </figure>
           </div>
         </Container>
       </section>
 
-      <Section eyebrow="How we started" heading="Incorporated in 2026, built in Lahore." ground="base">
-        <div className="mt-8 max-w-measure space-y-5 text-md text-muted">
+      {/* Proof strip: a definition list with hairline dividers, not cards.
+          Every figure is derived from the data file behind it. */}
+      <section className="pb-4">
+        <Container>
+          <dl className="grid grid-cols-2 border-y border-[color:var(--color-border)] xl:grid-cols-4">
+            {[
+              [`${products.length}`, "products built in-house as showcases"],
+              [`${caseStudies.length}`, "client case studies, problem to outcome"],
+              [`${services.length}`, "services across four groups"],
+              ["12", "client geographies served"],
+            ].map(([v, k], i) => (
+              <div
+                key={k}
+                className={
+                  "flex flex-col py-6 pr-6 " +
+                  (i % 2 === 1 ? "border-l border-[color:var(--color-border)] pl-6 " : "") +
+                  (i >= 2 ? "border-t border-[color:var(--color-border)] xl:border-t-0 " : "") +
+                  (i === 2 ? "xl:border-l xl:pl-6" : "")
+                }
+              >
+                <dt className="text-sm text-muted">{k}</dt>
+                <dd className="order-first mt-1 font-data text-2xl text-text">{v}</dd>
+              </div>
+            ))}
+          </dl>
+        </Container>
+      </section>
+
+      <Section heading={`Incorporated in ${company.founded}, built in Lahore.`} ground="base">
+        <div className="mt-8 max-w-measure space-y-5 text-md text-text-2">
           <p>
-            QentrixAI is a small senior team doing the part of AI work that nobody demos: the
-            evaluation harness, the tracing, the rollback path. The company is new; the engineers
-            are not. Each has five or more years shipping AI and data systems, much of it rescuing
-            systems that answered well in a notebook and fell over under real load.
+            QentrixAI is a small senior team. We do the part of AI work that rarely gets demoed:
+            the evaluation harness, the tracing and the rollback path. The company is new; the
+            engineers are not. Each has five or more years shipping AI and data systems, much of it
+            fixing systems that worked in a notebook and failed under real load.
           </p>
           <p>
-            We build our own products for the same reason. Building {products.length} of them as
-            working showcases means living with our own architecture decisions, which is why we
-            argue about them early. It is also why the handover at the end of a client engagement is a deliverable
-            rather than a formality.
+            We build our own products for the same reason. Running {products.length} of them
+            means living with our own architecture decisions, so we argue about them early. It is
+            also why the handover at the end of a client engagement is a deliverable with its own
+            checklist.
           </p>
         </div>
       </Section>
 
-      {/* One bar rather than a row of separate cards: four figures that
-          belong to the same claim read as one object, and each is derived
-          from the data file behind it rather than typed in here. */}
-      <section className="pb-4">
-        <Container>
-          <Card>
-            <dl className="grid gap-px sm:grid-cols-2 xl:grid-cols-4">
-              {[
-                [`${products.length}`, "products built in-house as showcases"],
-                [`${caseStudies.length}`, "client systems in production"],
-                [`${services.length}`, "capabilities across four groups"],
-                ["12", "geographies served from one hub"],
-              ].map(([v, k], i) => (
-                <div
-                  key={k}
-                  data-reveal
-                  data-reveal-delay={i * 60}
-                  className="p-7 xl:border-l xl:border-[color:var(--color-border)] xl:first:border-l-0"
-                >
-                  <dt className="sr-only">{k}</dt>
-                  <dd>
-                    <span className="block text-2xl text-text">{v}</span>
-                    <span className="mt-2 block text-base text-muted">{k}</span>
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </Card>
-        </Container>
-      </section>
-
-      <Section eyebrow="Teams we have built for" heading="Named, because they said yes." ground="band">
-        {/* Names and sectors, not logo files. The marks sit in
-            /public/products from the original media drop, but a logo wall is
-            a use of someone else's trademark and we have no written
-            permission on file for it. The names are already public on the
-            case studies. */}
-        <ul className="mt-12 grid gap-5 sm:grid-cols-3">
-          {clients.map((c, i) => (
-            <Card as="li" key={c.name}>
-              <div data-reveal data-reveal-delay={i * 60} className="p-7">
-                <span className="block text-xl font-bold text-text">{c.name}</span>
-                {c.industry && (
-                  <span className="mt-2 block font-data text-xs text-muted">{c.industry}</span>
-                )}
-              </div>
-            </Card>
+      <Section heading="Teams we have built for" ground="band">
+        {/* Names and sectors, not logo files: we have no written permission
+            on file to use their marks. The names are public on the case
+            studies. */}
+        <ul className="mt-10 grid border-t border-[color:var(--color-border)] sm:grid-cols-3">
+          {clients.map((c) => (
+            <li
+              key={c.name}
+              className="border-b border-[color:var(--color-border)] py-6 sm:border-b-0 sm:pr-6 sm:[&:not(:first-child)]:border-l sm:[&:not(:first-child)]:pl-6"
+            >
+              <span className="block text-xl font-semibold text-text">{c.name}</span>
+              {c.industry && <span className="mt-1 block text-base text-muted">{c.industry}</span>}
+            </li>
           ))}
         </ul>
         <p className="mt-6 max-w-measure text-base text-muted">
-          Several more engagements are under NDA and appear in the case studies described by sector
-          rather than by name.
+          More engagements are under NDA. The case studies describe them by sector.
         </p>
       </Section>
 
       <Testimonials />
+
       <Section
-        eyebrow="What we build"
-        heading={`${services.length} capabilities, in four groups.`}
-        ground="band"
+        heading={`${services.length} services, in four groups.`}
+        lede="Each service has its own page. These are the first few in each group."
+        ground="base"
       >
-        <ul className="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
-          {SERVICE_GROUPS.map((group, i) => {
+        <div className="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 xl:grid-cols-4">
+          {SERVICE_GROUPS.map((group) => {
             const inGroup = services.filter((s) => s.group === group);
             return (
-              <Card as="li" key={group}>
-                <div data-reveal data-reveal-delay={i * 60} className="flex h-full flex-col gap-3 p-7">
-                  <h3 className="text-lg font-semibold text-text">{group}</h3>
-                  <p className="font-data text-xs text-muted">{inGroup.length} capabilities</p>
-                  <ul className="mt-2 space-y-1">
-                    {inGroup.slice(0, 4).map((s) => (
-                      <li key={s.slug} className="text-base text-text-2">
+              <div key={group} className="border-t border-[color:var(--color-border)] pt-5">
+                <h3 className="text-lg text-text">{group}</h3>
+                <p className="mt-1 text-sm text-muted">
+                  <span className="font-data">{inGroup.length}</span> services
+                </p>
+                <ul className="mt-3">
+                  {inGroup.slice(0, 4).map((s) => (
+                    <li key={s.slug}>
+                      <Link
+                        href={`/services/${s.slug}`}
+                        className="flex min-h-[44px] items-center text-base text-link underline-offset-4 hover:underline"
+                      >
                         {s.title}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </Card>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             );
           })}
-        </ul>
-        <SectionCta href="/services">{`All ${services.length} capabilities`}</SectionCta>
+        </div>
+        <SectionCta href="/services">{`All ${services.length} services`}</SectionCta>
       </Section>
 
       <StackTabs />
 
-      <Section
-        eyebrow="Where we go deepest"
-        heading="Four things we are asked to fix most."
-        ground="band"
-      >
+      <Section heading="Four areas where we go deepest." ground="band">
         <ul className="mt-12 grid gap-5 sm:grid-cols-2">
-          {FOCUS.map((f, i) => (
+          {FOCUS.map((f) => (
             <Card as="li" key={f.slug} interactive>
-              <Link
-                href={`/services/${f.slug}`}
-                data-reveal
-                data-reveal-delay={i * 60}
-                className="flex h-full flex-col gap-3 p-7"
-              >
-                <h3 className="text-lg font-semibold text-text">{f.title}</h3>
+              <Link href={`/services/${f.slug}`} className="group flex h-full flex-col gap-3 p-7">
+                <h3 className="text-xl text-text underline-offset-4 group-hover:underline">
+                  {f.title}
+                </h3>
                 <p className="text-base text-text-2">{f.line}</p>
               </Link>
             </Card>
@@ -291,8 +280,7 @@ export default function AboutPage() {
           change. No people are named (owner, 2026-11-27). */}
       <Section
         id="company-facts"
-        eyebrow="The company"
-        heading="QentrixAI, on the record."
+        heading="Company facts"
         ground="band"
       >
         <p className="mt-8 max-w-measure text-md text-text-2">
@@ -318,12 +306,12 @@ export default function AboutPage() {
               key={k}
               className="flex flex-wrap justify-between gap-4 border-t border-[color:var(--color-border)] py-4"
             >
-              <dt className="text-xs font-semibold text-muted">{k}</dt>
+              <dt className="text-sm text-muted">{k}</dt>
               <dd className="text-base text-text">{v}</dd>
             </div>
           ))}
           <div className="flex flex-wrap justify-between gap-4 border-t border-[color:var(--color-border)] py-4">
-            <dt className="text-xs font-semibold text-muted">Official profiles</dt>
+            <dt className="text-sm text-muted">Official profiles</dt>
             <dd>
               <ul className="flex flex-wrap gap-x-6 gap-y-1">
                 {[
@@ -338,7 +326,7 @@ export default function AboutPage() {
                         href={l.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex min-h-[44px] min-w-[44px] items-center font-data text-xs text-link underline underline-offset-4 hover:brightness-110"
+                        className="inline-flex min-h-[44px] min-w-[44px] items-center text-base text-link underline underline-offset-4 hover:text-text"
                       >
                         {l.label}
                       </a>
@@ -347,53 +335,6 @@ export default function AboutPage() {
               </ul>
             </dd>
           </div>
-        </dl>
-      </Section>
-
-      <Section
-        eyebrow="Where we are"
-        heading="Two offices, twelve time zones."
-        lede="The company is registered in Delaware and built in Lahore. Both addresses are below, because a studio that will not say where it sits is asking for a lot of trust."
-        ground="base"
-      >
-        <div className="mt-12 grid gap-5 sm:grid-cols-2">
-          {offices.map((o, i) => (
-            <Card as="div" key={o.city}>
-              <div data-reveal data-reveal-delay={i * 60} className="flex h-full flex-col gap-3 p-7">
-                <span className="text-xs font-semibold text-muted">
-                  {o.kind}
-                </span>
-                <h3 className="text-lg font-semibold text-text">
-                  {o.city}, {o.region}
-                </h3>
-                <address className="not-italic text-base text-text-2">
-                  {o.lines.map((l) => (
-                    <span key={l} className="block">
-                      {l}
-                    </span>
-                  ))}
-                </address>
-              </div>
-            </Card>
-          ))}
-        </div>
-
-        <dl className="mt-10 grid max-w-measure gap-px">
-          {[
-            ["Founded", company.founded],
-            ["Hours", company.hours],
-            ["Email", publicEnv.profile.email],
-            ["Phone", formatPhone(publicEnv.profile.phone)],
-            ["WhatsApp", formatPhone(publicEnv.profile.whatsapp)],
-          ].map(([k, v]) => (
-            <div
-              key={k}
-              className="flex flex-wrap justify-between gap-4 border-t border-[color:var(--color-border)] py-4"
-            >
-              <dt className="text-xs font-semibold text-muted">{k}</dt>
-              <dd className="text-base text-text">{v}</dd>
-            </div>
-          ))}
         </dl>
       </Section>
 

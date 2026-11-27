@@ -120,9 +120,9 @@ export function NavMenu({
           // added 24px per trigger, five triggers widened the header past
           // 1024px, and every page gained 62-78px of horizontal overflow at
           // exactly the width where the desktop nav first appears.
-          "-mx-2.5 rounded-full px-2.5 transition-[background-color,color,box-shadow]",
-          "hover:bg-surface-2 hover:shadow-1",
-          active || open ? "bg-surface-2 text-text shadow-1" : "text-text-2 hover:text-text"
+          "-mx-2.5 rounded-sm px-2.5 transition-[background-color,color] duration-[var(--motion-fast)]",
+          "hover:bg-text/[0.06]",
+          active || open ? "bg-text/[0.06] text-text" : "text-text-2 hover:text-text"
         )}
       >
         {label}
@@ -147,7 +147,7 @@ export function NavMenu({
              720px one, with no way to scroll to the three links at the
              bottom. Measured, not guessed. */
           className={cn(
-            "menu-pop fixed left-1/2 top-[var(--menu-top,72px)] z-50 max-h-[calc(100dvh-var(--menu-top,72px)-1rem)] -translate-x-1/2 overflow-y-auto overscroll-contain rounded-lg bg-surface p-7 shadow-3 ring-1 ring-[color:var(--color-border)]",
+            "menu-pop fixed left-1/2 top-[var(--menu-top,72px)] z-50 max-h-[calc(100dvh-var(--menu-top,72px)-1rem)] -translate-x-1/2 overflow-y-auto overscroll-contain rounded-md bg-surface p-6 shadow-2 md:p-7",
             width
           )}
         >
@@ -162,8 +162,8 @@ export function NavMenu({
 export function NavColumn({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div>
-      <p className="text-xs font-bold text-link">{title}</p>
-      <ul className="mt-3">{children}</ul>
+      <p className="text-sm font-semibold text-muted">{title}</p>
+      <ul className="mt-2">{children}</ul>
     </div>
   );
 }

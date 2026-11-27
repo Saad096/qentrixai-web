@@ -24,7 +24,7 @@ export function PageHeading({
   const head = (
     <>
       {eyebrow && (
-        <p className="mb-4 text-xs font-semibold text-text-2">
+        <p className="mb-4 text-sm font-semibold text-muted">
           {eyebrow}
         </p>
       )}

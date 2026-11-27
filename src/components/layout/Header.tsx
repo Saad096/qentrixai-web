@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Kiln header: a floating pill that widens to a flat, full-bleed bar as you
+ * Runbook header: a floating bar that widens to a flat, full-bleed bar as you
  * scroll and narrows back to centre as you scroll up, in proportion.
  *
  * The owner asked for this and the old build already had a version of it --
@@ -134,8 +134,10 @@ export function Header() {
                   href={item.href}
                   aria-current={isActive(item.href) ? "page" : undefined}
                   className={cn(
-                    "inline-flex min-h-[44px] items-center whitespace-nowrap text-sm transition-colors xl:text-base",
-                    isActive(item.href) ? "text-text" : "text-muted hover:text-text"
+                    "-mx-2.5 inline-flex min-h-[44px] items-center whitespace-nowrap rounded-sm px-2.5 text-sm transition-[background-color,color] duration-[var(--motion-fast)] xl:text-base",
+                    isActive(item.href)
+                      ? "bg-text/[0.06] text-text"
+                      : "text-text-2 hover:bg-text/[0.06] hover:text-text"
                   )}
                 >
                   {item.label}
@@ -160,7 +162,7 @@ export function Header() {
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? "Close menu" : "Open menu"}
-              className="grid size-10 place-items-center rounded-full text-text lg:hidden"
+              className="grid size-11 place-items-center rounded-sm text-text transition-[background-color,transform] duration-[var(--motion-fast)] hover:bg-text/[0.06] active:scale-[0.94] motion-reduce:active:scale-100 lg:hidden"
             >
               {open ? <X className="size-5" /> : <Menu className="size-5" />}
             </button>
@@ -185,21 +187,29 @@ export function Header() {
       >
         <div className="px-5">
           <nav aria-label="Primary" className="flex flex-col py-3">
-            {primaryNav.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={isActive(item.href) ? "page" : undefined}
-                className={cn(
-                  "flex min-h-[52px] items-center text-md",
-                  isActive(item.href) ? "text-text" : "text-muted"
-                )}
-              >
-                {item.label}
-              </Link>
-            ))}
-            <Button href={PRIMARY_CTA.href} size="lg" className="mt-3 w-full">
+            <ul className="divide-y divide-[color:var(--color-border)]">
+              {primaryNav.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    aria-current={isActive(item.href) ? "page" : undefined}
+                    className={cn(
+                      "flex min-h-[52px] items-center text-md transition-colors duration-[var(--motion-fast)]",
+                      isActive(item.href)
+                        ? "font-semibold text-text"
+                        : "text-text-2 hover:text-text"
+                    )}
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <Button href={PRIMARY_CTA.href} size="lg" className="mt-4 w-full">
               {PRIMARY_CTA.label}
+            </Button>
+            <Button href="/contact" size="lg" variant="secondary" className="mb-2 mt-2 w-full">
+              Send a brief
             </Button>
           </nav>
         </div>

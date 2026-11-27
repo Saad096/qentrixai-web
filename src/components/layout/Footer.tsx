@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { Mail, ArrowUpRight } from "lucide-react";
 import { BrandIcon } from "@/components/ui/BrandIcon";
 import { Logo } from "@/components/ui/Logo";
 import { Container } from "@/components/ui/Container";
+import { Button } from "@/components/ui/Button";
 import { PRIMARY_CTA } from "@/data/navigation";
 import { services, SERVICE_GROUPS } from "@/data/services";
 import { industries } from "@/data/industries";
@@ -15,8 +15,9 @@ import { formatPhone, telHref } from "@/lib/phone";
  * line and the two ways to make contact, then link columns, then the office
  * block, then the legal row.
  *
- * Navy in both themes, which is how the reference does it: the site is
- * light and the footer is the one deep band that closes it.
+ * An ink band in both themes (`.footer-deep`): the one deep band that closes
+ * the page. Its tokens are re-declared in globals.css, so `brand` here is
+ * the sage fill and the primary button reads ink on sage.
  *
  * What is deliberately NOT carried across from the reference: its two office
  * addresses. QentrixAI has two as of 2026-09-22, both supplied by the owner;
@@ -58,6 +59,10 @@ const COLUMNS = [
   },
 ];
 
+/** Footer link: a 44px row, hover underlines and brightens. No surface chip. */
+const LINK =
+  "flex min-h-[44px] items-center py-1.5 text-base leading-snug text-text-2 underline-offset-4 transition-colors duration-[var(--motion-fast)] hover:text-text hover:underline";
+
 const SOCIALS = [
   /* WhatsApp first: it is the only one of these that is a way to reach us
      rather than a place to read about us, and on a phone it is one tap. */
@@ -73,78 +78,39 @@ export function Footer() {
   return (
     <footer className="footer-deep border-t border-[color:var(--color-border)]">
       <Container width="footer">
-        {/* Brand block above the columns, not beside them. Sharing the row
-            left the four link columns about 300px each, and every label here
-            is a sentence rather than a word, so they kept wrapping to two
-            lines however the split was tuned. Full width, four columns, and
-            they fit on one line each.
-
-            Centred, and the positioning line runs the width of the footer
-            rather than being capped at 46ch on the left: at full width a
-            left-pinned block with the whole footer empty beside it was the
-            one thing in here that did not line up with anything. The two
-            ways to make contact sit under it as a centred pair. */}
-        <div className="py-14 text-center md:py-16">
-          <div className="flex justify-center">
-            <Logo />
+        {/* Brand block, left-aligned like every other block on the site
+            (DESIGN.md: content is never centred except the final CTA band).
+            The mission on the left, the two ways to act on the right. */}
+        <div className="py-14 md:py-16">
+          <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+            <div>
+              <Logo />
+              <p className="mt-5 max-w-[60ch] text-base text-text-2">{company.mission}</p>
+            </div>
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+              <Button href={PRIMARY_CTA.href}>{PRIMARY_CTA.label}</Button>
+              {/* .footer-deep re-declares --color-border but not -strong, so
+                  the outline is set from the footer's own text colour. */}
+              <Button
+                href={`mailto:${publicEnv.profile.email}`}
+                variant="secondary"
+                className="border-text/40 hover:border-text/70"
+              >
+                Email us
+              </Button>
+            </div>
           </div>
-          <p className="mx-auto mt-5 max-w-[70ch] text-base text-muted">{company.mission}</p>
 
-          <ul className="mt-7 flex flex-col items-center gap-2 sm:flex-row sm:justify-center sm:gap-8">
-              <li>
-                <a
-                  href={`mailto:${publicEnv.profile.email}`}
-                  className="inline-flex min-h-[44px] items-center gap-3 rounded-full px-3 text-base text-text-2 transition-[background-color,color,box-shadow] hover:bg-surface hover:text-text hover:shadow-1"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="grid size-8 shrink-0 place-items-center rounded-md bg-surface ring-1 ring-[color:var(--color-border)]"
-                  >
-                    <Mail className="size-4" />
-                  </span>
-                  {publicEnv.profile.email}
-                </a>
-              </li>
-              <li>
-                <Link
-                  href={PRIMARY_CTA.href}
-                  className="inline-flex min-h-[44px] items-center gap-3 rounded-full px-3 text-base font-semibold text-text transition-[background-color,box-shadow] hover:bg-surface hover:shadow-1"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="grid size-8 shrink-0 place-items-center rounded-md bg-surface ring-1 ring-[color:var(--color-border)]"
-                  >
-                    <ArrowUpRight className="size-4" />
-                  </span>
-                  {PRIMARY_CTA.label}
-                </Link>
-              </li>
-            </ul>
-
-          {/* text-left, because the brand block above is centred and the
-              centring was cascading down here: the column headings sat in
-              the middle of columns whose links were left-aligned under
-              them. */}
-          {/* Four equal columns, so this row and the office row below line up
-              with each other. Content-sized columns spread with
-              justify-between fixed the dead space on the right and broke
-              that alignment instead -- the two rows have different content
-              widths, so their columns landed at different x positions. The
-              dead space is handled by the container width rather than by
-              the column template. */}
-          <div className="mt-14 grid grid-cols-2 gap-x-10 gap-y-8 text-left lg:grid-cols-4">
+          {/* Four equal columns, so this row and the office row below line
+              up with each other. */}
+          <div className="mt-14 grid grid-cols-2 gap-x-10 gap-y-8 lg:grid-cols-4">
             {COLUMNS.map((col) => (
               <div key={col.title}>
-                <h2 className="text-xs font-semibold text-text">
-                  {col.title}
-                </h2>
-                <ul className="mt-3">
+                <h2 className="text-sm font-semibold text-muted">{col.title}</h2>
+                <ul className="mt-2">
                   {col.links.map((link) => (
                     <li key={col.title + link.label}>
-                      <Link
-                        href={link.href}
-                        className="-mx-2.5 flex min-h-[44px] items-center rounded-md px-2.5 py-1.5 text-base leading-snug text-text-2 transition-[background-color,color,box-shadow] hover:bg-surface hover:text-text hover:shadow-1"
-                      >
+                      <Link href={link.href} className={LINK}>
                         {link.label}
                       </Link>
                     </li>
@@ -160,9 +126,7 @@ export function Footer() {
         <div className="grid grid-cols-2 gap-x-10 gap-y-8 border-t border-[color:var(--color-border)] py-10 lg:grid-cols-4">
           {offices.map((o) => (
             <div key={o.city}>
-              <h2 className="text-xs font-semibold text-text">
-                {o.kind}
-              </h2>
+              <h2 className="text-sm font-semibold text-muted">{o.kind}</h2>
               <address className="mt-2 not-italic text-base text-text-2">
                 {o.lines.map((l) => (
                   <span key={l} className="block">
@@ -173,17 +137,17 @@ export function Footer() {
             </div>
           ))}
           <div>
-            <h2 className="text-xs font-semibold text-text">Response time</h2>
+            <h2 className="text-sm font-semibold text-muted">Response time</h2>
             <p className="mt-2 max-w-[24ch] text-base text-text-2">{company.hours}</p>
           </div>
           <div>
-            <h2 className="text-xs font-semibold text-text">Talk to us</h2>
-            <p className="mt-2 text-base text-text-2">
+            <h2 className="text-sm font-semibold text-muted">Talk to us</h2>
+            <p className="mt-1 text-base text-text-2">
               {/* min-h rather than a bare line box. These were 26px tall,
                   which is a thumb-sized miss on a phone. */}
               <a
                 href={`mailto:${publicEnv.profile.email}`}
-                className="-mx-2.5 flex min-h-[44px] items-center rounded-md px-2.5 transition-[background-color,color,box-shadow] hover:bg-surface hover:text-text hover:shadow-1"
+                className={LINK}
               >
                 {publicEnv.profile.email}
               </a>
@@ -191,7 +155,7 @@ export function Footer() {
                   what a database stores; nobody reads a ten-digit run. */}
               <a
                 href={telHref(publicEnv.profile.phone)}
-                className="-mx-2.5 flex min-h-[44px] items-center rounded-md px-2.5 transition-[background-color,color,box-shadow] hover:bg-surface hover:text-text hover:shadow-1"
+                className={LINK}
               >
                 {formatPhone(publicEnv.profile.phone)}
               </a>
@@ -204,12 +168,12 @@ export function Footer() {
         </div>
 
         <div className="flex flex-col gap-5 border-t border-[color:var(--color-border)] py-7 sm:flex-row sm:items-center sm:justify-between">
-          <p className="flex flex-wrap items-center gap-x-6 gap-y-1 text-xs text-text-2">
+          <p className="flex flex-wrap items-center gap-x-6 gap-y-1 text-sm text-text-2">
             <span>© {year} Qentrix, Inc. QentrixAI is a trading name of Qentrix, Inc.</span>
-            <Link href="/privacy" className="inline-flex min-h-[44px] items-center hover:text-text">
+            <Link href="/privacy" className="inline-flex min-h-[44px] items-center underline-offset-4 hover:text-text hover:underline">
               Privacy
             </Link>
-            <Link href="/terms" className="inline-flex min-h-[44px] items-center hover:text-text">
+            <Link href="/terms" className="inline-flex min-h-[44px] items-center underline-offset-4 hover:text-text hover:underline">
               Terms
             </Link>
           </p>
@@ -222,7 +186,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="grid size-11 place-items-center rounded-full ring-1 ring-[color:var(--color-border)] transition-[background-color,box-shadow] hover:bg-surface hover:shadow-1"
+                  className="grid size-11 place-items-center rounded-sm text-text-2 shadow-1 transition-[background-color,color,transform] duration-[var(--motion-fast)] hover:bg-text/[0.08] hover:text-text active:scale-[0.94] motion-reduce:active:scale-100"
                 >
                   <BrandIcon name={label} className="size-[18px]" />
                 </a>

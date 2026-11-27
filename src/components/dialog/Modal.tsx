@@ -81,7 +81,7 @@ export function Modal({
       >
         <div className="flex items-start justify-between gap-6 border-b border-[color:var(--color-border)] px-6 py-5 md:px-8">
           <div>
-            <h2 id={titleId} className="text-lg font-bold text-text">
+            <h2 id={titleId} className="text-xl text-text">
               {title}
             </h2>
             {description && (
@@ -94,7 +94,7 @@ export function Modal({
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="-mr-2 -mt-1 grid size-11 shrink-0 place-items-center rounded-full text-muted transition-colors hover:bg-surface-2 hover:text-text"
+            className="-mr-2 -mt-1 grid size-11 shrink-0 place-items-center rounded-sm text-text-2 transition-[background-color,color,transform] duration-[var(--motion-fast)] hover:bg-text/[0.06] hover:text-text active:scale-[0.94] motion-reduce:active:scale-100"
           >
             <X aria-hidden className="size-5" />
           </button>

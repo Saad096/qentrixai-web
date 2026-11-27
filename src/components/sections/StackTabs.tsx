@@ -1,9 +1,8 @@
 "use client";
 
 /**
- * The tech stack lives here now, not on the homepage. The old version was a
- * 28-item wall; this is the tabbed pattern from Quixlab, which shows a few
- * at a time and keeps the rest one click away.
+ * The tech stack, by layer. Tabs show one layer at a time and keep the rest
+ * one click away. Items are tags (control radius), not pills.
  */
 import * as React from "react";
 import { Section } from "@/components/ui/Section";
@@ -15,8 +14,8 @@ export function StackTabs() {
 
   return (
     <Section
-      eyebrow="Tools we know cold"
-      heading="The stack, and where each piece earns its place."
+      heading="The tools we build with, by layer."
+      lede="Pick a layer to see what we use in production there."
       className="rule"
     >
       <div className="mt-11">
@@ -28,12 +27,12 @@ export function StackTabs() {
           ))}
         </div>
 
-        <div {...tabs.panelProps("stack")} className="pt-9">
+        <div {...tabs.panelProps("stack")} className="pt-8">
           <ul className="flex flex-wrap gap-2">
             {techStack[tabs.active].items.map((item) => (
               <li
                 key={item}
-                className="rounded-full bg-surface px-4 py-2 text-base text-text shadow-1"
+                className="rounded-sm bg-surface-2 px-3 py-1.5 text-base text-text"
               >
                 {item}
               </li>

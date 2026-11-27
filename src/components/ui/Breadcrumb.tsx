@@ -19,7 +19,7 @@ export function Breadcrumb({
 }) {
   return (
     <nav aria-label="Breadcrumb">
-      <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 font-data text-xs text-muted">
+      <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted">
         {trail.map((c, i) => {
           const last = i === trail.length - 1;
           return (
@@ -32,7 +32,7 @@ export function Breadcrumb({
                    so nothing moves -- only the hit area changes. */
                 <Link
                   href={c.href}
-                  className="-my-3 flex min-h-[44px] items-center underline-offset-4 hover:text-text hover:underline"
+                  className="-my-3 flex min-h-[44px] items-center underline-offset-4 transition-colors duration-[var(--motion-fast)] hover:text-text hover:underline"
                 >
                   {c.name}
                 </Link>

@@ -1,13 +1,16 @@
 "use client";
 
 /**
- * 2026-07 revamp: renamed the service select to "What are you looking to
- * solve?", added the accent focus glow on inputs, a human note above the
- * fields, and a "Message sent ✓" submit-button success state. Submit goes
- * full-width on mobile.
+ * The brief form. One form on the site: /contact, the FAQ sidebar and the
+ * brief dialog all render this, and it posts to /api/contact. Field names
+ * are the API contract; don't rename them.
+ *
+ * Runbook styling: control radius, a border-strong outline (3:1), 16px text
+ * so iOS doesn't zoom on focus, and the global focus ring. Optional fields
+ * say so; required ones don't need a star.
  */
 import * as React from "react";
-import { Send, Mail, Loader2, Check } from "lucide-react";
+import { Loader2, Check, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { BrandIcon } from "@/components/ui/BrandIcon";
 import { publicEnv } from "@/lib/env";
@@ -61,7 +64,7 @@ export function ContactForm({
     const data = Object.fromEntries(new FormData(form).entries());
 
     if ((data as Record<string, string>).honeypot) {
-      setState({ status: "success", message: "Thanks, we'll be in touch." });
+      setState({ status: "success", message: SUCCESS });
       return;
     }
 
@@ -75,27 +78,29 @@ export function ContactForm({
       if (!res.ok) {
         setState({
           status: "error",
-          message: json?.message || "We couldn't send that right now. Please email or WhatsApp us with the links below.",
+          message:
+            json?.message ||
+            `Your brief didn't send. Try again, or email it to ${publicEnv.profile.email}.`,
         });
         return;
       }
       setState({
         status: "success",
-        message: json?.message || "Thanks, we received your message and will reply within one business day.",
+        message: SUCCESS,
       });
       form.reset();
     } catch {
       setState({
         status: "error",
-        message: "Network issue. Please email or WhatsApp us with the links below.",
+        message: `Your brief didn't send because the connection dropped. Try again, or email it to ${publicEnv.profile.email}.`,
       });
     }
   }
 
   return (
     <form onSubmit={onSubmit} className="grid gap-4">
-      <p className="text-[14px] leading-relaxed text-muted">
-        We read every message and respond within one business day.
+      <p className="text-base text-text-2">
+        A person replies within one business day.
       </p>
 
       <input
@@ -109,104 +114,116 @@ export function ContactForm({
       />
 
       <div className={pair}>
-        <Field label="Name" name="name" type="text" required autoComplete="name" placeholder="Your full name" />
-        <Field label="Email" name="email" type="email" required autoComplete="email" inputMode="email" placeholder="you@company.com" />
+        <Field label="Name" name="name" type="text" required autoComplete="name" />
+        <Field label="Work email" name="email" type="email" required autoComplete="email" inputMode="email" placeholder="you@company.com" />
       </div>
       <div className={pair}>
-        <Field label="Company (optional)" name="company" type="text" autoComplete="organization" placeholder="Company or project" />
-        <Field label="Phone or WhatsApp" name="phone" type="tel" autoComplete="tel" inputMode="tel" placeholder="+1 555 000 0000" />
+        <Field label="Company" optional name="company" type="text" autoComplete="organization" />
+        <Field label="Phone or WhatsApp" optional name="phone" type="tel" autoComplete="tel" inputMode="tel" placeholder="+1 555 000 0000" />
       </div>
       <div className={pair}>
-        <Select label="What are you looking to solve?" name="service" options={problems} />
-        <Select label="Budget range" name="budget" options={budgets} />
+        <Select label="What do you need?" optional name="service" options={problems} />
+        <Select label="Budget range" optional name="budget" options={budgets} />
       </div>
-      <Field label="Message" name="message" type="textarea" required placeholder="Tell us about the problem, the team, and the ideal timeline." />
+      <Field
+        label="The brief"
+        name="message"
+        type="textarea"
+        required
+        hint="What you're building, what's in the way, and when you need it."
+      />
 
-      {/* Centred. Left-aligned under a two-column grid of fields it read as
-          one more field rather than as the end of the form. Full width on a
-          phone, where a centred pill with dead space either side is worse
-          than a bar you can hit with a thumb. */}
-      <div className="mt-2 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-center">
+      {/* Left-aligned with the fields; full width on a phone, where a
+          thumb wants a bar rather than a pill. */}
+      <div className="mt-1 flex">
         <Button
           type="submit"
           size="lg"
           disabled={state.status === "submitting" || state.status === "success"}
-          className="w-full sm:w-auto sm:min-w-[15rem]"
+          className={cn("w-full", !compact && "sm:w-auto")}
         >
           {state.status === "submitting" ? (
             <>
-              <Loader2 className="size-4 animate-spin" /> Sending…
+              <Loader2 aria-hidden="true" className="size-4 animate-spin" /> Sending the brief…
             </>
           ) : state.status === "success" ? (
             <>
-              <Check className="size-4" /> Message sent
+              <Check aria-hidden="true" className="size-4" /> Brief sent
             </>
           ) : (
-            <>
-              <Send className="size-4" /> Send message
-            </>
+            "Send the brief"
           )}
         </Button>
       </div>
 
-      {state.status === "success" && (
-        <div className="rounded-md border border-success/40 bg-success/10 px-4 py-3 text-base text-text">
-          {state.message}
-        </div>
-      )}
-      {state.status === "error" && (
-        <div className="rounded-md border border-warn/40 bg-warn/10 px-4 py-3 text-base text-text">
-          <p>{state.message}</p>
-          <div className="mt-2 flex flex-wrap gap-3">
-            <a
-              href={`mailto:${publicEnv.profile.email}`}
-              className="inline-flex items-center gap-2 rounded-full border border-[color:var(--color-border)] bg-surface px-3 py-1.5 text-[13px] text-text"
-            >
-              <Mail className="size-3.5" /> Email
-            </a>
-            {publicEnv.socials.whatsapp && (
-              <a
-                href={publicEnv.socials.whatsapp}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-[color:var(--color-border)] bg-surface px-3 py-1.5 text-[13px] text-text"
-              >
-                <BrandIcon name="WhatsApp" tone="current" className="size-3.5" /> WhatsApp
-              </a>
-            )}
+      <div aria-live="polite">
+        {state.status === "success" && (
+          <div className="rounded-sm border-l-[3px] border-success bg-success/10 px-4 py-3 text-base text-text">
+            {state.message}
           </div>
-        </div>
-      )}
+        )}
+        {state.status === "error" && (
+          <div role="alert" className="rounded-sm border-l-[3px] border-danger bg-danger/10 px-4 py-3 text-base text-text">
+            <p>{state.message}</p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <Button href={`mailto:${publicEnv.profile.email}`} variant="secondary" size="sm">
+                Email us
+              </Button>
+              {publicEnv.socials.whatsapp && (
+                <a
+                  href={publicEnv.socials.whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-sm border border-[color:var(--color-border-strong)] px-4 text-sm font-semibold text-text transition-colors duration-[var(--motion-fast)] hover:bg-text/[0.06]"
+                >
+                  <BrandIcon name="WhatsApp" tone="current" className="size-4" /> Message us on WhatsApp
+                </a>
+              )}
+            </div>
+          </div>
+        )}
+      </div>
     </form>
   );
 }
 
+const SUCCESS =
+  "Brief sent. A person replies within one business day, by email, with questions or a time to talk.";
+
 const inputClass =
- "w-full rounded-xl border border-[color:var(--color-border)] bg-surface/60 px-4 py-3 text-[14.5px] text-text placeholder-ink/35 outline-none transition duration-200 focus:border-brand focus:shadow-[0_0_0_3px_rgb(var(--color-accent-rgb)/0.2)]";
+  "w-full min-h-[48px] rounded-sm border border-[color:var(--color-border-strong)] bg-surface px-3.5 py-3 text-base text-text placeholder:text-muted transition-[border-color,box-shadow] duration-[var(--motion-fast)] hover:border-text/50 focus:border-brand focus-visible:shadow-[0_0_0_1px_rgb(var(--color-brand))]";
+
+const labelClass = "block text-sm font-semibold text-text";
+const optionalTag = <span className="font-normal text-muted"> (optional)</span>;
 
 function Field({
   label,
   name,
   type,
   required,
+  optional,
   autoComplete,
   inputMode,
   placeholder,
+  hint,
 }: {
   label: string;
   name: string;
   type: "text" | "email" | "tel" | "textarea";
   required?: boolean;
+  optional?: boolean;
   autoComplete?: string;
   inputMode?: "text" | "email" | "tel" | "numeric" | "url";
   placeholder?: string;
+  hint?: string;
 }) {
   return (
     <label className="block">
-      <span className="block text-xs font-medium text-muted">
+      <span className={labelClass}>
         {label}
-        {required && <span className="text-link"> *</span>}
+        {optional && optionalTag}
       </span>
+      {hint && <span className="mt-1 block text-sm text-muted">{hint}</span>}
       {type === "textarea" ? (
         <textarea
           name={name}
@@ -214,7 +231,7 @@ function Field({
           autoComplete={autoComplete}
           rows={5}
           placeholder={placeholder}
-          className={cn(inputClass, "mt-2 resize-none")}
+          className={cn(inputClass, "mt-2 resize-y")}
         />
       ) : (
         <input
@@ -231,26 +248,39 @@ function Field({
   );
 }
 
-function Select({ label, name, options }: { label: string; name: string; options: string[] }) {
+function Select({
+  label,
+  name,
+  options,
+  optional,
+}: {
+  label: string;
+  name: string;
+  options: string[];
+  optional?: boolean;
+}) {
   return (
     <label className="block">
-      <span className="block text-xs font-medium text-muted">
+      <span className={labelClass}>
         {label}
+        {optional && optionalTag}
       </span>
-      <select
-        name={name}
-        defaultValue=""
-        className={cn(inputClass, "mt-2 appearance-none")}
-      >
-        <option value="" disabled className="bg-surface text-text">
-          Choose…
-        </option>
-        {options.map((o) => (
-          <option key={o} value={o} className="bg-surface text-text">
-            {o}
+      <span className="relative mt-2 block">
+        <select name={name} defaultValue="" className={cn(inputClass, "appearance-none pr-10")}>
+          <option value="" disabled className="bg-surface text-text">
+            Choose one
           </option>
-        ))}
-      </select>
+          {options.map((o) => (
+            <option key={o} value={o} className="bg-surface text-text">
+              {o}
+            </option>
+          ))}
+        </select>
+        <ChevronDown
+          aria-hidden="true"
+          className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-muted"
+        />
+      </span>
     </label>
   );
 }

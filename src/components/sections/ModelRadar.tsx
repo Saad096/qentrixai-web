@@ -55,16 +55,22 @@ export function ModelRadar() {
   return (
     <section id="model-radar" className="section rule">
       <Container>
-        <p className="mb-4 font-data text-xs text-muted">How we pick a model</p>
-        <h2 className="max-w-[24ch] text-3xl text-text">
-          There is no best model. There is a best model for your weights.
-        </h2>
-        <p className="mt-5 max-w-measure text-md text-muted">
-          Move the weights and the shortlist rescores. Push sovereignty up on language and the
-          hosted frontier models leave the Adopt ring on their own. Do it on vision and almost
-          nothing moves. That gap between the two is most of what a model decision is actually
-          about, and it is easier to drag than to argue.
-        </p>
+        <div className="grid grid-cols-1 gap-x-12 gap-y-5 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <p className="mb-4 text-sm font-semibold text-muted">How we pick a model</p>
+            <h2 className="max-w-[24ch] text-3xl text-text">
+              The right model depends on what you weight.
+            </h2>
+            <p className="mt-4 text-sm text-muted">
+              Last reviewed: <time className="font-data text-text-2">{RADAR_UPDATED}</time>
+            </p>
+          </div>
+          <p className="max-w-measure self-end text-md text-text-2 lg:col-span-5">
+            Move the weights and the shortlist rescores. Raise sovereignty on language and the
+            hosted frontier models drop out of Adopt. Do the same on vision and almost nothing
+            moves, because the strong vision models are already open and small.
+          </p>
+        </div>
 
         {/* Modality tabs. Each one is a different market with different
             physics, so the lede changes with the tab rather than trying to
@@ -80,10 +86,10 @@ export function ModelRadar() {
                 aria-selected={active}
                 onClick={() => setModality(m.key)}
                 className={cn(
-                  "min-h-[44px] rounded-full border px-5 text-base font-semibold transition-colors",
+                  "min-h-[44px] rounded-sm px-5 text-base transition-[background-color,color,transform] duration-[var(--motion-fast)] active:scale-[0.97] motion-reduce:active:scale-100",
                   active
-                    ? "border-transparent bg-brand text-on-brand"
-                    : "border-[color:var(--color-border)] text-text-2 hover:border-link hover:text-text"
+                    ? "bg-brand font-semibold text-on-brand"
+                    : "text-text-2 shadow-1 hover:bg-text/[0.06] hover:text-text"
                 )}
               >
                 {m.label}
@@ -96,9 +102,7 @@ export function ModelRadar() {
 
         <div className="mt-11 grid gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-4">
-            <h3 className="font-data text-xs text-muted">
-              Start from a stance
-            </h3>
+            <h3 className="text-sm font-semibold text-muted">Start from a stance</h3>
             <div className="mt-3 flex flex-wrap gap-2">
               {PRESETS.map((p) => {
                 const active = activePreset?.label === p.label;
@@ -114,10 +118,10 @@ export function ModelRadar() {
                        tabs. on-brand is the ink token, not white: white on
                        verdigris is 3.00:1. */
                     className={cn(
-                      "min-h-[44px] rounded-full border px-4 text-sm font-semibold transition-[background-color,border-color,color,box-shadow]",
+                      "min-h-[44px] rounded-sm px-4 text-sm transition-[background-color,color,transform] duration-[var(--motion-fast)] active:scale-[0.97] motion-reduce:active:scale-100",
                       active
-                        ? "border-transparent bg-brand text-on-brand shadow-1"
-                        : "border-[color:var(--color-border)] text-text-2 hover:border-brand hover:bg-surface-2 hover:text-text"
+                        ? "bg-brand font-semibold text-on-brand"
+                        : "text-text-2 shadow-1 hover:bg-text/[0.06] hover:text-text"
                     )}
                   >
                     {p.label}
@@ -126,15 +130,13 @@ export function ModelRadar() {
               })}
             </div>
 
-            <h3 className="mt-9 font-data text-xs text-muted">
-              Then argue with it
-            </h3>
+            <h3 className="mt-9 text-sm font-semibold text-muted">Then adjust the weights</h3>
             <div className="mt-4 space-y-6">
               {AXES.map((a) => (
                 <div key={a.key}>
                   <label htmlFor={`w-${a.key}`} className="flex items-baseline justify-between gap-4">
                     <span className="text-base font-semibold text-text">{a.label}</span>
-                    <span className="font-data text-xs tabular-nums text-link">{weights[a.key]}</span>
+                    <span className="font-data text-sm font-semibold text-link">{weights[a.key]}</span>
                   </label>
                   <input
                     id={`w-${a.key}`}
@@ -147,15 +149,16 @@ export function ModelRadar() {
                     }
                     className="mt-2 h-11 w-full accent-[color:rgb(var(--color-link))]"
                   />
-                  <p className="font-data text-xs text-muted">{a.hint[modality]}</p>
+                  <p className="text-sm text-muted">{a.hint[modality]}</p>
                 </div>
               ))}
             </div>
 
-            <p className="mt-8 border-t border-[color:var(--color-border)] pt-5 font-data text-xs leading-relaxed text-muted">
+            <p className="mt-8 border-t border-[color:var(--color-border)] pt-5 text-sm text-muted">
               Our read as of {RADAR_UPDATED}, from published benchmarks, list pricing and what
-              practitioners report in production. Not a benchmark run of our own. Every axis points
-              the same way, so cost and latency are inverted: cheaper and faster score higher.
+              practitioners report in production. We haven&rsquo;t run these benchmarks ourselves.
+              Every axis points the same way, so cost and latency are inverted: cheaper and faster
+              score higher.
             </p>
           </div>
 
@@ -165,24 +168,24 @@ export function ModelRadar() {
                 <li key={band.name}>
                   <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-[color:var(--color-border)] pb-2">
                     <span className="text-md font-semibold text-text">{band.name}</span>
-                    <span className="font-data text-xs text-muted">{band.blurb}</span>
+                    <span className="text-sm text-muted">{band.blurb}</span>
                   </div>
 
                   {models.length === 0 ? (
-                    <p className="pt-3 font-data text-xs text-muted">Nothing at these weights.</p>
+                    <p className="pt-3 text-sm text-muted">No model lands here at these weights.</p>
                   ) : (
                     <ul className="pt-2">
                       {models.map((m) => (
                         <li key={m.name} className="py-3">
                           <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                            <span className="w-[3.5rem] shrink-0 font-data text-sm tabular-nums text-link">
+                            <span className="w-[3.5rem] shrink-0 font-data text-sm font-semibold text-link">
                               {m.score}
                             </span>
                             <span className="text-base font-semibold text-text">{m.name}</span>
-                            <span className="font-data text-xs text-muted">{m.vendor}</span>
+                            <span className="text-sm text-muted">{m.vendor}</span>
                             <span
                               className={cn(
-                                "rounded-full border px-2 py-0.5 font-data text-xs",
+                                "rounded-full border px-2 py-0.5 text-xs",
                                 m.access === "hosted"
                                   ? "border-transparent text-muted"
                                   : "border-[color:var(--color-border)] text-text"
@@ -200,16 +203,16 @@ export function ModelRadar() {
                                 it stays out of the accessibility tree. */}
                             <span
                               aria-hidden="true"
-                              className="h-1.5 flex-1 overflow-hidden rounded-full bg-surface-2"
+                              className="h-1.5 flex-1 overflow-hidden rounded-sm bg-surface-2"
                             >
                               <span
-                                className="block h-full rounded-full bg-brand transition-[width] duration-500 ease-out"
+                                className="block h-full rounded-sm bg-brand transition-[width] duration-500 ease-out motion-reduce:transition-none"
                                 style={{ width: `${m.score}%` }}
                               />
                             </span>
                           </div>
 
-                          <p className="mt-2 pl-0 text-base text-muted sm:pl-[4.6rem]">{m.note}</p>
+                          <p className="mt-2 pl-0 text-base text-text-2 sm:pl-[4.6rem]">{m.note}</p>
                         </li>
                       ))}
                     </ul>
