@@ -1,6 +1,6 @@
 /**
- * Facts, not cards. Each value comes from company.ts so the number on this
- * strip and the number anywhere else on the site can never disagree.
+ * The numbers that hold, stated once. Values come from company.ts so they
+ * can't disagree with anywhere else on the site.
  */
 import { Container } from "@/components/ui/Container";
 import { company } from "@/data/company";
@@ -8,32 +8,30 @@ import { company } from "@/data/company";
 export function ProofStrip() {
   const [, shipped, geographies] = company.stats;
   const facts = [
-    { value: shipped.value, label: "production systems shipped by our engineers" },
+    { value: shipped.value, label: "AI systems shipped by our engineers" },
     { value: geographies.value, label: "countries our clients work from" },
-    { value: "6 weeks", label: "from kickoff to a working MVP" },
-    { value: "US entity", label: "Qentrix, Inc. in Delaware, engineering in Lahore" },
+    { value: "6 weeks", label: "from kickoff to a first release" },
+    { value: "Yours", label: "the code, evals and runbook, at handover" },
   ];
 
   return (
-    <section aria-label="QentrixAI in numbers" className="border-y border-[color:var(--color-border)]">
-      <Container>
-        <dl className="grid grid-cols-2 lg:grid-cols-4">
+    <section aria-labelledby="proof-title" className="border-b border-[color:var(--color-border)]">
+      <Container className="py-12 md:py-16">
+        <h2 id="proof-title" className="max-w-[28ch] text-2xl text-text">
+          {shipped.value} AI systems shipped for clients across {geographies.value} countries.
+        </h2>
+        <dl className="mt-10 grid grid-cols-2 gap-y-8 lg:grid-cols-4">
           {facts.map((f, i) => (
             <div
               key={f.label}
-              className={[
-                "py-7 pr-6 lg:py-9",
-                i % 2 === 1 ? "pl-6 border-l border-[color:var(--color-border)]" : "",
-                i >= 2 ? "border-t border-[color:var(--color-border)] lg:border-t-0" : "",
-                i === 2 ? "lg:pl-6 lg:border-l" : "",
-              ].join(" ")}
+              className={`pr-6 ${i % 2 === 1 ? "border-l border-[color:var(--color-border)] pl-6" : ""} ${
+                i === 2 ? "lg:border-l lg:pl-6" : ""
+              }`}
             >
               <dt className="sr-only">{f.label}</dt>
               <dd>
-                <span className="font-data block font-display text-2xl font-semibold text-text">
-                  {f.value}
-                </span>
-                <span className="mt-1.5 block text-sm text-muted">{f.label}</span>
+                <span className="font-data block font-display text-3xl font-semibold text-text">{f.value}</span>
+                <span className="mt-2 block max-w-[24ch] text-sm text-muted">{f.label}</span>
               </dd>
             </div>
           ))}

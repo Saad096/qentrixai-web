@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Scene, SCENES, type SceneKey } from "@/components/art/scenes";
+import { Photo } from "@/components/ui/Photo";
 import { Section } from "@/components/ui/Section";
 import { SectionCta } from "@/components/ui/SectionCta";
 import { formatDate } from "@/lib/utils";
@@ -10,6 +10,23 @@ import { allInsights, BLOG_HOST } from "@/lib/insights";
  * Each card draws the scene for its topic; the subdomain's covers are not
  * reused here.
  */
+/** A photograph per topic: the service an article supports, or its own slug. */
+const TOPIC_PHOTO: Record<string, string> = {
+  "responsible-ai": "architecture-session",
+  "rag-enterprise-search": "documents",
+  "nlp-document-ai": "documents",
+  "sovereign-ai": "datacentre",
+  "agentic-ai": "ops-monitoring",
+  "inference-engineering": "network",
+  "voice-ai": "voice-calls",
+  "computer-vision": "vision-camera",
+  "edge-ai": "edge-device",
+};
+const FALLBACK = ["code-desk", "network", "architecture-session"];
+export function photoFor(topic: string, i: number) {
+  return TOPIC_PHOTO[topic] ?? FALLBACK[i % FALLBACK.length];
+}
+
 export function InsightsRow() {
   const latest = allInsights().slice(0, 3);
 
@@ -20,10 +37,10 @@ export function InsightsRow() {
       ground="base"
     >
       <ul className="mt-11 grid gap-6 md:grid-cols-3">
-        {latest.map((post) => {
+        {latest.map((post, i) => {
           const body = (
             <>
-              {post.scene in SCENES ? <Scene name={post.scene as SceneKey} /> : null}
+              <Photo slug={photoFor(post.scene, i)} small aspect="aspect-[16/10]" sizes="(min-width: 768px) 30vw, 100vw" decorative />
               <div className="flex flex-1 flex-col gap-3 p-6">
                 <span className="text-sm text-muted">
                   {formatDate(post.date)}
@@ -37,7 +54,7 @@ export function InsightsRow() {
             </>
           );
           const cls =
-            "group flex h-full flex-col rounded-md bg-surface shadow-1 transition-shadow duration-[var(--motion-fast)] hover:shadow-3";
+            "group flex h-full flex-col overflow-hidden rounded-lg bg-surface shadow-1 transition-shadow duration-[var(--motion-fast)] hover:shadow-3";
           return (
             <li key={post.key} data-reveal>
               {post.external ? (

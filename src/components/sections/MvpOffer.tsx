@@ -1,56 +1,52 @@
 /**
- * The fixed-scope offer, and the one place the site says the anti-demo line.
- * Phases come from company.ts (single source), shown here as a sequence
- * because they are one: numbering is earned.
+ * "How a six-week AI MVP works", on petrol. The five phases are a real
+ * sequence, so they're numbered, and the rule under the timeline fills
+ * once as it comes into view. Phases come from company.ts.
  */
-import Link from "next/link";
-import { Section } from "@/components/ui/Section";
+import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { phases } from "@/data/company";
 import { PRIMARY_CTA } from "@/data/navigation";
 
 export function MvpOffer() {
   return (
-    <Section id="mvp" ground="band">
-      <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10">
-        <div className="lg:col-span-5" data-reveal>
-          <h2 className="text-3xl text-text">A working MVP in six weeks, built to keep running.</h2>
-          <p className="mt-6 max-w-measure text-md text-text-2">
-            A demo answers well once. An MVP has to answer well on Tuesday after a model update, with
-            someone on your team able to say why. So the eval suite, the tracing and the runbook ship
-            with the first version, not after the first incident.
-          </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+    <section id="mvp" className="on-petrol">
+      <Container className="py-20 md:py-28">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-6">
+            <h2 className="text-3xl text-text">How a six-week AI MVP works</h2>
+            <p className="mt-5 max-w-measure text-md text-text-2">
+              One scoped problem, one working release in six weeks, built so your team can keep
+              running it. The evals, tracing and runbook ship with the first version.
+            </p>
+          </div>
+          <div className="flex items-end gap-3 lg:col-span-6 lg:justify-end">
             <Button href={PRIMARY_CTA.href}>{PRIMARY_CTA.label}</Button>
             <Button href="/services/ai-mvp-development" variant="secondary">
-              What the MVP includes
+              See what ships in six weeks
             </Button>
           </div>
         </div>
 
-        <ol className="lg:col-span-7" data-reveal>
-          {phases.map((p) => (
-            <li
-              key={p.step}
-              className="grid grid-cols-[3rem_1fr] gap-x-4 border-t border-[color:var(--color-border)] py-5 first:border-t-0 first:pt-0 sm:grid-cols-[3rem_9rem_1fr]"
-            >
-              <span className="font-data text-sm text-muted">{p.step}</span>
-              <h3 className="text-lg text-text">{p.title}</h3>
-              <div className="col-start-2 mt-1 sm:col-start-3 sm:mt-0">
-                <p className="text-text-2">{p.body}</p>
-                <p className="mt-2 text-sm text-muted">
+        <div className="relative mt-14">
+          <div aria-hidden="true" className="absolute left-0 right-0 top-[15px] hidden h-px bg-[color:var(--color-border-strong)] lg:block" />
+          <div aria-hidden="true" data-reveal className="rule-fill absolute left-0 right-0 top-[15px] hidden h-px bg-brand lg:block" />
+          <ol className="relative grid gap-8 lg:grid-cols-5 lg:gap-6">
+            {phases.map((p) => (
+              <li key={p.step} className="lg:pt-0">
+                <span className="relative z-10 grid size-8 place-items-center rounded-full bg-brand text-sm font-semibold text-on-brand">
+                  {Number(p.step)}
+                </span>
+                <h3 className="mt-5 text-xl text-text">{p.title}</h3>
+                <p className="mt-2 text-base text-text-2">{p.body}</p>
+                <p className="mt-3 text-sm text-muted">
                   You keep <span className="text-text">{p.artifact}</span>
                 </p>
-              </div>
-            </li>
-          ))}
-          <li className="pt-2">
-            <Link href="/about#how-we-work" className="text-sm font-semibold text-link underline-offset-4 hover:underline">
-              How each phase works in detail
-            </Link>
-          </li>
-        </ol>
-      </div>
-    </Section>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </Container>
+    </section>
   );
 }

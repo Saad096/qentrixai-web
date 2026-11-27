@@ -1,11 +1,14 @@
 import { Hero } from "@/components/sections/Hero";
 import { ProofStrip } from "@/components/sections/ProofStrip";
+import { PilotGap } from "@/components/sections/PilotGap";
 import { CapabilityCards } from "@/components/sections/CapabilityCards";
 import { SelectedWork } from "@/components/sections/SelectedWork";
 import { MvpOffer } from "@/components/sections/MvpOffer";
 import { ProductsRow } from "@/components/sections/ProductsRow";
+import { Handover } from "@/components/sections/Handover";
 import { InferenceEconomics } from "@/components/sections/InferenceEconomics";
 import { ModelRadar } from "@/components/sections/ModelRadar";
+import { IndustriesGrid } from "@/components/sections/IndustriesGrid";
 import { InsightsRow } from "@/components/sections/InsightsRow";
 import { FaqCta } from "@/components/sections/FaqCta";
 import { buildMetadata, faqJsonLd } from "@/lib/seo";
@@ -30,12 +33,15 @@ export default function HomePage() {
       />
       <Hero />
       <ProofStrip />
+      <PilotGap />
       <CapabilityCards />
       <SelectedWork />
       <MvpOffer />
       <ProductsRow />
+      <Handover />
       <InferenceEconomics />
       <ModelRadar />
+      <IndustriesGrid />
       <InsightsRow />
       <FaqCta />
     </>

@@ -1,10 +1,9 @@
 /**
- * Runbook (2026-11 revamp, see DESIGN.md). Instrument Sans sets headings,
- * narrowed on its width axis; Hanken Grotesk sets everything people read,
- * with tabular figures for numbers. No monospace for labels.
+ * Signal (2026-11, see DESIGN.md). Funnel Display sets headings, Funnel Sans
+ * sets everything people read, with tabular figures for numbers.
  */
 import type { Metadata, Viewport } from "next";
-import { Instrument_Sans, Hanken_Grotesk } from "next/font/google";
+import { Funnel_Display, Funnel_Sans } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
@@ -14,14 +13,13 @@ import { DialogHost } from "@/components/dialog/DialogHost";
 import { buildMetadata, organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 import { publicEnv } from "@/lib/env";
 
-const display = Instrument_Sans({
+const display = Funnel_Display({
   subsets: ["latin"],
-  axes: ["wdth"],
   variable: "--font-display",
   display: "swap",
 });
 
-const text = Hanken_Grotesk({
+const text = Funnel_Sans({
   subsets: ["latin"],
   variable: "--font-text",
   display: "swap",
@@ -31,8 +29,8 @@ export const metadata: Metadata = buildMetadata();
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F4F5F3" },
-    { media: "(prefers-color-scheme: dark)", color: "#0F1412" },
+    { media: "(prefers-color-scheme: light)", color: "#FFFFFF" },
+    { media: "(prefers-color-scheme: dark)", color: "#0E2E33" },
   ],
   width: "device-width",
   initialScale: 1,

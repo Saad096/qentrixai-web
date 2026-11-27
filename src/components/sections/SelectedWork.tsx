@@ -1,57 +1,68 @@
 /**
- * Three case studies, each shown with the original scene for the capability
- * it exercised (CASE_SCENE). Problem, then what changed. Client names are
- * withheld where the contract says so, and no figure is shown that the
- * client has not agreed to publish.
+ * "Case studies: the problem, the build, the result". Three engagements as
+ * wide rows: a photograph of the setting, then problem, what we built and
+ * what the team owns now. NDA client names are withheld; no figures appear
+ * that the client hasn't agreed to publish.
  */
 import Link from "next/link";
 import { Section } from "@/components/ui/Section";
-import { Scene, type SceneKey } from "@/components/art/scenes";
-import { caseStudies } from "@/data/caseStudies";
-import { CASE_SCENE } from "@/data/illustrations";
+import { Photo } from "@/components/ui/Photo";
 import { SectionCta } from "@/components/ui/SectionCta";
+import { caseStudies } from "@/data/caseStudies";
 
-const HOME_SLUGS = [
-  "multi-agent-ai-platform",
-  "enterprise-document-intelligence",
-  "voice-recruitment-automation",
+const HOME: { slug: string; photo: string }[] = [
+  { slug: "multi-agent-ai-platform", photo: "ind-enterprise-it-and-workforce" },
+  { slug: "enterprise-document-intelligence", photo: "ind-legal-tech" },
+  { slug: "voice-recruitment-automation", photo: "ind-customer-operations" },
 ];
 
 export function SelectedWork() {
-  const shown = HOME_SLUGS.map((slug) => caseStudies.find((c) => c.slug === slug)).filter(
-    (c): c is (typeof caseStudies)[number] => Boolean(c)
+  const rows = HOME.map((h) => ({ ...h, c: caseStudies.find((c) => c.slug === h.slug) })).filter(
+    (r): r is typeof r & { c: (typeof caseStudies)[number] } => Boolean(r.c)
   );
 
   return (
     <Section
       id="work"
-      heading="Systems we built, and what changed for the team using them."
-      lede="Client names are withheld under NDA. Each study names the problem, the system and what the team owns now."
-      ground="band"
+      heading="Case studies: the problem, the build, the result"
+      lede="Client names are withheld under NDA. Each study says what was broken, what we built and what the team runs today."
     >
-      <ul className="mt-12 grid gap-6 md:grid-cols-3">
-        {shown.map((study) => (
-          <li key={study.slug} data-reveal>
+      <ul className="mt-12 space-y-6">
+        {rows.map(({ c, photo }, i) => (
+          <li key={c.slug}>
             <Link
-              href={`/case-studies/${study.slug}`}
-              className="group flex h-full flex-col rounded-md bg-surface shadow-1 transition-shadow duration-[var(--motion-fast)] hover:shadow-3"
+              href={`/case-studies/${c.slug}`}
+              className="group grid overflow-hidden rounded-lg bg-surface shadow-1 transition-shadow duration-[var(--motion-base)] hover:shadow-3 md:grid-cols-12"
             >
-              <Scene name={(CASE_SCENE[study.slug] ?? "agentic-ai") as SceneKey} />
-              <div className="flex flex-1 flex-col gap-3 p-6">
-                <span className="text-sm text-muted">{study.category}</span>
-                <h3 className="text-xl text-text group-hover:underline group-hover:underline-offset-4">
-                  {study.title}
-                </h3>
-                <p className="text-base text-text-2">{study.problem}</p>
-                <p className="mt-auto border-t border-[color:var(--color-border)] pt-4 text-base text-text">
-                  {study.outcome}
-                </p>
+              <Photo
+                slug={photo}
+                small
+                aspect="aspect-[16/10] md:aspect-auto md:h-full"
+                sizes="(min-width: 768px) 42vw, 100vw"
+                className={`md:col-span-5 ${i % 2 === 1 ? "md:order-2" : ""}`}
+                decorative
+              />
+              <div className="flex flex-col gap-4 p-7 md:col-span-7 md:p-10">
+                <span className="text-sm font-semibold text-link">{c.category}</span>
+                <h3 className="text-2xl text-text">{c.title}</h3>
+                <dl className="grid gap-5 sm:grid-cols-2">
+                  <div>
+                    <dt className="text-sm text-muted">The problem</dt>
+                    <dd className="mt-1 text-base text-text-2">{c.problem}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-sm text-muted">The result</dt>
+                    <dd className="mt-1 text-base text-text-2">{c.outcome}</dd>
+                  </div>
+                </dl>
+                <span className="mt-auto text-sm font-semibold text-link group-hover:underline group-hover:underline-offset-4">
+                  Read the case study
+                </span>
               </div>
             </Link>
           </li>
         ))}
       </ul>
-
       <SectionCta href="/case-studies">{`All ${caseStudies.length} case studies`}</SectionCta>
     </Section>
   );
