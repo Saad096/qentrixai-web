@@ -73,29 +73,39 @@ export default function CareersPage() {
             breadcrumbJsonLd([
               { name: "Home", path: "/" },
               { name: "Careers", path: "/careers" },
-            ])
+            ]),
           ),
         }}
       />
       <PageHeading
-        eyebrow="Careers"
         title="Build AI systems that stay in production."
         lede="We're a small senior team building agentic, retrieval and voice systems for clients and for our own products. Apply by email; a person reads every application."
-        art="index-careers"
-      />
+        photoSlug="code-desk"
+      >
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <Button href="#open-roles" size="lg">
+            {`See the ${openRoles.length} open roles`}
+          </Button>
+        </div>
+      </PageHeading>
 
-      <Section heading="How we work together" ground="base" className="!pt-0">
+      <Section heading="How we work together" ground="band">
         <dl className="mt-10 grid gap-x-12 md:grid-cols-2">
           {principles.map((p) => (
-            <div key={p.title} className="border-t border-[color:var(--color-border)] py-6">
+            <div
+              key={p.title}
+              className="border-t border-[color:var(--color-border)] py-6"
+            >
               <dt className="text-lg font-semibold text-text">{p.title}</dt>
-              <dd className="mt-2 max-w-measure text-base text-text-2">{p.body}</dd>
+              <dd className="mt-2 max-w-measure text-base text-text-2">
+                {p.body}
+              </dd>
             </div>
           ))}
         </dl>
       </Section>
 
-      <Section id="open-roles" heading="Open roles" ground="band">
+      <Section id="open-roles" heading="Open roles" ground="base">
         <ul className="mt-10 border-b border-[color:var(--color-border)]">
           {openRoles.map((r) => (
             <li
@@ -114,7 +124,9 @@ export default function CareersPage() {
                     <dd className="text-text">{r.type}</dd>
                   </div>
                 </dl>
-                <p className="mt-3 max-w-measure text-base text-text-2">{r.summary}</p>
+                <p className="mt-3 max-w-measure text-base text-text-2">
+                  {r.summary}
+                </p>
               </div>
               <Button
                 href={`mailto:${publicEnv.profile.email}?subject=${encodeURIComponent(`Application: ${r.title}`)}`}

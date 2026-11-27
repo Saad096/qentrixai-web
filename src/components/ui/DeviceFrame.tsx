@@ -109,3 +109,30 @@ export function DevicePlaceholder({
     </div>
   );
 }
+
+/**
+ * A product's status, as a chip with a coloured dot. The dot carries the
+ * state (semantic tokens only); the word carries the meaning, so colour is
+ * never the only signal. Statuses are the truthful ones from products.ts.
+ */
+export function StatusChip({ status, className }: { status: string; className?: string }) {
+  const dot =
+    status === "Live"
+      ? "bg-success"
+      : status === "Beta" || status === "MVP"
+        ? "bg-warn"
+        : status === "Client Delivery"
+          ? "bg-link"
+          : "bg-muted";
+  return (
+    <span
+      className={cn(
+        "inline-flex items-center gap-2 rounded-full border border-[color:var(--color-border-strong)] bg-bg px-2.5 py-0.5 text-xs font-semibold text-text-2",
+        className
+      )}
+    >
+      <span aria-hidden="true" className={cn("size-1.5 rounded-full", dot)} />
+      {status}
+    </span>
+  );
+}

@@ -99,10 +99,6 @@ export function ContactForm({
 
   return (
     <form onSubmit={onSubmit} className="grid gap-4">
-      <p className="text-base text-text-2">
-        A person replies within one business day.
-      </p>
-
       <input
         type="text"
         name="honeypot"
@@ -135,12 +131,12 @@ export function ContactForm({
 
       {/* Left-aligned with the fields; full width on a phone, where a
           thumb wants a bar rather than a pill. */}
-      <div className="mt-1 flex">
+      <div className={cn("mt-1 flex flex-col gap-3", !compact && "sm:flex-row sm:items-center sm:gap-5")}>
         <Button
           type="submit"
           size="lg"
           disabled={state.status === "submitting" || state.status === "success"}
-          className={cn("w-full", !compact && "sm:w-auto")}
+          className={cn("w-full", !compact && "sm:w-auto sm:shrink-0")}
         >
           {state.status === "submitting" ? (
             <>
@@ -154,16 +150,19 @@ export function ContactForm({
             "Send the brief"
           )}
         </Button>
+        <p className="text-sm text-muted">
+          A person replies within one business day.
+        </p>
       </div>
 
       <div aria-live="polite">
         {state.status === "success" && (
-          <div className="rounded-sm border-l-[3px] border-success bg-success/10 px-4 py-3 text-base text-text">
+          <div className="rounded-sm border border-success/40 bg-success/10 px-4 py-3 text-base text-text">
             {state.message}
           </div>
         )}
         {state.status === "error" && (
-          <div role="alert" className="rounded-sm border-l-[3px] border-danger bg-danger/10 px-4 py-3 text-base text-text">
+          <div role="alert" className="rounded-sm border border-danger/40 bg-danger/10 px-4 py-3 text-base text-text">
             <p>{state.message}</p>
             <div className="mt-3 flex flex-wrap gap-2">
               <Button href={`mailto:${publicEnv.profile.email}`} variant="secondary" size="sm">
@@ -191,7 +190,7 @@ const SUCCESS =
   "Brief sent. A person replies within one business day, by email, with questions or a time to talk.";
 
 const inputClass =
-  "w-full min-h-[48px] rounded-sm border border-[color:var(--color-border-strong)] bg-surface px-3.5 py-3 text-base text-text placeholder:text-muted transition-[border-color,box-shadow] duration-[var(--motion-fast)] hover:border-text/50 focus:border-brand focus-visible:shadow-[0_0_0_1px_rgb(var(--color-brand))]";
+  "w-full min-h-[48px] rounded-sm border border-[color:var(--color-border-strong)] bg-bg px-3.5 py-3 text-base text-text placeholder:text-muted transition-[border-color,box-shadow] duration-[var(--motion-fast)] hover:border-text/50 focus:border-brand focus-visible:shadow-[0_0_0_1px_rgb(var(--color-brand))]";
 
 const labelClass = "block text-sm font-semibold text-text";
 const optionalTag = <span className="font-normal text-muted"> (optional)</span>;

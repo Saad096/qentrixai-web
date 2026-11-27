@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Check } from "lucide-react";
 import { notFound } from "next/navigation";
 import { Illustration } from "@/components/ui/Illustration";
 import { PRODUCT_ART } from "@/data/illustrations";
@@ -6,7 +7,7 @@ import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
-import { DeviceFrame } from "@/components/ui/DeviceFrame";
+import { DeviceFrame, StatusChip } from "@/components/ui/DeviceFrame";
 import { CtaBlock } from "@/components/sections/FaqCta";
 import { products } from "@/data/products";
 import { services } from "@/data/services";
@@ -49,14 +50,6 @@ function namedBy(category: string, title: string) {
     .filter((w) => !GENERIC.has(w));
   const t = title.toLowerCase();
   return words.length > 0 && words.every((w) => t.includes(w));
-}
-
-function StatusChip({ status }: { status: string }) {
-  return (
-    <span className="inline-flex items-center rounded-full border border-[color:var(--color-border-strong)] px-2.5 py-0.5 text-xs text-text-2">
-      {status}
-    </span>
-  );
 }
 
 const rule = "border-[color:var(--color-border)]";
@@ -115,9 +108,9 @@ export default async function ProductDetail({ params }: { params: Promise<Params
         }}
       />
 
-      <section className="py-16 md:py-24">
+      <section className="pb-14 pt-8 md:pb-20 md:pt-12">
         <Container>
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-12">
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
             <div className="lg:col-span-5">
               <Breadcrumb
                 trail={[
@@ -127,23 +120,22 @@ export default async function ProductDetail({ params }: { params: Promise<Params
                 ]}
               />
               <div className="mt-6 flex flex-wrap items-center gap-3">
-                <span className="text-sm text-text-2">{product.category}</span>
                 <StatusChip status={product.status} />
+                <span className="text-sm text-muted">{product.category}</span>
               </div>
-              <h1 className="mt-3 text-3xl text-text">{product.name}</h1>
+              <h1 className="mt-4 text-[clamp(2.5rem,5vw,4.5rem)] leading-[1.03] text-text">{product.name}</h1>
               <p className="mt-5 max-w-measure text-md text-text">{product.tagline}</p>
-              <p className="mt-4 max-w-measure text-base text-text-2">{product.solution}</p>
-              <p className="mt-4 max-w-measure text-sm text-muted">
-                Built by us to test an architecture before client work depends on it. It isn&rsquo;t
-                for sale.
+              <p className="mt-4 max-w-measure text-base text-text-2">
+                An internal showcase, built by us to prove the architecture before client work
+                depends on it. It isn&rsquo;t for sale.
               </p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <Button href={PRIMARY_CTA.href} size="lg">
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
+                <Button href={PRIMARY_CTA.href} size="lg" className="whitespace-nowrap">
                   {PRIMARY_CTA.label}
                 </Button>
                 {primary && (
-                  <Button href={`/services/${primary.slug}`} size="lg" variant="secondary">
-                    Read how we build it
+                  <Button href={`/services/${primary.slug}`} size="lg" variant="secondary" className="whitespace-nowrap">
+                    How we&rsquo;d build yours
                   </Button>
                 )}
               </div>
@@ -172,60 +164,74 @@ export default async function ProductDetail({ params }: { params: Promise<Params
         </Container>
       </section>
 
-      <Section heading={`What problem does ${product.name} solve?`} ground="band">
-        <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-12">
-          <div className="max-w-measure space-y-5 text-md text-text-2 lg:col-span-7">
+      <Section heading="What it does" ground="band">
+        <div className="mt-10 grid gap-12 lg:grid-cols-12">
+          <div className="max-w-measure space-y-5 text-md text-text-2 lg:col-span-6">
             <p>{product.problem}</p>
-            <p>{product.novelty}</p>
+            <p className="text-text">{product.solution}</p>
+            <div className="pt-4">
+              <h3 className="text-lg text-text">Who it&rsquo;s for</h3>
+              <ul className="mt-3 flex flex-wrap gap-2">
+                {product.targetUsers.map((u) => (
+                  <li key={u} className="rounded-sm bg-bg px-3 py-1.5 text-base text-text shadow-1">
+                    {u}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
-          <div className="lg:col-span-5">
-            <h3 className="text-lg text-text">Who it&rsquo;s for</h3>
-            <ul className={`mt-4 border-t ${rule}`}>
-              {product.targetUsers.map((u) => (
-                <li key={u} className={`border-b ${rule} py-3 text-base text-text-2`}>
-                  {u}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </Section>
-
-      <Section heading="What's in it?" ground="base">
-        <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-12">
-          <ul className={`border-t ${rule} lg:col-span-7`}>
+          <ul className="grid gap-x-8 sm:grid-cols-2 lg:col-span-6">
             {product.features.map((f) => (
-              <li key={f} className={`border-b ${rule} py-4 text-md text-text`}>
+              <li key={f} className={`flex gap-3 border-t ${rule} py-4 text-base text-text`}>
+                <Check aria-hidden="true" className="mt-1 size-4 shrink-0 text-link" />
                 {f}
               </li>
             ))}
           </ul>
-          <div className="space-y-10 lg:col-span-5">
-            <div>
-              <h3 className="text-lg text-text">What it runs on</h3>
-              <p className="mt-3 max-w-measure text-base text-text-2">
-                {product.techStack.join(", ")}
+        </div>
+      </Section>
+
+      <Section heading="How it's built" ground="base">
+        <div className="mt-10 grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-6">
+            <p className="max-w-measure text-md text-text-2">{product.novelty}</p>
+            <h3 className="mt-8 text-lg text-text">What it runs on</h3>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {product.techStack.map((t) => (
+                <li key={t} className="rounded-sm bg-surface-2 px-3 py-1.5 text-base text-text">
+                  {t}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="lg:col-span-6">
+            <div className="rounded-lg bg-surface p-6 shadow-1 md:p-8">
+              <div className="flex flex-wrap items-center gap-3">
+                <h3 className="text-lg text-text">Status</h3>
+                <StatusChip status={product.status} />
+              </div>
+              <p className="mt-3 text-base text-text-2">
+                {product.roadmap.length > 0
+                  ? "What we\u2019re building next:"
+                  : "No further work is scheduled on this product."}
               </p>
-            </div>
-            {product.roadmap.length > 0 && (
-              <div>
-                <h3 className="text-lg text-text">What we&rsquo;re building next</h3>
-                <ul className={`mt-4 border-t ${rule}`}>
+              {product.roadmap.length > 0 && (
+                <ul className={`mt-3 border-t ${rule}`}>
                   {product.roadmap.map((r) => (
                     <li key={r} className={`border-b ${rule} py-3 text-base text-text-2`}>
                       {r}
                     </li>
                   ))}
                 </ul>
-              </div>
-            )}
+              )}
+            </div>
           </div>
         </div>
       </Section>
 
       {shots.length > 1 && (
         <Section heading="Screens" ground="band">
-          <ul className="mt-10 grid gap-8 md:grid-cols-2">
+          <ul className={`mt-10 grid gap-8 md:grid-cols-2 ${shots.length - 1 === 3 ? "xl:grid-cols-3" : ""}`}>
             {shots.slice(1).map((src, i) => (
               <li key={src}>
                 <DeviceFrame
@@ -242,7 +248,7 @@ export default async function ProductDetail({ params }: { params: Promise<Params
 
       {(demonstrates.length > 0 || domains.length > 0) && (
         <Section
-          heading="Which services does it demonstrate?"
+          heading="What it demonstrates"
           lede="Most of these products started as a client problem. If one is close to yours, the service page shows how we'd build it for you."
           ground={shots.length > 1 ? "base" : "band"}
         >

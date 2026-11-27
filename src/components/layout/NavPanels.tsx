@@ -18,6 +18,7 @@
 import Link from "next/link";
 import { ShieldCheck } from "lucide-react";
 import { NavMenu, NavColumn } from "./NavMenu";
+import { Photo } from "@/components/ui/Photo";
 import { services, SERVICE_GROUPS } from "@/data/services";
 import { caseStudies } from "@/data/caseStudies";
 import { products } from "@/data/products";
@@ -38,16 +39,39 @@ const footClass =
   "-mx-2.5 inline-flex min-h-[44px] items-center rounded-sm px-2.5 text-base font-semibold text-link underline-offset-4 transition-colors duration-[var(--motion-fast)] hover:bg-text/[0.06] hover:underline";
 
 /** The hub link at the top of a panel. The title is the destination. */
-function Overview({ href, title, blurb }: { href: string; title: string; blurb: string }) {
+function Overview({
+  href,
+  title,
+  blurb,
+  photo,
+}: {
+  href: string;
+  title: string;
+  blurb: string;
+  /** A slug from src/data/photos.ts, shown as a small thumbnail. */
+  photo?: string;
+}) {
   return (
     <Link
       href={href}
-      className="group mb-6 block rounded-sm border-b border-[color:var(--color-border)] pb-5 pt-1"
+      className="group mb-6 flex items-center gap-5 rounded-sm border-b border-[color:var(--color-border)] pb-5 pt-1"
     >
-      <span className="block text-md font-semibold text-link underline-offset-4 group-hover:underline">
-        {title}
+      {photo && (
+        <Photo
+          slug={photo}
+          small
+          decorative
+          aspect="aspect-[4/3]"
+          sizes="128px"
+          className="hidden w-32 shrink-0 rounded-sm sm:block"
+        />
+      )}
+      <span>
+        <span className="block text-md font-semibold text-link underline-offset-4 group-hover:underline">
+          {title}
+        </span>
+        <span className="mt-1 block text-base text-text-2">{blurb}</span>
       </span>
-      <span className="mt-1 block text-base text-text-2">{blurb}</span>
     </Link>
   );
 }
@@ -65,6 +89,7 @@ export function ServicesMenu({ active }: { active: boolean }) {
     <NavMenu id="menu-services" label="Services" active={active} width="w-[min(94vw,980px)]">
       <Overview
         href="/services"
+        photo="hero-engineering"
         title="Services overview"
         blurb={`All ${services.length} services, grouped by what you need built.`}
       />
@@ -117,6 +142,7 @@ export function CaseStudiesMenu({ active }: { active: boolean }) {
     <NavMenu id="menu-cases" label="Case studies" active={active} width="w-[min(94vw,720px)]">
       <Overview
         href="/case-studies"
+        photo="architecture-session"
         title={`All ${caseStudies.length} case studies`}
         blurb="Client systems in production, from the problem to what changed."
       />
@@ -139,6 +165,7 @@ export function SolutionsMenu({ active }: { active: boolean }) {
     <NavMenu id="menu-solutions" label="Built by us" active={active} width="w-[min(94vw,860px)]">
       <Overview
         href="/products"
+        photo="code-desk"
         title="Built by us"
         blurb={`${products.length} products we built and run ourselves, as working showcases.`}
       />
@@ -185,6 +212,7 @@ export function HowWeWorkMenu({ active }: { active: boolean }) {
     <NavMenu id="menu-how" label="About" active={active} width="w-[min(94vw,820px)]">
       <Overview
         href="/about"
+        photo="product-sprint"
         title="About QentrixAI"
         blurb="Who we are, where we are, and the company facts."
       />
@@ -220,6 +248,7 @@ export function InsightsMenu({ active }: { active: boolean }) {
     <NavMenu id="menu-insights" label="Insights" active={active} width="w-[min(94vw,720px)]">
       <Overview
         href="/blogs"
+        photo="documents"
         title={`All ${blogs.length} articles`}
         blurb="Notes from building and running AI systems."
       />

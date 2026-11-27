@@ -1,88 +1,138 @@
+import Image from "next/image";
 import { Container } from "@/components/ui/Container";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
-import Image from "next/image";
-import { Scene, type SceneKey } from "@/components/art/scenes";
+import { Photo } from "@/components/ui/Photo";
+import { cn } from "@/lib/utils";
+import type { SceneKey } from "@/components/art/scenes";
 
 /**
- * The shared page hero: argument on the left, drawing on the right.
+ * The shared page hero (Petrol, 2026-11-27).
  *
- * Every top-level route was a headline and a paragraph pinned to the left of
- * a full-width container, with the right half empty from the masthead down.
- * That is the slot the home page gives its video, and the owner's note was
- * that it should carry something on every page rather than only that one.
+ * Two shapes, and nothing in between (DESIGN.md › Layout, "No dead halves"):
  *
- * The drawing is optional. A page with nothing honest to draw gets a single
- * column rather than a placeholder, because a filler image is worse than
- * space.
+ * - **Split:** the argument on the left, a real photograph (`photoSlug`),
+ *   a supplied image (`photo`) or a live component (`visual`) on the right.
+ * - **Full width:** the title on the left, the lede (and any actions) in
+ *   the right-hand columns, bottom-aligned. Compact, so the page's own
+ *   content starts inside the first viewport.
  *
- * `photo` takes precedence over `art` where the owner has supplied a render
- * for a page. It is the LCP element when present, so it carries `priority`.
- * `visual` beats both, for a hero that is a live component.
+ * `art` is accepted for compatibility and ignored: the owner's complaint was
+ * a small drawing in a big empty box, and a scene in this slot is exactly
+ * that. A caller with nothing real to show gets the full-width hero.
+ *
+ * The <h1> is never animated. The photo is the LCP candidate, so it loads
+ * with `priority`.
  */
 export function PageHero({
   eyebrow,
   title,
   lede,
-  art,
+  art: _art,
   photo,
+  photoSlug,
   visual,
   trail,
+  ground = "base",
+  size = "lg",
   children,
 }: {
   eyebrow?: string;
   title: string;
   lede?: React.ReactNode;
+  /** @deprecated Ignored. Pass `photoSlug` for a split hero. */
   art?: SceneKey;
   photo?: { src: string; width: number; height: number; alt: string };
-  /** A live component in the art slot, for pages whose hero is interactive
-      or animated rather than a still. Wins over `photo` and `art`. */
+  /** A slug from src/data/photos.ts. Gives the split hero a real photograph. */
+  photoSlug?: string;
+  /** A live component in the media slot. Wins over `photoSlug` and `photo`. */
   visual?: React.ReactNode;
   trail?: { name: string; href?: string }[];
-  /** Buttons, stats, anything that belongs under the lede. */
+  /** `stone` sets the hero on the warm-stone surface, for index pages whose
+      content starts straight after it on white. */
+  ground?: "base" | "stone";
+  /** `md` for long titles (articles, detail pages). */
+  size?: "lg" | "md";
+  /** Buttons, chips, anything that belongs under the lede. */
   children?: React.ReactNode;
 }) {
-  return (
-    <section className="py-16 md:py-24">
-      <Container>
-        <div
-          className={
-            art || photo || visual
-              ? "grid items-center gap-12 lg:grid-cols-12 lg:gap-14"
-              : undefined
-          }
-        >
-          <div className={art || photo || visual ? "lg:col-span-6" : undefined}>
-            {trail && <Breadcrumb trail={trail} />}
-            {eyebrow && (
-              <p className={`text-sm font-semibold text-muted ${trail ? "mt-4" : ""}`}>
-                {eyebrow}
-              </p>
-            )}
-            <h1 className="mt-4 max-w-[18ch] text-hero text-text">{title}</h1>
-            {lede && <p className="mt-7 max-w-measure text-md text-text-2">{lede}</p>}
-            {children}
-          </div>
+  void _art;
+  const media = visual ? (
+    visual
+  ) : photoSlug ? (
+    <Photo
+      slug={photoSlug}
+      aspect="aspect-[3/2]"
+      priority
+      sizes="(min-width: 1024px) 46vw, 100vw"
+      className="photo-settle rounded-lg"
+    />
+  ) : photo ? (
+    <Image
+      src={photo.src}
+      alt={photo.alt}
+      width={photo.width}
+      height={photo.height}
+      priority
+      sizes="(min-width: 1024px) 46vw, 100vw"
+      className="h-auto w-full rounded-lg"
+    />
+  ) : null;
 
-          {visual ? (
-            <div className="lg:col-span-6">{visual}</div>
-          ) : photo ? (
+  const heading = (
+    <h1
+      className={cn(
+        "text-text",
+        size === "lg"
+          ? "max-w-[16ch] text-[clamp(2.5rem,5vw,4.5rem)] leading-[1.03]"
+          : "max-w-[22ch] text-3xl",
+        (trail || eyebrow) && "mt-4"
+      )}
+    >
+      {title}
+    </h1>
+  );
+
+  const top = (
+    <>
+      {trail && <Breadcrumb trail={trail} />}
+      {eyebrow && (
+        <p className={cn("text-sm font-semibold text-link", trail && "mt-4")}>{eyebrow}</p>
+      )}
+    </>
+  );
+
+  return (
+    <section
+      className={cn(
+        ground === "stone" && "bg-surface",
+        media ? "pb-12 pt-8 md:pb-16 md:pt-12" : "pb-10 pt-8 md:pb-14 md:pt-12"
+      )}
+    >
+      <Container>
+        {media ? (
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
             <div className="lg:col-span-6">
-              <Image
-                src={photo.src}
-                alt={photo.alt}
-                width={photo.width}
-                height={photo.height}
-                priority
-                sizes="(min-width: 1024px) 50vw, 100vw"
-                className="h-auto w-full rounded-lg"
-              />
+              {top}
+              {heading}
+              {lede && <p className="mt-6 max-w-[56ch] text-md text-text-2">{lede}</p>}
+              {children}
             </div>
-          ) : art ? (
-            <div className="lg:col-span-6">
-              <Scene name={art} />
+            <div className="lg:col-span-6">{media}</div>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 gap-x-14 gap-y-6 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-7">
+              {top}
+              {heading}
             </div>
-          ) : null}
-        </div>
+            {(lede || children) && (
+              <div className="lg:col-span-5">
+                {lede && <p className="max-w-[56ch] text-md text-text-2">{lede}</p>}
+                {children}
+              </div>
+            )}
+          </div>
+        )}
       </Container>
     </section>
   );

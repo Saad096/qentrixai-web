@@ -1,4 +1,4 @@
-import { Container } from "@/components/ui/Container";
+import { PageHero } from "@/components/sections/PageHero";
 import { Button } from "@/components/ui/Button";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -25,34 +25,31 @@ export default function NotFound() {
   ];
 
   return (
-    <section className="py-24 md:py-32">
-      <Container>
-        <p className="text-sm font-semibold text-muted">Error 404</p>
-        <h1 className="mt-4 max-w-[18ch] text-hero text-text">This page doesn&rsquo;t exist.</h1>
-        <p className="mt-6 max-w-measure text-md text-text-2">
-          The link may be old, or the address mistyped. These pages cover most of the site.
-        </p>
+    <PageHero
+      eyebrow="Error 404"
+      title="This page doesn't exist."
+      lede="The link may be old, or the address mistyped. These pages cover most of the site."
+      photoSlug="network"
+    >
+      <ul className="mt-8 grid max-w-measure grid-cols-1 border-b border-[color:var(--color-border)] sm:grid-cols-2 sm:gap-x-8">
+        {links.map((l) => (
+          <li key={l.href} className="border-t border-[color:var(--color-border)]">
+            <Link
+              href={l.href}
+              className="flex min-h-[52px] items-center text-md text-link underline-offset-4 transition-colors duration-[var(--motion-fast)] hover:underline"
+            >
+              {l.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
 
-        <ul className="mt-10 max-w-measure border-b border-[color:var(--color-border)]">
-          {links.map((l) => (
-            <li key={l.href} className="border-t border-[color:var(--color-border)]">
-              <Link
-                href={l.href}
-                className="flex min-h-[56px] items-center text-md text-link underline-offset-4 transition-colors duration-[var(--motion-fast)] hover:underline"
-              >
-                {l.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
-
-        <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-          <Button href="/">Go to the homepage</Button>
-          <Button href="/contact" variant="secondary">
-            Send a brief
-          </Button>
-        </div>
-      </Container>
-    </section>
+      <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+        <Button href="/">Go to the homepage</Button>
+        <Button href="/contact" variant="secondary">
+          Send a brief
+        </Button>
+      </div>
+    </PageHero>
   );
 }

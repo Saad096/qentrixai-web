@@ -60,7 +60,7 @@ export function Hero() {
               sizes="(min-width: 1024px) 46vw, 100vw"
               className="photo-settle rounded-lg"
             />
-            <LiveRun className="relative -mt-24 ml-4 mr-4 sm:ml-auto sm:mr-6 sm:max-w-[380px] lg:absolute lg:-bottom-10 lg:-left-10 lg:m-0 lg:w-[380px]" />
+            <LiveRun className="relative -mt-10 ml-3 mr-3 sm:ml-auto sm:mr-6 sm:max-w-[380px] lg:absolute lg:-bottom-10 lg:-left-10 lg:m-0 lg:w-[380px]" />
           </div>
         </div>
       </Container>

@@ -1,14 +1,12 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Breadcrumb } from "@/components/ui/Breadcrumb";
+import { PageHero } from "@/components/sections/PageHero";
 import { Container } from "@/components/ui/Container";
-import { Illustration } from "@/components/ui/Illustration";
-import { BLOG_ART } from "@/data/illustrations";
-import Image from "next/image";
-import { Scene, SCENES, type SceneKey } from "@/components/art/scenes";
 import { Section } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
+import { Photo } from "@/components/ui/Photo";
 import { blogs, getBlog } from "@/data/blogs";
+import { services } from "@/data/services";
 import { formatDate } from "@/lib/utils";
 import { PRIMARY_CTA } from "@/data/navigation";
 import { buildMetadata, articleJsonLd, breadcrumbJsonLd } from "@/lib/seo";
@@ -33,15 +31,50 @@ export async function generateMetadata({ params }: { params: Promise<Params> }) 
   });
 }
 
+/** Header photo per article. Same choices as the /blogs index, so the card
+    and the article it opens show the same picture. */
+const POST_PHOTO: Record<string, string> = {
+  "jev-typed-decisions-not-text": "network",
+  "mcp-how-agents-reach-your-systems": "architecture-session",
+  "context-engineering-beat-prompting": "code-desk",
+  "computer-use-agents-narrow-work": "ind-enterprise-it-and-workforce",
+  "production-ready-ai-not-demos": "ops-monitoring",
+  "agentic-ai-business-automation": "ind-ai-automation",
+  "rag-enterprise-knowledge-search": "documents",
+  "voice-ai-call-centers": "voice-calls",
+  "mlops-observability-llm-systems": "datacentre",
+  "build-ai-mvp-safely": "product-sprint",
+  "ai-product-roadmap-startups": "ind-saas-and-platform",
+  "edge-ai-when-cloud-isnt-enough": "edge-device",
+};
+
+/** The services an article's topic leads to: where a reader goes next. */
+const TOPIC_SERVICES: Record<string, string[]> = {
+  Inference: ["inference-engineering", "sovereign-ai"],
+  MCP: ["agentic-ai", "generative-ai"],
+  "Agentic AI": ["agentic-ai", "managed-ai-services"],
+  "AI Strategy": ["ai-strategy-consulting", "ai-mvp-development"],
+  RAG: ["rag-enterprise-search", "nlp-document-ai"],
+  "Voice AI": ["voice-ai", "managed-ai-services"],
+  MLOps: ["cloud-devops-mlops", "responsible-ai"],
+  Product: ["ai-mvp-development", "ai-saas-and-mobile"],
+  Strategy: ["ai-strategy-consulting", "ai-mvp-development"],
+  "Edge AI": ["edge-ai", "computer-vision"],
+};
+
 export default async function BlogDetail({ params }: { params: Promise<Params> }) {
   const { slug } = await params;
   const blog = getBlog(slug);
   if (!blog) notFound();
 
-  const art = BLOG_ART[blog.slug];
-  const scene = (blog.slug in SCENES ? blog.slug : undefined) as SceneKey | undefined;
-
-  const related = blogs.filter((b) => b.slug !== blog.slug).slice(0, 3);
+  const related = services.filter((s) =>
+    (TOPIC_SERVICES[blog.category] ?? ["ai-mvp-development"]).includes(s.slug)
+  );
+  const others = blogs.filter((b) => b.slug !== blog.slug);
+  const more = [
+    ...others.filter((b) => b.category === blog.category),
+    ...others.filter((b) => b.category !== blog.category),
+  ].slice(0, 3);
 
   return (
     <>
@@ -74,102 +107,108 @@ export default async function BlogDetail({ params }: { params: Promise<Params> }
         }}
       />
 
-      <article className="py-16 md:py-24">
+      {/* The supplied covers carry a person's name baked into the image and
+          the site names no people, so the header uses a licensed photo. The
+          cover stays the og:image. */}
+      <PageHero
+        size="md"
+        title={blog.title}
+        lede={blog.excerpt}
+        photoSlug={POST_PHOTO[blog.slug] ?? "code-desk"}
+        trail={[
+          { name: "Home", href: "/" },
+          { name: "Insights", href: "/blogs" },
+          { name: blog.category },
+        ]}
+      >
+        <p className="mt-6 text-sm text-muted">
+          By <span className="font-semibold text-text">QentrixAI Engineering</span>,{" "}
+          <time dateTime={blog.date}>{formatDate(blog.date)}</time>, {blog.readingTime}
+        </p>
+      </PageHero>
+
+      <article className="border-t border-[color:var(--color-border)] pb-20 pt-12 md:pt-16">
         <Container>
-          {/* Split hero, matching every other route. The article stacked
-              title, meta and then a drawing above the prose, which pushed
-              the first paragraph most of a screen down and left the right
-              half of the masthead empty -- the owner's screenshot. Copy
-              left, drawing top right, body starting where the eye already
-              is. */}
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
-            <div className="lg:col-span-7">
-              <Breadcrumb
-                trail={[
-                  { name: "Home", href: "/" },
-                  { name: "Insights", href: "/blogs" },
-                  { name: blog.category },
-                ]}
-              />
-              <h1 className="mt-4 max-w-[22ch] text-3xl text-text">{blog.title}</h1>
-              <p className="mt-5 text-xs font-semibold text-muted">
-                {formatDate(blog.date)}, {blog.readingTime}, by QentrixAI Engineering
-              </p>
-              <p className="mt-6 max-w-measure text-md text-text-2">{blog.excerpt}</p>
+          <div className="grid grid-cols-1 gap-14 lg:grid-cols-12">
+            <div className="max-w-[68ch] space-y-6 lg:col-span-8">
+              {blog.content.map((para, i) => (
+                <p key={i} className="text-md leading-relaxed text-text-2 first:text-text">
+                  {para}
+                </p>
+              ))}
             </div>
 
-            {/* The drawn scene wins (2026-11): the supplied covers carry a
-                person's name baked into the image, and the site names no
-                people. Covers remain the fallback and the og:image. Was: a supplied cover wins over both the drawn scene and the
-                unDraw plate: it is the article's own artwork, it is what
-                the card on the home page shows, and it is what gets shared
-                as the og:image. Anything without one keeps the fallbacks. */}
-            {scene ? (
-              <div className="lg:col-span-5">
-                <Scene name={scene} />
+            {/* Where to go next, beside the text on desktop and after it on
+                a phone. Sticky, so it is there when the reader finishes. */}
+            <aside className="lg:col-span-4">
+              <div className="space-y-6 lg:sticky lg:top-28">
+                {related.length > 0 && (
+                  <div className="rounded-lg bg-surface p-6 shadow-1">
+                    <h2 className="text-lg text-text">Related services</h2>
+                    <ul className="mt-3">
+                      {related.map((s) => (
+                        <li key={s.slug} className="border-t border-[color:var(--color-border)] first:border-t-0">
+                          <Link
+                            href={`/services/${s.slug}`}
+                            className="group flex min-h-[44px] flex-col justify-center py-3"
+                          >
+                            <span className="font-semibold text-link underline-offset-4 group-hover:underline">
+                              {s.title}
+                            </span>
+                            <span className="mt-1 text-sm text-text-2">{s.short}</span>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                <div className="on-petrol rounded-lg p-6">
+                  <h2 className="text-lg text-text">Working on something like this?</h2>
+                  <p className="mt-2 text-base text-text-2">
+                    Bring the problem to a 30-minute call. We&rsquo;ll tell you how we&rsquo;d
+                    approach it and what it would take.
+                  </p>
+                  <Button href={PRIMARY_CTA.href} className="mt-5 w-full">
+                    {PRIMARY_CTA.label}
+                  </Button>
+                </div>
               </div>
-            ) : blog.cover ? (
-              <div className="lg:col-span-5">
-                <Image
-                  src={blog.cover}
-                  alt=""
-                  width={1376}
-                  height={768}
-                  priority
-                  sizes="(min-width: 1024px) 40vw, 100vw"
-                  className="h-auto w-full rounded-lg shadow-2"
-                />
-              </div>
-            ) : art ? (
-              <div className="lg:col-span-5">
-                <Illustration
-                  src={art}
-                  ratio="aspect-[4/3]"
-                  className="rounded-lg shadow-2"
-                  sizes="(min-width: 1024px) 40vw, 100vw"
-                  priority
-                />
-              </div>
-            ) : null}
-          </div>
-
-          <div className="mt-12 max-w-measure space-y-6">
-            {blog.content.map((para, i) => (
-              <p key={i} className="text-md leading-relaxed text-text-2">
-                {para}
-              </p>
-            ))}
+            </aside>
           </div>
         </Container>
       </article>
 
-      <Section heading="Working on something like this?" className="rule">
-        <p className="mt-5 max-w-measure text-md text-muted">
-          Thirty minutes, no pitch deck. Bring the problem and we will tell you how we would
-          approach it.
-        </p>
-        <div className="mt-8">
-          <Button href={PRIMARY_CTA.href} size="lg">
-            {PRIMARY_CTA.label}
-          </Button>
-        </div>
-      </Section>
-
-      <Section heading="More notes" className="rule">
-        <ul className="mt-8 max-w-measure">
-          {related.map((b) => (
-            <li key={b.slug} className="border-t border-[color:var(--color-border)]">
+      <Section heading="More from Insights" ground="band">
+        <ul className="mt-10 grid gap-6 md:grid-cols-3">
+          {more.map((b) => (
+            <li key={b.slug}>
               <Link
                 href={`/blogs/${b.slug}`}
-                className="flex min-h-[72px] flex-col justify-center py-4 hover:text-link"
+                className="group flex h-full flex-col overflow-hidden rounded-lg bg-bg shadow-1 transition-shadow duration-[var(--motion-fast)] hover:shadow-3"
               >
-                <span className="text-md font-semibold text-text">{b.title}</span>
-                <span className="mt-1 font-data text-xs text-muted">{formatDate(b.date)}</span>
+                <Photo
+                  slug={POST_PHOTO[b.slug] ?? "code-desk"}
+                  small
+                  aspect="aspect-[16/9]"
+                  sizes="(min-width: 768px) 30vw, 100vw"
+                  decorative
+                />
+                <div className="flex flex-1 flex-col gap-2 p-6">
+                  <p className="text-sm font-semibold text-link">{b.category}</p>
+                  <h3 className="text-xl text-text underline-offset-4 group-hover:underline">{b.title}</h3>
+                  <p className="mt-auto pt-2 text-sm text-muted">{formatDate(b.date)}, {b.readingTime}</p>
+                </div>
               </Link>
             </li>
           ))}
         </ul>
+        <div className="mt-10 flex">
+          <Button href="/blogs" variant="secondary">
+            All articles
+          </Button>
+        </div>
       </Section>
+
     </>
   );
 }

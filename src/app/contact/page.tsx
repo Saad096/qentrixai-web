@@ -1,22 +1,11 @@
-import {
-  Mail,
-  Phone,
-  MapPin,
-  Clock,
-  Linkedin,
-  Github,
-  Instagram,
-  Facebook,
-} from "lucide-react";
+import { Mail, Phone, Linkedin, Github, Instagram, Facebook, ShieldCheck } from "lucide-react";
 import { Container } from "@/components/ui/Container";
-import { PageHeading } from "@/components/ui/PageHeading";
-import { Button } from "@/components/ui/Button";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { FaqCta } from "@/components/sections/FaqCta";
 import { BrandIcon } from "@/components/ui/BrandIcon";
 import { publicEnv, getBookingUrl } from "@/lib/env";
 import { formatPhone, telHref, whatsappHref } from "@/lib/phone";
-import { company } from "@/data/company";
+import { offices } from "@/data/company";
 import { buildMetadata, breadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata = buildMetadata({
@@ -26,10 +15,21 @@ export const metadata = buildMetadata({
     "Talk to QentrixAI about your AI project. Send a brief or book a strategy call. A person replies within one business day.",
 });
 
-/** A contact line: the whole row is the target, 44px tall. */
+/** A contact line: the whole row is the target, 48px tall. */
 const LINE =
   "flex min-h-[48px] flex-1 items-center text-text underline-offset-4 hover:text-link hover:underline";
 
+const NEXT = [
+  "A person reads your brief and replies within one business day, by email.",
+  "If it's a fit, we suggest a time for a 30-minute strategy call.",
+  "On the call we sketch an architecture and a realistic timeline with you.",
+];
+
+/**
+ * One goal: send the brief. The form sits in the first viewport beside the
+ * promise and the three steps that follow it, so nobody scrolls to find
+ * out what happens. Booking is the alternative, offered once, quietly.
+ */
 export default function ContactPage() {
   const p = publicEnv.profile;
   const s = publicEnv.socials;
@@ -49,127 +49,139 @@ export default function ContactPage() {
           ),
         }}
       />
-      <PageHeading
-        eyebrow="Contact"
-        title="Tell us what you're building."
-        lede="Send a brief and a person replies within one business day. If you'd rather talk it through, book a 30-minute strategy call."
-        art="index-contact"
-      />
 
-      <section className="pb-20">
+      <section className="pb-20 pt-8 md:pb-24 md:pt-12">
         <Container>
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
-            <div className="lg:col-span-7">
-              <div className="rounded-md bg-surface p-6 shadow-1 md:p-8">
+          {/* Three blocks so a phone gets the form straight after the promise:
+              intro, form, then the steps. On desktop the form spans both rows. */}
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-14 lg:gap-y-0">
+            <div className="lg:col-span-5">
+              <h1 className="max-w-[14ch] text-[clamp(2.5rem,5vw,4.5rem)] leading-[1.03] text-text">
+                Tell us what you&rsquo;re building.
+              </h1>
+              <p className="mt-6 max-w-[48ch] text-md text-text-2">
+                A few lines on the problem, your stack and your timeline are enough to start. A
+                person reads every brief.
+              </p>
+            </div>
+
+            <div className="lg:col-span-5 lg:col-start-1 lg:row-start-2">
+              <h2 className="text-lg text-text lg:mt-10">What happens next</h2>
+              <ol className="mt-4 space-y-4">
+                {NEXT.map((step, i) => (
+                  <li key={step} className="flex gap-4">
+                    <span className="grid size-8 shrink-0 place-items-center rounded-full bg-surface-2 text-sm font-semibold text-text">
+                      {i + 1}
+                    </span>
+                    <span className="pt-1 text-base text-text-2">{step}</span>
+                  </li>
+                ))}
+              </ol>
+
+              <p className="mt-8 flex items-start gap-3 rounded-lg bg-surface p-4 text-base text-text-2">
+                <ShieldCheck aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-success" />
+                <span>
+                  We sign NDAs routinely, before you share anything sensitive. You own the code we
+                  write for you.
+                </span>
+              </p>
+            </div>
+
+            <div className="lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1">
+              <div className="rounded-lg bg-surface p-6 shadow-2 md:p-9">
                 <h2 className="text-2xl text-text">Send a brief</h2>
-                <p className="mt-2 max-w-measure text-base text-text-2">
-                  The problem, the timeline, your stack and how you&rsquo;ll measure success.
-                  Whatever you have is enough to start.
-                </p>
                 <div className="mt-6">
                   <ContactForm />
                 </div>
               </div>
-              <div className="mt-8 max-w-measure">
-                <h3 className="text-lg text-text">What happens after you send it</h3>
-                <ol className="mt-3 space-y-2 text-base text-text-2">
-                  <li className="flex gap-3">
-                    <span className="font-data text-muted">1</span>
-                    <span>A person reads it and replies within one business day.</span>
-                  </li>
-                  <li className="flex gap-3">
-                    <span className="font-data text-muted">2</span>
-                    <span>If it&rsquo;s a fit, we suggest a time for a strategy call.</span>
-                  </li>
-                  <li className="flex gap-3">
-                    <span className="font-data text-muted">3</span>
-                    <span>On the call we sketch an architecture and a timeline with you.</span>
-                  </li>
-                </ol>
-              </div>
+              <p className="mt-5 text-base text-text-2">
+                Rather talk it through?{" "}
+                <a
+                  href={booking}
+                  className="inline-flex min-h-[44px] items-center font-semibold text-link underline underline-offset-4 hover:text-text"
+                >
+                  Book a 30-minute strategy call
+                </a>
+              </p>
             </div>
+          </div>
+        </Container>
+      </section>
 
-            <aside className="space-y-10 lg:col-span-5">
-              <div>
-                <h2 className="text-xl text-text">Prefer to talk?</h2>
-                <p className="mt-2 text-base text-text-2">
-                  Book a 30-minute strategy call. Bring the problem; there&rsquo;s no pitch deck.
-                </p>
-                <div className="mt-5 flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
-                  <Button href={booking}>Book a strategy call</Button>
-                  <Button href={`mailto:${p.email}`} variant="secondary">
-                    Email us
-                  </Button>
-                </div>
+      {/* Trust: two real offices, direct lines and the profiles. */}
+      <section className="section rule">
+        <Container>
+          <h2 className="text-2xl text-text">Where to find us</h2>
+          <div className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {offices.map((o) => (
+              <div key={o.city}>
+                <h3 className="text-sm font-semibold text-muted">{o.kind}</h3>
+                <address className="mt-2 not-italic text-base text-text">
+                  {o.lines.map((l) => (
+                    <span key={l} className="block">
+                      {l}
+                    </span>
+                  ))}
+                </address>
               </div>
-
+            ))}
+            <div>
+              <h3 className="text-sm font-semibold text-muted">Direct lines</h3>
+              <ul className="mt-1 text-base">
+                <li className="flex items-center gap-3">
+                  <Mail aria-hidden="true" className="size-4 shrink-0 text-muted" />
+                  <a href={`mailto:${p.email}`} className={LINE}>
+                    {p.email}
+                  </a>
+                </li>
+                <li className="flex items-center gap-3">
+                  <Phone aria-hidden="true" className="size-4 shrink-0 text-muted" />
+                  <a href={telHref(p.phone)} className={LINE}>
+                    {formatPhone(p.phone)}
+                  </a>
+                </li>
+                {p.whatsapp && (
+                  <li className="flex items-center gap-3">
+                    <BrandIcon name="WhatsApp" className="size-4 shrink-0" />
+                    <a
+                      href={whatsappHref(p.whatsapp)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={LINE}
+                    >
+                      {formatPhone(p.whatsapp)}
+                      <span className="sr-only"> on WhatsApp</span>
+                    </a>
+                  </li>
+                )}
+              </ul>
+            </div>
+            {(s.linkedin || s.github || s.instagram || s.facebook) && (
               <div>
-                <h2 className="text-xl text-text">Direct lines</h2>
-                <ul className="mt-3 divide-y divide-[color:var(--color-border)] border-y border-[color:var(--color-border)] text-base">
-                  <li className="flex items-center gap-3">
-                    <Mail aria-hidden="true" className="size-4 shrink-0 text-muted" />
-                    <a href={`mailto:${p.email}`} className={LINE}>
-                      {p.email}
-                    </a>
-                  </li>
-                  <li className="flex items-center gap-3">
-                    <Phone aria-hidden="true" className="size-4 shrink-0 text-muted" />
-                    <a href={telHref(p.phone)} className={LINE}>
-                      {formatPhone(p.phone)}
-                    </a>
-                  </li>
-                  {p.whatsapp && (
-                    <li className="flex items-center gap-3">
-                      <BrandIcon name="WhatsApp" className="size-4 shrink-0" />
-                      <a
-                        href={whatsappHref(p.whatsapp)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={LINE}
-                      >
-                        {formatPhone(p.whatsapp)}
-                        <span className="sr-only"> on WhatsApp</span>
-                      </a>
-                    </li>
-                  )}
-                  <li className="flex items-start gap-3 py-3 text-text-2">
-                    <MapPin aria-hidden="true" className="mt-1 size-4 shrink-0 text-muted" />
-                    <span>{p.location}</span>
-                  </li>
-                  <li className="flex items-start gap-3 py-3 text-text-2">
-                    <Clock aria-hidden="true" className="mt-1 size-4 shrink-0 text-muted" />
-                    <span>{company.hours}</span>
-                  </li>
+                <h3 className="text-sm font-semibold text-muted">Elsewhere</h3>
+                <ul className="mt-3 flex flex-wrap gap-2">
+                  {[
+                    { label: "LinkedIn", href: s.linkedin, Icon: Linkedin },
+                    { label: "GitHub", href: s.github, Icon: Github },
+                    { label: "Instagram", href: s.instagram, Icon: Instagram },
+                    { label: "Facebook", href: s.facebook, Icon: Facebook },
+                  ]
+                    .filter((l) => l.href)
+                    .map(({ label, href, Icon }) => (
+                      <li key={label}>
+                        <a
+                          href={href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex min-h-[44px] items-center gap-2 rounded-sm px-4 text-sm font-semibold text-text-2 shadow-1 transition-[background-color,color,transform] duration-[var(--motion-fast)] hover:bg-text/[0.06] hover:text-text active:scale-[0.97] motion-reduce:active:scale-100"
+                        >
+                          <Icon aria-hidden="true" className="size-4" /> {label}
+                        </a>
+                      </li>
+                    ))}
                 </ul>
               </div>
-
-              {(s.linkedin || s.github || s.instagram || s.facebook) && (
-                <div>
-                  <h2 className="text-xl text-text">Elsewhere</h2>
-                  <ul className="mt-3 flex flex-wrap gap-2">
-                    {[
-                      { label: "LinkedIn", href: s.linkedin, Icon: Linkedin },
-                      { label: "GitHub", href: s.github, Icon: Github },
-                      { label: "Instagram", href: s.instagram, Icon: Instagram },
-                      { label: "Facebook", href: s.facebook, Icon: Facebook },
-                    ]
-                      .filter((l) => l.href)
-                      .map(({ label, href, Icon }) => (
-                        <li key={label}>
-                          <a
-                            href={href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex min-h-[44px] items-center gap-2 rounded-sm px-4 text-sm font-semibold text-text-2 shadow-1 transition-[background-color,color,transform] duration-[var(--motion-fast)] hover:bg-text/[0.06] hover:text-text active:scale-[0.97] motion-reduce:active:scale-100"
-                          >
-                            <Icon aria-hidden="true" className="size-4" /> {label}
-                          </a>
-                        </li>
-                      ))}
-                  </ul>
-                </div>
-              )}
-            </aside>
+            )}
           </div>
         </Container>
       </section>
