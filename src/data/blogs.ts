@@ -55,7 +55,7 @@ export const blogs: Blog[] = [
     title: "Context engineering beat prompt engineering",
     category: "Agentic AI",
     excerpt:
-      "The defining AI skill of 2026 is not writing clever prompts. It is architecting what the model sees: memory, retrieval, tools, and state, delivered at the right moment.",
+      "The AI skill that matters in 2026 is architecting what the model sees: memory, retrieval, tools and state, each delivered at the moment it is needed.",
     date: "2026-07-02",
     readingTime: "7 min read",
     cover: "/images/insights/context-engineering-beat-prompting.webp",

@@ -447,7 +447,7 @@ export const products: Product[] = [
   {
     slug: "nurturhq",
     name: "NurtureHQ",
-    tagline: "A 24/7 AI receptionist that answers, books and follows up.",
+    tagline: "Answers calls 24/7, books the job and follows up.",
     category: "AI Receptionist",
     status: "Live",
     cover: "/images/products/nurturhq-1.webp",

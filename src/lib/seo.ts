@@ -88,6 +88,24 @@ function clamp(text: string, max: number): string {
   return (at > max * 0.6 ? cut.slice(0, at) : cut).replace(/[ ,;:.\u2014-]+$/, "") + "\u2026";
 }
 
+/**
+ * Detail routes render their own share card (an opengraph-image.tsx in the
+ * route folder, drawn by lib/og.tsx), so a shared case study shows its own
+ * title rather than the home card. Pages cannot pass that URL themselves
+ * without knowing the file convention, so it is derived from the path here.
+ *
+ * The route card also wins over an explicit `image` on these paths. The
+ * only caller that passes one is /blogs/[slug], with the article cover,
+ * and those covers still have a person's name baked in (07-report.md,
+ * Remaining issues); the site names no people. Drop the precedence once
+ * the covers are regenerated without bylines, if the cover is preferred.
+ */
+const ROUTE_CARD = /^\/(services|case-studies|products|industries|blogs)\/[^/]+\/?$/;
+
+function routeCard(path: string): string | undefined {
+  return ROUTE_CARD.test(path) ? abs(`${path.replace(/\/$/, "")}/opengraph-image`) : undefined;
+}
+
 export function buildMetadata({
   title,
   description = defaultDescription,
@@ -110,7 +128,7 @@ export function buildMetadata({
      inherit into any route that exports its own `openGraph` object, which
      is all of them -- measured: 1 of 12 routes shipped an og:image. Naming
      it here is one line and cannot silently stop working. */
-  const card = image ?? abs("/opengraph-image");
+  const card = routeCard(path) ?? image ?? abs("/opengraph-image");
   const desc = clamp(description, 158);
 
   return {

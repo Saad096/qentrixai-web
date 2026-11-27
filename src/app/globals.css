@@ -197,14 +197,6 @@ html {
   scroll-padding-top: 5.5rem;
 }
 
-/* ------------------------------------------------------------------ */
-/* Ambient orb field.                                                   */
-/*                                                                      */
-/* Animates transform and nothing else, so it lives entirely on the     */
-/* compositor and costs no main-thread time. This is the one infinite   */
-/* animation on the site; the marquees that cost the old build its      */
-/* main thread are not coming back.                                     */
-/* ------------------------------------------------------------------ */
 /* The tab rail scrolls horizontally on narrow screens. Without a fade the
    clipped tab at the edge just looks cut off; the mask says "there is more",
    and it is removed once every tab fits. */
@@ -213,22 +205,6 @@ html {
     -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 26px), transparent 100%);
     mask-image: linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 26px), transparent 100%);
   }
-}
-
-.orb-field {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 0;
-}
-
-/* Mounted once in the layout so inner pages get the ambient too -- it used
-   to exist only on the homepage hero and the closing CTA, so /services and
-   the rest were flat. Fixed rather than absolute: it stays put while the
-   page scrolls and adds no height. */
-.orb-field--page {
-  position: fixed;
 }
 
 /* The page field sits behind everything, so the content needs a layer of its
@@ -240,172 +216,14 @@ body > footer {
   z-index: 1;
 }
 
-.orb {
-  position: absolute;
-  border-radius: 9999px;
-  filter: blur(var(--orb-blur));
-  will-change: transform;
-  opacity: var(--orb-alpha);
-  animation: orb-drift 17s ease-in-out infinite;
-}
-
-.orb-a {
-  width: 46vw;
-  height: 46vw;
-  max-width: 620px;
-  max-height: 620px;
-  top: -14%;
-  left: -8%;
-  background: radial-gradient(circle, rgb(var(--orb-1)) 0%, rgb(var(--orb-1) / 0) 70%);
-}
-
-.orb-b {
-  width: 40vw;
-  height: 40vw;
-  max-width: 560px;
-  max-height: 560px;
-  top: 6%;
-  right: -10%;
-  background: radial-gradient(circle, rgb(var(--orb-2)) 0%, rgb(var(--orb-2) / 0) 70%);
-  animation-duration: 21s;
-  animation-direction: reverse;
-}
-
-.orb-c {
-  width: 34vw;
-  height: 34vw;
-  max-width: 460px;
-  max-height: 460px;
-  bottom: -18%;
-  left: 28%;
-  background: radial-gradient(circle, rgb(var(--orb-3)) 0%, rgb(var(--orb-3) / 0) 70%);
-  animation-duration: 25s;
-  animation-delay: -6s;
-}
-
-/* ------------------------------------------------------------------ */
-/* Hero variant.                                                        */
-/*                                                                      */
-/* In the hero the orbs are the background rather than atmosphere       */
-/* behind something else, so they are larger, denser and slower. Still  */
-/* transform-only, so the cost is unchanged: this is the same three     */
-/* elements, drawn bigger.                                              */
-/* ------------------------------------------------------------------ */
-/* The light theme's orb stops are deliberately pale where the field is
-   atmosphere behind other content. As the hero's entire background they
-   simply disappeared, so the hero variant gets more saturated stops. Still
-   light enough that #000 body text clears its contrast floor over them. */
-/* These three stops were still violet from the Aurora palette, two
-   repalettes later -- the one place on the site where the banned hue
-   survived. Pale blue, matching the light theme's own wash. */
-.light .orb-field--hero {
-  --orb-1: 158 195 182;
-  --orb-2: 196 216 206;
-  --orb-3: 224 228 218;
-  --orb-alpha: 0.42;
-}
-
-/* 1.55 was set against a near-black base where the wash had somewhere to
-   go. Kiln's base is a warm mid-tone, so the same multiplier greys the
-   hero rather than lighting it. */
-.orb-field--hero .orb {
-  opacity: calc(var(--orb-alpha) * 1.15);
-  filter: blur(calc(var(--orb-blur) * 1.25));
-}
-
-.orb-field--hero .orb-a {
-  width: 74vw;
-  height: 74vw;
-  max-width: 980px;
-  max-height: 980px;
-  top: -26%;
-  left: -16%;
-  animation-duration: 34s;
-}
-
-.orb-field--hero .orb-b {
-  width: 66vw;
-  height: 66vw;
-  max-width: 880px;
-  max-height: 880px;
-  top: -8%;
-  right: -14%;
-  animation-duration: 40s;
-}
-
-.orb-field--hero .orb-c {
-  width: 56vw;
-  height: 56vw;
-  max-width: 760px;
-  max-height: 760px;
-  bottom: -34%;
-  left: 34%;
-  animation-duration: 46s;
-}
-
-@keyframes orb-drift {
-  0% { transform: translate3d(0, 0, 0) scale(1); }
-  25% { transform: translate3d(9%, -7%, 0) scale(1.14); }
-  50% { transform: translate3d(-6%, 6%, 0) scale(0.92); }
-  75% { transform: translate3d(7%, 4%, 0) scale(1.08); }
-  100% { transform: translate3d(0, 0, 0) scale(1); }
-}
-
-/* ------------------------------------------------------------------ */
-/* Brand gradient for the solid violet blocks.                          */
-/*                                                                      */
-/* Stops are per theme because the label sitting on the gradient has to
-/* clear it at both ends. Dark runs amber into a burnt amber and carries
-/* INK, not white. Light runs deep amber into a deeper bronze and carries
-/* white.                                                               */
-/* ------------------------------------------------------------------ */
+/* Band stops for .ground-band, per theme. */
 :root {
-  --grad-a: 140 201 166;
-  --grad-b: 140 201 166;
   --band-a: 28 36 32;
   --band-b: 28 36 32;
 }
 .light {
-  --grad-a: 30 77 59;
-  --grad-b: 30 77 59;
   --band-a: 232 236 233;
   --band-b: 232 236 233;
-}
-
-.brand-gradient {
-  background-color: rgb(var(--color-brand));
-  background-image: linear-gradient(135deg, rgb(var(--grad-a)) 0%, rgb(var(--grad-b)) 100%);
-}
-
-/* The same two stops, arranged radially instead of on a 135deg ramp.
-   On a wide panel the linear version puts its bright end in the top-left
-   corner while the copy sits in the middle, so centred text reads as pushed
-   right -- the final CTA was reported as "not centred" when it was centred to
-   the pixel. Anchoring the light stop on the copy puts the visual mass and
-   the text in the same place. `text-on-brand` carries the label, which is
-   ink on the dark theme's amber (9.91 and 6.37 at the two stops) and white
-   on light's deep amber (5.92 and 9.46), so the blend cannot fail either. */
-.brand-gradient-radial {
-  background-color: rgb(var(--grad-b));
-  background-image: radial-gradient(
-    120% 150% at 50% 34%,
-    rgb(var(--grad-a)) 0%,
-    rgb(var(--grad-b)) 78%
-  );
-}
-
-/* The gradient that keeps a near-black card from reading as a flat hole.
-   One brand-tinted wash falling off the top edge -- enough to give the
-   surface a light direction, far too faint to cost any text contrast
-   (7% of the brand hue moves the card's luminance by under a point). */
-/* The tint pools at the BOTTOM of the card. It ran 180deg -- brightest at
-   the top edge, fading down -- and in the light theme a green-tinted band
-   along the top edge reads as a shadow falling upward onto the card, which
-   is how the owner reported it. Light comes from above, so the top edge is
-   clean and the weight sits at the bottom, agreeing with the drop shadow
-   underneath rather than fighting it. */
-.surface-sheen {
-  background-image: none;
 }
 
 /* A rail that scrolls sideways should not also show a scrollbar; the pills
@@ -416,113 +234,6 @@ body > footer {
 }
 .no-scrollbar::-webkit-scrollbar {
   display: none;
-}
-
-/* ------------------------------------------------------------------ */
-/* Card illustrations.                                                  */
-/*                                                                      */
-/* Four bespoke diagrams, one per capability, drawn from tokens rather  */
-/* than shipped as images: they theme correctly, cost no bytes, and     */
-/* stay sharp at any density. The reference site's equivalents are a    */
-/* paid template's assets and are not used here.                        */
-/*                                                                      */
-/* Every animation below is decorative and transform/opacity only, so   */
-/* it stays on the compositor. All of it stops under reduced motion --  */
-/* see the block at the end of this file.                               */
-/* ------------------------------------------------------------------ */
-.art-glow {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background: radial-gradient(
-    70% 60% at 50% 42%,
-    rgb(var(--color-brand) / 0.22),
-    transparent 72%
-  );
-}
-
-.art-grid {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  opacity: 0.5;
-  background-image:
-    linear-gradient(to right, rgb(var(--color-text) / 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(var(--color-text) / 0.05) 1px, transparent 1px);
-  background-size: 22px 22px;
-  mask-image: radial-gradient(70% 70% at 50% 45%, #000, transparent 75%);
-}
-
-/* Orbit rings turn; the chips riding them do not, so their labels stay
-   upright and readable. */
-.art-ring {
-  animation: art-spin 34s linear infinite;
-}
-.art-ring-slow {
-  animation: art-spin 52s linear infinite reverse;
-}
-
-@keyframes art-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-/* A packet running the agent graph's happy path. */
-.art-packet {
-  animation: art-travel 4.2s ease-in-out infinite;
-}
-
-@keyframes art-travel {
-  0%,
-  8% {
-    offset-distance: 0%;
-    opacity: 0;
-  }
-  14% {
-    opacity: 1;
-  }
-  86% {
-    opacity: 1;
-  }
-  92%,
-  100% {
-    offset-distance: 100%;
-    opacity: 0;
-  }
-}
-
-/* Waveform bars. Each gets its own delay inline. */
-.art-bar {
-  transform-origin: center;
-  animation: art-pulse 1.9s ease-in-out infinite;
-}
-
-@keyframes art-pulse {
-  0%,
-  100% {
-    transform: scaleY(0.45);
-  }
-  50% {
-    transform: scaleY(1);
-  }
-}
-
-/* Retrieval: the matched chunks light up in turn. */
-.art-hit {
-  animation: art-blink 3.6s ease-in-out infinite;
-}
-
-@keyframes art-blink {
-  0%,
-  55%,
-  100% {
-    opacity: 0.35;
-  }
-  20%,
-  40% {
-    opacity: 1;
-  }
 }
 
 /* The plate unDraw illustrations sit on.
@@ -556,12 +267,6 @@ body > footer {
   background-color: rgb(var(--color-surface-2));
 }
 
-/* Section content always sits above the orb field. */
-.above-orbs {
-  position: relative;
-  z-index: 1;
-}
-
 /* ------------------------------------------------------------------ */
 /* Rhythm                                                               */
 /* ------------------------------------------------------------------ */
@@ -581,34 +286,15 @@ body > footer {
   }
 }
 
-/* Model orbit. One rotation on the ring, an equal and opposite one on every
-   chip, so the chips travel the circle while their type stays upright.
-   48s is deliberately slow -- fast enough to notice, slow enough that a name
-   is readable as it passes. Pauses on hover and on focus-within. */
+/* Orbit rotation, used by the domain orbit below: one rotation on the
+   ring, an equal and opposite one on every node, so the nodes travel the
+   circle while their type stays upright. */
 @keyframes orbit-spin {
   to { transform: rotate(360deg); }
 }
 
 @keyframes orbit-spin-reverse {
   to { transform: rotate(-360deg); }
-}
-
-.orbit-ring {
-  animation: orbit-spin 48s linear infinite;
-  transform-origin: 50% 50%;
-}
-
-.orbit-chip {
-  animation: orbit-spin-reverse 48s linear infinite;
-  transform-origin: 50% 50%;
-  will-change: transform;
-}
-
-.orbit:hover .orbit-ring,
-.orbit:hover .orbit-chip,
-.orbit:focus-within .orbit-ring,
-.orbit:focus-within .orbit-chip {
-  animation-play-state: paused;
 }
 
 /* Hero arrival (motion plan A). A stagger on everything EXCEPT the h1 --
@@ -626,17 +312,6 @@ body > footer {
 .hero-in-1 { animation-delay: 90ms; }
 .hero-in-2 { animation-delay: 180ms; }
 .hero-in-3 { animation-delay: 270ms; }
-
-/* Domain panel transition (motion plan E). Keyed on the active tab, so it
-   replays on every change rather than only on mount. */
-@keyframes panel-in {
-  from { opacity: 0; transform: translate3d(14px, 0, 0); }
-  to { opacity: 1; transform: none; }
-}
-
-.panel-in {
-  animation: panel-in var(--motion-base) var(--ease-out) both;
-}
 
 /* Sequence steps.
  *
@@ -840,22 +515,6 @@ body > footer {
     animation: none !important;
     width: 100%;
     border-radius: 0;
-  }
-}
-
-/* The hero video panel.
-   It was 3:4 on desktop, which suited the abstract plexus loop that
-   replaced it -- cropping the sides of a field of dots costs nothing. The
-   footage now is a centred figure, and a 3:4 crop of a 16:9 source cut its
-   arms off. 16:10 keeps the figure whole and still fills the column beside
-   a three-line headline. */
-.hero-video {
-  aspect-ratio: 4 / 3;
-}
-
-@media (min-width: 1024px) {
-  .hero-video {
-    aspect-ratio: 16 / 10;
   }
 }
 
@@ -1068,19 +727,6 @@ body > footer {
 .ground-band::before { top: 0; }
 .ground-band::after { bottom: 0; }
 
-/* Grain. Breaks up the banding that makes a large soft wash read as "a CSS
-   gradient" rather than as a designed surface. One inline SVG: no request,
-   no runtime cost. */
-.grain::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  opacity: 0;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
 /* Cards lift on hover. transform and box-shadow only, so it stays off the
    layout path. Guarded to real hover devices: on touch this would fire on
    tap and stick. */
@@ -1094,11 +740,6 @@ body > footer {
     transform: translate3d(0, -2px, 0);
     box-shadow: var(--shadow-3);
   }
-}
-
-.prose-links a {
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 
 /* ------------------------------------------------------------------ */
@@ -1117,24 +758,6 @@ body > footer {
 .js-reveal [data-reveal].is-revealed {
   opacity: 1;
   transform: none;
-}
-
-@keyframes rise {
-  from { opacity: 0; transform: translate3d(0, 10px, 0); }
-  to { opacity: 1; transform: none; }
-}
-
-.rise {
-  animation: rise var(--motion-base) var(--ease-out) both;
-}
-
-@keyframes slab-fill {
-  from { clip-path: inset(0 100% 0 0); }
-  to { clip-path: inset(0 0 0 0); }
-}
-
-.slab-fill {
-  animation: slab-fill var(--motion-slow) var(--ease-out) both;
 }
 
 /* A dual ring, because a single violet one disappears on the thing people
@@ -1168,12 +791,7 @@ body > footer {
     scroll-behavior: auto !important;
   }
 
-  .orb,
-  .orbit-ring,
-  .orbit-chip { animation: none; }
-
   .hero-in,
-  .panel-in,
   .menu-pop { animation: none; }
 
   [data-pin-sequence] .pin-step.is-step-active {
@@ -1298,88 +916,6 @@ body > footer {
 @media (prefers-reduced-motion: reduce) {
   .domain-orbit__ring,
   .domain-orbit__node { animation: none; }
-}
-
-/* Hero video controls. Visible by default; they only duck out of the way
-   while it is playing, and only where there is a real pointer to bring them
-   back. On a touch screen there is no hover, so hiding them there would be
-   hiding the Pause control outright -- which WCAG 2.2.2 asks us not to do
-   for motion that runs longer than five seconds. */
-.hero-video__controls {
-  opacity: 1;
-  transition: opacity var(--motion-fast) var(--ease-out);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .hero-video__controls[data-playing="true"] { opacity: 0; }
-  .hero-video:hover .hero-video__controls,
-  .hero-video__controls:focus-within { opacity: 1; }
-}
-
-/* ------------------------------------------------------------------ */
-/* Industry hero drift.                                                 */
-/*                                                                      */
-/* Only for artwork that draws a flow -- AI automation, where documents  */
-/* converge on a decision and fan back out. Two soft bands travel the    */
-/* diagram left to right on a long cycle, so it reads as the pipeline    */
-/* running rather than as a picture of one. On a photograph this would   */
-/* look like a rendering fault, which is why it is opt-in per industry.  */
-/*                                                                      */
-/* Transform and opacity only, so it stays on the compositor, and the    */
-/* bands are behind nothing readable. Stops under reduced motion.        */
-/* ------------------------------------------------------------------ */
-.industry-drift { isolation: isolate; }
-
-@keyframes industry-drift {
-  0%   { transform: translateX(-60%); opacity: 0; }
-  12%  { opacity: 1; }
-  88%  { opacity: 1; }
-  100% { transform: translateX(160%); opacity: 0; }
-}
-
-.industry-drift__band {
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 42%;
-  pointer-events: none;
-  mix-blend-mode: multiply;
-  background: linear-gradient(
-    100deg,
-    rgb(var(--color-brand) / 0) 0%,
-    rgb(var(--color-brand) / 0.16) 45%,
-    rgb(var(--color-brand) / 0) 100%
-  );
-  animation: industry-drift 9s linear infinite;
-  will-change: transform;
-}
-
-.industry-drift__band--b {
-  width: 30%;
-  animation-delay: 4.5s;
-  background: linear-gradient(
-    100deg,
-    rgb(var(--color-accent) / 0) 0%,
-    rgb(var(--color-accent) / 0.14) 45%,
-    rgb(var(--color-accent) / 0) 100%
-  );
-}
-
-/* multiply darkens on a light plate and muddies on a dark one, so the dark
-   theme lightens instead. Written the same way as every other dark rule in
-   this file: the explicit data-theme, and the media query guarded so an
-   explicit light choice still wins. */
-:root[data-theme="dark"] .industry-drift__band {
-  mix-blend-mode: screen;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .industry-drift__band {
-    mix-blend-mode: screen;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .industry-drift__band { display: none; }
 }
 
 /* ------------------------------------------------------------------ */

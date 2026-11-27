@@ -480,7 +480,7 @@ export const services: Service[] = [
     title: "AEO and GEO: get cited by AI answer engines",
     short: "Structured data and question-led content, so assistants can quote you accurately.",
     description:
-      "An engineering service for your own website. We apply the structured-data and content work we use on the AI systems we build, so ChatGPT, Perplexity and AI Overviews can cite you. It's delivered by our engineers as a project, alongside our other services.",
+      "An engineering project for your own website: the structured data and question-led content that let ChatGPT, Perplexity and AI Overviews cite you accurately.",
     icon: Search,
     outcomes: [
       "A baseline of what assistants currently say about you",
