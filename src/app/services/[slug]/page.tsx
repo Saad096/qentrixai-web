@@ -6,19 +6,18 @@ import { Section } from "@/components/ui/Section";
 import { ModelRadar } from "@/components/sections/ModelRadar";
 import { Button } from "@/components/ui/Button";
 import { Illustration } from "@/components/ui/Illustration";
-import { services, SERVICE_GROUPS } from "@/data/services";
+import { services } from "@/data/services";
 import { serviceDetail } from "@/data/serviceDetail";
 import { industries } from "@/data/industries";
 import { industryDetail } from "@/data/industryDetail";
 import { SERVICE_ART } from "@/data/illustrations";
 import { Scene, SCENES, type SceneKey } from "@/components/art/scenes";
 import { caseStudies } from "@/data/caseStudies";
+import { products } from "@/data/products";
 import { PRIMARY_CTA } from "@/data/navigation";
-import { Card } from "@/components/ui/Card";
 import { CtaBlock } from "@/components/sections/FaqCta";
 import { buildMetadata, serviceJsonLd, breadcrumbJsonLd, faqJsonLd } from "@/lib/seo";
 import { SectionCta } from "@/components/ui/SectionCta";
-import { gridCols } from "@/lib/grid";
 
 type Params = { slug: string };
 
@@ -33,6 +32,49 @@ export async function generateMetadata({ params }: { params: Promise<Params> }) 
   return buildMetadata({ title: s.title, description: s.description, path: `/services/${s.slug}` });
 }
 
+/* ------------------------------------------------------------------ *
+ * Relations. Derived from the data, never written into the page, so a
+ * page can't cite work that isn't in caseStudies.ts or products.ts.
+ *
+ * A match needs either the category to name this service or enough
+ * distinctive shared tools (see `overlap`).
+ * ------------------------------------------------------------------ */
+const GENERIC = new Set(["ai", "and", "&", "platform", "framework", "development"]);
+
+/* Shared tools, each weighted by how rare it is across the service
+   catalogue: WhisperX says "voice" far more than FastAPI does. */
+const toolFreq = new Map<string, number>();
+for (const s of services) for (const t of s.technologies) toolFreq.set(t, (toolFreq.get(t) ?? 0) + 1);
+const overlap = (a: string[], b: string[]) =>
+  a.filter((t) => b.includes(t)).reduce((sum, t) => sum + 1 / (toolFreq.get(t) ?? 1), 0);
+
+/** Every distinctive word of the category appears in the service title. */
+function namedBy(category: string, title: string) {
+  const words = category
+    .toLowerCase()
+    .split(/\s+/)
+    .filter((w) => !GENERIC.has(w));
+  const t = title.toLowerCase();
+  return words.length > 0 && words.every((w) => t.includes(w));
+}
+
+function rank<T>(items: T[], score: (x: T) => { named: boolean; n: number }, max: number) {
+  return items
+    .map((x) => ({ x, ...score(x) }))
+    .filter((r) => r.named || r.n >= 1)
+    .sort((a, b) => Number(b.named) - Number(a.named) || b.n - a.n)
+    .slice(0, max)
+    .map((r) => r.x);
+}
+
+function StatusChip({ status }: { status: string }) {
+  return (
+    <span className="inline-flex items-center rounded-full border border-[color:var(--color-border-strong)] px-2.5 py-0.5 text-xs text-text-2">
+      {status}
+    </span>
+  );
+}
+
 export default async function ServiceDetail({ params }: { params: Promise<Params> }) {
   const { slug } = await params;
   const service = services.find((s) => s.slug === slug);
@@ -42,40 +84,36 @@ export default async function ServiceDetail({ params }: { params: Promise<Params
   const scene = (service.slug in SCENES ? service.slug : undefined) as SceneKey | undefined;
   const detail = serviceDetail[service.slug];
 
-  // Which domains name this capability. Generated, so a new industry that
-  // lists it appears here without anyone remembering to add it.
-  const domains = industries.filter((i) =>
-    industryDetail[i.slug]?.services.includes(service.slug)
+  const cases = rank(
+    caseStudies,
+    (c) => ({ named: namedBy(c.category, service.title), n: overlap(service.technologies, c.stack) }),
+    3
   );
+  const built = rank(
+    products,
+    (p) => ({ named: namedBy(p.category, service.title), n: overlap(service.technologies, p.techStack) }),
+    2
+  );
+  // Industries whose page names this capability.
+  const domains = industries.filter((i) => industryDetail[i.slug]?.services.includes(service.slug));
+  const hasProof = cases.length > 0 || built.length > 0 || domains.length > 0;
 
-  // Siblings in the same group, for somewhere to go that is not the index.
+  // Siblings in the same group, for somewhere to go that isn't the index.
   const siblings = services
     .filter((s) => s.group === service.group && s.slug !== service.slug)
-    .slice(0, 3);
+    .slice(0, 4);
 
-  /**
-   * Grounds alternate down the page, and two of the sections below are
-   * conditional -- a capability with no matching case study and no industry
-   * naming it renders six sections, one with both renders eight. Hard-coding
-   * the grounds means those two pages get two `base` sections meeting, which
-   * reads as one section with a hole in it.
-   *
-   * So the ground is taken in render order instead. The hero is `base`, so
-   * the first Section takes `band`. FaqCta hard-codes `band` and always
-   * closes the page, so the last section before it is pinned to `base`
-   * rather than taking its turn.
-   */
+  /* Grounds alternate in render order, because several sections are
+     conditional. The hero is `base`, so the first Section takes `band`. */
   let groundIndex = 0;
   const nextGround = (): "band" | "base" => (groundIndex++ % 2 === 0 ? "band" : "base");
 
-  // Case studies that share this capability's category wording.
-  const related = caseStudies.filter((c) =>
-    service.technologies.some((t) => c.stack.includes(t))
-  );
+  const lower = service.title.charAt(0).toLowerCase() + service.title.slice(1);
 
   return (
     <>
-      <script id="ld-service"
+      <script
+        id="ld-service"
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(
@@ -95,47 +133,47 @@ export default async function ServiceDetail({ params }: { params: Promise<Params
           dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(detail.faqs)) }}
         />
       )}
-      <script id="ld-breadcrumb"
+      <script
+        id="ld-breadcrumb"
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(
             breadcrumbJsonLd([
               { name: "Home", path: "/" },
-              { name: "What we build", path: "/services" },
+              { name: "Services", path: "/services" },
               { name: service.title, path: `/services/${service.slug}` },
             ])
           ),
         }}
       />
 
-      {/* Two columns. The page was a single left-hand text column with the
-          whole right half of the viewport empty from the masthead down, which
-          is what made fourteen capability pages read as one wall of prose.
-          The illustration fills it and gives each capability a face. */}
+      {/* Hero: the search term as the H1, the answer in the lede. */}
       <section className="py-16 md:py-24">
         <Container>
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-7">
               <Breadcrumb
                 trail={[
                   { name: "Home", href: "/" },
-                  { name: "What we build", href: "/services" },
+                  { name: "Services", href: "/services" },
                   { name: service.title },
                 ]}
               />
-              <h1 className="mt-4 max-w-[18ch] text-3xl text-text">{service.title}</h1>
+              <p className="mt-6 text-sm text-text-2">{service.group}</p>
+              <h1 className="mt-2 max-w-[18ch] text-3xl text-text">{service.title}</h1>
               <p className="mt-6 max-w-measure text-md text-text-2">{service.description}</p>
-              <div className="mt-9">
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Button href={PRIMARY_CTA.href} size="lg">
                   {PRIMARY_CTA.label}
                 </Button>
+                {cases.length > 0 && (
+                  <Button href={`/case-studies/${cases[0].slug}`} size="lg" variant="secondary">
+                    See the case study
+                  </Button>
+                )}
               </div>
             </div>
 
-            {/* A drawn scene where one exists, the old illustration set
-                where it does not yet. The scenes are being added a batch at
-                a time; this keeps every page rendering something while that
-                happens rather than gating the whole set on the last drawing. */}
             {scene ? (
               <div className="lg:col-span-5">
                 <Scene name={scene} />
@@ -145,7 +183,7 @@ export default async function ServiceDetail({ params }: { params: Promise<Params
                 <Illustration
                   src={art}
                   ratio="aspect-[4/3]"
-                  className="rounded-lg shadow-2"
+                  className="rounded-lg shadow-1"
                   sizes="(min-width: 1024px) 40vw, 100vw"
                   priority
                 />
@@ -156,19 +194,17 @@ export default async function ServiceDetail({ params }: { params: Promise<Params
       </section>
 
       {detail && (
-        <Section
-          eyebrow="The problem"
-          heading="What this is for."
-          ground={nextGround()}
-        >
-          <div className="mt-10 grid gap-12 lg:grid-cols-12 lg:gap-14">
-            <p className="text-md text-muted lg:col-span-7">{detail.problem}</p>
+        <Section heading={`When do teams need ${lower}?`} ground={nextGround()}>
+          <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-12">
+            <p className="max-w-measure text-md text-text-2 lg:col-span-7">{detail.problem}</p>
             <div className="lg:col-span-5">
-              <p className="font-data text-xs text-muted">You are probably here because</p>
-              <ul className="mt-4 space-y-3">
+              <h3 className="text-lg text-text">Signs this is the right page</h3>
+              <ul className="mt-4 border-t border-[color:var(--color-border)]">
                 {detail.signals.map((sig) => (
-                  <li key={sig} className="flex gap-3 text-base text-text">
-                    <span aria-hidden className="mt-2.5 size-1.5 shrink-0 rounded-full bg-brand" />
+                  <li
+                    key={sig}
+                    className="border-b border-[color:var(--color-border)] py-4 text-base text-text-2"
+                  >
                     {sig}
                   </li>
                 ))}
@@ -178,158 +214,197 @@ export default async function ServiceDetail({ params }: { params: Promise<Params
         </Section>
       )}
 
-      <Section eyebrow="Deliverables" heading="What you get." ground={nextGround()}>
-        {/* Two columns. A list of three outcomes capped at `max-w-measure`
-            left the right half of the section empty, which is what the
-            owner's screenshot was pointing at. The tools sit beside the
-            outcomes now: the same information the page already carried,
-            moved to where it fills the row and answers the obvious next
-            question. */}
-        <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-14">
-          <ul className="lg:col-span-7">
-            {service.outcomes.map((o, i) => (
-              <li
-                key={o}
-                data-reveal
-                data-reveal-delay={i * 60}
-                className="flex gap-5 border-t border-[color:var(--color-border)] py-6"
-              >
-                <span
-                  aria-hidden
-                  className="mt-0.5 text-xs font-semibold text-muted"
+      <Section heading="What does the engagement include?" ground={nextGround()}>
+        <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-7">
+            <h3 className="text-lg text-text">What you get</h3>
+            <ul className="mt-4 border-t border-[color:var(--color-border)]">
+              {service.outcomes.map((o) => (
+                <li
+                  key={o}
+                  className="border-b border-[color:var(--color-border)] py-5 text-md text-text"
                 >
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <span className="text-md text-text">{o}</span>
-              </li>
-            ))}
-          </ul>
+                  {o}
+                </li>
+              ))}
+            </ul>
+          </div>
 
           <div className="lg:col-span-5">
-            <Card>
-              <div className="p-7">
-                <p className="text-xs font-semibold text-muted">
-                  Tools we reach for
-                </p>
-                <ul className="mt-4 flex flex-wrap gap-2">
-                  {service.technologies.map((t) => (
-                    <li
-                      key={t}
-                      className="rounded-full border border-[color:var(--color-border)] px-3.5 py-1.5 font-data text-xs text-text-2"
-                    >
-                      {t}
-                    </li>
-                  ))}
-                </ul>
-                <p className="mt-6 border-t border-[color:var(--color-border)] pt-5 text-base text-text-2">
-                  Chosen per engagement rather than by preference, and swapped
-                  when something measures better. Model access sits behind an
-                  interface, so changing one is configuration and not a rewrite.
-                </p>
-              </div>
-            </Card>
+            <h3 className="text-lg text-text">Tools we reach for</h3>
+            <ul className="mt-4 grid grid-cols-2 border-t border-[color:var(--color-border)]">
+              {service.technologies.map((t) => (
+                <li
+                  key={t}
+                  className="border-b border-[color:var(--color-border)] py-3 pr-3 text-base text-text-2"
+                >
+                  {t}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-5 max-w-measure text-sm text-muted">
+              Chosen per engagement and swapped when something measures better. Model access sits
+              behind an interface, so changing a model is a configuration change.
+            </p>
           </div>
         </div>
       </Section>
 
       {detail && (
-        <Section eyebrow="The work" heading="Three stages, in this order." ground={nextGround()}>
-          <ol className={`mt-12 grid gap-5 ${gridCols(detail.stages.length)}`}>
-            {detail.stages.map((st, i) => (
-              <Card as="li" key={st.title}>
-                <div data-reveal data-reveal-delay={i * 60} className="flex h-full flex-col gap-3 p-7">
-                  <span className="font-data text-xs text-link">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <h3 className="text-lg font-semibold text-text">{st.title}</h3>
-                  <p className="text-base text-text-2">{st.body}</p>
-                </div>
-              </Card>
-            ))}
-          </ol>
+        <Section heading={`How do we build it?`} ground={nextGround()}>
+          <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-12">
+            {/* The stages are a real sequence, so they carry numbers. */}
+            <ol className="lg:col-span-7">
+              {detail.stages.map((st, i) => (
+                <li
+                  key={st.title}
+                  className="grid grid-cols-[2.5rem_1fr] gap-x-4 border-t border-[color:var(--color-border)] py-6 first:border-t-0 first:pt-0"
+                >
+                  <span className="font-data text-sm text-muted">{i + 1}</span>
+                  <div>
+                    <h3 className="text-lg text-text">{st.title}</h3>
+                    <p className="mt-2 max-w-measure text-base text-text-2">{st.body}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <div className="lg:col-span-5">
+              <h3 className="text-lg text-text">What the build covers</h3>
+              <ul className="mt-4 border-t border-[color:var(--color-border)]">
+                {service.bullets.map((b) => (
+                  <li
+                    key={b}
+                    className="border-b border-[color:var(--color-border)] py-3 text-base text-text-2"
+                  >
+                    {b}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </Section>
       )}
 
-      <Section eyebrow="Specifics" heading="How we build it." ground={nextGround()}>
-        <ul className="mt-9 max-w-measure space-y-4">
-          {service.bullets.map((b) => (
-            <li key={b} className="flex gap-4 text-base text-muted">
-              <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-brand" />
-              {b}
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      {related.length > 0 && (
-        <Section eyebrow="Evidence" heading="Where we have shipped this." ground={nextGround()}>
-          <ul className="mt-9 max-w-measure">
-            {related.slice(0, 3).map((c) => (
-              <li key={c.slug} className="border-t border-[color:var(--color-border)]">
-                <Link
-                  href={`/case-studies/${c.slug}`}
-                  className="flex min-h-[72px] flex-col justify-center py-4 hover:text-link"
-                >
-                  <span className="text-md font-semibold text-text">{c.title}</span>
-                  <span className="mt-1 font-data text-xs text-muted">{c.client}</span>
-                </Link>
+      {!detail && (
+        <Section heading="What does the build cover?" ground={nextGround()}>
+          <ul className="mt-10 max-w-measure border-t border-[color:var(--color-border)]">
+            {service.bullets.map((b) => (
+              <li
+                key={b}
+                className="border-b border-[color:var(--color-border)] py-4 text-base text-text-2"
+              >
+                {b}
               </li>
             ))}
           </ul>
         </Section>
       )}
-      {service.slug === "inference-engineering" && <ModelRadar />}
 
-      {domains.length > 0 && (
+      {hasProof && (
         <Section
-          eyebrow="Where it lands"
-          heading="Domains that lean on this."
-          lede="Generated from the industry pages, so this stays true as those change."
+          id="work"
+          heading="Where have we used it?"
+          lede="Pulled from our case studies, our own products and the industry pages, so it only lists work that exists."
           ground={nextGround()}
         >
-          <ul className="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-            {domains.map((d, i) => (
-              <Card as="li" key={d.slug} interactive>
-                <Link
-                  href={`/industries/${d.slug}`}
-                  data-reveal
-                  data-reveal-delay={i * 50}
-                  className="flex h-full flex-col gap-3 p-7"
-                >
-                  <h3 className="text-lg font-semibold text-text">{d.name}</h3>
-                  <p className="text-base text-text-2">{d.line}</p>
-                </Link>
-              </Card>
-            ))}
-          </ul>
+          <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-12">
+            {cases.length > 0 && (
+              <div className="lg:col-span-7">
+                <h3 className="text-lg text-text">Case studies</h3>
+                <ul className="mt-4 border-t border-[color:var(--color-border)]">
+                  {cases.map((c) => (
+                    <li key={c.slug} className="border-b border-[color:var(--color-border)]">
+                      <Link
+                        href={`/case-studies/${c.slug}`}
+                        className="group block py-5"
+                      >
+                        <span className="block text-md font-semibold text-text group-hover:text-link group-hover:underline group-hover:underline-offset-4">
+                          {c.title}
+                        </span>
+                        <span className="mt-1 block max-w-measure text-base text-text-2">
+                          {c.problem}
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            <div className={cases.length > 0 ? "space-y-10 lg:col-span-5" : "grid gap-10 lg:col-span-12 lg:grid-cols-2"}>
+              {built.length > 0 && (
+                <div>
+                  <h3 className="text-lg text-text">Built by us</h3>
+                  <ul className="mt-4 border-t border-[color:var(--color-border)]">
+                    {built.map((p) => (
+                      <li key={p.slug} className="border-b border-[color:var(--color-border)]">
+                        <Link href={`/products/${p.slug}`} className="group block py-5">
+                          <span className="flex flex-wrap items-center gap-3">
+                            <span className="text-md font-semibold text-text group-hover:text-link group-hover:underline group-hover:underline-offset-4">
+                              {p.name}
+                            </span>
+                            <StatusChip status={p.status} />
+                          </span>
+                          <span className="mt-1 block text-base text-text-2">{p.tagline}</span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {domains.length > 0 && (
+                <div>
+                  <h3 className="text-lg text-text">Industries that rely on it</h3>
+                  <ul className="mt-4 border-t border-[color:var(--color-border)]">
+                    {domains.map((d) => (
+                      <li key={d.slug} className="border-b border-[color:var(--color-border)]">
+                        <Link
+                          href={`/industries/${d.slug}`}
+                          className="flex min-h-[48px] items-center py-2 text-base font-semibold text-link underline-offset-4 hover:underline"
+                        >
+                          {d.name}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+          </div>
         </Section>
       )}
 
+      {service.slug === "inference-engineering" && <ModelRadar />}
+
       {detail && (
         <Section ground={nextGround()}>
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-5" data-reveal>
-              <p className="mb-4 font-data text-xs text-muted">Before the call</p>
-              <h2 className="text-3xl text-text">Two questions that always come up.</h2>
-              <p className="mt-5 text-md text-text-2">
-                The general ones -- ownership, lock-in, run cost, residency -- are answered at the
-                bottom of this page. These two are specific to this capability.
+              <h2 className="text-3xl text-text">{`Questions about ${lower}`}</h2>
+              <p className="mt-5 max-w-measure text-md text-text-2">
+                These two are specific to this service. Ownership, lock-in, run cost and data
+                residency are answered in the{" "}
+                <Link href="/#faq" className="font-semibold text-link underline-offset-4 hover:underline">
+                  main FAQ
+                </Link>
+                .
               </p>
             </div>
             <ul className="lg:col-span-7">
               {detail.faqs.map((f) => (
-                <li key={f.question} className="border-t border-[color:var(--color-border)]">
+                <li key={f.question} className="border-t border-[color:var(--color-border)] last:border-b">
                   <details className="group">
-                    <summary className="flex min-h-[60px] cursor-pointer list-none items-center justify-between gap-6 py-4 text-md font-semibold text-text marker:content-none">
+                    <summary className="flex min-h-[60px] cursor-pointer list-none items-center justify-between gap-6 py-4 text-md font-semibold text-text marker:content-none [&::-webkit-details-marker]:hidden">
                       {f.question}
-                      <span aria-hidden className="shrink-0 font-data text-lg text-muted group-open:hidden">
+                      <span aria-hidden className="shrink-0 text-lg text-muted group-open:hidden">
                         +
                       </span>
-                      <span aria-hidden className="hidden shrink-0 font-data text-lg text-muted group-open:block">
-                        -
+                      <span aria-hidden className="hidden shrink-0 text-lg text-muted group-open:block">
+                        &minus;
                       </span>
                     </summary>
-                    <p className="pb-6 pr-10 text-base text-muted">{f.answer}</p>
+                    <p className="max-w-measure pb-6 pr-10 text-base text-text-2">{f.answer}</p>
                   </details>
                 </li>
               ))}
@@ -340,32 +415,26 @@ export default async function ServiceDetail({ params }: { params: Promise<Params
 
       {siblings.length > 0 && (
         <Section
-          eyebrow={service.group}
-          heading="Usually bought alongside."
-          ground="base"
+          heading="Related services"
+          lede={`Other services in ${service.group.charAt(0).toLowerCase() + service.group.slice(1)}.`}
+          ground={nextGround()}
         >
-          {/* Column count follows the item count. Most capabilities have two
-              siblings, and two cards in a three-column grid hug the left edge
-              with a dead third column beside them -- which is what the owner
-              saw. Two siblings now take half the row each. */}
-          <ul className={`mt-10 grid gap-5 ${gridCols(siblings.length)}`}>
-            {siblings.map((sib, i) => (
-              <Card as="li" key={sib.slug} interactive>
-                <Link
-                  href={`/services/${sib.slug}`}
-                  data-reveal
-                  data-reveal-delay={i * 50}
-                  className="flex h-full flex-col gap-3 p-7"
-                >
-                  <h3 className="text-lg font-semibold text-text">{sib.title}</h3>
-                  <p className="text-base text-text-2">{sib.short}</p>
-                </Link>
-              </Card>
+          <ul className="mt-10 grid grid-cols-1 border-t border-[color:var(--color-border)] md:grid-cols-2 md:gap-x-12">
+            {siblings.map((sib) => (
+              <li key={sib.slug} className="border-b border-[color:var(--color-border)] py-6">
+                <h3 className="text-xl text-text">
+                  <Link
+                    href={`/services/${sib.slug}`}
+                    className="underline-offset-4 hover:text-link hover:underline"
+                  >
+                    {sib.title}
+                  </Link>
+                </h3>
+                <p className="mt-2 max-w-measure text-base text-text-2">{sib.short}</p>
+              </li>
             ))}
           </ul>
-          <SectionCta href="/services">
-            {`All ${services.length} capabilities across ${SERVICE_GROUPS.length} groups`}
-          </SectionCta>
+          <SectionCta href="/services">{`All ${services.length} services`}</SectionCta>
         </Section>
       )}
 

@@ -1,15 +1,17 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/ui/Container";
-import { Card } from "@/components/ui/Card";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
+import { Button } from "@/components/ui/Button";
 import { DomainFlow } from "@/components/art/DomainFlow";
 import { CtaBlock } from "@/components/sections/FaqCta";
 import { Section } from "@/components/ui/Section";
 import { caseStudyDetail } from "@/data/caseStudyDetail";
 import { caseStudies } from "@/data/caseStudies";
+import { services } from "@/data/services";
+import { products } from "@/data/products";
+import { industries } from "@/data/industries";
 import { buildMetadata, breadcrumbJsonLd } from "@/lib/seo";
-import { gridCols } from "@/lib/grid";
 
 type Params = { slug: string };
 
@@ -28,6 +30,39 @@ export async function generateMetadata({ params }: { params: Promise<Params> }) 
   });
 }
 
+/* Relations, derived from the data (same rule as the service template):
+   the category names the service, or enough distinctive tools are shared. */
+const GENERIC = new Set(["ai", "and", "&", "platform", "framework", "development"]);
+/* Shared tools, each weighted by how rare it is across the service
+   catalogue: WhisperX says "voice" far more than FastAPI does. */
+const toolFreq = new Map<string, number>();
+for (const s of services) for (const t of s.technologies) toolFreq.set(t, (toolFreq.get(t) ?? 0) + 1);
+const overlap = (a: string[], b: string[]) =>
+  a.filter((t) => b.includes(t)).reduce((sum, t) => sum + 1 / (toolFreq.get(t) ?? 1), 0);
+/* The same weighting across our own products' stacks. */
+const productToolFreq = new Map<string, number>();
+for (const p of products) for (const t of p.techStack) productToolFreq.set(t, (productToolFreq.get(t) ?? 0) + 1);
+const productOverlap = (a: string[], b: string[]) =>
+  a.filter((t) => b.includes(t)).reduce((sum, t) => sum + 1 / (productToolFreq.get(t) ?? 1), 0);
+function namedBy(category: string, title: string) {
+  const words = category
+    .toLowerCase()
+    .split(/\s+/)
+    .filter((w) => !GENERIC.has(w));
+  const t = title.toLowerCase();
+  return words.length > 0 && words.every((w) => t.includes(w));
+}
+
+function StatusChip({ status }: { status: string }) {
+  return (
+    <span className="inline-flex items-center rounded-full border border-[color:var(--color-border-strong)] px-2.5 py-0.5 text-xs text-text-2">
+      {status}
+    </span>
+  );
+}
+
+const rule = "border-[color:var(--color-border)]";
+
 export default async function CaseStudyDetail({ params }: { params: Promise<Params> }) {
   const { slug } = await params;
   const study = caseStudies.find((c) => c.slug === slug);
@@ -35,11 +70,28 @@ export default async function CaseStudyDetail({ params }: { params: Promise<Para
 
   const detail = caseStudyDetail[study.slug];
 
+  const used = services
+    .map((s) => ({ s, named: namedBy(study.category, s.title), n: overlap(s.technologies, study.stack) }))
+    .filter((r) => r.named || r.n >= 1)
+    .sort((a, b) => Number(b.named) - Number(a.named) || b.n - a.n)
+    .slice(0, 3)
+    .map((r) => r.s);
+  const primary = used[0];
+
+  const built = products
+    .map((p) => ({ p, n: productOverlap(p.techStack, study.stack) }))
+    .filter((r) => r.n >= 0.8)
+    .sort((a, b) => b.n - a.n)
+    .slice(0, 2)
+    .map((r) => r.p);
+
+  const domains = industries.filter((i) => i.cases.includes(study.slug));
   const others = caseStudies.filter((c) => c.slug !== study.slug).slice(0, 3);
 
   return (
     <>
-      <script id="ld-breadcrumb"
+      <script
+        id="ld-breadcrumb"
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(
@@ -52,61 +104,77 @@ export default async function CaseStudyDetail({ params }: { params: Promise<Para
         }}
       />
 
+      {/* Hero: what we built, answered in the lede, then the facts. */}
       <section className="py-16 md:py-24">
         <Container>
-          <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14">
+          <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-6">
               <Breadcrumb
                 trail={[
                   { name: "Home", href: "/" },
                   { name: "Case studies", href: "/case-studies" },
-                  { name: study.category },
+                  { name: study.title },
                 ]}
               />
-              <h1 className="mt-4 max-w-[20ch] text-3xl text-text">{study.title}</h1>
-              <p className="mt-4 text-xs font-semibold text-muted">
-                {study.category} · {study.client}
-              </p>
-              {detail && <p className="mt-7 max-w-measure text-md text-text-2">{detail.context}</p>}
+              <h1 className="mt-6 max-w-[20ch] text-3xl text-text">{study.title}</h1>
+              <p className="mt-6 max-w-measure text-md text-text-2">{study.solution}</p>
+
+              <dl className={`mt-8 grid max-w-measure grid-cols-[7rem_1fr] border-t ${rule} text-base`}>
+                <dt className={`border-b ${rule} py-3 text-muted`}>Client</dt>
+                <dd className={`border-b ${rule} py-3 text-text`}>{study.client}</dd>
+                <dt className={`border-b ${rule} py-3 text-muted`}>Capability</dt>
+                <dd className={`border-b ${rule} py-3 text-text`}>
+                  {primary ? (
+                    <Link
+                      href={`/services/${primary.slug}`}
+                      className="font-semibold text-link underline-offset-4 hover:underline"
+                    >
+                      {study.category}
+                    </Link>
+                  ) : (
+                    study.category
+                  )}
+                </dd>
+                <dt className={`border-b ${rule} py-3 text-muted`}>Stack</dt>
+                <dd className={`border-b ${rule} py-3 text-text`}>{study.stack.join(", ")}</dd>
+              </dl>
 
               {study.metric && (
-                <div className="slab-fill mt-9 rounded-lg bg-brand p-7 text-on-brand">
-                  <span className="block text-3xl leading-none">{study.metric.value}</span>
-                  <span className="mt-3 block max-w-[34ch] text-base">{study.metric.label}</span>
-                </div>
+                <p className="mt-8">
+                  <span className="font-data block text-3xl text-text">{study.metric.value}</span>
+                  <span className="mt-2 block max-w-[34ch] text-base text-text-2">
+                    {study.metric.label}
+                  </span>
+                </p>
               )}
             </div>
 
-            {/* The illustration that used to sit here was a 21:9 panel with
-                a small drawing centred in it, and it measured 782px of blank
-                on this route. A drawn pipeline of the actual architecture is
-                denser, themes correctly, and says something. These
-                engagements are under NDA so there is no screenshot to show;
-                this does not pretend to be one. */}
+            {/* A drawing of the architecture. These engagements are under NDA,
+                so there is no screenshot, and this doesn't pretend to be one. */}
             {detail && (
-              <div className="lg:col-span-6">
-                <DomainFlow stages={detail.flow} className="shadow-2" />
-                <p className="mt-3 text-xs text-muted">
-                  The shape of the system, drawn. Not a screenshot: this engagement is under NDA.
-                </p>
-              </div>
+              <figure className="lg:col-span-6">
+                <DomainFlow stages={detail.flow} className="shadow-1" />
+                <figcaption className="mt-3 text-sm text-muted">
+                  The shape of the system. A diagram, since the client&rsquo;s screens are under
+                  NDA.
+                </figcaption>
+              </figure>
             )}
           </div>
         </Container>
       </section>
 
-      <Section eyebrow="The problem" heading="What they were living with." ground="band">
-        <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-14">
-          <p className="text-md text-text-2 lg:col-span-6">{study.problem}</p>
+      <Section heading="What was the team dealing with?" ground="band">
+        <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="max-w-measure space-y-5 text-md text-text-2 lg:col-span-7">
+            {detail ? <p>{detail.context}</p> : <p>{study.problem}</p>}
+          </div>
           {detail && (
-            <div className="lg:col-span-6">
-              <p className="text-xs font-semibold text-muted">
-                What made it hard
-              </p>
-              <ul className="mt-4 space-y-4">
+            <div className="lg:col-span-5">
+              <h3 className="text-lg text-text">What made it hard</h3>
+              <ul className={`mt-4 border-t ${rule}`}>
                 {detail.constraints.map((c) => (
-                  <li key={c} className="flex gap-3 text-base text-text-2">
-                    <span aria-hidden className="mt-2.5 size-1.5 shrink-0 rounded-full bg-brand" />
+                  <li key={c} className={`border-b ${rule} py-4 text-base text-text-2`}>
                     {c}
                   </li>
                 ))}
@@ -116,102 +184,137 @@ export default async function CaseStudyDetail({ params }: { params: Promise<Para
         </div>
       </Section>
 
-      <Section eyebrow="What we built" heading="And what it runs on." ground="base">
-        <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-14">
-          <p className="text-md text-text-2 lg:col-span-7">{study.solution}</p>
-          <div className="lg:col-span-5">
-            <Card>
-              <div className="p-7">
-                <p className="text-xs font-semibold text-muted">Stack</p>
-                <ul className="mt-4 flex flex-wrap gap-2">
-                  {study.stack.map((t) => (
-                    <li
-                      key={t}
-                      className="rounded-full border border-[color:var(--color-border)] px-3.5 py-1.5 font-data text-xs text-text-2"
-                    >
-                      {t}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </Card>
-          </div>
-        </div>
-      </Section>
-
       {detail && (
         <Section
-          eyebrow="Decisions"
-          heading="What we chose, and what we turned down."
-          lede="The rejected option is the useful half. A decision with no alternative recorded is a preference."
-          ground="band"
+          heading="Which decisions shaped the system?"
+          lede="Each choice with the option we turned down, because that's the half that explains it."
+          ground="base"
         >
-          <ol className={`mt-12 grid gap-5 ${gridCols(detail.decisions.length)}`}>
-            {detail.decisions.map((d, i) => (
-              <Card as="li" key={d.choice}>
-                <div data-reveal data-reveal-delay={i * 60} className="flex h-full flex-col gap-3 p-7">
-                  <span className="text-xs font-semibold text-muted">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <h3 className="text-md font-semibold text-text">{d.choice}</h3>
+          <ul className={`mt-10 border-t ${rule}`}>
+            {detail.decisions.map((d) => (
+              <li
+                key={d.choice}
+                className={`grid gap-x-12 gap-y-3 border-b ${rule} py-8 lg:grid-cols-12`}
+              >
+                <h3 className="text-lg text-text lg:col-span-5">{d.choice}</h3>
+                <div className="max-w-measure lg:col-span-7">
                   <p className="text-base text-text-2">{d.why}</p>
-                  <p className="mt-auto border-t border-[color:var(--color-border)] pt-4 text-base text-text-2">
-                    <span className="text-xs font-semibold text-muted">
-                      Instead of{" "}
-                    </span>
+                  <p className="mt-3 text-base text-muted">
+                    <span className="font-semibold text-text-2">Turned down: </span>
                     {d.rejected}
                   </p>
                 </div>
-              </Card>
+              </li>
             ))}
-          </ol>
+          </ul>
         </Section>
       )}
 
-      <Section eyebrow="What changed" heading="The outcome." ground="base">
-        <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-14">
-          <p className="text-md text-text-2 lg:col-span-6">{study.outcome}</p>
-          {detail && (
-            <div className="lg:col-span-6">
-              <p className="text-xs font-semibold text-muted">
-                What carries instrumentation
+      <Section heading="What changed?" ground="band">
+        <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-7">
+            <p className="max-w-measure text-md text-text">{study.outcome}</p>
+            {!study.metric && (
+              <p className="mt-6 max-w-measure text-base text-muted">
+                The figures are the client&rsquo;s to publish, and they haven&rsquo;t. This page
+                says what we measured and stops there.
               </p>
-              <ul className="mt-4 space-y-3">
+            )}
+          </div>
+          {detail && (
+            <div className="lg:col-span-5">
+              <h3 className="text-lg text-text">What we instrumented</h3>
+              <ul className={`mt-4 border-t ${rule}`}>
                 {detail.measured.map((m) => (
-                  <li
-                    key={m}
-                    className="border-t border-[color:var(--color-border)] py-3 text-base text-text-2"
-                  >
+                  <li key={m} className={`border-b ${rule} py-4 text-base text-text-2`}>
                     {m}
                   </li>
                 ))}
               </ul>
-              {!study.metric && (
-                <p className="mt-6 text-base text-muted">
-                  The figures these produced are the client&rsquo;s to publish, and they have not.
-                  Rather than round something up, this page says what we measured and stops.
-                </p>
-              )}
             </div>
           )}
         </div>
-
       </Section>
 
-      <Section eyebrow="More work" heading="Other engagements." ground="band">
-        <ul className="mt-8 max-w-measure">
+      {(used.length > 0 || built.length > 0 || domains.length > 0) && (
+        <Section heading="Services and products behind this work" ground="base">
+          <div className="mt-10 grid gap-10 md:grid-cols-2 lg:grid-cols-3 lg:gap-12">
+            {used.length > 0 && (
+              <div>
+                <h3 className="text-lg text-text">Services used</h3>
+                <ul className={`mt-4 border-t ${rule}`}>
+                  {used.map((s) => (
+                    <li key={s.slug} className={`border-b ${rule}`}>
+                      <Link href={`/services/${s.slug}`} className="group block py-4">
+                        <span className="block text-base font-semibold text-link group-hover:underline group-hover:underline-offset-4">
+                          {s.title}
+                        </span>
+                        <span className="mt-1 block text-sm text-text-2">{s.short}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {built.length > 0 && (
+              <div>
+                <h3 className="text-lg text-text">Built by us on the same stack</h3>
+                <ul className={`mt-4 border-t ${rule}`}>
+                  {built.map((p) => (
+                    <li key={p.slug} className={`border-b ${rule}`}>
+                      <Link href={`/products/${p.slug}`} className="group block py-4">
+                        <span className="flex flex-wrap items-center gap-3">
+                          <span className="text-base font-semibold text-link group-hover:underline group-hover:underline-offset-4">
+                            {p.name}
+                          </span>
+                          <StatusChip status={p.status} />
+                        </span>
+                        <span className="mt-1 block text-sm text-text-2">{p.tagline}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {domains.length > 0 && (
+              <div>
+                <h3 className="text-lg text-text">Industries</h3>
+                <ul className={`mt-4 border-t ${rule}`}>
+                  {domains.map((d) => (
+                    <li key={d.slug} className={`border-b ${rule}`}>
+                      <Link
+                        href={`/industries/${d.slug}`}
+                        className="flex min-h-[48px] items-center py-2 text-base font-semibold text-link underline-offset-4 hover:underline"
+                      >
+                        {d.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        </Section>
+      )}
+
+      <Section heading="More case studies" ground="band">
+        <ul className={`mt-10 grid grid-cols-1 border-t ${rule} md:grid-cols-3 md:gap-x-12`}>
           {others.map((c) => (
-            <li key={c.slug} className="border-t border-[color:var(--color-border)]">
-              <Link
-                href={`/case-studies/${c.slug}`}
-                className="flex min-h-[72px] flex-col justify-center py-4 hover:text-link"
-              >
-                <span className="text-md font-semibold text-text">{c.title}</span>
-                <span className="mt-1 font-data text-xs text-muted">{c.client}</span>
+            <li key={c.slug} className={`border-b ${rule}`}>
+              <Link href={`/case-studies/${c.slug}`} className="group block py-6">
+                <span className="block text-sm text-muted">{c.category}</span>
+                <span className="mt-1 block text-lg font-semibold text-text group-hover:text-link group-hover:underline group-hover:underline-offset-4">
+                  {c.title}
+                </span>
               </Link>
             </li>
           ))}
         </ul>
+        <div className="mt-10">
+          <Button href="/case-studies" variant="secondary">
+            {`All ${caseStudies.length} case studies`}
+          </Button>
+        </div>
       </Section>
       <CtaBlock />
     </>

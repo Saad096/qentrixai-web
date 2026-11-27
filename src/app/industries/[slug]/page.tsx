@@ -6,7 +6,6 @@ import { DomainFlow } from "@/components/art/DomainFlow";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
-import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { DeviceFrame, DevicePlaceholder } from "@/components/ui/DeviceFrame";
 import { CtaBlock } from "@/components/sections/FaqCta";
@@ -17,8 +16,6 @@ import { products } from "@/data/products";
 import { services } from "@/data/services";
 import { PRIMARY_CTA } from "@/data/navigation";
 import { buildMetadata, breadcrumbJsonLd } from "@/lib/seo";
-import { SectionCta } from "@/components/ui/SectionCta";
-import { gridCols } from "@/lib/grid";
 
 type Params = { slug: string };
 
@@ -57,11 +54,20 @@ export async function generateMetadata({ params }: { params: Promise<Params> }) 
   });
 }
 
+function StatusChip({ status }: { status: string }) {
+  return (
+    <span className="inline-flex items-center rounded-full border border-[color:var(--color-border-strong)] px-2.5 py-0.5 text-xs text-text-2">
+      {status}
+    </span>
+  );
+}
+
+const rule = "border-[color:var(--color-border)]";
+
 /**
  * Evidence is generated from the data, never written into the page. If an
- * industry has no case studies and no products, the section does not render
- * and the page says what we would build instead -- which is exactly what the
- * intro already says for the two domains in that position.
+ * industry has no case studies and no products, the page says so plainly and
+ * points at the nearest shipped work, which the intro already names.
  */
 export default async function IndustryPage({ params }: { params: Promise<Params> }) {
   const { slug } = await params;
@@ -82,6 +88,13 @@ export default async function IndustryPage({ params }: { params: Promise<Params>
     .filter((s): s is (typeof services)[number] => Boolean(s));
   const hasEvidence = cases.length > 0 || owned.length > 0;
 
+  const title = industryTitle(ind.slug, ind.name);
+  // "AI for healthcare" -> "in healthcare", for question headings. The two
+  // cross-industry pages have written titles, so they get a written phrase.
+  const inDomain = title.startsWith("AI for ")
+    ? `in ${title.slice("AI for ".length)}`
+    : "across industries";
+
   return (
     <>
       <script
@@ -100,7 +113,7 @@ export default async function IndustryPage({ params }: { params: Promise<Params>
 
       <section className="py-16 md:py-24">
         <Container>
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
+          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-6">
               <Breadcrumb
                 trail={[
@@ -109,31 +122,26 @@ export default async function IndustryPage({ params }: { params: Promise<Params>
                   { name: ind.name },
                 ]}
               />
-              <h1 className="mt-4 max-w-[18ch] text-3xl text-text">{ind.name}</h1>
+              <h1 className="mt-6 max-w-[18ch] text-3xl text-text">{title}</h1>
               <p className="mt-6 max-w-measure text-md text-text-2">{detail.intro}</p>
-              <div className="mt-9 flex flex-wrap items-center gap-4">
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Button href={PRIMARY_CTA.href} size="lg">
                   {PRIMARY_CTA.label}
                 </Button>
                 {hasEvidence && (
                   <Button href="#evidence" size="lg" variant="secondary">
-                    What we shipped
+                    {cases.length > 0 ? "See the work" : "See what we built"}
                   </Button>
                 )}
               </div>
             </div>
 
             <div className="lg:col-span-6">
-              {/* Photograph where we have an honest one, a drawn pipeline
-                  where we do not. The drawing is the better artwork either
-                  way: it shows the shape of the system rather than a stock
-                  image of the sector. */}
+              {/* A photograph where we have an honest one, a drawn pipeline
+                  where we don't. */}
               {ind.image ? (
                 <div
-                  className={
-                    `relative overflow-hidden rounded-lg shadow-2 ${ind.imageRatio ?? "aspect-[4/3]"}` +
-                    (ind.animateImage ? " industry-drift" : "")
-                  }
+                  className={`relative overflow-hidden rounded-lg shadow-1 ${ind.imageRatio ?? "aspect-[4/3]"}`}
                 >
                   <Image
                     src={ind.image}
@@ -143,24 +151,11 @@ export default async function IndustryPage({ params }: { params: Promise<Params>
                     sizes="(min-width: 1024px) 48vw, 100vw"
                     className="object-cover"
                   />
-                  {/* A current moving along the flow, for artwork that draws
-                      one. Two soft bands drifting left to right across the
-                      diagram, in brand and accent, masked to the plate. It
-                      reads as the pipeline running rather than as a picture
-                      of a pipeline. Transform and opacity only. */}
-                  {ind.animateImage && (
-                    <>
-                      <span aria-hidden="true" className="industry-drift__band" />
-                      <span aria-hidden="true" className="industry-drift__band industry-drift__band--b" />
-                    </>
-                  )}
                 </div>
+              ) : ind.slug in SCENES ? (
+                <Scene name={ind.slug as SceneKey} />
               ) : (
-                ind.slug in SCENES ? (
-                  <Scene name={ind.slug as SceneKey} />
-                ) : (
-                  <DomainFlow stages={ind.flow ?? []} className="shadow-2" />
-                )
+                <DomainFlow stages={ind.flow ?? []} className="shadow-1" />
               )}
             </div>
           </div>
@@ -168,137 +163,106 @@ export default async function IndustryPage({ params }: { params: Promise<Params>
       </section>
 
       <Section
-        eyebrow="What makes it hard"
-        heading="Three things that go wrong here."
-        lede="Before any model is involved. These are the constraints the architecture has to answer to."
+        heading={`What makes AI hard ${inDomain}?`}
+        lede="These constraints exist before any model is chosen, and the architecture has to answer to them."
         ground="band"
       >
-        <ul className={`mt-12 grid gap-5 ${gridCols(detail.pressures.length)}`}>
-          {detail.pressures.map((p, i) => (
-            <Card as="li" key={p.title}>
-              <div data-reveal data-reveal-delay={i * 60} className="flex h-full flex-col gap-3 p-7">
-                <span className="font-data text-xs text-link">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <h2 className="text-lg font-semibold text-text">{p.title}</h2>
-                <p className="text-base text-text-2">{p.body}</p>
-              </div>
-            </Card>
+        <ul className={`mt-10 grid grid-cols-1 border-t ${rule} md:grid-cols-3 md:gap-x-10`}>
+          {detail.pressures.map((p) => (
+            <li key={p.title} className={`border-b ${rule} py-6 md:border-b-0`}>
+              <h3 className="text-lg text-text">{p.title}</h3>
+              <p className="mt-2 max-w-measure text-base text-text-2">{p.body}</p>
+            </li>
           ))}
         </ul>
       </Section>
 
-      <Section eyebrow="What we build" heading="And what it is shaped by." ground="base">
-        <ul className={`mt-12 grid gap-5 ${gridCols(detail.build.length)}`}>
-          {detail.build.map((b, i) => (
-            <Card as="li" key={b.title}>
-              <div data-reveal data-reveal-delay={i * 60} className="flex h-full flex-col gap-3 p-7">
-                <h2 className="text-lg font-semibold text-text">{b.title}</h2>
-                <p className="text-base text-text-2">{b.body}</p>
-              </div>
-            </Card>
+      <Section heading={`What do we build ${inDomain === "across industries" ? "across industries" : inDomain.replace(/^in /, "for ")}?`} ground="base">
+        <ul className={`mt-10 grid grid-cols-1 border-t ${rule} md:grid-cols-3 md:gap-x-10`}>
+          {detail.build.map((b) => (
+            <li key={b.title} className={`border-b ${rule} py-6 md:border-b-0`}>
+              <h3 className="text-lg text-text">{b.title}</h3>
+              <p className="mt-2 max-w-measure text-base text-text-2">{b.body}</p>
+            </li>
           ))}
         </ul>
-
-        <p className="mt-10 max-w-measure text-md text-muted">{ind.line}</p>
       </Section>
 
       {hasEvidence ? (
         <Section
           id="evidence"
-          eyebrow="Evidence"
-          heading="What we have shipped in this domain."
-          lede="Generated from the case studies and products in the data, so this page cannot claim work that does not exist."
+          heading={`What have we shipped ${inDomain}?`}
+          lede="Listed from our case studies and our own products, so this page can only show work that exists."
           ground="band"
         >
           {cases.length > 0 && (
-            <ul className={`mt-12 grid gap-5 ${gridCols(cases.length)}`}>
-              {cases.map((c, i) => (
-                <Card as="li" key={c.slug} interactive>
-                  {/* A single case study takes the whole row, so it lays out
-                      along the row rather than stacking into one tall
-                      column with two thirds of the band empty beside it. */}
-                  <Link
-                    href={`/case-studies/${c.slug}`}
-                    data-reveal
-                    data-reveal-delay={i * 60}
-                    className={
-                      cases.length === 1
-                        ? "flex h-full flex-col gap-6 p-7 md:flex-row md:items-center md:gap-12 md:p-9"
-                        : "flex h-full flex-col gap-3 p-7"
-                    }
-                  >
-                    <span className={cases.length === 1 ? "flex flex-col gap-3 md:flex-1" : "contents"}>
-                      <span className="font-data text-xs text-link">{c.category}</span>
-                      <h3 className="text-md font-semibold text-text">{c.title}</h3>
-                      <p className="text-base text-text-2">{c.problem}</p>
-                    </span>
-                    {c.metric && (
-                      <p
-                        className={
-                          cases.length === 1
-                            ? "shrink-0 border-t border-[color:var(--color-border)] pt-5 md:w-56 md:border-l md:border-t-0 md:pl-10 md:pt-0"
-                            : "mt-auto pt-4"
-                        }
-                      >
-                        <span className="block text-2xl text-text">{c.metric.value}</span>
-                        <span className="mt-1 block font-data text-xs text-muted">
-                          {c.metric.label}
+            <>
+              <h3 className="mt-10 text-lg text-text">Case studies</h3>
+              <ul className={`mt-4 grid gap-6 ${cases.length > 1 ? "md:grid-cols-2 xl:grid-cols-3" : "max-w-3xl"}`}>
+                {cases.map((c) => (
+                  <li key={c.slug}>
+                    <Link
+                      href={`/case-studies/${c.slug}`}
+                      className="group flex h-full flex-col gap-3 rounded-md bg-surface p-6 shadow-1 transition-shadow duration-[var(--motion-fast)] hover:shadow-3"
+                    >
+                      <span className="text-sm text-muted">{c.category}</span>
+                      <span className="text-lg font-semibold text-text group-hover:underline group-hover:underline-offset-4">
+                        {c.title}
+                      </span>
+                      <span className="text-base text-text-2">{c.problem}</span>
+                      {c.metric && (
+                        <span className={`mt-auto border-t ${rule} pt-4`}>
+                          <span className="font-data block text-2xl text-text">{c.metric.value}</span>
+                          <span className="mt-1 block text-sm text-muted">{c.metric.label}</span>
                         </span>
-                      </p>
-                    )}
-                  </Link>
-                </Card>
-              ))}
-            </ul>
+                      )}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </>
           )}
 
           {owned.length > 0 && (
             <>
-              <p className="mt-14 font-data text-xs text-muted">
-                Products we built and operate in this domain
+              <h3 className={`${cases.length > 0 ? "mt-14" : "mt-10"} text-lg text-text`}>
+                Built by us
+              </h3>
+              <p className="mt-2 max-w-measure text-base text-muted">
+                Internal products we built to test the architecture. They aren&rsquo;t for sale.
               </p>
-              <ul className={`mt-5 grid gap-9 ${gridCols(owned.length)}`}>
-                {owned.map((p, i) => {
+              <ul className={`mt-6 grid gap-10 ${owned.length > 1 ? "md:grid-cols-2 xl:grid-cols-3" : ""}`}>
+                {owned.map((p) => {
                   const shot = p.coverMode === "dark" ? "" : p.cover || p.gallery[0] || "";
+                  const solo = owned.length === 1;
                   return (
                     <li key={p.slug}>
                       <Link
                         href={`/products/${p.slug}`}
-                        data-reveal
-                        data-reveal-delay={i * 60}
                         className={
-                          owned.length === 1
-                            ? "group grid items-center gap-8 md:grid-cols-12 md:gap-12"
-                            : "group block"
+                          solo ? "group grid items-center gap-8 md:grid-cols-12 md:gap-12" : "group block"
                         }
                       >
-                        <div className={owned.length === 1 ? "md:col-span-7" : undefined}>
+                        <div className={solo ? "md:col-span-7" : undefined}>
                           {shot ? (
                             <DeviceFrame
                               src={shot}
                               alt={`${p.name} interface`}
                               orientation={p.orientation}
-                              sizes={
-                                owned.length === 1
-                                  ? "(min-width: 768px) 58vw, 100vw"
-                                  : "(min-width: 768px) 33vw, 100vw"
-                              }
+                              sizes={solo ? "(min-width: 768px) 58vw, 100vw" : "(min-width: 768px) 33vw, 100vw"}
                             />
                           ) : (
                             <DevicePlaceholder name={p.name} />
                           )}
                         </div>
-                        <div className={owned.length === 1 ? "md:col-span-5" : undefined}>
-                          <h3
-                            className={
-                              (owned.length === 1 ? "" : "mt-5 ") +
-                              "text-lg font-semibold text-text group-hover:text-link"
-                            }
-                          >
-                            {p.name}
-                          </h3>
-                          <p className="mt-2 text-base text-text-2">{p.tagline}</p>
+                        <div className={solo ? "md:col-span-5" : "mt-4"}>
+                          <span className="flex flex-wrap items-center gap-3">
+                            <span className="text-xl font-semibold text-text group-hover:text-link">
+                              {p.name}
+                            </span>
+                            <StatusChip status={p.status} />
+                          </span>
+                          <span className="mt-2 block max-w-measure text-base text-text-2">{p.tagline}</span>
                         </div>
                       </Link>
                     </li>
@@ -309,45 +273,47 @@ export default async function IndustryPage({ params }: { params: Promise<Params>
           )}
         </Section>
       ) : (
-        <Section eyebrow="Evidence" heading="None published in this domain." ground="band">
-          <p className="mt-8 max-w-measure text-md text-muted">
-            We have not shipped a named engagement here, and this page is not going to imply
-            otherwise. What is above is what we would build and why. The nearest shipped work is
-            in the case studies, where the same techniques are applied in a domain we can talk
-            about.
+        <Section heading={`Have we shipped work ${inDomain}?`} ground="band">
+          <p className="mt-8 max-w-measure text-md text-text-2">
+            Not yet. Everything above is what we would build and why. The nearest shipped work is
+            named in the introduction, and the case studies show the same techniques in domains
+            we can talk about.
           </p>
-          <SectionCta href="/case-studies">{`All ${caseStudies.length} case studies`}</SectionCta>
+          <div className="mt-8">
+            <Button href="/case-studies" variant="secondary">
+              {`Read the ${caseStudies.length} case studies`}
+            </Button>
+          </div>
         </Section>
       )}
 
-      <Section eyebrow="Capabilities" heading="What this work draws on." ground="base">
-        <ul className={`mt-12 grid gap-5 ${gridCols(related.length)}`}>
-          {related.map((s, i) => (
-            <Card as="li" key={s.slug} interactive>
-              <Link
-                href={`/services/${s.slug}`}
-                data-reveal
-                data-reveal-delay={i * 60}
-                className="flex h-full flex-col gap-3 p-7"
-              >
-                <span className="font-data text-xs text-link">{s.group}</span>
-                <h2 className="text-lg font-semibold text-text">{s.title}</h2>
-                <p className="text-base text-text-2">{s.short}</p>
-              </Link>
-            </Card>
+      <Section heading="Which services does this work draw on?" ground="base">
+        <ul className={`mt-10 grid grid-cols-1 border-t ${rule} md:grid-cols-2 md:gap-x-12`}>
+          {related.map((s) => (
+            <li key={s.slug} className={`border-b ${rule} py-6`}>
+              <h3 className="text-xl text-text">
+                <Link
+                  href={`/services/${s.slug}`}
+                  className="underline-offset-4 hover:text-link hover:underline"
+                >
+                  {s.title}
+                </Link>
+              </h3>
+              <p className="mt-2 max-w-measure text-base text-text-2">{s.short}</p>
+            </li>
           ))}
         </ul>
       </Section>
 
-      <Section eyebrow="Other domains" heading="Where else this applies." ground="band">
-        <ul className="mt-10 flex flex-wrap gap-3">
+      <Section heading="Other industries" ground="band">
+        <ul className={`mt-8 grid grid-cols-1 border-t ${rule} sm:grid-cols-2 sm:gap-x-10 lg:grid-cols-4`}>
           {industries
             .filter((i) => i.slug !== ind.slug)
             .map((i) => (
-              <li key={i.slug}>
+              <li key={i.slug} className={`border-b ${rule}`}>
                 <Link
                   href={`/industries/${i.slug}`}
-                  className="inline-flex min-h-[44px] items-center rounded-full border border-[color:var(--color-border)] px-5 text-base text-text hover:border-brand hover:text-link"
+                  className="flex min-h-[48px] items-center py-2 text-base text-text underline-offset-4 hover:text-link hover:underline"
                 >
                   {i.name}
                 </Link>
