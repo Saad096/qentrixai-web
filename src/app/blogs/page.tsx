@@ -4,17 +4,19 @@ import { Section } from "@/components/ui/Section";
 import { CtaBlock } from "@/components/sections/FaqCta";
 import { blogs } from "@/data/blogs";
 import { formatDate } from "@/lib/utils";
+import { allInsights, BLOG_HOST } from "@/lib/insights";
+import { Scene } from "@/components/art/scenes";
 import { buildMetadata, breadcrumbJsonLd, itemListJsonLd } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "Field notes on shipping AI",
+  title: "AI engineering insights: agents, RAG, cost",
   path: "/blogs",
   description:
-    "Notes from production work: MCP, context engineering, agent evals, RAG that holds up, voice latency, MLOps and edge deployment.",
+    "Articles on agentic AI, RAG and hybrid retrieval, voice AI, LLM cost, on-premise models and compliance, written by the QentrixAI engineering team.",
 });
 
 export default function BlogsPage() {
-  const posts = [...blogs].sort((a, b) => (a.date < b.date ? 1 : -1));
+  const insights = allInsights();
 
   return (
     <>
@@ -41,18 +43,11 @@ export default function BlogsPage() {
 
       <PageHero
         title="Insights"
-        photo={{
-          src: "/images/insights/insights-hero.webp",
-          width: 936,
-          height: 970,
-          /* Cropped from the supplied render. The original carries its own
-             "Insights" title and lede across the left third, which put the
-             page's h1 and its lede on the screen twice. */
-          alt: "An article open on a laptop, with comment, idea and newsletter cards floating above it",
-        }}
+        visual={<Scene name="index-blogs" />}
         lede={
           <>
-            Field notes from the work. Written by the people doing it.
+            Articles on agents, retrieval, voice, cost and running AI in production, from this site
+            and from the QentrixAI blog at {BLOG_HOST}.
           </>
         }
       />
@@ -60,23 +55,37 @@ export default function BlogsPage() {
 
       <Section className="rule">
         <ul>
-          {posts.map((post) => (
-            <li key={post.slug} className="border-t border-[color:var(--color-border)]">
-              <Link href={`/blogs/${post.slug}`} className="group grid gap-4 py-8 md:grid-cols-12">
+          {insights.map((post) => {
+            const inner = (
+              <>
                 <div className="md:col-span-3">
-                  <span className="font-data text-xs text-muted">{formatDate(post.date)}</span>
-                  <span className="mt-2 block font-data text-xs text-link">{post.category}</span>
+                  <span className="text-sm text-muted">{formatDate(post.date)}</span>
+                  <span className="mt-1 block text-sm text-link">{post.topic}</span>
                 </div>
                 <div className="md:col-span-9">
-                  <h2 className="text-lg font-semibold text-text group-hover:text-link">
-                    {post.title}
-                  </h2>
-                  <p className="mt-2 max-w-measure text-base text-muted">{post.excerpt}</p>
-                  <span className="mt-3 block font-data text-xs text-muted">{post.readingTime}</span>
+                  <h2 className="text-xl text-text group-hover:text-link">{post.title}</h2>
+                  <p className="mt-2 max-w-measure text-base text-text-2">{post.summary}</p>
+                  <span className="mt-3 block text-sm text-muted">
+                    {post.external ? `Read on ${BLOG_HOST}` : post.readingTime}
+                  </span>
                 </div>
-              </Link>
-            </li>
-          ))}
+              </>
+            );
+            const cls = "group grid gap-4 py-8 md:grid-cols-12";
+            return (
+              <li key={post.key} className="border-t border-[color:var(--color-border)]">
+                {post.external ? (
+                  <a href={post.href} className={cls}>
+                    {inner}
+                  </a>
+                ) : (
+                  <Link href={post.href} className={cls}>
+                    {inner}
+                  </Link>
+                )}
+              </li>
+            );
+          })}
         </ul>
       </Section>
 

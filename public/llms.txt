@@ -26,4 +26,5 @@ The products on the site are internal showcases built by QentrixAI. They are not
 - [Case studies](https://www.qentrix-ai.com/case-studies): client work, problem to outcome
 - [Products](https://www.qentrix-ai.com/products): products we built in-house as working showcases
 - [Insights](https://www.qentrix-ai.com/blogs): engineering articles
+- [QentrixAI blog](https://blog.qentrix-ai.com/blog): longer guides on retrieval, governance, cost and compliance
 - [Contact](https://www.qentrix-ai.com/contact): email, phone and booking
