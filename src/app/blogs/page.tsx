@@ -19,24 +19,11 @@ export const metadata = buildMetadata({
 });
 
 /**
- * A photograph per article. Site articles are keyed by slug, subdomain
- * articles by theirs, so neighbouring cards rarely repeat a photo. Anything
- * unlisted falls back to the topic photo the homepage row uses.
- * The article page keeps the same map for its own header (blogs/[slug]).
+ * A photograph per card. Site articles carry their own (blogs.ts `photo`);
+ * subdomain articles are keyed here by slug. Anything unlisted falls back
+ * to the topic photo the homepage row uses.
  */
-const POST_PHOTO: Record<string, string> = {
-  "jev-typed-decisions-not-text": "network",
-  "mcp-how-agents-reach-your-systems": "architecture-session",
-  "context-engineering-beat-prompting": "code-desk",
-  "computer-use-agents-narrow-work": "ind-enterprise-it-and-workforce",
-  "production-ready-ai-not-demos": "ops-monitoring",
-  "agentic-ai-business-automation": "ind-ai-automation",
-  "rag-enterprise-knowledge-search": "documents",
-  "voice-ai-call-centers": "voice-calls",
-  "mlops-observability-llm-systems": "datacentre",
-  "build-ai-mvp-safely": "product-sprint",
-  "ai-product-roadmap-startups": "ind-saas-and-platform",
-  "edge-ai-when-cloud-isnt-enough": "edge-device",
+const EXTERNAL_PHOTO: Record<string, string> = {
   "human-in-the-loop": "ind-professional-services",
   "hybrid-retrieval": "documents",
   "elastic-vs-opensearch": "ops-monitoring",
@@ -50,7 +37,8 @@ const POST_PHOTO: Record<string, string> = {
   "contract-review-automation": "ind-legal-tech",
 };
 const slugOf = (p: Insight) => p.key.replace(/^(local|blog):/, "");
-const photoOf = (p: Insight, i: number) => POST_PHOTO[slugOf(p)] ?? photoFor(p.scene, i);
+const photoOf = (p: Insight, i: number) =>
+  (p.external ? EXTERNAL_PHOTO[slugOf(p)] : blogs.find((b) => b.slug === slugOf(p))?.photo) ?? photoFor(p.scene, i);
 
 /** Opens an on-site article with Link, a subdomain article with <a>. */
 function PostLink({ post, className, children }: { post: Insight; className: string; children: React.ReactNode }) {
@@ -69,7 +57,7 @@ function Where({ post }: { post: Insight }) {
   return post.external ? (
     <span className="inline-flex items-center gap-1.5 rounded-sm bg-surface-2 px-2 py-0.5 text-sm text-text-2">
       <ExternalLink aria-hidden="true" className="size-3.5" />
-      On {BLOG_HOST}
+      On our blog
     </span>
   ) : (
     <span className="text-sm text-muted">{post.readingTime}</span>
@@ -78,11 +66,13 @@ function Where({ post }: { post: Insight }) {
 
 export default function BlogsPage() {
   const insights = allInsights();
-  /* Lead with the newest article on this site: the reader stays on the page
-     they chose, and the subdomain pieces follow in date order. */
-  const featured = insights.find((p) => !p.external) ?? insights[0];
-  const rest = insights.filter((p) => p.key !== featured.key);
-  const localCount = insights.filter((p) => !p.external).length;
+  /* Articles on this site come first, newest first, led by the newest one
+     large. The pieces on blog.qentrix-ai.com follow in their own section,
+     with their published titles, so a reader can tell the two apart. */
+  const local = insights.filter((p) => !p.external);
+  const external = insights.filter((p) => p.external);
+  const featured = local[0] ?? insights[0];
+  const rest = local.filter((p) => p.key !== featured.key);
 
   return (
     <>
@@ -109,10 +99,10 @@ export default function BlogsPage() {
 
       <PageHero
         title="Insights"
-        lede="What we've learned from building AI for businesses: what pays, what fails, what it costs to run, and what the law asks of you. Written by the people who build it."
+        lede="What we've learned from building AI for businesses: what pays, what fails, what it costs to run, and what the law asks of you. Written in plain English by the people who build it."
       >
         <p className="mt-3 text-sm text-muted">
-          {localCount} articles here, {insights.length - localCount} more on {BLOG_HOST}.
+          {local.length} articles here, and {external.length} more detailed pieces on our blog.
         </p>
       </PageHero>
 
@@ -146,37 +136,53 @@ export default function BlogsPage() {
         </Container>
       </section>
 
-      <Section heading="All articles, newest first" className="!pt-14 md:!pt-20">
-        <ul className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-          {rest.map((post, i) => (
-            <li key={post.key}>
-              <PostLink
-                post={post}
-                className="group flex h-full flex-col overflow-hidden rounded-lg bg-surface shadow-1 transition-shadow duration-[var(--motion-fast)] hover:shadow-3"
-              >
-                <Photo
-                  slug={photoOf(post, i + 1)}
-                  small
-                  aspect="aspect-[16/9]"
-                  sizes="(min-width: 1280px) 30vw, (min-width: 768px) 45vw, 100vw"
-                  decorative
-                />
-                <div className="flex flex-1 flex-col gap-3 p-6">
-                  <p className="text-sm font-semibold text-link">{post.topic}</p>
-                  <h3 className="text-xl text-text underline-offset-4 group-hover:underline">{post.title}</h3>
-                  <p className="line-clamp-3 text-base text-text-2">{post.summary}</p>
-                  <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-2 pt-2">
-                    <span className="text-sm text-muted">{formatDate(post.date)}</span>
-                    <Where post={post} />
-                  </div>
-                </div>
-              </PostLink>
-            </li>
-          ))}
-        </ul>
+      <Section heading="More articles, newest first" className="!pt-14 md:!pt-20">
+        <PostGrid posts={rest} offset={1} />
       </Section>
+
+      {external.length > 0 && (
+        <Section
+          ground="band"
+          heading="On our blog"
+          lede={`Longer, more technical pieces published on ${BLOG_HOST}, several of them written for the IT teams our clients work with. Each opens on the blog.`}
+        >
+          <PostGrid posts={external} offset={rest.length + 1} />
+        </Section>
+      )}
 
       <CtaBlock {...CLOSING.articles} />
     </>
+  );
+}
+
+function PostGrid({ posts, offset }: { posts: Insight[]; offset: number }) {
+  return (
+    <ul className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+      {posts.map((post, i) => (
+        <li key={post.key}>
+          <PostLink
+            post={post}
+            className="group flex h-full flex-col overflow-hidden rounded-lg bg-surface shadow-1 transition-shadow duration-[var(--motion-fast)] hover:shadow-3"
+          >
+            <Photo
+              slug={photoOf(post, i + offset)}
+              small
+              aspect="aspect-[16/9]"
+              sizes="(min-width: 1280px) 30vw, (min-width: 768px) 45vw, 100vw"
+              decorative
+            />
+            <div className="flex flex-1 flex-col gap-3 p-6">
+              <p className="text-sm font-semibold text-link">{post.topic}</p>
+              <h3 className="text-xl text-text underline-offset-4 group-hover:underline">{post.title}</h3>
+              <p className="line-clamp-3 text-base text-text-2">{post.summary}</p>
+              <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-2 pt-2">
+                <span className="text-sm text-muted">{formatDate(post.date)}</span>
+                <Where post={post} />
+              </div>
+            </div>
+          </PostLink>
+        </li>
+      ))}
+    </ul>
   );
 }

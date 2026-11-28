@@ -128,7 +128,7 @@ export function ProductCard({
         </span>
         <p className="mt-3 text-base text-text-2">{product.tagline}</p>
         <span className="mt-auto pt-6 text-sm font-semibold text-link group-hover:underline group-hover:underline-offset-4">
-          See the product
+          See the prototype
         </span>
       </div>
     </Link>

@@ -12,7 +12,9 @@ import { SectionCta } from "@/components/ui/SectionCta";
 import { industries } from "@/data/industries";
 import { PHOTOS } from "@/data/photos";
 
-const SHOWN = [
+/** The eight sectors shown first, here and on the /industries hub, in the
+    same order on both. */
+export const FOCUS_INDUSTRIES = [
   "manufacturing",
   "property-and-real-estate",
   "professional-services",
@@ -29,14 +31,14 @@ export function industryPhoto(slug: string) {
 }
 
 export function IndustriesGrid() {
-  const tiles = SHOWN.map((slug) => industries.find((i) => i.slug === slug)).filter(
+  const tiles = FOCUS_INDUSTRIES.map((slug) => industries.find((i) => i.slug === slug)).filter(
     (i): i is (typeof industries)[number] => Boolean(i)
   );
   return (
     <Section
       ground="base"
       heading="What AI can do in your industry"
-      lede="A factory, a letting agency and an accountancy firm share the same problems: paperwork typed in twice, phones that ring out, and know-how held by a few people. What changes by sector is the rules on data and who has to sign off. Each page covers both."
+      lede="A factory, a property management firm and an accounting firm share the same problems: paperwork typed in twice, phones that ring out, and know-how held by a few people. What changes by sector is the rules on data and who has to sign off. Each page covers both."
     >
       <ul className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-4">
         {tiles.map((ind) => (

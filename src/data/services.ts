@@ -125,7 +125,7 @@ export const services: Service[] = [
       "A written handover at the end of every assignment",
       "Team size changed at one month's notice",
     ],
-    technologies: ["Python", "TypeScript", "PyTorch", "Kubernetes", "Terraform"],
+    technologies: ["Python", "TypeScript", "PyTorch", "LangGraph", "Kubernetes", "Terraform"],
     bullets: [
       "AI, data and infrastructure engineers",
       "Work inside your team's existing tools and review process",
@@ -173,7 +173,7 @@ export const services: Service[] = [
       "Your approval before it spends money, contacts a customer or changes an account",
       "A spending cap per task, enforced in the software",
     ],
-    technologies: ["LangGraph", "LangChain", "CrewAI", "AutoGen", "LlamaIndex"],
+    technologies: ["LangGraph", "LangChain", "CrewAI", "AutoGen"],
     bullets: [
       "Order, invoice and ticket handling across several systems",
       "Approval steps at the points you choose",
@@ -244,7 +244,7 @@ export const services: Service[] = [
     technologies: ["n8n", "Make.com", "Zapier", "HubSpot", "Airtable", "Slack"],
     bullets: [
       "Workflows in n8n, Make or Zapier",
-      "Enquiries and leads routed into your CRM",
+      "Inquiries and leads routed into your CRM",
       "AI steps that sort, summarize and route messages",
       "Email, Slack or Teams notifications",
       "Written documentation your team can own",

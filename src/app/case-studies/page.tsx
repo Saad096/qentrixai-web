@@ -64,7 +64,7 @@ export default function CaseStudiesPage() {
         title="AI case studies"
         sub={`${caseStudies.length} systems we built for clients: what was going wrong, what we built, and what the client's staff use today.`}
         photo={INDEX_PHOTOS.caseStudies}
-        secondary={{ label: "What the six weeks include", href: "/services/ai-mvp-development" }}
+        secondary={{ label: "How we write them", href: "#how-we-write" }}
       />
 
       <Section
@@ -81,7 +81,7 @@ export default function CaseStudiesPage() {
         </ul>
       </Section>
 
-      <Section ground="band" heading="How we write these case studies">
+      <Section id="how-we-write" ground="band" heading="How we write these case studies">
         <ul className="mt-10 grid gap-6 md:grid-cols-3">
           {RULES.map((r) => (
             <li key={r.title} className="rounded-lg bg-bg p-7 shadow-1">

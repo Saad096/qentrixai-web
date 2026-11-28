@@ -87,7 +87,7 @@ export const products: Product[] = [
       "Sending to email, Slack and task lists",
     ],
     targetUsers: [
-      "Accountancy and consulting firms",
+      "Accounting and consulting firms",
       "Operations and project offices",
       "Boards and management teams",
       "Recruitment and sales teams",
@@ -289,7 +289,7 @@ export const products: Product[] = [
     ],
     targetUsers: [
       "Legal and compliance teams",
-      "Accountancy and professional-services firms",
+      "Accounting and professional-services firms",
       "Customer service teams",
       "Regulated firms in finance and healthcare",
     ],
@@ -315,7 +315,9 @@ export const products: Product[] = [
     tagline: "A working demo of a voice agent that replaces press-1 phone menus, answers common requests and hands over when unsure.",
     category: "Phone answering",
     status: "Working demo",
-    cover: "/images/products/voxroute-1.webp",
+    /* Cropped from voxroute-1 so the hero shows readable controls; the full
+       screen stays in the gallery (review round 1, defect 22). */
+    cover: "/images/products/voxroute-hero.webp",
     coverMode: "image",
     gallery: [
       "/images/products/voxroute-1.webp",
@@ -336,7 +338,7 @@ export const products: Product[] = [
     ],
     targetUsers: [
       "Call centers and customer service teams",
-      "Property managers and letting agents",
+      "Property managers and real estate agents",
       "Clinic and practice appointment lines",
       "Recruitment firms running screening calls",
     ],
@@ -472,9 +474,9 @@ export const products: Product[] = [
     ],
     targetUsers: [
       "Trades and home-service firms",
-      "Property managers and letting agents",
+      "Property managers and real estate agents",
       "Clinics and practices with a front desk",
-      "Any business losing out-of-hours enquiries",
+      "Any business losing after-hours inquiries",
     ],
     techStack: [
       "Streaming speech recognition and voice",

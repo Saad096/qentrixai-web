@@ -341,7 +341,7 @@ export default async function ProductDetail({ params }: { params: Promise<Params
           </div>
           <div className="mt-10">
             <Button href="/products" variant="secondary">
-              {`All ${products.length} products`}
+              {`All ${products.length} prototypes`}
             </Button>
           </div>
         </Section>

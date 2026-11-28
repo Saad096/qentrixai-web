@@ -102,7 +102,7 @@ const SEO: Record<string, { title: string; meta: string; h1: string }> = {
   },
   "professional-services": {
     title: "AI for Professional Services Firms",
-    meta: "AI for accountancy, consulting and engineering firms: document review, proposal drafting and knowledge search, without client data leaving your control.",
+    meta: "AI for accounting, consulting and engineering firms: document review, proposal drafting and knowledge search, without client data leaving your control.",
     h1: "AI for professional services firms",
   },
   "sales-and-revenue": {
@@ -288,7 +288,7 @@ export default async function IndustryPage({ params }: { params: Promise<Params>
         title={title}
         sub={ind.line}
         photo={industryPhoto(ind.slug)}
-        secondary={{ label: "See client case studies", href: cases.length > 0 ? "#work" : "/case-studies" }}
+        secondary={{ label: cases.length > 0 ? "See client case studies" : "See the closest work we've done", href: cases.length > 0 ? "#work" : "/case-studies" }}
         facts={[
           {
             label: "Our work here",

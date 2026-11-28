@@ -137,8 +137,8 @@ export function historyFor(i: number, unit: Unit): Handled[] {
       E_VAC,
       {
         kind: "question",
-        asked: "Viewing request from a prospective tenant.",
-        done: "Offered three viewing slots this week. Saturday 11:00 booked.",
+        asked: "Showing request from a prospective tenant.",
+        done: "Offered three showing slots this week. Saturday 11 AM booked.",
         status: "Answered",
         tone: "success",
       },

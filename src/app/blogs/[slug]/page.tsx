@@ -84,35 +84,17 @@ export async function generateMetadata({ params }: { params: Promise<Params> }) 
   });
 }
 
-/** Header photo per article. Same choices as the /blogs index, so the card
-    and the article it opens show the same picture. */
-const POST_PHOTO: Record<string, string> = {
-  "jev-typed-decisions-not-text": "network",
-  "mcp-how-agents-reach-your-systems": "architecture-session",
-  "context-engineering-beat-prompting": "code-desk",
-  "computer-use-agents-narrow-work": "ind-enterprise-it-and-workforce",
-  "production-ready-ai-not-demos": "ops-monitoring",
-  "agentic-ai-business-automation": "ind-ai-automation",
-  "rag-enterprise-knowledge-search": "documents",
-  "voice-ai-call-centers": "voice-calls",
-  "mlops-observability-llm-systems": "datacentre",
-  "build-ai-mvp-safely": "product-sprint",
-  "ai-product-roadmap-startups": "ind-saas-and-platform",
-  "edge-ai-when-cloud-isnt-enough": "edge-device",
-};
-
 /** The services an article's topic leads to: where a reader goes next. */
 const TOPIC_SERVICES: Record<string, string[]> = {
-  Inference: ["inference-engineering", "sovereign-ai"],
-  MCP: ["agentic-ai", "generative-ai"],
-  "Agentic AI": ["agentic-ai", "managed-ai-services"],
-  "AI Strategy": ["ai-strategy-consulting", "ai-mvp-development"],
-  RAG: ["rag-enterprise-search", "nlp-document-ai"],
-  "Voice AI": ["voice-ai", "managed-ai-services"],
-  MLOps: ["cloud-devops-mlops", "responsible-ai"],
-  Product: ["ai-mvp-development", "ai-saas-and-mobile"],
-  Strategy: ["ai-strategy-consulting", "ai-mvp-development"],
-  "Edge AI": ["edge-ai", "computer-vision"],
+  "AI decisions": ["inference-engineering", "agentic-ai"],
+  "Connecting your systems": ["agentic-ai", "generative-ai"],
+  "AI agents": ["agentic-ai", "managed-ai-services"],
+  "AI strategy": ["ai-strategy-consulting", "ai-mvp-development"],
+  "Document search": ["rag-enterprise-search", "nlp-document-ai"],
+  "Phone answering": ["voice-ai", "managed-ai-services"],
+  "Running AI": ["cloud-devops-mlops", "managed-ai-services"],
+  "First projects": ["ai-mvp-development", "ai-strategy-consulting"],
+  "On-site AI": ["edge-ai", "sovereign-ai"],
 };
 
 export default async function BlogDetail({ params }: { params: Promise<Params> }) {
@@ -123,11 +105,16 @@ export default async function BlogDetail({ params }: { params: Promise<Params> }
   const related = services.filter((s) =>
     (TOPIC_SERVICES[blog.category] ?? ["ai-mvp-development"]).includes(s.slug)
   );
-  const others = blogs.filter((b) => b.slug !== blog.slug);
-  const more = [
-    ...others.filter((b) => b.category === blog.category),
-    ...others.filter((b) => b.category !== blog.category),
-  ].slice(0, 3);
+  /* Same topic first, then the articles published nearest to this one,
+     so each article suggests different neighbors instead of every page
+     listing the same three newest. */
+  const at = blogs.findIndex((b) => b.slug === blog.slug);
+  const others = blogs
+    .map((b, i) => ({ b, d: Math.abs(i - at) }))
+    .filter(({ b }) => b.slug !== blog.slug)
+    .sort((x, y) => Number(y.b.category === blog.category) - Number(x.b.category === blog.category) || x.d - y.d)
+    .map(({ b }) => b);
+  const more = others.slice(0, 3);
 
   return (
     <>
@@ -140,8 +127,7 @@ export default async function BlogDetail({ params }: { params: Promise<Params> }
               excerpt: blog.excerpt,
               slug: blog.slug,
               date: blog.date,
-              /* blogs.ts has no `updated` field yet; read it if one appears. */
-              updated: (blog as { updated?: string }).updated,
+              updated: blog.updated,
               image: blog.cover || undefined,
             })
           ),
@@ -167,7 +153,7 @@ export default async function BlogDetail({ params }: { params: Promise<Params> }
         size="md"
         title={blog.title}
         lede={blog.excerpt}
-        photoSlug={POST_PHOTO[blog.slug] ?? "code-desk"}
+        photoSlug={blog.photo}
         trail={[
           { name: "Home", href: "/" },
           { name: "Insights", href: "/blogs" },
@@ -177,18 +163,49 @@ export default async function BlogDetail({ params }: { params: Promise<Params> }
         <p className="mt-6 text-sm text-muted">
           By <span className="font-semibold text-text">QentrixAI Engineering</span>,{" "}
           <time dateTime={blog.date}>{formatDate(blog.date)}</time>, {blog.readingTime}
+          {blog.updated && blog.updated !== blog.date && (
+            <>
+              <br />
+              Updated <time dateTime={blog.updated}>{formatDate(blog.updated)}</time>
+            </>
+          )}
         </p>
       </PageHero>
 
       <article className="border-t border-[color:var(--color-border)] pb-20 pt-12 md:pt-16">
         <Container>
           <div className="grid grid-cols-1 gap-14 lg:grid-cols-12">
-            <div className="max-w-[68ch] space-y-6 lg:col-span-8">
-              {blog.content.map((para, i) => (
-                <p key={i} className="text-md leading-relaxed text-text-2 first:text-text">
-                  {para}
-                </p>
-              ))}
+            <div className="max-w-[68ch] lg:col-span-8">
+              {/* A paragraph starting "## " is a subheading (blogs.ts). */}
+              {blog.content.map((para, i) =>
+                para.startsWith("## ") ? (
+                  <h2 key={i} className="mt-12 text-2xl text-text first:mt-0">
+                    {para.slice(3)}
+                  </h2>
+                ) : (
+                  <p key={i} className="mt-6 text-md leading-relaxed text-text-2 first:mt-0 first:text-text">
+                    {para}
+                  </p>
+                )
+              )}
+              {blog.sources && blog.sources.length > 0 && (
+                <div className="mt-14 border-t border-[color:var(--color-border)] pt-8">
+                  <h2 className="text-lg text-text">Sources</h2>
+                  <ul className="mt-4 space-y-3">
+                    {blog.sources.map((src) => (
+                      <li key={src.url} className="text-base text-text-2">
+                        <a
+                          href={src.url}
+                          className="text-link underline underline-offset-4 hover:no-underline"
+                          rel="noopener"
+                        >
+                          {src.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </div>
 
             {/* Where to go next, beside the text on desktop and after it on
@@ -240,7 +257,7 @@ export default async function BlogDetail({ params }: { params: Promise<Params> }
                 className="group flex h-full flex-col overflow-hidden rounded-lg bg-bg shadow-1 transition-shadow duration-[var(--motion-fast)] hover:shadow-3"
               >
                 <Photo
-                  slug={POST_PHOTO[b.slug] ?? "code-desk"}
+                  slug={b.photo}
                   small
                   aspect="aspect-[16/9]"
                   sizes="(min-width: 768px) 30vw, 100vw"

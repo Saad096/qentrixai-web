@@ -32,7 +32,12 @@ export const SERVICE_PHOTOS: Record<string, string[]> = {
   "blockchain-web3": ["ind-financial-services", "network"],
 };
 
-/** A second, supporting photo for the "problems we solve" section. */
+/**
+ * The supporting photo for the "problems we solve" section. A rotation, not
+ * a priority list: photoPicker starts each page at a different point, so
+ * one photo doesn't sit on every service page. No industry photos here;
+ * those belong to their own industry page.
+ */
 export const SUPPORT_PHOTOS = [
   "architecture-session",
   "code-desk",
@@ -40,16 +45,24 @@ export const SUPPORT_PHOTOS = [
   "hero-engineering",
   "network",
   "ops-monitoring",
+  "documents",
+  "datacentre",
+  "mobile-app",
 ];
 
-/** Photo for each case study: the setting it ran in, then fallbacks. */
+/**
+ * Photo for each case study, wherever its card appears: one photo of its
+ * own, then a fallback for a page whose hero already uses it. No industry
+ * photos (photoPicker would skip them outside a hero anyway), so a case
+ * card never repeats an industry page's hero.
+ */
 export const CASE_PHOTOS: Record<string, string[]> = {
-  "multi-agent-ai-platform": ["ind-enterprise-it-and-workforce", "ops-monitoring", "ind-ai-automation"],
-  "enterprise-document-intelligence": ["ind-legal-tech", "documents", "ind-regulated-industries"],
-  "voice-recruitment-automation": ["ind-customer-operations", "voice-calls", "mobile-app"],
-  "meeting-intelligence-platform": ["ind-professional-services", "architecture-session", "product-sprint"],
-  "ai-ivr-platform": ["voice-calls", "ind-customer-operations", "ops-monitoring"],
-  "computer-vision-systems": ["edge-device", "vision-camera", "ind-enterprise-it-and-workforce"],
+  "multi-agent-ai-platform": ["ops-monitoring", "code-desk"],
+  "enterprise-document-intelligence": ["documents", "network"],
+  "voice-recruitment-automation": ["mobile-app", "voice-calls"],
+  "meeting-intelligence-platform": ["product-sprint", "architecture-session"],
+  "ai-ivr-platform": ["voice-calls", "mobile-app"],
+  "computer-vision-systems": ["edge-device", "vision-camera"],
 };
 
 /** The four service groups on /services. */

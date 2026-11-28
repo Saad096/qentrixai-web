@@ -3,12 +3,11 @@ import { Photo } from "@/components/ui/Photo";
 import { Section } from "@/components/ui/Section";
 import { SectionCta } from "@/components/ui/SectionCta";
 import { formatDate } from "@/lib/utils";
-import { allInsights, BLOG_HOST } from "@/lib/insights";
+import { allInsights } from "@/lib/insights";
+import { blogs } from "@/data/blogs";
 
 /**
- * The three newest articles, from this site and from blog.qentrix-ai.com.
- * Each card draws the scene for its topic; the subdomain's covers are not
- * reused here.
+ * The three newest articles on this site, each with its own photograph.
  */
 /** A photograph per topic: the service an article supports, or its own slug. */
 const TOPIC_PHOTO: Record<string, string> = {
@@ -41,8 +40,16 @@ function distinctPhotos(topics: string[]) {
 }
 
 export function InsightsRow() {
-  const latest = allInsights().slice(0, 3);
-  const photos = distinctPhotos(latest.map((p) => p.scene));
+  /* The three newest articles on this site: they are written for owners.
+     The subdomain's more technical pieces stay on /blogs, under "On our
+     blog". Each article carries its own photo (blogs.ts). */
+  const latest = allInsights()
+    .filter((p) => !p.external)
+    .slice(0, 3);
+  const fallback = distinctPhotos(latest.map((p) => p.scene));
+  const photos = latest.map(
+    (p, i) => blogs.find((b) => `local:${b.slug}` === p.key)?.photo ?? fallback[i]
+  );
 
   return (
     <Section
@@ -58,7 +65,7 @@ export function InsightsRow() {
               <div className="flex flex-1 flex-col gap-3 p-6">
                 <span className="text-sm text-muted">
                   {formatDate(post.date)}
-                  {post.external ? `, on ${BLOG_HOST}` : post.readingTime ? `, ${post.readingTime}` : ""}
+                  {post.external ? ", on our blog" : post.readingTime ? `, ${post.readingTime}` : ""}
                 </span>
                 <h3 className="text-xl text-text group-hover:underline group-hover:underline-offset-4">
                   {post.title}

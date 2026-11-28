@@ -26,6 +26,12 @@ export type CaseStudyDetail = {
   decisions: { choice: string; why: string; rejected: string }[];
   /** What carries instrumentation. Never what it reported. */
   measured: string[];
+  /**
+   * The change in plain words, for the result section. Every line restates
+   * something already in caseStudies.ts (problem, outcome) or the context
+   * above: nothing here is new information, and nothing is a number.
+   */
+  change: { before: string[]; now: string[] };
 };
 
 export const caseStudyDetail: Record<string, CaseStudyDetail> = {
@@ -66,6 +72,17 @@ export const caseStudyDetail: Record<string, CaseStudyDetail> = {
       "Cost per run, broken down by step",
       "Quality tests on the judgment steps, run before every change",
     ],
+    change: {
+      before: [
+        "A person carried the details from one system to the next by hand.",
+        "The same multi-step procedures ran many times a day across a CRM, a helpdesk and back-office tools.",
+      ],
+      now: [
+        "The procedures in scope run through the agents, step by step.",
+        "A person approves anything that spends money, contacts a customer or can't be undone.",
+        "Every run is recorded, action by action, and can be replayed.",
+      ],
+    },
   },
 
   "enterprise-document-intelligence": {
@@ -105,6 +122,17 @@ export const caseStudyDetail: Record<string, CaseStudyDetail> = {
       "How up to date the library is, source by source",
       "Questions still passed to the legal and operations teams, which is the number the system exists to reduce",
     ],
+    change: {
+      before: [
+        "Keyword search only found documents people already knew existed.",
+        "The legal and operations teams fielded a growing stream of questions the documents already answered.",
+      ],
+      now: [
+        "Staff get answers with a link to the source passage.",
+        "Each person only sees passages from documents they're allowed to open.",
+        "Answer quality is checked against test questions built with the client, on every change.",
+      ],
+    },
   },
 
   "voice-recruitment-automation": {
@@ -144,6 +172,17 @@ export const caseStudyDetail: Record<string, CaseStudyDetail> = {
       "How often calls transfer to a person, and what triggered each transfer",
       "Accuracy of what reaches the tracking system, spot-checked against the recording",
     ],
+    change: {
+      before: [
+        "Recruiters spent hours on first-round screening calls, asking the same questions.",
+        "Notes reached the applicant tracking system hours later, if at all, and follow-ups slipped.",
+      ],
+      now: [
+        "First-round screening calls run without a recruiter on the line.",
+        "Candidate details land in the tracking system as fields a recruiter can sort, with a searchable transcript.",
+        "Unusual calls transfer to a recruiter.",
+      ],
+    },
   },
 
   "meeting-intelligence-platform": {
@@ -183,6 +222,17 @@ export const caseStudyDetail: Record<string, CaseStudyDetail> = {
       "How much reviewers change each draft before releasing it, as the honest measure of draft quality",
       "How many actions reach the CRM or task list without retyping",
     ],
+    change: {
+      before: [
+        "Minutes arrived days late, sometimes a week after the meeting.",
+        "Actions were missed and decisions were disputed.",
+      ],
+      now: [
+        "Approved minutes go out the same day.",
+        "Each decision and action links to its meeting and to the person who approved it.",
+        "Nothing reaches a client until a reviewer approves it.",
+      ],
+    },
   },
 
   "ai-ivr-platform": {
@@ -190,7 +240,7 @@ export const caseStudyDetail: Record<string, CaseStudyDetail> = {
       "An old press-1 phone menu resolved few calls on its own, and the staff behind it repeated the same handful of answers all day. Most calls fell into a short list of known reasons. The menu wasn't built around those reasons.",
     constraints: [
       "Callers press zero. Any system that makes it harder to reach a person than the old menu did fails, whatever else it achieves.",
-      "The busiest hour is often the one nobody is rostered for, so the system had to absorb peaks without making callers wait.",
+      "The busiest hour is often the one nobody is scheduled for, so the system had to absorb peaks without making callers wait.",
       "Results had to be reported by call type. A single total hides every improvement.",
     ],
     flow: [
@@ -222,6 +272,17 @@ export const caseStudyDetail: Record<string, CaseStudyDetail> = {
       "Time to resolve a call, compared with the old menu",
       "Cost per call, by call type",
     ],
+    change: {
+      before: [
+        "A press-1 phone menu resolved few calls and frustrated callers.",
+        "Staff repeated the same handful of answers all day.",
+      ],
+      now: [
+        "The voice agent resolves the call types in scope.",
+        "Other calls reach a person with the transcript and the reason attached, so callers don't repeat themselves.",
+        "Staff spend their time on the harder calls.",
+      ],
+    },
   },
 
   "computer-vision-systems": {
@@ -261,5 +322,16 @@ export const caseStudyDetail: Record<string, CaseStudyDetail> = {
       "How long devices take to catch up after an outage",
       "An audit trail of attendance events that contains no face data",
     ],
+    change: {
+      before: [
+        "Attendance was checked by hand across several sites.",
+        "The checks were slow, inconsistent and hard to audit.",
+      ],
+      now: [
+        "Checks run on the device at each site and keep working through network outages.",
+        "Every attendance event can be audited.",
+        "No readable face data leaves the device.",
+      ],
+    },
   },
 };

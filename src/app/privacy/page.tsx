@@ -17,7 +17,7 @@ export default function PrivacyPage() {
             Privacy Policy
           </h1>
           <p className="mt-4 text-sm text-muted">
-            Last updated: 27 November 2026
+            Last updated: Nov 27, 2026
           </p>
         </Container>
       </section>
@@ -55,7 +55,7 @@ export default function PrivacyPage() {
 
             <h2>How we use it</h2>
             <ul>
-              <li>To respond to your enquiry and follow up.</li>
+              <li>To respond to your inquiry and follow up.</li>
               <li>To deliver the services agreed under a project contract.</li>
               <li>
                 To improve the website (aggregated, anonymous analytics only).

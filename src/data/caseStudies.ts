@@ -38,7 +38,7 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "multi-agent-ai-platform",
     title: "AI agents for back-office operations",
-    category: "Back-office automation",
+    category: "Business process agents",
     client: "Large company, operations team (NDA)",
     // [NEEDS: owner to confirm a publishable figure for hours lost; an earlier draft said "200+ hours a month".]
     problem:
@@ -46,7 +46,7 @@ export const caseStudies: CaseStudy[] = [
     solution:
       "A set of AI agents that work through the procedure step by step. Each action has fixed limits and retries, and a person approves anything that can't be undone. Every run is recorded.",
     outcome:
-      "The procedures in scope now run through the agents, with a person approving the important actions and a full record of every run. Handed over: the system, the rules for each action, the quality tests for the judgment steps and the monitoring dashboards.",
+      "The procedures in scope now run through the agents, with a person approving the important actions and a full record of every run. Handed over: the working system and its code, the rules that limit what each action may do, the quality tests for the steps that need judgment and the dashboards that show every run.",
     stack: ["LangGraph", "FastAPI", "Postgres", "Redis", "Langfuse", "Docker"],
     cover: "/products/neuromesh-1.png",
   },
@@ -62,7 +62,7 @@ export const caseStudies: CaseStudy[] = [
     solution:
       "Search that finds passages by meaning and by exact terms, pulls out key details, and answers with the source passage shown. A set of test questions is re-run on every change.",
     outcome:
-      "Staff get answers with a link to the source passage, limited to the documents they're allowed to open. Answer quality is checked against a set of test questions we built with the client. Handed over: the document pipeline, the tests and a quality dashboard.",
+      "Staff get answers with a link to the source passage, limited to the documents they're allowed to open. Answer quality is checked against a set of test questions we built with the client. Handed over: the pipeline that reads new and changed documents into the search, the set of test questions with their expected sources and a dashboard of answer quality.",
     stack: ["LlamaIndex", "Qdrant", "Elasticsearch", "FastAPI", "Langfuse"],
     cover: "",
   },
@@ -76,7 +76,7 @@ export const caseStudies: CaseStudy[] = [
     solution:
       "A voice agent that makes first-round screening calls, writes structured notes and sends them straight to the recruitment system. Unusual calls go to a recruiter.",
     outcome:
-      "First-round screening calls run without a recruiter on the line. Candidate details land in the applicant tracking system with a searchable transcript, and unusual calls transfer to a person. Handed over: the call flow, the connection to the tracking system and speed dashboards.",
+      "First-round screening calls run without a recruiter on the line. Candidate details land in the applicant tracking system with a searchable transcript, and unusual calls transfer to a person. Handed over: the call flow and its rules for passing a call to a recruiter, the connection to the applicant tracking system and a dashboard of reply speed and transfers.",
     stack: ["Twilio", "WhisperX", "Parakeet", "FastAPI", "PostgreSQL", "Docker"],
     cover: "",
   },
@@ -91,7 +91,7 @@ export const caseStudies: CaseStudy[] = [
       "A system that transcribes meetings, labels who spoke, drafts minutes as decisions and actions, and publishes only after a reviewer approves. Approved minutes go to the CRM and email.",
     // [NEEDS: owner to confirm "same day instead of up to a week" is still accurate.]
     outcome:
-      "Approved minutes go out the same day, where they used to take up to a week. Each decision and action links to its meeting and to the person who approved it. Handed over: the system, the approval workflow and a test set for speaker labels.",
+      "Approved minutes go out the same day, where they used to take up to a week. Each decision and action links to its meeting and to the person who approved it. Handed over: the system and its code, the approval workflow and a test set of the firm's own recordings for checking speaker labels.",
     stack: ["Next.js", "FastAPI", "WhisperX", "Postgres", "Redis", "Langfuse"],
     cover: "/products/minutely-2.png",
   },
@@ -120,7 +120,7 @@ export const caseStudies: CaseStudy[] = [
       "Face recognition that runs on the device at each site, with checks against photos held up to the camera, encrypted face data and a central audit log. Sites keep working when the network drops.",
     // [NEEDS: owner-approved verification speed before quoting a figure; an earlier draft said "sub-second".]
     outcome:
-      "Checks run on the device and keep working through network outages. Every attendance event can be audited, and no readable face data leaves the device. Handed over: the device software, the photo-spoofing tests and the audit log.",
+      "Checks run on the device and keep working through network outages. Every attendance event can be audited, and no readable face data leaves the device. Handed over: the software on each device, the tests that check it catches a photo held up to the camera and the audit log of attendance events.",
     stack: ["PyTorch", "ONNX Runtime", "FastAPI", "Postgres", "Docker"],
     cover: "",
   },

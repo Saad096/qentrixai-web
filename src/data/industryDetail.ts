@@ -76,7 +76,7 @@ export const industryDetail: Record<string, IndustryDetail> = {
 
   "property-and-real-estate": {
     intro:
-      "Property businesses run on phone calls, documents and follow-ups: tenants reporting repairs, buyers asking about viewings, leases with dates buried in the small print. Many firms have tried AI tools, but few have got the results they wanted. We're taking first engagements in this sector. The closest work we've done is the phone-menu replacement in our call center case study, plus our VoxRoute, NurtureHQ and DocumentAI prototypes.",
+      "Property businesses run on phone calls, documents and follow-ups: tenants reporting repairs, buyers asking about showings, leases with dates buried in the small print. That holds for property managers and real estate agents in the US, and for estate agents and property managers in the UK. Many firms have tried AI tools, but few have seen the results they wanted. We're taking first engagements in this sector. The closest work we've done is the phone-menu replacement in our call center case study, plus our VoxRoute, NurtureHQ and DocumentAI prototypes.",
     pressures: [
       {
         title: "Pilots everywhere, results rarely",
@@ -84,21 +84,21 @@ export const industryDetail: Record<string, IndustryDetail> = {
       },
       {
         title: "The phones never stop",
-        body: "Repair reports, rent questions, viewing requests and contractor calls arrive all day and after hours. A missed call is a frustrated tenant or a lost instruction.",
+        body: "Repair reports, rent questions, showing requests and contractor calls arrive all day and after hours. A missed call is a frustrated tenant or a lost listing.",
       },
       {
         title: "Key dates hide in the leases",
-        body: "Break clauses, rent reviews and notice periods sit in hundreds of documents. Missing one can cost a year's rent or a negotiating position.",
+        body: "Early-termination options, rent reviews and notice periods sit in hundreds of documents. Missing one can cost a year's rent or a negotiating position.",
       },
     ],
     build: [
       {
         title: "Tenant and maintenance calls answered",
-        body: "A voice agent that takes repair reports, answers common questions and books contractors or viewings into your system. Urgent calls, such as a leak, go straight to a person.",
+        body: "A voice agent that takes repair reports, answers common questions and books contractors or showings into your system. Urgent calls, such as a leak, go straight to a person.",
       },
       {
         title: "Leases read and dates tracked",
-        body: "Rent reviews, breaks, notice periods and service-charge terms pulled from each lease, with a link to the clause. Uncertain readings go to a person to check.",
+        body: "Rent reviews, termination options, notice periods and service-charge terms pulled from each lease, with a link to the clause. Uncertain readings go to a person to check.",
       },
       {
         title: "Off-the-shelf or custom, decided honestly",
@@ -110,7 +110,7 @@ export const industryDetail: Record<string, IndustryDetail> = {
 
   "professional-services": {
     intro:
-      "Accountancy, consulting and engineering firms take in documents and send out decisions. Much of the time between the two goes on reading, re-keying, minuting and drafting, and none of it is billable. Our client work here is the approved meeting minutes in our consulting-firm case study, where nothing reaches a client until a person releases it.",
+      "Accounting, consulting and engineering firms take in documents and send out decisions. Much of the time between the two goes on reading, re-keying, minuting and drafting, and none of it is billable. Our client work here is the approved meeting minutes in our consulting-firm case study, where nothing reaches a client until a person releases it.",
     pressures: [
       {
         title: "Pilots that didn't pay",
@@ -216,7 +216,7 @@ export const industryDetail: Record<string, IndustryDetail> = {
     pressures: [
       {
         title: "Calls arrive in waves",
-        body: "Staffing is planned for the average day, but the queue is set by the busiest hour, which is often the one nobody is rostered for.",
+        body: "Staffing is planned for the average day, but the queue is set by the busiest hour, which is often the one nobody is scheduled for.",
       },
       {
         title: "Nobody checks how sure the system is",
@@ -348,7 +348,7 @@ export const industryDetail: Record<string, IndustryDetail> = {
 
   "legal-tech": {
     intro:
-      "Legal work is careful reading under time pressure, and a miss costs far more than a slow read. A confident summary that cites nothing is worse than no system, because it looks checked. For law firms, solicitors and in-house teams, we build so a lawyer can verify any answer in one click. Audit and data-location points are covered on the regulated industries page.",
+      "Legal work is careful reading under time pressure, and a miss costs far more than a slow read. A confident summary that cites nothing is worse than no system, because it looks checked. For law firms, including solicitors' practices in the UK, and for in-house legal teams, we build so a lawyer can verify any answer in one click. Audit and data-location points are covered on the regulated industries page.",
     pressures: [
       {
         title: "A summary without its clause is unusable",
@@ -424,7 +424,7 @@ export const industryDetail: Record<string, IndustryDetail> = {
       },
       {
         title: "Signals arrive scattered",
-        body: "Orders, support tickets, news and enquiries each say something about an account, in four places and on four schedules.",
+        body: "Orders, support tickets, news and inquiries each say something about an account, in four places and on four schedules.",
       },
       {
         title: "Generic emails get ignored",

@@ -2,16 +2,21 @@ import Link from "next/link";
 import { Section } from "@/components/ui/Section";
 import { Photo } from "@/components/ui/Photo";
 import { CtaBlock, CLOSING } from "@/components/sections/FaqCta";
-import { industryPhoto } from "@/components/sections/IndustriesGrid";
+import { industryPhoto, FOCUS_INDUSTRIES } from "@/components/sections/IndustriesGrid";
 import { DetailHero } from "@/components/sections/detail/DetailHero";
 import { industries, type Industry } from "@/data/industries";
 import { INDEX_PHOTOS } from "@/data/servicePhotos";
 import { buildMetadata, breadcrumbJsonLd, itemListJsonLd } from "@/lib/seo";
 
 /**
- * The industries hub. Every industry keeps its own page. Grouped by client
- * work: a sector counts as "worked in" only when a case study sits behind
- * it. Our own prototypes are shown, but don't count as client work
+ * The industries hub. Every industry keeps its own page.
+ *
+ * Order follows the home page: the eight sectors this site is aimed at come
+ * first, in the same order as the home grid (FOCUS_INDUSTRIES), then the
+ * rest in data order. Each card says honestly what sits behind it, client
+ * case studies or our own prototypes, but says it after the description,
+ * so a manufacturer reads what we'd build before reading that we haven't
+ * worked in the sector yet. Our own prototypes never count as client work
  * (audit §4.3).
  */
 export const metadata = buildMetadata({
@@ -25,7 +30,7 @@ function evidence(ind: Industry) {
   const c = ind.cases.length;
   const p = ind.products?.length ?? 0;
   const parts = [
-    c > 0 ? `${c} client case ${c === 1 ? "study" : "studies"}` : "Taking first clients",
+    c > 0 ? `${c} client case ${c === 1 ? "study" : "studies"}` : "No client work in this sector yet",
     p > 0 ? `${p} ${p === 1 ? "prototype" : "prototypes"} of our own` : "",
   ].filter(Boolean);
   return parts.join("; ");
@@ -40,17 +45,17 @@ function IndustryCard({ ind, featured = false }: { ind: Industry; featured?: boo
       <Photo
         slug={industryPhoto(ind.slug)}
         small
-        /* A wide card's photo is a strip, so it ends level with its neighbour's. */
+        /* A wide card's photo is a strip, so it ends level with its neighbor's. */
         aspect={featured ? "aspect-[16/10] lg:aspect-[16/5]" : "aspect-[16/10]"}
         sizes={featured ? "(min-width: 1024px) 64vw, 100vw" : "(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw"}
         decorative
       />
       <div className="flex flex-1 flex-col p-6 md:p-7">
-        <span className="text-sm text-muted">{evidence(ind)}</span>
-        <h3 className="mt-2 text-xl text-text">{ind.name}</h3>
+        <h3 className="text-xl text-text">{ind.name}</h3>
         <p className="mt-3 text-base text-text-2">{ind.line}</p>
+        <p className="mt-4 text-sm text-muted">{evidence(ind)}</p>
         <span className="mt-auto pt-5 text-sm font-semibold text-link group-hover:underline group-hover:underline-offset-4">
-          AI for {ind.name.replace(/^[A-Z][a-z]+\b/, (m) => m.toLowerCase())}
+          {ind.linkLabel}
         </span>
       </div>
     </Link>
@@ -58,10 +63,11 @@ function IndustryCard({ ind, featured = false }: { ind: Industry; featured?: boo
 }
 
 export default function IndustriesPage() {
-  const score = (i: Industry) => i.cases.length;
-  // Most client work first, so the strongest work leads the page.
-  const shipped = industries.filter((i) => score(i) > 0).sort((a, b) => score(b) - score(a));
-  const ready = industries.filter((i) => score(i) === 0);
+  // The home page's eight sectors first, in the home page's order.
+  const focus = FOCUS_INDUSTRIES.map((slug) => industries.find((i) => i.slug === slug)).filter(
+    (i): i is Industry => Boolean(i)
+  );
+  const more = industries.filter((i) => !FOCUS_INDUSTRIES.includes(i.slug));
 
   /* Spans that keep every row full. Two columns: an odd count puts the
      first card across the row. Three columns: a remainder of one widens
@@ -108,12 +114,12 @@ export default function IndustriesPage() {
 
       <Section
         ground="base"
-        heading="Sectors where we've done client work"
-        lede={`${shipped.length} sectors with at least one client case study behind them.`}
+        heading="The sectors we focus on"
+        lede="Each card says what sits behind it: client case studies, prototypes of our own, or neither yet. Where we haven't worked in a sector, its page points to the closest work we have done."
       >
         <ul className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {shipped.map((ind, i) => {
-            const { cls, wide } = span(i, shipped.length);
+          {focus.map((ind, i) => {
+            const { cls, wide } = span(i, focus.length);
             return (
               <li key={ind.slug} className={cls || undefined}>
                 <IndustryCard ind={ind} featured={wide} />
@@ -125,15 +131,18 @@ export default function IndustriesPage() {
 
       <Section
         ground="band"
-        heading="Sectors where we're taking first clients"
-        lede="We haven't done client work in these sectors yet. Each page describes what we'd build and points to the closest work we have done."
+        heading="More sectors, and work that spans them"
+        lede="Further sectors, each with its own page, plus three that cut across industries: customer operations, AI automation and consumer apps."
       >
         <ul className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {ready.map((ind, i) => (
-            <li key={ind.slug} className={ready.length % 2 === 1 && i === ready.length - 1 ? "md:col-span-2 lg:col-span-1" : undefined}>
-              <IndustryCard ind={ind} />
-            </li>
-          ))}
+          {more.map((ind, i) => {
+            const { cls, wide } = span(i, more.length);
+            return (
+              <li key={ind.slug} className={cls || undefined}>
+                <IndustryCard ind={ind} featured={wide} />
+              </li>
+            );
+          })}
         </ul>
       </Section>
 

@@ -131,7 +131,8 @@ export default async function CaseStudyDetail({ params }: { params: Promise<Para
     .slice(0, 3)
     .map((c) => ({ study: c, photo: photos.pick(CASE_PHOTOS[c.slug] ?? []) }));
 
-  const firstSentence = study.solution.split(/(?<=\.)\s/)[0];
+  // The hero leads with what changed for the client, not with what we built.
+  const headline = result.split(/(?<=\.)\s/)[0];
   const measuredInBuild = owned.length > 0;
 
   return (
@@ -157,7 +158,7 @@ export default async function CaseStudyDetail({ params }: { params: Promise<Para
           { name: study.title },
         ]}
         title={study.title}
-        sub={firstSentence}
+        sub={headline}
         photo={heroPhoto}
         secondary={{ label: "All client case studies", href: "/case-studies" }}
         facts={[
@@ -172,7 +173,6 @@ export default async function CaseStudyDetail({ params }: { params: Promise<Para
               study.category
             ),
           },
-          { label: "Built with", value: study.stack.join(", ") },
         ]}
       />
 
@@ -255,10 +255,11 @@ export default async function CaseStudyDetail({ params }: { params: Promise<Para
         </Section>
       )}
 
-      {/* Result and handover */}
+      {/* Result and handover. The result and the before/now lists share the
+          row; what the client keeps runs the full width under them. */}
       <Section ground="band">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
-          <div className="lg:col-span-7">
+          <div className={detail?.change ? "lg:col-span-5" : "lg:col-span-12"}>
             <h2 className="text-3xl text-text">The result</h2>
             <p className="mt-6 max-w-measure text-md text-text">{result}</p>
             {study.metric ? (
@@ -269,45 +270,71 @@ export default async function CaseStudyDetail({ params }: { params: Promise<Para
             ) : (
               <p className="mt-6 max-w-measure text-base text-muted">
                 The figures are the client&rsquo;s to publish, and they haven&rsquo;t. This page says
-                what we measured and stops there.
+                what changed and what we measured, and stops there.
               </p>
             )}
           </div>
-          <div className="rounded-lg bg-bg p-7 shadow-1 md:p-9 lg:col-span-5">
-            {owned.length > 0 ? (
-              <>
-                <h3 className="text-xl text-text">What the client keeps</h3>
+          {detail?.change && (
+            <div className="grid gap-6 sm:grid-cols-2 lg:col-span-7">
+              <div className="rounded-lg bg-bg p-7 shadow-1">
+                <h3 className="text-xl text-text">Before</h3>
                 <ul className="mt-5 space-y-4">
-                  {owned.map((o) => (
-                    <li key={o} className="flex gap-3 text-md text-text">
-                      <Check aria-hidden className="mt-1 size-5 shrink-0 text-link" />
-                      {o}
+                  {detail.change.before.map((b) => (
+                    <li key={b} className="text-md text-text-2">
+                      {b}
                     </li>
                   ))}
                 </ul>
-              </>
-            ) : (
-              detail && (
-                <>
-                  <h3 className="text-xl text-text">What the client&rsquo;s staff can see</h3>
-                  <ul className="mt-5 space-y-4">
-                    {detail.measured.map((m) => (
-                      <li key={m} className="flex gap-3 text-md text-text">
-                        <Check aria-hidden className="mt-1 size-5 shrink-0 text-link" />
-                        {m}
-                      </li>
-                    ))}
-                  </ul>
-                </>
-              )
-            )}
-          </div>
+              </div>
+              <div className="rounded-lg bg-bg p-7 shadow-1">
+                <h3 className="text-xl text-text">Now</h3>
+                <ul className="mt-5 space-y-4">
+                  {detail.change.now.map((n) => (
+                    <li key={n} className="flex gap-3 text-md text-text">
+                      <Check aria-hidden className="mt-1 size-5 shrink-0 text-link" />
+                      {n}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          )}
         </div>
+
+        {owned.length > 0 ? (
+          <div className="mt-6 rounded-lg bg-bg p-7 shadow-1 md:p-9">
+            <h3 className="text-xl text-text">What the client keeps</h3>
+            <p className="mt-2 max-w-measure text-base text-text-2">
+              Handed over at the end of the work. The code and the documentation are the client&rsquo;s.
+            </p>
+            <ul className="mt-6 grid gap-x-10 gap-y-4 md:grid-cols-2">
+              {owned.map((o) => (
+                <li key={o} className="flex gap-3 text-md text-text">
+                  <Check aria-hidden className="mt-1 size-5 shrink-0 text-link" />
+                  {o}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : (
+          detail && (
+            <div className="mt-6 rounded-lg bg-bg p-7 shadow-1 md:p-9">
+              <h3 className="text-xl text-text">What the client&rsquo;s staff can see</h3>
+              <ul className="mt-6 grid gap-x-10 gap-y-4 md:grid-cols-2">
+                {detail.measured.map((m) => (
+                  <li key={m} className="flex gap-3 text-md text-text">
+                    <Check aria-hidden className="mt-1 size-5 shrink-0 text-link" />
+                    {m}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )
+        )}
       </Section>
 
       {/* Related services, products and industries */}
-      {(used.length > 0 || built.length > 0 || domains.length > 0) && (
-        <Section ground="base" heading="Services and prototypes behind this work">
+      <Section ground="base" heading="Services and prototypes behind this work">
           <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
             <div className={built.length > 0 ? "space-y-10 lg:col-span-4" : "grid gap-10 md:grid-cols-2 lg:col-span-12"}>
               {used.length > 0 && (
@@ -359,8 +386,21 @@ export default async function CaseStudyDetail({ params }: { params: Promise<Para
               </div>
             )}
           </div>
+
+          {/* The tool names matter to an IT team, not to the owner reading
+              the result, so they sit last and say who they're for. */}
+          <div className={`mt-12 border-t ${rule} pt-8`}>
+            <h3 className="text-lg text-text">For your IT team</h3>
+            <p className="mt-1 text-sm text-muted">The main tools this system was built with.</p>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {study.stack.map((t) => (
+                <li key={t} className="rounded-sm bg-surface px-3 py-1.5 text-sm text-text-2">
+                  {t}
+                </li>
+              ))}
+            </ul>
+          </div>
         </Section>
-      )}
 
       <Section ground="band" heading="More case studies">
         <ul className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">

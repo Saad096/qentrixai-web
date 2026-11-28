@@ -181,7 +181,7 @@ export const serviceDetail: Record<string, ServiceDetail> = {
     signals: [
       "A process with simple steps and a complicated sequence",
       "Work that already follows a written procedure",
-      "A trial agent nobody will let near live customer data",
+      "A trial agent that works in testing but isn't yet trusted with live customer data",
     ],
     stages: [
       {
@@ -633,7 +633,7 @@ export const serviceDetail: Record<string, ServiceDetail> = {
       {
         question: "How is this different from managed AI support?",
         answer:
-          "Here we set up the tools and your team runs them. With managed AI support, we run them for you. Many clients start here and add support only for out-of-hours cover.",
+          "Here we set up the tools and your team runs them. With managed AI support, we run them for you. Many clients start here and add support only for after-hours coverage.",
       },
       {
         question: "What does an automatic quality check test?",

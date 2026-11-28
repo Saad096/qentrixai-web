@@ -3,8 +3,12 @@
  *
  * They live on the subdomain and stay canonical there: the site lists them
  * and links out rather than copying them, so search engines see one URL per
- * article. Titles are the articles' own; the one-line summaries are written
- * for this listing, in plain words for owners and senior managers. `service` links each post to the service page it
+ * article. Titles are the articles' own, exactly as published, so they stay
+ * as they are here even where their style differs from this site's. The
+ * summaries are written for this listing, in plain words for owners and
+ * senior managers, and say when a piece is written for IT teams or when a
+ * title's figure comes from sources cited in the article. /blogs lists these
+ * under "On our blog". `service` links each post to the service page it
  * supports (hub and spoke).
  *
  * Source: https://blog.qentrix-ai.com/sitemap.xml, read 2026-11-27. Add new
@@ -36,7 +40,7 @@ export const externalPosts: ExternalPost[] = [
     title: "Five Enterprise Criteria to Choose Hybrid Retrieval for Engineers",
     date: "2026-10-07",
     summary:
-      "Why the best document search combines search by meaning with search by exact words, and five questions to decide whether your business needs both.",
+      "Written for IT teams. Why document search works best when it looks for meaning and for exact words together, and five questions for deciding whether your business needs both.",
     url: `${BASE}/hybrid-retrieval`,
     service: "rag-enterprise-search",
   },
@@ -45,7 +49,7 @@ export const externalPosts: ExternalPost[] = [
     title: "Choose Elastic or OpenSearch in Two Weeks: SRE Benchmark Plan",
     date: "2026-10-06",
     summary:
-      "A two-week trial plan for choosing between two common search systems, Elastic and OpenSearch, with the cost and running checks to make.",
+      "Written for IT teams. A two-week trial plan for choosing between two common search systems, Elastic and OpenSearch, with the cost and running checks to make before committing.",
     url: `${BASE}/elastic-vs-opensearch`,
     service: "rag-enterprise-search",
   },
@@ -72,7 +76,7 @@ export const externalPosts: ExternalPost[] = [
     title: "Cut LLM Bills 10–40% with Pareto First Enterprise Cost Optimization",
     date: "2026-10-03",
     summary:
-      "How to lower a growing AI bill: check the invoices, fix the few features that cost the most, then reuse answers and send easy requests to cheaper models.",
+      "The range in the title is an estimate from industry guidance the article cites, not a result we measured. How to lower a growing AI bill: check the invoices, fix the costliest features first, then reuse answers and send easy requests to cheaper models.",
     url: `${BASE}/llm-cost-optimization`,
     service: "inference-engineering",
   },
@@ -81,7 +85,7 @@ export const externalPosts: ExternalPost[] = [
     title: "Tech & Ops: 7 Step Reconcile or Refuse Bank Statement Parsing",
     date: "2026-10-02",
     summary:
-      "A seven-step method for reading bank statements automatically that rejects any statement whose figures don't add up, instead of guessing.",
+      "Written for finance and IT teams. A seven-step method for reading bank statements automatically, which sends back any statement whose figures don't add up so nobody acts on a guess.",
     url: `${BASE}/bank-statement-parsing`,
     service: "nlp-document-ai",
   },

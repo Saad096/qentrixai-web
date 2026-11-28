@@ -403,7 +403,7 @@ export const serviceCopy: Record<string, ServiceCopy> = {
       { text: "You want a written guarantee of legal compliance. That sign-off belongs to your legal adviser." },
     ],
     problems: [
-      { q: "What does the EU AI Act require of us, and when?", a: "It depends on how each system is used. Staff AI-literacy duties have applied since 2 February 2025, and the rules for high-risk uses such as hiring are now scheduled from 2 December 2027. We map your uses to the duties and the records each needs." },
+      { q: "What does the EU AI Act require of us, and when?", a: "It depends on how each system is used. Staff AI-literacy duties have applied since February 2, 2025, and the rules for high-risk uses such as hiring are now scheduled from December 2, 2027. We map your uses to the duties and the records each needs." },
       { q: "Does it apply to us if we're in the US or UK?", a: "It can, if your AI is used in the EU or its output affects people there. The assessment sets out which of your uses are in scope." },
       { q: "How do we test an AI system before launch?", a: "With tests built from your real cases, deliberate attempts to make it misbehave, and a rule that it can't go live until it passes." },
       { q: "Can we explain a bad answer to an auditor?", a: "Logs record every question, source and answer, so you can show what happened and why." },

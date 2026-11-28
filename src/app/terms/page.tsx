@@ -17,7 +17,7 @@ export default function TermsPage() {
             Terms of Service
           </h1>
           <p className="mt-4 text-sm text-muted">
-            Last updated: 27 November 2026
+            Last updated: Nov 27, 2026
           </p>
         </Container>
       </section>
@@ -84,7 +84,7 @@ export default function TermsPage() {
             <p>
               Our robots.txt allows search, AI answer and AI training crawlers
               and blocks a short list of scraping tools. Accessing the Site by
-              an automated means it disallows is unauthorised access under these
+              an automated means it disallows is unauthorized access under these
               Terms, regardless of whether the request was technically
               permitted. Our case studies, product descriptions and written
               research are original work; copying them is copyright
