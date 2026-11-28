@@ -8,6 +8,12 @@
  * Runbook styling: control radius, a border-strong outline (3:1), 16px text
  * so iOS doesn't zoom on focus, and the global focus ring. Optional fields
  * say so; required ones don't need a star.
+ *
+ * Review round 1, defect 16: budget bands start at 25k and are shown in the
+ * visitor's currency (USD, GBP or EUR, guessed from their time zone after
+ * mount; the chosen text, symbol included, is what the email carries).
+ * Validation is our own: each error is written under its field, linked by
+ * `aria-describedby`, and focus moves to the first invalid field.
  */
 import * as React from "react";
 import { Loader2, Check, ChevronDown } from "lucide-react";
@@ -30,14 +36,47 @@ const problems = [
  "Something else, or not sure",
 ];
 
-const budgets = [
- "Under $5k (exploring)",
- "$5k – $15k",
- "$15k – $40k",
- "$40k – $100k",
- "$100k+",
- "Not sure yet",
-];
+type Currency = { symbol: string; code: string };
+const USD: Currency = { symbol: "$", code: "USD" };
+const GBP: Currency = { symbol: "\u00a3", code: "GBP" };
+const EUR: Currency = { symbol: "\u20ac", code: "EUR" };
+
+/** European zones outside the euro; every other Europe/* zone except the UK gets EUR. */
+const NON_EURO_EUROPE = ["Europe/Zurich", "Europe/Oslo", "Europe/Stockholm", "Europe/Copenhagen", "Europe/Warsaw", "Europe/Prague", "Europe/Budapest", "Europe/Bucharest", "Europe/Sofia", "Europe/Belgrade", "Europe/Istanbul", "Europe/Moscow", "Europe/Kiev", "Europe/Kyiv", "Europe/Minsk"];
+
+function guessCurrency(): Currency {
+  try {
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+    if (["Europe/London", "Europe/Belfast", "Europe/Guernsey", "Europe/Jersey", "Europe/Isle_of_Man"].includes(tz)) return GBP;
+    if (tz.startsWith("Europe/") && !NON_EURO_EUROPE.includes(tz)) return EUR;
+  } catch {
+    /* fall through */
+  }
+  return USD;
+}
+
+function budgetsIn({ symbol: c }: Currency) {
+  return [
+    `Under ${c}25k`,
+    `${c}25k \u2013 ${c}75k`,
+    `${c}75k \u2013 ${c}150k`,
+    `${c}150k \u2013 ${c}300k`,
+    `${c}300k or more`,
+    "Not sure yet",
+  ];
+}
+
+type Errors = Partial<Record<"name" | "email" | "message", string>>;
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function validate(data: Record<string, string>): Errors {
+  const errors: Errors = {};
+  if (!data.name?.trim()) errors.name = "Please enter your name.";
+  if (!data.email?.trim()) errors.email = "Please enter your work email, so we can reply.";
+  else if (!EMAIL_RE.test(data.email.trim())) errors.email = "That email address looks incomplete. Please check it.";
+  if (!data.message?.trim()) errors.message = "Please describe the problem in a sentence or two.";
+  return errors;
+}
 
 type State =
   | { status: "idle" }
@@ -58,15 +97,31 @@ export function ContactForm({
   compact?: boolean;
 } = {}) {
   const [state, setState] = React.useState<State>({ status: "idle" });
+  const [errors, setErrors] = React.useState<Errors>({});
+  const [currency, setCurrency] = React.useState<Currency>(USD);
+  const uid = React.useId();
   const pair = compact ? "grid gap-4" : "grid gap-4 sm:grid-cols-2";
+
+  React.useEffect(() => setCurrency(guessCurrency()), []);
+
+  const clearError = (name: keyof Errors) =>
+    setErrors((e) => (e[name] ? { ...e, [name]: undefined } : e));
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setState({ status: "submitting" });
     const form = e.currentTarget;
-    const data = Object.fromEntries(new FormData(form).entries());
+    const data = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
 
-    if ((data as Record<string, string>).honeypot) {
+    const found = validate(data);
+    setErrors(found);
+    const firstBad = (["name", "email", "message"] as const).find((k) => found[k]);
+    if (firstBad) {
+      form.querySelector<HTMLElement>(`[name="${firstBad}"]`)?.focus();
+      return;
+    }
+
+    setState({ status: "submitting" });
+    if (data.honeypot) {
       setState({ status: "success", message: SUCCESS });
       return;
     }
@@ -101,7 +156,7 @@ export function ContactForm({
   }
 
   return (
-    <form onSubmit={onSubmit} className="grid gap-4">
+    <form onSubmit={onSubmit} noValidate className="grid gap-4">
       <input
         type="text"
         name="honeypot"
@@ -113,8 +168,19 @@ export function ContactForm({
       />
 
       <div className={pair}>
-        <Field label="Name" name="name" type="text" required autoComplete="name" />
-        <Field label="Work email" name="email" type="email" required autoComplete="email" inputMode="email" placeholder="you@company.com" />
+        <Field label="Name" name="name" type="text" required autoComplete="name" error={errors.name} errorId={`${uid}-name`} onEdit={() => clearError("name")} />
+        <Field
+          label="Work email"
+          name="email"
+          type="email"
+          required
+          autoComplete="email"
+          inputMode="email"
+          placeholder="you@company.com"
+          error={errors.email}
+          errorId={`${uid}-email`}
+          onEdit={() => clearError("email")}
+        />
       </div>
       <div className={pair}>
         <Field label="Company" optional name="company" type="text" autoComplete="organization" />
@@ -122,7 +188,7 @@ export function ContactForm({
       </div>
       <div className={pair}>
         <Select label="What would you like help with?" optional name="service" options={problems} />
-        <Select label="Budget range" optional name="budget" options={budgets} />
+        <Select label={`Budget range (${currency.code})`} optional name="budget" options={budgetsIn(currency)} />
       </div>
       <Field
         label="Describe the problem"
@@ -130,6 +196,9 @@ export function ContactForm({
         type="textarea"
         required
         hint="What takes your staff too long today, what you've tried, and when you'd like it solved."
+        error={errors.message}
+        errorId={`${uid}-message`}
+        onEdit={() => clearError("message")}
       />
 
       {/* Left-aligned with the fields; full width on a phone, where a
@@ -208,6 +277,9 @@ function Field({
   inputMode,
   placeholder,
   hint,
+  error,
+  errorId,
+  onEdit,
 }: {
   label: string;
   name: string;
@@ -218,7 +290,17 @@ function Field({
   inputMode?: "text" | "email" | "tel" | "numeric" | "url";
   placeholder?: string;
   hint?: string;
+  error?: string;
+  errorId?: string;
+  onEdit?: () => void;
 }) {
+  const a11y = {
+    "aria-required": required || undefined,
+    "aria-invalid": error ? true : undefined,
+    "aria-describedby": error && errorId ? errorId : undefined,
+    onInput: onEdit,
+  };
+  const cls = cn(inputClass, error && "border-danger");
   return (
     <label className="block">
       <span className={labelClass}>
@@ -229,22 +311,27 @@ function Field({
       {type === "textarea" ? (
         <textarea
           name={name}
-          required={required}
           autoComplete={autoComplete}
           rows={5}
           placeholder={placeholder}
-          className={cn(inputClass, "mt-2 resize-y")}
+          className={cn(cls, "mt-2 resize-y")}
+          {...a11y}
         />
       ) : (
         <input
           name={name}
           type={type}
-          required={required}
           autoComplete={autoComplete}
           inputMode={inputMode}
           placeholder={placeholder}
-          className={cn(inputClass, "mt-2")}
+          className={cn(cls, "mt-2")}
+          {...a11y}
         />
+      )}
+      {error && (
+        <span id={errorId} className="mt-1.5 block text-sm font-semibold text-danger">
+          {error}
+        </span>
       )}
     </label>
   );

@@ -5,11 +5,13 @@
  * the system checks the order and the policy, drafts a reply, and a refund
  * over the limit goes to a manager. Each step shows its time and cost, the
  * way the activity log a client gets at handover shows it. The example is
- * illustrative (labelled as such on screen) and loops while visible.
+ * illustrative (labeled as such on screen) and loops while visible.
  *
  * Motion answers the content: each step lands when its call "finishes",
  * the totals count with it. Under prefers-reduced-motion the finished run
  * is shown still. Off-screen it pauses, so it costs nothing while you read.
+ * It opens on the finished run (never "0 of 5 steps") and replays from
+ * there. Row text wraps on narrow phones instead of truncating.
  */
 import * as React from "react";
 
@@ -34,7 +36,8 @@ export function LiveRun({ className = "" }: { className?: string }) {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) return;
     let visible = true;
-    let step = 0;
+    // Start on the finished run, already shown by the server render.
+    let step = RUN.length;
     let timer: ReturnType<typeof setTimeout>;
     const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting), { threshold: 0.2 });
     if (ref.current) io.observe(ref.current);
@@ -47,8 +50,7 @@ export function LiveRun({ className = "" }: { className?: string }) {
       const wait = step === 0 ? 700 : step <= RUN.length ? Math.max(520, Math.min(RUN[step - 1].ms, 1400)) : 1600;
       timer = setTimeout(tick, wait);
     };
-    setDone(0);
-    timer = setTimeout(tick, 600);
+    timer = setTimeout(tick, 1600);
     return () => {
       clearTimeout(timer);
       io.disconnect();
@@ -102,8 +104,8 @@ export function LiveRun({ className = "" }: { className?: string }) {
                 {s.kind === "review" ? "!" : isDone ? "✓" : i + 1}
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-sm font-semibold">{s.label}</span>
-                <span className={`block truncate text-xs ${isDone ? "text-text-2" : "text-muted"}`}>{s.detail}</span>
+                <span className="block text-sm font-semibold sm:truncate">{s.label}</span>
+                <span className={`block text-xs sm:truncate ${isDone ? "text-text-2" : "text-muted"}`}>{s.detail}</span>
               </span>
               <span className="font-data shrink-0 text-right text-xs text-text-2">
                 {s.kind === "review" ? (isDone ? "waiting" : "") : isDone ? fmtMs(s.ms) : isNext ? "working" : ""}

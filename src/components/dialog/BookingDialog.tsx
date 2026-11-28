@@ -21,7 +21,7 @@
  *   background_color / text_color /    so it is our palette, not Calendly's
  *   primary_color                      white. Hex without the #.
  *
- * The colours are read from the live tokens rather than hard-coded, so the
+ * The colors are read from the live tokens rather than hard-coded, so the
  * embed follows the theme. Changing theme remounts the iframe by key, which
  * is the only way -- Calendly reads these once at load.
  */

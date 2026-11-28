@@ -19,7 +19,7 @@ const principles = [
   },
   {
     title: "Production first",
-    body: "A demo takes a week. Keeping a system working on Monday morning takes the rest of the year. We treat evals, observability and rollback as part of the feature.",
+    body: "A demo takes a week. Keeping a system working on Monday morning takes the rest of the year. Testing the answers, watching the system in daily use and being able to roll a release back are part of the work, not extras.",
   },
   {
     title: "Async by default",
@@ -90,50 +90,44 @@ export default function CareersPage() {
       </PageHeading>
 
       <Section heading="How we work together" ground="band">
-        <dl className="mt-10 grid gap-x-12 md:grid-cols-2">
+        {/* Four short principles in one row from lg, two from md: each
+            column is a readable measure, with no empty half-cells (review
+            round 1, defect 21). */}
+        <dl className="mt-10 grid gap-x-10 gap-y-2 md:grid-cols-2 lg:grid-cols-4">
           {principles.map((p) => (
-            <div
-              key={p.title}
-              className="border-t border-[color:var(--color-border)] py-6"
-            >
+            <div key={p.title} className="border-t border-[color:var(--color-border)] py-6">
               <dt className="text-lg font-semibold text-text">{p.title}</dt>
-              <dd className="mt-2 max-w-measure text-base text-text-2">
-                {p.body}
-              </dd>
+              <dd className="mt-2 text-base text-text-2">{p.body}</dd>
             </div>
           ))}
         </dl>
       </Section>
 
       <Section id="open-roles" heading="Open roles" ground="base">
-        <ul className="mt-10 border-b border-[color:var(--color-border)]">
+        {/* Role cards two-up, with the action at the foot of each card
+            rather than 1,000px away at the end of a full-width row. */}
+        <ul className="mt-10 grid gap-5 md:grid-cols-2">
           {openRoles.map((r) => (
-            <li
-              key={r.title}
-              className="flex flex-col items-start gap-4 border-t border-[color:var(--color-border)] py-7 md:flex-row md:items-center md:justify-between md:gap-10"
-            >
-              <div>
-                <h3 className="text-xl text-text">{r.title}</h3>
-                <dl className="mt-2 flex flex-wrap gap-x-6 gap-y-1 text-sm">
-                  <div className="flex gap-1.5">
-                    <dt className="text-muted">Location</dt>
-                    <dd className="text-text">{r.location}</dd>
-                  </div>
-                  <div className="flex gap-1.5">
-                    <dt className="text-muted">Type</dt>
-                    <dd className="text-text">{r.type}</dd>
-                  </div>
-                </dl>
-                <p className="mt-3 max-w-measure text-base text-text-2">
-                  {r.summary}
-                </p>
-              </div>
+            <li key={r.title} className="flex flex-col items-start rounded-lg bg-surface p-7 shadow-1">
+              <h3 className="text-xl text-text">{r.title}</h3>
+              <dl className="mt-2 flex flex-wrap gap-x-6 gap-y-1 text-sm">
+                <div className="flex gap-1.5">
+                  <dt className="text-muted">Location</dt>
+                  <dd className="text-text">{r.location}</dd>
+                </div>
+                <div className="flex gap-1.5">
+                  <dt className="text-muted">Type</dt>
+                  <dd className="text-text">{r.type}</dd>
+                </div>
+              </dl>
+              <p className="mt-3 mb-6 text-base text-text-2">{r.summary}</p>
               <Button
                 href={`mailto:${publicEnv.profile.email}?subject=${encodeURIComponent(`Application: ${r.title}`)}`}
                 variant="secondary"
-                className="shrink-0"
+                className="mt-auto"
               >
                 Apply by email
+                <span className="sr-only">{` for ${r.title}`}</span>
               </Button>
             </li>
           ))}

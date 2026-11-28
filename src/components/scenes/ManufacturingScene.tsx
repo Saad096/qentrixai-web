@@ -160,13 +160,29 @@ function step(prev: Sim, detect: boolean, maintain: boolean): Sim {
   return sim;
 }
 
+/**
+ * Review round 1, defect 9: the scene used to open with both checks off and
+ * every counter at zero. It now opens mid-shift with both checks on, the
+ * same picture as the still version, so the first view already tells the
+ * story; switching a check off shows what changes. The warm-up runs the real
+ * simulation, then rebases the belt so the parts on it mount mid-ride.
+ */
+const WARM_TICKS = 48;
+function warmSim(): Sim {
+  let sim = initialSim();
+  sim = { ...sim, parts: sim.parts.map((p) => ({ ...p, checked: true })) };
+  for (let i = 0; i < WARM_TICKS; i++) sim = step(sim, true, true);
+  const offset = sim.line;
+  return { ...sim, line: 0, parts: sim.parts.map((p) => ({ ...p, born: p.born - offset })) };
+}
+
 export function ManufacturingScene() {
   const rootRef = React.useRef<HTMLDivElement>(null);
   const onScreen = useOnScreen(rootRef);
   const [paused, setPaused] = React.useState(false);
-  const [detect, setDetect] = React.useState(false);
-  const [maintain, setMaintain] = React.useState(false);
-  const [sim, setSim] = React.useState(initialSim);
+  const [detect, setDetect] = React.useState(true);
+  const [maintain, setMaintain] = React.useState(true);
+  const [sim, setSim] = React.useState(warmSim);
 
   const running = onScreen && !paused;
   useTicker(running, TICK, () => setSim((prev) => step(prev, detect, maintain)));

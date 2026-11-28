@@ -6,9 +6,9 @@ import { cn } from "@/lib/utils";
  *
  * Two layers, and each does a job:
  *
- * The plate is a flat band-coloured ground with padding, so the shot sits inset rather
+ * The plate is a flat band-colored ground with padding, so the shot sits inset rather
  * than running to the card edge. Flush to the edge a screenshot reads as "an
- * image we had lying around"; floating on a coloured ground with air around
+ * image we had lying around"; floating on a colored ground with air around
  * it reads as a product shot. The inset is also what lets the shot have its
  * own corner radius -- a rounded image needs something behind it to be
  * rounded against.
@@ -113,7 +113,7 @@ export function DevicePlaceholder({
 /**
  * The three honest prototype states (docs/decisions.md #12). Older values
  * from products.ts are shown under their new label until the data is
- * relabelled, so no page can say "Live" or "Client Delivery" in the
+ * relabeled, so no page can say "Live" or "Client Delivery" in the
  * meantime.
  */
 const STATUS_LABEL: Record<string, "Working demo" | "Prototype" | "Concept"> = {
@@ -133,8 +133,8 @@ export function statusLabel(status: string) {
 }
 
 /**
- * A prototype's status, as a chip with a coloured dot. The dot carries the
- * state (semantic tokens only); the word carries the meaning, so colour is
+ * A prototype's status, as a chip with a colored dot. The dot carries the
+ * state (semantic tokens only); the word carries the meaning, so color is
  * never the only signal.
  */
 export function StatusChip({ status, className }: { status: string; className?: string }) {

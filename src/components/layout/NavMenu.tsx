@@ -4,11 +4,11 @@
  * The shared nav dropdown.
  *
  * Extracted from the services mega-menu when the owner asked for the same
- * behaviour on every tab. Four copies of this interaction would have been
+ * behavior on every tab. Four copies of this interaction would have been
  * four places to get the hover/click race wrong, and that race has already
  * been a bug here once.
  *
- * Behaviour, because a hover-only dropdown is unusable on touch and with a
+ * Behavior, because a hover-only dropdown is unusable on touch and with a
  * keyboard: it opens on click, closes on Escape with focus returned to the
  * trigger, closes on outside pointerdown and on route change, and traps
  * nothing -- Tab walks out of it naturally, which is what a menu of links
@@ -111,7 +111,7 @@ export function NavMenu({
           // failed. text-2 is the darkest of the secondary tokens and clears
           // it on every ground the site has.
           //
-          // The hover is a surface, not just a colour change. A word that
+          // The hover is a surface, not just a color change. A word that
           // only shifts shade on hover does not read as something you can
           // click -- reported as "misguiding, it does not feel hoverable".
           // A filled chip with a ring says the whole area is the target,
@@ -138,7 +138,7 @@ export function NavMenu({
           onPointerLeave={scheduleClose}
           /* Fixed and centred on the viewport, not on the trigger. Anchored
              to the trigger a wide panel hangs off the left edge, because the
-             triggers sit left of centre in the bar. */
+             triggers sit left of center in the bar. */
           /* max-height and scroll, or the panel runs off the bottom of a
              short screen and the links at its foot become unreachable. The
              Build panel is 691px tall and starts 101px down, so it needs

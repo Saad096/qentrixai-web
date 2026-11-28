@@ -70,9 +70,10 @@ export default function BookPage() {
                 ))}
               </ul>
 
-              <h2 className="mt-9 text-lg text-text">After you pick a time</h2>
+              <h2 className="mt-9 text-lg text-text">After you request a time</h2>
               <p className="mt-2 text-base text-text-2">
-                We confirm it by email within one business day and send the meeting link. If you
+                It isn&rsquo;t booked until we reply. We confirm it by email within one business day
+                and send the meeting link. If you
                 want an NDA in place first, we&rsquo;ll sign one before the call.
               </p>
             </div>
@@ -81,6 +82,7 @@ export default function BookPage() {
               <div className="rounded-lg bg-surface p-5 shadow-2 md:p-8">
                 <h2 className="text-2xl text-text">Pick a date and time</h2>
                 <p className="mt-2 max-w-measure text-base text-text-2">
+                  Calls run Monday to Friday, in the US morning and the UK and German afternoon.
                   Every time below is shown in your own time zone.
                 </p>
                 <div className="mt-6">

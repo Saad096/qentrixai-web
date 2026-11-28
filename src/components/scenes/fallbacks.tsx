@@ -185,7 +185,13 @@ function ProfessionalStill() {
 
       {/* From 768px: the pipeline, frozen at the review step. */}
       <div className={cn(s.cqs, "relative mx-4 my-3 hidden min-h-0 flex-1 md:block lg:mx-5")} aria-hidden="true">
-        <Pipeline at={-1} outcome="review" reviewing notes={[TYPE_LABEL[doc.type], doc.sortedAs, "4 details", "1 issue"]} />
+        <Pipeline
+          at={-1}
+          outcome="review"
+          reviewing
+          notes={[TYPE_LABEL[doc.type], doc.sortedAs, "4 details", "1 issue"]}
+          tally={{ approved: 9, review: 3, filed: 6 }}
+        />
         <div
           className="absolute left-0 top-0 h-[24cqh] w-[10.5cqw]"
           style={{ transform: `translate(calc(${PIPE.outcomeX}cqw - 5.25cqw), calc(${PIPE.outcomeY.review}cqh - 12cqh))` }}

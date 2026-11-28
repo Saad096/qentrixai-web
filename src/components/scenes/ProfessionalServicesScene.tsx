@@ -10,6 +10,11 @@
  * The visitor picks the document type; when they leave it alone the scene
  * sends the next one itself. The card moves with a transform transition, so
  * a new pick mid-journey simply starts a fresh card.
+ *
+ * It opens mid-morning rather than empty (review round 1, defect 9): an
+ * invoice is already read and checked, and each outcome shows how many
+ * documents reached it earlier today. The tallies are illustrative, like
+ * everything in the scene, and grow as documents finish.
  */
 import * as React from "react";
 import { cn } from "@/lib/utils";
@@ -23,6 +28,9 @@ import { useOnScreen, useTicker } from "./useSceneClock";
 const STEP = 1250;
 
 type Run = { doc: Doc; key: number; stage: number };
+
+/** Where the day stands when the scene opens. Illustrative. */
+const START_TALLY: Record<Outcome, number> = { approved: 9, review: 3, filed: 6 };
 
 const endOf = (d: Doc) => (d.outcome === "review" ? 9 : 7);
 
@@ -45,7 +53,8 @@ export function ProfessionalServicesScene() {
   const [paused, setPaused] = React.useState(false);
   const variant = React.useRef<Record<DocType, number>>({ contract: 0, invoice: 0, letter: 0 });
   const autoIdx = React.useRef(1);
-  const [run, setRun] = React.useState<Run>(() => ({ doc: DOCS.invoice[0], key: 0, stage: 0 }));
+  const [run, setRun] = React.useState<Run>(() => ({ doc: DOCS.invoice[0], key: 0, stage: 3 }));
+  const [tally, setTally] = React.useState(START_TALLY);
 
   const send = (type: DocType) => setRun((r) => ({ doc: pick(variant.current, type), key: r.key + 1, stage: 0 }));
 
@@ -62,6 +71,13 @@ export function ProfessionalServicesScene() {
 
   // When a run has finished and been on show for its last beats, send the next one.
   const finished = run.stage >= endOf(run.doc);
+  const counted = React.useRef(-1);
+  React.useEffect(() => {
+    if (!finished || counted.current === run.key) return;
+    counted.current = run.key;
+    const o = run.doc.reviewer ? run.doc.reviewer.then : run.doc.outcome;
+    setTally((t) => ({ ...t, [o]: t[o] + 1 }));
+  }, [finished, run]);
   React.useEffect(() => {
     if (!finished || paused || !onScreen) return;
     const t = window.setTimeout(() => {
@@ -113,7 +129,7 @@ export function ProfessionalServicesScene() {
           aria-label={`A ${TYPE_LABEL[doc.type].toLowerCase()} moving through four steps: received, sorted, details read, checked. Then it is approved, filed, or passed to a person.`}
           className={cn(s.cqs, "relative mx-4 my-3 min-h-0 flex-1 lg:mx-5")}
         >
-          <Pipeline at={stage <= 3 ? stage : -1} outcome={place.outcome} reviewing={reviewing} notes={notes} />
+          <Pipeline at={stage <= 3 ? stage : -1} outcome={place.outcome} reviewing={reviewing} notes={notes} tally={tally} />
           <div
             key={run.key}
             aria-hidden="true"

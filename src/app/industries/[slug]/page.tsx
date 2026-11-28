@@ -20,14 +20,14 @@ import { buildMetadata, breadcrumbJsonLd, serviceJsonLd } from "@/lib/seo";
 /**
  * The four target sectors carry an interactive illustration: a working
  * picture of the systems described above, which a reader can switch on and
- * off. It is labelled as an illustration on screen; nothing in it is a
+ * off. It is labeled as an illustration on screen; nothing in it is a
  * client result.
  */
 const SCENES: Record<string, { scene: IndustrySceneId; heading: string; lede: string }> = {
   manufacturing: {
     scene: "manufacturing",
     heading: "See it on a production line",
-    lede: "Turn on camera inspection and machine monitoring, and watch what changes: faulty parts are held for review, and a worn drive is serviced at shift change instead of stopping the line.",
+    lede: "Camera inspection and machine monitoring are on: faulty parts are held for review, and a worn drive is serviced at shift change instead of stopping the line. Switch either one off and watch what changes.",
   },
   "property-and-real-estate": {
     scene: "property",
@@ -356,15 +356,17 @@ export default async function IndustryPage({ params }: { params: Promise<Params>
 
       {SCENES[ind.slug] && (
         <Section ground="base">
-          {/* Capped at 1120px: the stage keeps a 16:10 ratio, so at full
-              content width it grew taller than a laptop screen and left
-              wide empty areas. The heading shares the scene's left edge. */}
-          <div className="mx-auto max-w-[1120px]">
-            <div className="max-w-measure">
+          {/* On the page's own grid (review round 1, defect 9). The stage
+              keeps 16:10, so at full width it outgrew a laptop screen: from
+              xl the heading sits in a 4-column side rail and the scene takes
+              the other 8, which keeps it near 650px tall at 1440. Below xl
+              both run full width from the same left edge. */}
+          <div className="grid grid-cols-1 gap-10 xl:grid-cols-12 xl:gap-12">
+            <div className="max-w-measure xl:col-span-4">
               <h2 className="text-3xl text-text">{SCENES[ind.slug].heading}</h2>
               <p className="mt-5 text-md text-text-2">{SCENES[ind.slug].lede}</p>
             </div>
-            <IndustryScene scene={SCENES[ind.slug].scene} className="mt-10" />
+            <IndustryScene scene={SCENES[ind.slug].scene} className="xl:col-span-8" />
           </div>
         </Section>
       )}

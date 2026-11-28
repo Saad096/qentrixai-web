@@ -89,7 +89,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }) 
    category names the service, or at least two tools are shared. */
 const GENERIC = new Set(["ai", "and", "&", "platform", "framework", "development"]);
 /* Shared tools, each weighted by how rare it is across the service
-   catalogue: WhisperX says "voice" far more than FastAPI does. */
+   catalog: WhisperX says "voice" far more than FastAPI does. */
 const toolFreq = new Map<string, number>();
 for (const s of services) for (const t of s.technologies) toolFreq.set(t, (toolFreq.get(t) ?? 0) + 1);
 const overlap = (a: string[], b: string[]) =>

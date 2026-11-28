@@ -17,9 +17,11 @@
  * contact strip scrolls away, so it is measured, not assumed, and written to
  * `--menu-top` on the header (NavMenu reads it).
  *
- * Accessibility is unchanged: the mobile panel exists only when open,
- * Escape closes it, focus is trapped while open, and the trigger carries
- * `aria-controls`.
+ * Accessibility: the mobile panel exists only when open, Escape closes it,
+ * focus is trapped while open with the Close button in the loop (review
+ * round 1, defect 12), and the trigger carries `aria-controls`. The contact
+ * strip is an `aside` landmark (defect 15). Below md, where the strip is
+ * hidden, a Call button in the bar opens both numbers (defect 19).
  */
 import * as React from "react";
 import Link from "next/link";
@@ -40,6 +42,9 @@ export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = React.useState(false);
   const [scrolled, setScrolled] = React.useState(false);
+  const [callOpen, setCallOpen] = React.useState(false);
+  const callRef = React.useRef<HTMLDivElement>(null);
+  const callTriggerRef = React.useRef<HTMLButtonElement>(null);
   const panelRef = React.useRef<HTMLDivElement>(null);
   const triggerRef = React.useRef<HTMLButtonElement>(null);
   const headerRef = React.useRef<HTMLElement>(null);
@@ -50,7 +55,30 @@ export function Header() {
     { number: p.phone2, place: "Lahore" },
   ].filter((x) => x.number);
 
-  React.useEffect(() => setOpen(false), [pathname]);
+  React.useEffect(() => {
+    setOpen(false);
+    setCallOpen(false);
+  }, [pathname]);
+
+  /* The Call list: Escape or a press outside closes it. */
+  React.useEffect(() => {
+    if (!callOpen) return;
+    function onKey(e: KeyboardEvent) {
+      if (e.key === "Escape") {
+        setCallOpen(false);
+        callTriggerRef.current?.focus();
+      }
+    }
+    function onDown(e: PointerEvent) {
+      if (callRef.current && !callRef.current.contains(e.target as Node)) setCallOpen(false);
+    }
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onDown);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onDown);
+    };
+  }, [callOpen]);
 
   /**
    * One boolean, crossing a threshold, for the things a scroll timeline
@@ -91,7 +119,12 @@ export function Header() {
         return;
       }
       if (e.key !== "Tab" || !panel) return;
-      const items = Array.from(panel.querySelectorAll<HTMLElement>(FOCUSABLE));
+      /* The Close button sits in the bar, outside the panel, so it is added
+         to the loop explicitly as its first stop. */
+      const items = [
+        ...(triggerRef.current ? [triggerRef.current] : []),
+        ...Array.from(panel.querySelectorAll<HTMLElement>(FOCUSABLE)),
+      ];
       if (items.length === 0) return;
       const first = items[0];
       const last = items[items.length - 1];
@@ -127,7 +160,7 @@ export function Header() {
 
   return (
     <>
-      <div className="hidden border-b border-[color:var(--color-border)] bg-surface text-sm md:block">
+      <aside aria-label="Contact" className="hidden border-b border-[color:var(--color-border)] bg-surface text-sm md:block">
         <Container className="flex h-10 items-center justify-between gap-6">
           <div className="flex items-center gap-6">
             {phoneLinks(
@@ -145,7 +178,7 @@ export function Header() {
             </a>
           </div>
         </Container>
-      </div>
+      </aside>
 
       <header ref={headerRef} className="sticky top-0 z-50">
         <div
@@ -185,10 +218,55 @@ export function Header() {
               <Button href={PRIMARY_CTA.href} size="sm" className="hidden whitespace-nowrap sm:inline-flex">
                 {PRIMARY_CTA.label}
               </Button>
+              {phones.length > 0 && (
+                <div ref={callRef} className="relative md:hidden">
+                  <button
+                    ref={callTriggerRef}
+                    type="button"
+                    onClick={() => {
+                      setOpen(false);
+                      setCallOpen((v) => !v);
+                    }}
+                    aria-expanded={callOpen}
+                    aria-controls="call-menu"
+                    className="inline-flex min-h-[44px] items-center gap-2 rounded-sm px-3 text-sm font-semibold text-text transition-[background-color,transform] duration-[var(--motion-fast)] hover:bg-text/[0.06] active:scale-[0.94] motion-reduce:active:scale-100"
+                  >
+                    <Phone aria-hidden="true" className="size-4" />
+                    Call
+                  </button>
+                  {callOpen && (
+                    <div
+                      id="call-menu"
+                      className="absolute -right-14 top-[calc(100%+12px)] z-50 w-[min(18rem,calc(100vw-40px))] rounded-md border border-[color:var(--color-border)] bg-bg p-2 shadow-3"
+                    >
+                      <ul aria-label="Call us">
+                        {phones.map(({ number, place }) => (
+                          <li key={number}>
+                            <a
+                              href={telHref(number)}
+                              onClick={() => setCallOpen(false)}
+                              className="flex min-h-[52px] items-center gap-3 rounded-sm px-3 text-base text-text hover:bg-text/[0.06]"
+                            >
+                              <Phone aria-hidden="true" className="size-4 shrink-0 text-muted" />
+                              <span>
+                                <span className="block text-sm text-muted">{place === "US" ? "United States" : "Lahore, Pakistan"}</span>
+                                <span className="font-data">{formatPhone(number)}</span>
+                              </span>
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </div>
+              )}
               <button
                 ref={triggerRef}
                 type="button"
-                onClick={() => setOpen((v) => !v)}
+                onClick={() => {
+                  setCallOpen(false);
+                  setOpen((v) => !v);
+                }}
                 aria-expanded={open}
                 aria-controls="mobile-menu"
                 aria-label={open ? "Close menu" : "Open menu"}

@@ -6,6 +6,9 @@
  * time, are sorted into their row and tagged with what matters: a missing
  * sign-off, an answer that is due, a missing hard hat. Pick any card to read
  * the summary and the suggested next step.
+ *
+ * It opens with a drawing already arriving in "Coming in" (review round 1,
+ * defect 9), so the first beat files it rather than the board sitting idle.
  */
 import * as React from "react";
 import { cn } from "@/lib/utils";
@@ -24,15 +27,17 @@ const initialLanes = () => {
   return lanes;
 };
 
+const FIRST_IN: Placed = { key: "in-0", item: BY_ID[FEED[0]] };
+
 export function ConstructionScene() {
   const rootRef = React.useRef<HTMLDivElement>(null);
   const onScreen = useOnScreen(rootRef);
   const [paused, setPaused] = React.useState(false);
   const [lanes, setLanes] = React.useState(initialLanes);
-  const [incoming, setIncoming] = React.useState<Placed | null>(null);
+  const [incoming, setIncoming] = React.useState<Placed | null>(FIRST_IN);
   const [selected, setSelected] = React.useState<Placed>(() => ({ key: "start-ph-l3", item: BY_ID["ph-l3"] }));
-  const beat = React.useRef(0);
-  const incomingRef = React.useRef<Placed | null>(null);
+  const beat = React.useRef(1);
+  const incomingRef = React.useRef<Placed | null>(FIRST_IN);
 
   useTicker(onScreen && !paused, BEAT, () => {
     const n = beat.current++;

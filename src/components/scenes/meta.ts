@@ -30,7 +30,7 @@ export const SCENE_META: Record<SceneId, SceneMeta> = {
   construction: {
     title: "A project board that reads the site",
     caption:
-      "Drawings, questions to the design team, daily reports and safety photos are sorted and summarised, and problems are flagged for the site team.",
+      "Drawings, questions to the design team, daily reports and safety photos are sorted and summarized, and problems are flagged for the site team.",
   },
 };
 

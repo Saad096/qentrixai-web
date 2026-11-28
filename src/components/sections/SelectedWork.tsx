@@ -3,6 +3,10 @@
  * wide rows: a photograph of the setting, then problem, what we built and
  * what the team owns now. NDA client names are withheld; no figures appear
  * that the client hasn't agreed to publish.
+ *
+ * The photo sits beside the text only from lg. Below that it goes on top at
+ * 16:9 and the problem/result columns get the full card width (review
+ * round 1, defect 8: at 768 they were 150px wide).
  */
 import Link from "next/link";
 import { Section } from "@/components/ui/Section";
@@ -33,17 +37,17 @@ export function SelectedWork() {
           <li key={c.slug}>
             <Link
               href={`/case-studies/${c.slug}`}
-              className="group grid overflow-hidden rounded-lg bg-surface shadow-1 transition-shadow duration-[var(--motion-base)] hover:shadow-3 md:grid-cols-12"
+              className="group grid overflow-hidden rounded-lg bg-surface shadow-1 transition-shadow duration-[var(--motion-base)] hover:shadow-3 lg:grid-cols-12"
             >
               <Photo
                 slug={photo}
                 small
-                aspect="aspect-[16/10] md:aspect-auto md:h-full"
-                sizes="(min-width: 768px) 42vw, 100vw"
-                className={`md:col-span-5 ${i % 2 === 1 ? "md:order-2" : ""}`}
+                aspect="aspect-[16/9] lg:aspect-auto lg:h-full"
+                sizes="(min-width: 1024px) 42vw, 100vw"
+                className={`lg:col-span-5 ${i % 2 === 1 ? "lg:order-2" : ""}`}
                 decorative
               />
-              <div className="flex flex-col gap-4 p-7 md:col-span-7 md:p-10">
+              <div className="flex flex-col gap-4 p-7 md:p-10 lg:col-span-7">
                 <span className="text-sm font-semibold text-link">{c.category}</span>
                 <h3 className="text-2xl text-text">{c.title}</h3>
                 <dl className="grid gap-5 sm:grid-cols-2">

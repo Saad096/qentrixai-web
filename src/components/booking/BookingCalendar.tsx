@@ -2,18 +2,19 @@
 
 /**
  * Custom-built scheduling calendar for /book: a month grid plus hourly
- * slots. Booking a slot submits straight to /api/booking, which emails the
- * request the same way the contact form does.
+ * slots. Requesting a slot submits straight to /api/booking, which emails the
+ * request the same way the contact form does; we confirm it by email.
  *
- * Time zones (audit §3.6). Our team takes calls Monday to Saturday, 9:00 to
- * 19:00 Pakistan time (PKT, UTC+5, no daylight saving). That is mostly
- * overnight for a US visitor, so every slot is shown in the visitor's own
- * zone: the grid is the visitor's calendar, and a day lists every PKT slot
- * that falls on it locally. The API contract is unchanged: `dateLabel`,
- * `timeLabel` and `timezone: "PKT"` still carry the canonical Pakistan time,
- * exactly as before. The visitor's local date, time and zone go as extra
- * fields, which the API currently ignores (it reads named fields only).
- * All of this runs after mount, never during SSR (see BookingCalendar).
+ * Call hours (review round 1, defect 1; docs/decisions.md #23). Slots run
+ * 13:00 to 19:00 UTC, Monday to Friday: 8 AM to 2 PM New York, 1 to 7 PM
+ * London and 2 to 8 PM Berlin in winter. Every slot is shown in the
+ * visitor's own zone. No weekends, no Dec 24-26, Dec 31 or Jan 1, and
+ * nothing less than 24 hours away.
+ *
+ * The API contract is unchanged: `dateLabel`, `timeLabel` and
+ * `timezone: "PKT"` still carry the slot in Pakistan time, now computed
+ * from the UTC slot. The visitor's local date, time and zone go as extra
+ * fields. All of this runs after mount, never during SSR.
  */
 import * as React from "react";
 import { ChevronLeft, ChevronRight, Loader2, Check, Mail, Clock } from "lucide-react";
@@ -27,10 +28,22 @@ const MONTH_NAMES = [
  "January", "February", "March", "April", "May", "June",
  "July", "August", "September", "October", "November", "December",
 ];
-/** Call hours in Pakistan time (PKT): 9:00 to 18:00 starts, Monday to Saturday. */
-const PKT_HOURS = [9, 10, 11, 12, 13, 14, 15, 16, 17, 18];
+/** Call start times in UTC: 13:00 to 18:00, so the last call ends by 19:00. */
+const UTC_HOURS = [13, 14, 15, 16, 17, 18];
+const WINDOW_START_UTC = 13;
+const WINDOW_END_UTC = 19;
+/** No calls on these dates (month is 1-based), any year. */
+const CLOSED_DATES = ["12-24", "12-25", "12-26", "12-31", "1-1"];
+/** Nothing can be requested less than this far ahead. */
+const MIN_NOTICE_MS = 24 * 60 * 60 * 1000;
 const PKT_OFFSET_HOURS = 5; // Asia/Karachi is UTC+5 all year.
 const PKT_ZONE = "Asia/Karachi";
+/** The reference cities named in the hours line. */
+const REFERENCE_ZONES = [
+  { label: "New York time", tz: "America/New_York" },
+  { label: "London", tz: "Europe/London" },
+  { label: "Berlin", tz: "Europe/Berlin" },
+];
 
 function isSameDay(a: Date, b: Date) {
   return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
@@ -67,24 +80,71 @@ function pktLabels(slot: Date) {
   return { dateLabel, timeLabel };
 }
 
+/** A slot's UTC day is a working day: Monday to Friday, not a closed date. */
+function isOpenUtcDay(d: Date) {
+  const wd = d.getUTCDay();
+  if (wd === 0 || wd === 6) return false;
+  return !CLOSED_DATES.includes(`${d.getUTCMonth() + 1}-${d.getUTCDate()}`);
+}
+
 /**
  * Every bookable slot that falls on `day` in the visitor's zone. A local day
- * can hold slots from the PKT day before, the same day or the day after, so
- * all three are checked. Sundays in Pakistan and past times are left out.
+ * can hold slots from the UTC day before, the same day or the day after, so
+ * all three are checked.
  */
 function slotsOnLocalDay(day: Date, now: Date) {
+  const earliest = now.getTime() + MIN_NOTICE_MS;
   const out: Date[] = [];
   for (const shift of [-1, 0, 1]) {
-    const pktDay = new Date(Date.UTC(day.getFullYear(), day.getMonth(), day.getDate() + shift));
-    if (pktDay.getUTCDay() === 0) continue; // no calls on Sunday, Pakistan time
-    for (const h of PKT_HOURS) {
-      const slot = new Date(
-        Date.UTC(pktDay.getUTCFullYear(), pktDay.getUTCMonth(), pktDay.getUTCDate(), h - PKT_OFFSET_HOURS)
-      );
-      if (slot > now && isSameDay(slot, day)) out.push(slot);
+    const utcDay = new Date(Date.UTC(day.getFullYear(), day.getMonth(), day.getDate() + shift));
+    if (!isOpenUtcDay(utcDay)) continue;
+    for (const h of UTC_HOURS) {
+      const slot = new Date(Date.UTC(utcDay.getUTCFullYear(), utcDay.getUTCMonth(), utcDay.getUTCDate(), h));
+      if (slot.getTime() >= earliest && isSameDay(slot, day)) out.push(slot);
     }
   }
   return out.sort((a, b) => a.getTime() - b.getTime());
+}
+
+/** The first local day, from `from`, that has a bookable slot. */
+function firstOpenDay(from: Date, now: Date) {
+  for (let i = 0; i < 21; i++) {
+    const d = new Date(from.getFullYear(), from.getMonth(), from.getDate() + i);
+    if (slotsOnLocalDay(d, now).length > 0) return d;
+  }
+  return null;
+}
+
+/** "8 AM" or "8:30 AM" in a zone; drops ":00". */
+function shortTime(d: Date, tz?: string) {
+  return d
+    .toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", ...(tz ? { timeZone: tz } : {}) })
+    .replace(":00", "");
+}
+
+/** "8 AM–2 PM", or "1–7 PM" when both ends share AM/PM. */
+function timeRange(start: Date, end: Date, tz?: string) {
+  const a = shortTime(start, tz);
+  const b = shortTime(end, tz);
+  const [aNum, aPeriod] = a.split(" ");
+  const [, bPeriod] = b.split(" ");
+  return aPeriod === bPeriod ? `${aNum}\u2013${b}` : `${a}\u2013${b}`;
+}
+
+/**
+ * The hours sentence, worked out for the given day so it stays right when
+ * the clocks change: "Calls run 8 AM–2 PM New York time, 1–7 PM London,
+ * 2–8 PM Berlin, Monday to Friday."
+ */
+function hoursLine(on: Date) {
+  const start = new Date(Date.UTC(on.getFullYear(), on.getMonth(), on.getDate(), WINDOW_START_UTC));
+  const end = new Date(Date.UTC(on.getFullYear(), on.getMonth(), on.getDate(), WINDOW_END_UTC));
+  try {
+    const parts = REFERENCE_ZONES.map((z) => `${timeRange(start, end, z.tz)} ${z.label}`);
+    return { text: `Calls run ${parts.join(", ")}, Monday to Friday.`, start, end };
+  } catch {
+    return { text: "Calls run Monday to Friday, 13:00\u201319:00 UTC.", start, end };
+  }
 }
 
 /** "Eastern Standard Time" where the browser knows it, else the IANA name. */
@@ -155,7 +215,7 @@ function CalendarSkeleton() {
         </div>
       </div>
       <div className="lg:col-span-6">
-        <div className="h-full min-h-[220px] rounded-md border border-dashed border-[color:var(--color-border-strong)] bg-bg" />
+        <div className="h-full min-h-[420px] rounded-md bg-bg" />
       </div>
     </div>
   );
@@ -163,15 +223,19 @@ function CalendarSkeleton() {
 
 function Calendar({ today }: { today: Date }) {
 
-  const [viewYear, setViewYear] = React.useState(today.getFullYear());
-  const [viewMonth, setViewMonth] = React.useState(today.getMonth());
-  const [selectedDate, setSelectedDate] = React.useState<Date | null>(null);
+  // Calendar only mounts in the browser, so these are safe to read here.
+  const now = React.useMemo(() => new Date(), []);
+  /* Review round 1, defect 20: open on the next day with times, so the
+     times are on screen from the first paint instead of an empty box. */
+  const firstDay = React.useMemo(() => firstOpenDay(today, now), [today, now]);
+  const [viewYear, setViewYear] = React.useState((firstDay ?? today).getFullYear());
+  const [viewMonth, setViewMonth] = React.useState((firstDay ?? today).getMonth());
+  const [selectedDate, setSelectedDate] = React.useState<Date | null>(firstDay);
   /** The chosen slot, as an instant. Shown in local time, sent as PKT. */
   const [selectedTime, setSelectedTime] = React.useState<Date | null>(null);
   const [state, setState] = React.useState<State>({ status: "idle" });
-
-  // Calendar only mounts in the browser, so these are safe to read here.
-  const now = React.useMemo(() => new Date(), []);
+  const [timeError, setTimeError] = React.useState(false);
+  const timesRef = React.useRef<HTMLDivElement>(null);
   const visitorZone = React.useMemo(() => {
     try {
       return Intl.DateTimeFormat().resolvedOptions().timeZone || "";
@@ -180,6 +244,12 @@ function Calendar({ today }: { today: Date }) {
     }
   }, []);
   const zoneLabel = visitorZone ? zoneName(visitorZone, now) : "your local time";
+  const hours = React.useMemo(() => hoursLine(selectedDate ?? firstDay ?? today), [selectedDate, firstDay, today]);
+  /* The same window in the visitor's zone, unless they are in one of the
+     three reference cities already. */
+  const yourHours = REFERENCE_ZONES.some((z) => z.tz === visitorZone)
+    ? null
+    : `That is ${timeRange(hours.start, hours.end)} where you are.`;
   const daySlots = React.useMemo(
     () => (selectedDate ? slotsOnLocalDay(selectedDate, now) : []),
     [selectedDate, now]
@@ -219,9 +289,19 @@ function Calendar({ today }: { today: Date }) {
     setState({ status: "idle" });
   }
 
+  function selectTime(t: Date) {
+    setSelectedTime(t);
+    setTimeError(false);
+    if (state.status !== "submitting") setState({ status: "idle" });
+  }
+
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (!selectedDate || !selectedTime) return;
+    if (!selectedDate || !selectedTime) {
+      setTimeError(true);
+      timesRef.current?.querySelector<HTMLButtonElement>("button")?.focus();
+      return;
+    }
     setState({ status: "submitting" });
     const form = e.currentTarget;
     const data = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
@@ -270,8 +350,6 @@ function Calendar({ today }: { today: Date }) {
             : `Thank you. We have your request for ${localWhen} (${zoneLabel}) and will confirm it by email within one business day.`,
       });
       form.reset();
-      setSelectedDate(null);
-      setSelectedTime(null);
     } catch {
       setState({ status: "error", message: "Your connection dropped before the request went through. Please try again, or email or call us instead." });
     }
@@ -338,10 +416,11 @@ function Calendar({ today }: { today: Date }) {
           })}
         </div>
 
-        <p className="mt-4 text-sm text-muted">
-          Times shown in your time zone ({zoneLabel}). Our team works from Lahore, so for
-          the US some times fall early in the morning or late in the evening. If none suits you,
-          email us a few times that do.
+        <p className="mt-4 text-sm text-text-2">
+          {[hours.text, yourHours, `Times below are in your time zone (${zoneLabel}).`]
+            .filter(Boolean)
+            .join(" ")}{" "}
+          If none suits you, email us a few times that do.
         </p>
 
         {selectedDate && (
@@ -352,7 +431,13 @@ function Calendar({ today }: { today: Date }) {
             {daySlots.length === 0 && (
               <p className="mt-3 text-sm text-muted">No times left on this day. Please pick another.</p>
             )}
-            <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-4">
+            <div
+              ref={timesRef}
+              role="group"
+              aria-label={`Times on ${formatDateLabel(selectedDate)}`}
+              aria-describedby={timeError ? "booking-time-error" : undefined}
+              className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-4"
+            >
               {daySlots.map((t) => {
                 const selected = selectedTime !== null && t.getTime() === selectedTime.getTime();
                 return (
@@ -360,7 +445,7 @@ function Calendar({ today }: { today: Date }) {
                     key={t.toISOString()}
                     type="button"
                     aria-pressed={selected}
-                    onClick={() => setSelectedTime(t)}
+                    onClick={() => selectTime(t)}
                     className={cn(
                       "min-h-[44px] rounded-sm border px-3 font-data text-sm transition-[background-color,border-color,color,transform] duration-[var(--motion-fast)] active:scale-[0.97] motion-reduce:active:scale-100",
                       selected
@@ -373,89 +458,93 @@ function Calendar({ today }: { today: Date }) {
                 );
               })}
             </div>
+            {timeError && (
+              <p id="booking-time-error" role="alert" className="mt-3 text-sm font-semibold text-danger">
+                Pick a time first, then send your request.
+              </p>
+            )}
           </div>
         )}
       </div>
 
       <div className="lg:col-span-6">
-        {!selectedDate || !selectedTime ? (
-          <div className="flex h-full min-h-[220px] flex-col items-center justify-center rounded-md border border-dashed border-[color:var(--color-border-strong)] bg-bg p-8 text-center">
-            <Clock className="size-6 text-muted" />
-            <p className="mt-3 max-w-[32ch] text-base text-text-2">
-              Pick a date and a time, then leave your details here. You&rsquo;ll speak with one of our
-              consultants, not a salesperson.
-            </p>
-          </div>
-        ) : (
-          <form onSubmit={onSubmit} className="grid gap-4">
-            <div className="rounded-sm border-l-[3px] border-brand bg-surface-2 px-4 py-3">
-              <p className="text-sm font-semibold text-muted">Your time</p>
-              <p className="mt-1 text-base font-semibold text-text">
-                {formatDateLabel(selectedTime)} · {formatLocalTime(selectedTime)}
+        <form onSubmit={onSubmit} className="grid gap-4">
+          <div className="rounded-sm border-l-[3px] border-brand bg-surface-2 px-4 py-3" aria-live="polite">
+            <p className="text-sm font-semibold text-muted">Your time</p>
+            {selectedTime ? (
+              <>
+                <p className="mt-1 text-base font-semibold text-text">
+                  {formatDateLabel(selectedTime)}, {formatLocalTime(selectedTime)}
+                </p>
+                <p className="mt-0.5 text-sm text-muted">{zoneLabel}</p>
+              </>
+            ) : (
+              <p className="mt-1 text-base text-text-2">
+                {selectedDate ? `Pick a time on ${formatDateLabel(selectedDate)}.` : "Pick a date and a time."}{" "}
+                You&rsquo;ll speak with one of our consultants, not a salesperson.
               </p>
-              <p className="mt-0.5 text-sm text-muted">{zoneLabel}</p>
-            </div>
-
-            <input type="text" name="honeypot" autoComplete="off" tabIndex={-1} className="hidden" />
-
-            <div className="grid gap-4 sm:grid-cols-2">
-              <Field label="Name" name="name" type="text" required placeholder="Your full name" />
-              <Field label="Work email" name="email" type="email" required placeholder="you@company.com" />
-            </div>
-            <div className="grid gap-4 sm:grid-cols-2">
-              <Field label="Company (optional)" name="company" type="text" placeholder="Company name" />
-              <Field label="Phone (optional)" name="phone" type="text" placeholder="+1 555 …" />
-            </div>
-            <Field label="What would you like to discuss? (optional)" name="note" type="textarea" placeholder="The problem, who it affects, and when you'd like it solved." />
-
-            <Button
-              type="submit"
-              disabled={state.status === "submitting" || state.status === "success"}
-              className="w-full sm:w-auto"
-            >
-              {state.status === "submitting" ? (
-                <>
-                  <Loader2 className="size-4 animate-spin" /> Requesting…
-                </>
-              ) : state.status === "success" ? (
-                <>
-                  <Check className="size-4" /> Requested
-                </>
-              ) : (
-                <>Request this time</>
-              )}
-            </Button>
-
-            {state.status === "success" && (
-              <div className="rounded-sm border-l-[3px] border-success bg-success/10 px-4 py-3 text-base text-text">
-                {state.message}
-              </div>
             )}
-            {state.status === "error" && (
-              <div className="rounded-sm border-l-[3px] border-danger bg-danger/10 px-4 py-3 text-base text-text">
-                <p>{state.message}</p>
-                <div className="mt-2 flex flex-wrap gap-3">
+          </div>
+
+          <input type="text" name="honeypot" autoComplete="off" tabIndex={-1} className="hidden" />
+
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Field label="Name" name="name" type="text" autoComplete="name" required placeholder="Your full name" />
+            <Field label="Work email" name="email" type="email" autoComplete="email" required placeholder="you@company.com" />
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Field label="Company (optional)" name="company" type="text" autoComplete="organization" placeholder="Company name" />
+            <Field label="Phone (optional)" name="phone" type="tel" autoComplete="tel" placeholder="+1 555 …" />
+          </div>
+          <Field label="What would you like to discuss? (optional)" name="note" type="textarea" placeholder="The problem, who it affects, and when you'd like it solved." />
+
+          <Button
+            type="submit"
+            disabled={state.status === "submitting" || state.status === "success"}
+            className="w-full sm:w-auto"
+          >
+            {state.status === "submitting" ? (
+              <>
+                <Loader2 className="size-4 animate-spin" /> Requesting…
+              </>
+            ) : state.status === "success" ? (
+              <>
+                <Check className="size-4" /> Requested
+              </>
+            ) : (
+              <>Request this time</>
+            )}
+          </Button>
+
+          {state.status === "success" && (
+            <div className="rounded-sm border-l-[3px] border-success bg-success/10 px-4 py-3 text-base text-text">
+              {state.message}
+            </div>
+          )}
+          {state.status === "error" && (
+            <div className="rounded-sm border-l-[3px] border-danger bg-danger/10 px-4 py-3 text-base text-text">
+              <p>{state.message}</p>
+              <div className="mt-2 flex flex-wrap gap-3">
+                <a
+                  href={`mailto:${publicEnv.profile.email}`}
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-sm border border-[color:var(--color-border-strong)] px-4 text-sm font-semibold text-text transition-colors duration-[var(--motion-fast)] hover:bg-text/[0.06]"
+                >
+                  <Mail className="size-3.5" /> Email
+                </a>
+                {publicEnv.socials.whatsapp && (
                   <a
-                    href={`mailto:${publicEnv.profile.email}`}
+                    href={publicEnv.socials.whatsapp}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="inline-flex min-h-[44px] items-center gap-2 rounded-sm border border-[color:var(--color-border-strong)] px-4 text-sm font-semibold text-text transition-colors duration-[var(--motion-fast)] hover:bg-text/[0.06]"
                   >
-                    <Mail className="size-3.5" /> Email
+                    <BrandIcon name="WhatsApp" tone="current" className="size-3.5" /> WhatsApp
                   </a>
-                  {publicEnv.socials.whatsapp && (
-                    <a
-                      href={publicEnv.socials.whatsapp}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-[44px] items-center gap-2 rounded-sm border border-[color:var(--color-border-strong)] px-4 text-sm font-semibold text-text transition-colors duration-[var(--motion-fast)] hover:bg-text/[0.06]"
-                    >
-                      <BrandIcon name="WhatsApp" tone="current" className="size-3.5" /> WhatsApp
-                    </a>
-                  )}
-                </div>
+                )}
               </div>
-            )}
-          </form>
-        )}
+            </div>
+          )}
+        </form>
       </div>
     </div>
   );
@@ -470,12 +559,14 @@ function Field({
   type,
   required,
   placeholder,
+  autoComplete,
 }: {
   label: string;
   name: string;
-  type: "text" | "email" | "textarea";
+  type: "text" | "email" | "tel" | "textarea";
   required?: boolean;
   placeholder?: string;
+  autoComplete?: string;
 }) {
   return (
     <label className="block">
@@ -495,6 +586,7 @@ function Field({
         <input
           name={name}
           type={type}
+          autoComplete={autoComplete}
           required={required}
           placeholder={placeholder}
           className={cn(inputClass, "mt-2")}

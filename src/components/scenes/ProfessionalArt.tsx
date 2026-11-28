@@ -32,7 +32,10 @@ export function Pipeline({
   outcome,
   reviewing,
   notes,
+  tally,
 }: {
+  /** Documents that reached each outcome earlier today (illustrative). */
+  tally?: Record<Outcome, number>;
   /** Index of the station the document is at, or -1. */
   at: number;
   outcome: Outcome | null;
@@ -98,7 +101,7 @@ export function Pipeline({
           <div
             key={o}
             className={cn(
-              "absolute flex h-[28cqh] -translate-y-1/2 items-center rounded-sm border pl-2 pr-[13cqw] transition-colors duration-[var(--motion-base)]",
+              "absolute flex h-[28cqh] -translate-y-1/2 items-center gap-2 rounded-sm border pl-2 pr-[13cqw] transition-colors duration-[var(--motion-base)]",
               on ? "border-[color:rgb(var(--color-brand))] bg-brand/[0.06]" : "border-[color:var(--color-border)] bg-bg/60"
             )}
             style={{ left: `${PIPE.outcomeLabelX}%`, right: "1%", top: `${PIPE.outcomeY[o]}%` }}
@@ -107,6 +110,9 @@ export function Pipeline({
               {o === "review" ? <PersonGlyph className={reviewing ? "text-link" : undefined} /> : null}
               {OUTCOME_LABEL[o]}
             </span>
+            {tally ? (
+              <span className="ml-auto shrink-0 whitespace-nowrap font-data text-xs text-text-2">{tally[o]} today</span>
+            ) : null}
           </div>
         );
       })}

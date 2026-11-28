@@ -23,11 +23,10 @@ export function ProofStrip() {
                 i === 2 ? "lg:border-l lg:pl-6" : ""
               }`}
             >
-              <dt className="sr-only">{f.label}</dt>
-              <dd>
-                <span className="block font-display text-2xl font-semibold text-text">{f.value}</span>
-                <span className="mt-2 block max-w-[26ch] text-sm text-muted">{f.label}</span>
-              </dd>
+              {/* The short fact is the term and the caption its description,
+                  so each is read once (review round 1, defect 14). */}
+              <dt className="block font-display text-2xl font-semibold text-text">{f.value}</dt>
+              <dd className="mt-2 block max-w-[26ch] text-sm text-muted">{f.label}</dd>
             </div>
           ))}
         </dl>
