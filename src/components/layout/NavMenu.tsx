@@ -116,11 +116,10 @@ export function NavMenu({
           // click -- reported as "misguiding, it does not feel hoverable".
           // A filled chip with a ring says the whole area is the target,
           // which it is.
-          // -mx-2.5 cancels the padding in layout terms. Without it the chip
-          // added 24px per trigger, five triggers widened the header past
-          // 1024px, and every page gained 62-78px of horizontal overflow at
-          // exactly the width where the desktop nav first appears.
-          "-mx-2.5 rounded-sm px-2.5 transition-[background-color,color] duration-[var(--motion-fast)]",
+          // Same padding as the plain links in the header so every item is
+          // evenly spaced. Width at 1024 is checked by the header screenshot
+          // test (no horizontal overflow).
+          "rounded-sm px-3 transition-[background-color,color] duration-[var(--motion-fast)]",
           "hover:bg-text/[0.06]",
           active || open ? "bg-text/[0.06] text-text" : "text-text-2 hover:text-text"
         )}
