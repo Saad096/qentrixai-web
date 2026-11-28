@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { Section } from "@/components/ui/Section";
 import { Photo } from "@/components/ui/Photo";
+import { IndustryScene, type IndustrySceneId } from "@/components/scenes/IndustryScene";
 import { CtaBlock, CLOSING } from "@/components/sections/FaqCta";
 import { industryPhoto } from "@/components/sections/IndustriesGrid";
 import { DetailHero } from "@/components/sections/detail/DetailHero";
@@ -15,6 +16,35 @@ import { services } from "@/data/services";
 import { CASE_PHOTOS, SERVICE_PHOTOS, SUPPORT_PHOTOS } from "@/data/servicePhotos";
 import { allInsights } from "@/lib/insights";
 import { buildMetadata, breadcrumbJsonLd } from "@/lib/seo";
+
+/**
+ * The four target sectors carry an interactive illustration: a working
+ * picture of the systems described above, which a reader can switch on and
+ * off. It is labelled as an illustration on screen; nothing in it is a
+ * client result.
+ */
+const SCENES: Record<string, { scene: IndustrySceneId; heading: string; lede: string }> = {
+  manufacturing: {
+    scene: "manufacturing",
+    heading: "See it on a production line",
+    lede: "Turn on camera inspection and machine monitoring, and watch what changes: faulty parts are held for review, and a worn drive is serviced at shift change instead of stopping the line.",
+  },
+  "property-and-real-estate": {
+    scene: "property",
+    heading: "See it across a building",
+    lede: "Tenant questions, repair requests, rent estimates and lease checks arrive for each unit. Select a unit to see what was handled for it, and what still needs your approval.",
+  },
+  "professional-services": {
+    scene: "professional-services",
+    heading: "See a document go through the office",
+    lede: "Pick a contract, an invoice or a letter. Watch it get sorted, read and checked, and see where a person steps in before anything is approved or filed.",
+  },
+  construction: {
+    scene: "construction",
+    heading: "See a site's paperwork sorted",
+    lede: "Drawings, design questions, daily reports and safety photos come in from site. Each one is sorted and flagged; select a card to see the summary and the suggested next step.",
+  },
+};
 
 type Params = { slug: string };
 
@@ -307,6 +337,21 @@ export default async function IndustryPage({ params }: { params: Promise<Params>
           </ul>
         </div>
       </Section>
+
+      {SCENES[ind.slug] && (
+        <Section ground="base">
+          {/* Capped at 1120px: the stage keeps a 16:10 ratio, so at full
+              content width it grew taller than a laptop screen and left
+              wide empty areas. The heading shares the scene's left edge. */}
+          <div className="mx-auto max-w-[1120px]">
+            <div className="max-w-measure">
+              <h2 className="text-3xl text-text">{SCENES[ind.slug].heading}</h2>
+              <p className="mt-5 text-md text-text-2">{SCENES[ind.slug].lede}</p>
+            </div>
+            <IndustryScene scene={SCENES[ind.slug].scene} className="mt-10" />
+          </div>
+        </Section>
+      )}
 
       <ProofSection
         cases={cases}

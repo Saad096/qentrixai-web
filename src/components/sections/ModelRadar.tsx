@@ -103,7 +103,10 @@ export function ModelRadar() {
         <p className="mt-6 max-w-measure text-base text-text-2">{activeModality.lede}</p>
 
         <div className="mt-11 grid gap-10 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-4">
+          {/* Sticky so the controls stay beside the list they rescore; the
+              list runs far longer than the controls, which left a tall empty
+              column on the left. */}
+          <div className="lg:sticky lg:top-[88px] lg:col-span-4 lg:max-h-[calc(100vh-104px)] lg:self-start lg:overflow-y-auto lg:overscroll-contain lg:pb-4 lg:pl-1 lg:pr-3">
             <h3 className="text-sm font-semibold text-muted">Start from a priority</h3>
             <div className="mt-3 flex flex-wrap gap-2">
               {PRESETS.map((p) => {
@@ -179,10 +182,10 @@ export function ModelRadar() {
                     <ul className="pt-2">
                       {models.map((m) => (
                         <li key={m.name} className="py-3">
+                          {/* One left edge for name, bar and note. The score
+                              sits at the end of its bar, so no column of
+                              blank indent runs down the list. */}
                           <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                            <span className="w-[3.5rem] shrink-0 font-data text-sm font-semibold text-link">
-                              {m.score}
-                            </span>
                             <span className="text-base font-semibold text-text">{m.name}</span>
                             <span className="text-sm text-muted">{m.vendor}</span>
                             <span
@@ -198,7 +201,6 @@ export function ModelRadar() {
                           </div>
 
                           <div className="mt-2 flex items-center gap-3">
-                            <span className="w-[3.5rem] shrink-0" aria-hidden="true" />
                             {/* The bar is the only reason a rescore reads as
                                 movement rather than as numbers changing. It
                                 carries no information the score does not, so
@@ -212,9 +214,13 @@ export function ModelRadar() {
                                 style={{ width: `${m.score}%` }}
                               />
                             </span>
+                            <span className="w-8 shrink-0 text-right font-data text-sm font-semibold text-link">
+                              <span className="sr-only">Score </span>
+                              {m.score}
+                            </span>
                           </div>
 
-                          <p className="mt-2 pl-0 text-base text-text-2 sm:pl-[4.6rem]">{m.note}</p>
+                          <p className="mt-2 text-base text-text-2">{m.note}</p>
                         </li>
                       ))}
                     </ul>
