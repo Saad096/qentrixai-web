@@ -2,10 +2,10 @@
  * The one place the site makes the "pilots that stall" argument (keyword:
  * "AI pilot to production"). Three causes, each answered by something we
  * hand over. The figure is from docs/research-2026-11.md §B1, quoted with
- * its source and year.
+ * its source and year. No photo: the whiteboard shot is the /services and
+ * /about hero, and it repeated here (review round 2, defect 3).
  */
 import { Section } from "@/components/ui/Section";
-import { Photo } from "@/components/ui/Photo";
 
 const CAUSES = [
   {
@@ -32,13 +32,6 @@ export function PilotGap() {
             42% of companies abandoned most of their AI projects before they went live (S&amp;P
             Global, 2025). The technology is rarely the reason. These three usually are.
           </p>
-          <Photo
-            slug="architecture-session"
-            aspect="aspect-[4/3]"
-            small
-            sizes="(min-width: 1024px) 38vw, 100vw"
-            className="mt-9 rounded-lg"
-          />
         </div>
         <ol className="lg:col-span-7 lg:pt-2">
           {CAUSES.map((c, i) => (

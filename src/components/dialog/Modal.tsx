@@ -29,7 +29,7 @@ export function Modal({
   title: string;
   /** Screen-reader description; also rendered under the title when short. */
   description?: string;
-  size?: "md" | "lg";
+  size?: "md" | "lg" | "xl";
   children: React.ReactNode;
 }) {
   const ref = React.useRef<HTMLDialogElement>(null);
@@ -76,7 +76,7 @@ export function Modal({
     >
       <div
         className={
-          "qx-modal__panel " + (size === "lg" ? "qx-modal__panel--lg" : "")
+          "qx-modal__panel " + (size === "lg" ? "qx-modal__panel--lg" : size === "xl" ? "qx-modal__panel--xl" : "")
         }
       >
         <div className="flex items-start justify-between gap-6 border-b border-[color:var(--color-border)] px-6 py-5 md:px-8">

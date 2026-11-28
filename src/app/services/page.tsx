@@ -1,12 +1,11 @@
 import Link from "next/link";
 import { Section } from "@/components/ui/Section";
-import { Photo } from "@/components/ui/Photo";
 import { CtaBlock, CLOSING } from "@/components/sections/FaqCta";
 import { DetailHero } from "@/components/sections/detail/DetailHero";
-import { EngagementSection, LastUpdated } from "@/components/sections/service/ServiceSections";
+import { ProcessLink, LastUpdated } from "@/components/sections/service/ServiceSections";
 import { serviceCopy } from "@/components/sections/service/serviceCopy";
 import { services, SERVICE_GROUPS } from "@/data/services";
-import { GROUP_PHOTOS, INDEX_PHOTOS } from "@/data/servicePhotos";
+import { INDEX_PHOTOS } from "@/data/servicePhotos";
 import { buildMetadata, breadcrumbJsonLd, itemListJsonLd } from "@/lib/seo";
 
 export const metadata = buildMetadata({
@@ -95,6 +94,8 @@ export default function ServicesPage() {
             );
           })}
         </ul>
+        {/* The shared process, as one line (review round 2, defect 9). */}
+        <ProcessLink className="mt-8" />
       </Section>
 
       {SERVICE_GROUPS.map((group, gi) => {
@@ -106,13 +107,6 @@ export default function ServicesPage() {
                 <div className="lg:sticky lg:top-28">
                   <h2 className="text-3xl text-text">{group}</h2>
                   <p className="mt-4 max-w-measure text-md text-text-2">{GROUP_LINE[group]}</p>
-                  <Photo
-                    slug={GROUP_PHOTOS[group] ?? "code-desk"}
-                    small
-                    aspect="aspect-[4/3]"
-                    sizes="(min-width: 1024px) 30vw, 100vw"
-                    className="mt-8 rounded-lg"
-                  />
                 </div>
               </div>
               <ul className="grid content-start gap-4 sm:grid-cols-2 lg:col-span-8">
@@ -138,8 +132,6 @@ export default function ServicesPage() {
           </Section>
         );
       })}
-
-      <EngagementSection ground="band" />
 
       <CtaBlock {...CLOSING.servicesIndex} />
       <LastUpdated />

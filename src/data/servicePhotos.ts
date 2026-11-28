@@ -51,10 +51,9 @@ export const SUPPORT_PHOTOS = [
 ];
 
 /**
- * Photo for each case study, wherever its card appears: one photo of its
- * own, then a fallback for a page whose hero already uses it. No industry
- * photos (photoPicker would skip them outside a hero anyway), so a case
- * card never repeats an industry page's hero.
+ * Hero photo for each case study page, then a fallback. Since review round
+ * 2 (defect 3) case cards elsewhere are text-only, so each photo here
+ * appears on its own study's page and nowhere else as a case image.
  */
 export const CASE_PHOTOS: Record<string, string[]> = {
   "multi-agent-ai-platform": ["ops-monitoring", "code-desk"],
@@ -63,14 +62,6 @@ export const CASE_PHOTOS: Record<string, string[]> = {
   "meeting-intelligence-platform": ["product-sprint", "architecture-session"],
   "ai-ivr-platform": ["voice-calls", "mobile-app"],
   "computer-vision-systems": ["edge-device", "vision-camera"],
-};
-
-/** The four service groups on /services. */
-export const GROUP_PHOTOS: Record<string, string> = {
-  "Plan, pilot and staff": "product-sprint",
-  "Automate the routine work": "ops-monitoring",
-  "Put your documents and data to work": "documents",
-  "Run it safely": "datacentre",
 };
 
 /** Index-page heroes. */

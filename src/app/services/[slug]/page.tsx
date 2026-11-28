@@ -22,7 +22,7 @@ import { industries } from "@/data/industries";
 import { industryDetail } from "@/data/industryDetail";
 import { caseStudies } from "@/data/caseStudies";
 import { products } from "@/data/products";
-import { SERVICE_PHOTOS, SUPPORT_PHOTOS, CASE_PHOTOS } from "@/data/servicePhotos";
+import { SERVICE_PHOTOS, SUPPORT_PHOTOS } from "@/data/servicePhotos";
 import { allInsights } from "@/lib/insights";
 import { buildMetadata, serviceJsonLd, breadcrumbJsonLd, faqJsonLd } from "@/lib/seo";
 
@@ -122,14 +122,15 @@ export default async function ServiceDetail({ params }: { params: Promise<Params
     (p) => ({ named: namedBy(p.category, service.title), n: overlap(service.technologies, p.techStack) }),
     3
   );
-  // Case photos are taken before the support photo, so a case keeps its own setting.
-  const casePhotos = cases.map((c) => ({ study: c, photo: photos.pick(CASE_PHOTOS[c.slug] ?? []) }));
-  const supportPhoto = photos.pick(SUPPORT_PHOTOS);
+  /* One photo per page, in the hero. Case cards, the problems section and
+     the related rows are text-only, so the same pictures don't repeat
+     across the site (review round 2, defect 3). */
+  const casePhotos = cases.map((c) => ({ study: c }));
 
   const domains = industries
     .filter((i) => industryDetail[i.slug]?.services.includes(service.slug))
     .slice(0, 3)
-    .map((d) => ({ slug: d.slug, name: d.name, photo: photos.pick([`ind-${d.slug}`]) }));
+    .map((d) => ({ slug: d.slug, name: d.name }));
 
   const siblings = services
     .filter((s) => s.group === service.group && s.slug !== service.slug)
@@ -203,7 +204,6 @@ export default async function ServiceDetail({ params }: { params: Promise<Params
         <ProblemsSection
           intro={detail?.problem}
           problems={copy.problems}
-          photo={supportPhoto}
           ground="band"
         />
       )}
@@ -228,8 +228,9 @@ export default async function ServiceDetail({ params }: { params: Promise<Params
 
       <div id="engagement">
         {/* The six-week pilot page is the one service page that spells the
-            whole process out; the rest show the compact version and link
-            to it (review round 1, defect 5). */}
+            whole process out. Pages with their own steps (strategy,
+            staffing, managed support) show those; every other page gets a
+            one-line link under "What it costs" (review round 2, defect 9). */}
         <EngagementSection
           steps={copy?.steps}
           full={service.slug === "ai-mvp-development"}
@@ -237,7 +238,13 @@ export default async function ServiceDetail({ params }: { params: Promise<Params
         />
       </div>
 
-      {copy && <CostSection drivers={copy.cost} ground="band" />}
+      {copy && (
+        <CostSection
+          drivers={copy.cost}
+          process={!copy.steps && service.slug !== "ai-mvp-development"}
+          ground="band"
+        />
+      )}
 
       {faqs.length > 0 && <FaqSection heading={`Questions about ${lower}`} faqs={faqs} ground="base" />}
 

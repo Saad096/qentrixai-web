@@ -33,25 +33,21 @@ export const metadata = buildMetadata({
 const FOCUS = [
   {
     slug: "sovereign-ai",
-    photo: "datacentre",
     title: "Private AI on your own servers",
     line: "AI that runs where your rules say your data must stay, from the first test to daily use.",
   },
   {
     slug: "inference-engineering",
-    photo: "network",
     title: "Lower AI running costs",
     line: "Cutting the monthly bill for AI you already use, with quality checked before and after.",
   },
   {
     slug: "voice-ai",
-    photo: "voice-calls",
     title: "Phone calls answered by AI",
     line: "Voice agents that hold a real conversation and pass the call to a person when they're unsure.",
   },
   {
     slug: "rag-enterprise-search",
-    photo: "documents",
     title: "Answers from your own documents",
     line: "Search across your files that shows the source of every answer, tested on every change.",
   },
@@ -116,7 +112,7 @@ export default function AboutPage() {
                 slug="architecture-session"
                 aspect="aspect-[4/3]"
                 priority
-                sizes="(min-width: 1024px) 46vw, 100vw"
+                sizes="(min-width: 1440px) 640px, (min-width: 1024px) 46vw, calc(100vw - 40px)"
                 className="photo-settle rounded-lg"
               />
             </div>
@@ -210,7 +206,7 @@ export default function AboutPage() {
               slug="code-desk"
               small
               aspect="aspect-[4/3]"
-              sizes="(min-width: 1024px) 46vw, 100vw"
+              sizes="(min-width: 1440px) 640px, (min-width: 1024px) 46vw, calc(100vw - 40px)"
               className="rounded-lg"
             />
           </div>
@@ -220,8 +216,6 @@ export default function AboutPage() {
 
       <Testimonials />
 
-      <StackTabs />
-
       <Section heading="Four areas where we go deepest" ground="band">
         <ul className="mt-12 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
           {FOCUS.map((f) => (
@@ -230,13 +224,6 @@ export default function AboutPage() {
                 href={`/services/${f.slug}`}
                 className="group flex h-full flex-col overflow-hidden rounded-lg bg-bg shadow-1 transition-shadow duration-[var(--motion-fast)] hover:shadow-3"
               >
-                <Photo
-                  slug={f.photo}
-                  small
-                  aspect="aspect-[16/10]"
-                  sizes="(min-width: 1280px) 24vw, (min-width: 640px) 45vw, 100vw"
-                  decorative
-                />
                 <span className="flex flex-1 flex-col gap-2 p-6">
                   <span className="text-xl font-semibold text-text underline-offset-4 group-hover:underline">
                     {f.title}
@@ -330,6 +317,7 @@ export default function AboutPage() {
             </div>
           </dl>
         </div>
+        <StackTabs />
       </Section>
 
       {/* The FAQ and the contact form live on home and /contact. About

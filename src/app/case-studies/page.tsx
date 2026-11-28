@@ -2,9 +2,8 @@ import { Section } from "@/components/ui/Section";
 import { CtaBlock, CLOSING } from "@/components/sections/FaqCta";
 import { DetailHero } from "@/components/sections/detail/DetailHero";
 import { CaseCard } from "@/components/sections/detail/Cards";
-import { photoPicker } from "@/components/sections/detail/photoPicker";
 import { caseStudies } from "@/data/caseStudies";
-import { CASE_PHOTOS, INDEX_PHOTOS } from "@/data/servicePhotos";
+import { INDEX_PHOTOS } from "@/data/servicePhotos";
 import { buildMetadata, breadcrumbJsonLd, itemListJsonLd } from "@/lib/seo";
 
 export const metadata = buildMetadata({
@@ -31,8 +30,9 @@ const RULES = [
 ];
 
 export default function CaseStudiesPage() {
-  const photos = photoPicker([INDEX_PHOTOS.caseStudies]);
-  const cards = caseStudies.map((c) => ({ study: c, photo: photos.pick(CASE_PHOTOS[c.slug] ?? []) }));
+  /* Text-only cards: each study's photo is its own page's hero, so the
+     same pictures don't repeat on the index (review round 2, defect 3). */
+  const cards = caseStudies.map((c) => ({ study: c }));
 
   return (
     <>
@@ -73,9 +73,9 @@ export default function CaseStudiesPage() {
         lede="Back-office tasks, document search, phone screening, meeting minutes, call routing and face recognition. Each study covers the problem, what we built, the choices we made and what changed."
       >
         <ul className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {cards.map(({ study, photo }) => (
+          {cards.map(({ study }) => (
             <li key={study.slug}>
-              <CaseCard study={study} photo={photo} />
+              <CaseCard study={study} />
             </li>
           ))}
         </ul>

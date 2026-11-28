@@ -335,6 +335,18 @@ const HANDOVER = [
 
 const textLink = "font-semibold text-link underline underline-offset-4 hover:no-underline";
 
+/** The one line that stands in for the shared process block. */
+export function ProcessLink({ className }: { className?: string }) {
+  return (
+    <p className={cn("max-w-[68ch] text-base text-text-2", className)}>
+      Every project follows the same stages, with a working version on your own data each week.{" "}
+      <Link href="/about#how-we-work" className={textLink}>
+        How a project runs, and what you keep
+      </Link>
+    </p>
+  );
+}
+
 export function EngagementSection({
   steps,
   full = false,
@@ -356,52 +368,24 @@ export function EngagementSection({
   const cols = seq.length === 5 ? "lg:grid-cols-5" : "lg:grid-cols-4";
 
   if (!full) {
+    /* The shared five stages were the same block on 23 pages (review
+       round 2, defect 9). Pages without their own steps now carry a
+       one-line link in CostSection instead, and render nothing here. */
+    if (!steps) return null;
     return (
-      <Section ground={ground} heading="How a project runs">
-        {steps ? (
-          /* This service's own steps are unique to the page, so they keep
-             their one-line descriptions. */
-          <ol className={cn("mt-8 grid gap-6 md:grid-cols-2", cols)}>
-            {seq.map((p, i) => (
-              <li key={p.title} className={`border-t-2 border-[color:var(--color-border-strong)] pt-4`}>
-                <span className="font-data text-sm font-semibold text-link">Step {i + 1}</span>
-                <h3 className="mt-1 text-lg text-text">{p.title}</h3>
-                <p className="mt-2 text-base text-text-2">{p.body}</p>
-              </li>
-            ))}
-          </ol>
-        ) : (
-          /* The shared five stages, named once, with the full version a link
-             away. */
-          <ol className="mt-8 flex flex-wrap gap-x-2 gap-y-3">
-            {seq.map((p, i) => (
-              <li key={p.title} className="flex items-center gap-2">
-                <span className="grid size-7 place-items-center rounded-full bg-brand text-sm font-semibold text-on-brand">
-                  {i + 1}
-                </span>
-                <span className="text-md font-semibold text-text">{p.title}</span>
-                {i < seq.length - 1 && (
-                  <span aria-hidden="true" className="px-1 text-muted">
-                    &rarr;
-                  </span>
-                )}
-              </li>
-            ))}
-          </ol>
-        )}
-        <p className="mt-8 max-w-[68ch] text-md text-text-2">
-          You see it working on your own data every week, measured against a target we agree in
-          week one. At handover you keep the code, its quality checks, a record of every answer, a
-          running-cost view and written operating instructions.
-        </p>
-        <p className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-base">
-          <Link href="/about#how-we-work" className={cn(textLink, "inline-flex min-h-[44px] items-center")}>
-            Each stage, and what you keep after it
-          </Link>
-          <Link href="/services/ai-mvp-development" className={cn(textLink, "inline-flex min-h-[44px] items-center")}>
-            What the six-week pilot includes
-          </Link>
-        </p>
+      <Section ground={ground} heading="How this kind of work runs">
+        {/* This service's own steps are unique to the page, so they keep
+            their one-line descriptions. */}
+        <ol className={cn("mt-8 grid gap-6 md:grid-cols-2", cols)}>
+          {seq.map((p, i) => (
+            <li key={p.title} className={`border-t-2 border-[color:var(--color-border-strong)] pt-4`}>
+              <span className="font-data text-sm font-semibold text-link">Step {i + 1}</span>
+              <h3 className="mt-1 text-lg text-text">{p.title}</h3>
+              <p className="mt-2 text-base text-text-2">{p.body}</p>
+            </li>
+          ))}
+        </ol>
+        <ProcessLink className="mt-6" />
       </Section>
     );
   }
@@ -457,10 +441,13 @@ export function EngagementSection({
 export function CostSection({
   drivers,
   ground = "band",
+  process = true,
   children,
 }: {
   drivers: string[];
   ground?: Ground;
+  /** The one-line link to how a project runs (off where the page has its own steps). */
+  process?: boolean;
   /** Extra page-specific material under the two panels. */
   children?: React.ReactNode;
 }) {
@@ -480,6 +467,7 @@ export function CostSection({
               </li>
             ))}
           </ul>
+          {process && <ProcessLink className="mt-6" />}
         </div>
         <div className="lg:col-span-6">
           {/* The same on every service page, so it's said in two lines
@@ -556,24 +544,50 @@ export function FaqSection({
             </p>
           )}
         </div>
-        <ul className="lg:col-span-7">
-          {faqs.map((f, i) => (
-            <li key={f.question} className={`border-t ${rule} last:border-b`}>
-              <details className="group" open={i === 0}>
-                <summary className="-mx-3 flex min-h-[60px] cursor-pointer list-none items-center justify-between gap-6 rounded-sm px-3 py-4 text-md font-semibold text-text transition-colors duration-[var(--motion-fast)] marker:content-none hover:bg-text/[0.04] [&::-webkit-details-marker]:hidden">
-                  {f.question}
-                  <Plus
-                    aria-hidden="true"
-                    className="size-5 shrink-0 text-muted transition-transform duration-[var(--motion-fast)] group-open:rotate-45 motion-reduce:transition-none"
-                  />
-                </summary>
-                <p className="max-w-measure pb-6 pr-10 text-base text-text-2">{f.answer}</p>
-              </details>
-            </li>
-          ))}
-        </ul>
+        <div className="lg:col-span-7">
+          <ul>
+            {faqs.slice(0, FAQ_SHOWN).map((f, i) => (
+              <FaqItem key={f.question} f={f} open={i === 0} />
+            ))}
+          </ul>
+          {/* Three questions, then the rest on request (review round 2,
+              defect 9). Native details: keyboard and screen reader for free,
+              and the answers stay on the page for the FAQ schema. */}
+          {faqs.length > FAQ_SHOWN && (
+            <details className="group/more">
+              <summary className="my-2 inline-flex min-h-[44px] cursor-pointer list-none items-center text-base font-semibold text-link underline underline-offset-4 marker:content-none hover:no-underline [&::-webkit-details-marker]:hidden">
+                <span className="group-open/more:hidden">{`More questions (${faqs.length - FAQ_SHOWN})`}</span>
+                <span className="hidden group-open/more:inline">Fewer questions</span>
+              </summary>
+              <ul>
+                {faqs.slice(FAQ_SHOWN).map((f) => (
+                  <FaqItem key={f.question} f={f} />
+                ))}
+              </ul>
+            </details>
+          )}
+        </div>
       </div>
     </Section>
+  );
+}
+
+const FAQ_SHOWN = 3;
+
+function FaqItem({ f, open = false }: { f: { question: string; answer: string }; open?: boolean }) {
+  return (
+    <li className={`border-t ${rule} last:border-b`}>
+      <details className="group" open={open}>
+        <summary className="-mx-3 flex min-h-[60px] cursor-pointer list-none items-center justify-between gap-6 rounded-sm px-3 py-4 text-md font-semibold text-text transition-colors duration-[var(--motion-fast)] marker:content-none hover:bg-text/[0.04] [&::-webkit-details-marker]:hidden">
+          {f.question}
+          <Plus
+            aria-hidden="true"
+            className="size-5 shrink-0 text-muted transition-transform duration-[var(--motion-fast)] group-open:rotate-45 motion-reduce:transition-none"
+          />
+        </summary>
+        <p className="max-w-measure pb-6 pr-10 text-base text-text-2">{f.answer}</p>
+      </details>
+    </li>
   );
 }
 
@@ -589,7 +603,7 @@ export function RelatedSection({
 }: {
   heading?: string;
   services: { slug: string; title: string; short: string }[];
-  industries: { slug: string; name: string; photo?: string }[];
+  industries: { slug: string; name: string }[];
   insights: { key: string; title: string; href: string; date: string; external: boolean }[];
   ground?: Ground;
 }) {
@@ -622,10 +636,7 @@ export function RelatedSection({
             <ul className={`mt-4 border-t ${rule}`}>
               {industries.map((d) => (
                 <li key={d.slug} className={`border-b ${rule}`}>
-                  <Link href={`/industries/${d.slug}`} className="group flex min-h-[64px] items-center gap-4 py-2.5">
-                    {d.photo && (
-                      <Photo slug={d.photo} small aspect="aspect-square" sizes="56px" className="w-14 shrink-0 rounded-sm" decorative />
-                    )}
+                  <Link href={`/industries/${d.slug}`} className="group flex min-h-[44px] items-center py-3 md:py-4">
                     <span className="text-base font-semibold text-text group-hover:text-link group-hover:underline group-hover:underline-offset-4">
                       {d.name}
                     </span>

@@ -50,7 +50,7 @@ export function Hero() {
               slug="hero-engineering"
               aspect="aspect-[4/3]"
               priority
-              sizes="(min-width: 1024px) 46vw, 100vw"
+              sizes="(min-width: 1440px) 640px, (min-width: 1024px) 46vw, calc(100vw - 40px)"
               className="photo-settle rounded-lg"
             />
             <LiveRun className="relative -mt-10 ml-3 mr-3 sm:ml-auto sm:mr-6 sm:max-w-[380px] xl:absolute xl:-bottom-10 xl:-left-10 xl:m-0 xl:w-[380px]" />

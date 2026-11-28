@@ -52,8 +52,8 @@ export default function BookPage() {
         <Container>
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-4">
-              <h1 className="max-w-[16ch] text-[clamp(2.5rem,4.4vw,4rem)] leading-[1.03] text-text">
-                Book a 30-minute AI consultation
+              <h1 className="max-w-[16ch] text-balance text-[clamp(2.5rem,4.4vw,4rem)] leading-[1.03] text-text">
+                Book a <span className="whitespace-nowrap">30-minute</span> AI consultation
               </h1>
               <p className="mt-6 text-md text-text-2">
                 Free, by video call, with a consultant from our team rather than a salesperson. We

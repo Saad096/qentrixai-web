@@ -126,10 +126,11 @@ export default async function CaseStudyDetail({ params }: { params: Promise<Para
 
   const photos = photoPicker();
   const heroPhoto = photos.pick(CASE_PHOTOS[study.slug] ?? []);
+  // Text-only: each study's photo belongs to its own hero (round 2, defect 3).
   const others = caseStudies
     .filter((c) => c.slug !== study.slug)
     .slice(0, 3)
-    .map((c) => ({ study: c, photo: photos.pick(CASE_PHOTOS[c.slug] ?? []) }));
+    .map((c) => ({ study: c }));
 
   // The hero leads with what changed for the client, not with what we built.
   const headline = result.split(/(?<=\.)\s/)[0];
@@ -203,15 +204,24 @@ export default async function CaseStudyDetail({ params }: { params: Promise<Para
       {/* What we built */}
       <Section ground="band" heading="What we built" lede={study.solution}>
         {detail && (
-          /* The flow is the order a request moves through the system. */
-          <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          /* The flow is the order a request moves through the system. One
+             inline sequence under the lede: four short labels don't fill
+             four cards (review round 2, defect 15). */
+          <ol className="mt-8 flex flex-col gap-3 rounded-lg bg-bg p-6 shadow-1 md:flex-row md:flex-wrap md:items-center md:gap-x-2 md:gap-y-4 md:p-7">
             {detail.flow.map((f, i) => (
-              <li key={f.label} className="rounded-lg bg-bg p-6 shadow-1">
-                <span className="grid size-8 place-items-center rounded-full bg-brand text-sm font-semibold text-on-brand">
+              <li key={f.label} className="flex items-center gap-3">
+                <span className="grid size-8 shrink-0 place-items-center rounded-full bg-brand text-sm font-semibold text-on-brand">
                   {i + 1}
                 </span>
-                <h3 className="mt-4 text-xl text-text">{f.label}</h3>
-                <p className="mt-1 text-base text-text-2">{f.sub}</p>
+                <span className="text-md">
+                  <span className="font-semibold text-text">{f.label}</span>
+                  <span className="text-text-2">: {f.sub}</span>
+                </span>
+                {i < detail.flow.length - 1 && (
+                  <span aria-hidden="true" className="hidden px-2 text-muted md:inline">
+                    &rarr;
+                  </span>
+                )}
               </li>
             ))}
           </ol>
@@ -404,9 +414,9 @@ export default async function CaseStudyDetail({ params }: { params: Promise<Para
 
       <Section ground="band" heading="More case studies">
         <ul className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {others.map(({ study: c, photo }, i) => (
+          {others.map(({ study: c }, i) => (
             <li key={c.slug} className={i === 2 ? "md:col-span-2 lg:col-span-1" : undefined}>
-              <CaseCard study={c} photo={photo} />
+              <CaseCard study={c} />
             </li>
           ))}
         </ul>

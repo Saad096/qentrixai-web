@@ -63,7 +63,7 @@ export function PageHero({
       slug={photoSlug}
       aspect="aspect-[3/2]"
       priority
-      sizes="(min-width: 1024px) 46vw, 100vw"
+      sizes="(min-width: 1440px) 640px, (min-width: 1024px) 46vw, calc(100vw - 40px)"
       className="photo-settle rounded-lg"
     />
   ) : photo ? (
@@ -73,7 +73,7 @@ export function PageHero({
       width={photo.width}
       height={photo.height}
       priority
-      sizes="(min-width: 1024px) 46vw, 100vw"
+      sizes="(min-width: 1440px) 640px, (min-width: 1024px) 46vw, calc(100vw - 40px)"
       className="h-auto w-full rounded-lg"
     />
   ) : null;

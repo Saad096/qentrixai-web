@@ -661,6 +661,8 @@ body > footer {
 }
 
 .qx-modal__panel--lg { max-width: 980px; }
+/* Screenshots at a readable size (review round 2, defect 17). */
+.qx-modal__panel--xl { max-width: 1360px; }
 
 @media (min-width: 768px) {
   .qx-modal__panel { max-height: calc(100dvh - 64px); }

@@ -4,9 +4,9 @@
  * what the team owns now. NDA client names are withheld; no figures appear
  * that the client hasn't agreed to publish.
  *
- * The photo sits beside the text only from lg. Below that it goes on top at
- * 16:9 and the problem/result columns get the full card width (review
- * round 1, defect 8: at 768 they were 150px wide).
+ * The photo sits beside the text only from lg, and isn't shown below that
+ * (review round 2, defect 7); the problem/result columns get the full card
+ * width (review round 1, defect 8: at 768 they were 150px wide).
  */
 import Link from "next/link";
 import { Section } from "@/components/ui/Section";
@@ -39,12 +39,14 @@ export function SelectedWork() {
               href={`/case-studies/${c.slug}`}
               className="group grid overflow-hidden rounded-lg bg-surface shadow-1 transition-shadow duration-[var(--motion-base)] hover:shadow-3 lg:grid-cols-12"
             >
+              {/* From lg only: on a phone the photo added a screen of height
+                  per row (review round 2, defect 7). */}
               <Photo
                 slug={photo}
                 small
-                aspect="aspect-[16/9] lg:aspect-auto lg:h-full"
-                sizes="(min-width: 1024px) 42vw, 100vw"
-                className={`lg:col-span-5 ${i % 2 === 1 ? "lg:order-2" : ""}`}
+                aspect="lg:aspect-auto lg:h-full"
+                sizes="42vw"
+                className={`hidden lg:col-span-5 lg:block ${i % 2 === 1 ? "lg:order-2" : ""}`}
                 decorative
               />
               <div className="flex flex-col gap-4 p-7 md:p-10 lg:col-span-7">
@@ -57,7 +59,8 @@ export function SelectedWork() {
                   </div>
                   <div>
                     <dt className="text-sm text-muted">The result</dt>
-                    <dd className="mt-1 text-base text-text-2">{c.outcome}</dd>
+                    {/* What changed; the handover list is on the study's page. */}
+                    <dd className="mt-1 text-base text-text-2">{c.outcome.split(" Handed over:")[0]}</dd>
                   </div>
                 </dl>
                 <span className="mt-auto text-sm font-semibold text-link group-hover:underline group-hover:underline-offset-4">

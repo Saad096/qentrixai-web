@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Check, X } from "lucide-react";
+import { Check, Plus, X } from "lucide-react";
 import { Section } from "@/components/ui/Section";
 import { CtaBlock, CLOSING } from "@/components/sections/FaqCta";
 import { DetailHero } from "@/components/sections/detail/DetailHero";
@@ -8,9 +8,7 @@ import {
   FitSection,
   ProblemsSection,
   ProofSection,
-  EngagementSection,
   CostSection,
-  StackSection,
   FaqSection,
   RelatedSection,
   LastUpdated,
@@ -21,7 +19,7 @@ import { products } from "@/data/products";
 import { industries } from "@/data/industries";
 import { industryDetail } from "@/data/industryDetail";
 import { faqs } from "@/data/faqs";
-import { SERVICE_PHOTOS, SUPPORT_PHOTOS, CASE_PHOTOS } from "@/data/servicePhotos";
+import { SERVICE_PHOTOS } from "@/data/servicePhotos";
 import { allInsights } from "@/lib/insights";
 import { buildMetadata, serviceJsonLd, breadcrumbJsonLd, faqJsonLd } from "@/lib/seo";
 
@@ -239,7 +237,6 @@ const COST_DRIVERS = [
   "Your premises, your own cloud account or a cloud region in your country",
   "Who looks after it after launch",
 ];
-const TOOLS = ["vLLM", "Kubernetes", "Llama", "Mistral", "Qwen", "Postgres", "Langfuse", "Docker"];
 
 const rule = "border-[color:var(--color-border)]";
 
@@ -251,11 +248,10 @@ export default function SovereignAiPage() {
     ...EXTRA_FAQ,
   ];
 
+  /* One photo, in the hero (review round 2, defect 3). */
   const photos = photoPicker();
   const heroPhoto = photos.pick(SERVICE_PHOTOS["sovereign-ai"]);
   const shipped = caseStudies.find((c) => c.slug === "computer-vision-systems");
-  const shippedPhoto = shipped ? photos.pick(CASE_PHOTOS[shipped.slug] ?? []) : undefined;
-  const supportPhoto = photos.pick(SUPPORT_PHOTOS);
 
   const related = ["inference-engineering", "edge-ai", "responsible-ai", "model-training"]
     .map((slug) => services.find((s) => s.slug === slug))
@@ -322,7 +318,6 @@ export default function SovereignAiPage() {
       <ProblemsSection
         intro="Patient records, unreleased research, contracts and engineering drawings come with legal or competitive limits on where they can be processed. A hosted chatbot is the wrong tool for that data, whatever its settings."
         problems={PROBLEMS}
-        photo={supportPhoto}
         ground="band"
       >
         {/* Other people's research, attributed on the page. */}
@@ -335,7 +330,9 @@ export default function SovereignAiPage() {
               <dt className="sr-only">{e.line}</dt>
               <dd>
                 <span className="font-data block font-display text-3xl font-semibold text-text">{e.stat}</span>
-                <span className="mt-2 block text-base text-text-2">{e.line}</span>
+                {/* The term above already says this to a screen reader, so
+                    the visible copy is hidden from it (round 2, defect 21). */}
+                <span aria-hidden="true" className="mt-2 block text-base text-text-2">{e.line}</span>
                 <span className="mt-3 block text-sm text-muted">{e.source}</span>
               </dd>
             </div>
@@ -355,7 +352,7 @@ export default function SovereignAiPage() {
               <span className="font-data text-sm font-semibold text-link">Step {i + 1}</span>
               <h3 className="mt-2 text-xl text-text">{st.title}</h3>
               <p className="mt-3 text-base text-text-2">{st.body}</p>
-              <p className="mt-4 text-sm text-muted">
+              <p className="mt-4 hidden text-sm text-muted md:block">
                 <span className="text-text-2">Uses </span>
                 {st.tools.join(", ")}
               </p>
@@ -372,41 +369,41 @@ export default function SovereignAiPage() {
         </p>
       </Section>
 
+      {/* One block (review round 2, defect 9): the four places it can run as
+          a compact list, then the comparison with a public AI service. The
+          table needs about 720px, so below md the same six rows are a
+          stacked list behind a disclosure. */}
       <Section
         ground="band"
         heading="Where it can run, and how that differs from a public AI service"
         lede="The right option depends on your rules, how fast answers must come back and who will look after it. Firms often mix them, for example tuning in a private cloud and running on their own premises."
       >
-        <ul className="mt-10 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+        <ul className={`mt-10 grid border-t ${rule} md:grid-cols-2 md:gap-x-10`}>
           {DEPLOYMENTS.map(({ title, body, fit, href }) => (
-            <li key={title} className="flex flex-col rounded-lg bg-bg p-7 shadow-1">
+            <li key={title} className={`border-b ${rule} py-6`}>
               <h3 className="text-xl text-text">{title}</h3>
-              <p className="mt-3 text-base text-text-2">{body}</p>
-              <p className="mt-4 text-sm text-muted">
+              <p className="mt-2 text-base text-text-2">{body}</p>
+              <p className="mt-2 text-sm text-muted">
                 <span className="text-text-2">Good fit: </span>
                 {fit}
+                {href && (
+                  <>
+                    {". "}
+                    <Link
+                      href={href}
+                      className="font-semibold text-link underline underline-offset-4 hover:no-underline"
+                    >
+                      Read about edge AI
+                    </Link>
+                  </>
+                )}
               </p>
-              {href && (
-                <Link
-                  href={href}
-                  className="mt-auto inline-flex min-h-[44px] items-center pt-3 text-base font-semibold text-link underline underline-offset-4 hover:no-underline"
-                >
-                  Read about edge AI
-                </Link>
-              )}
             </li>
           ))}
         </ul>
 
-        {/* The table scrolls sideways below ~720px; tabIndex makes the
-            scroll container reachable from the keyboard. */}
-        <div
-          className="mt-14 overflow-x-auto rounded-lg bg-bg p-2 shadow-1 md:p-6"
-          tabIndex={0}
-          role="region"
-          aria-label="Public AI service compared with private AI on your servers"
-        >
-          <table className="w-full min-w-[720px] border-collapse text-left">
+        <div className="mt-12 hidden rounded-lg bg-bg p-6 shadow-1 md:block">
+          <table className="w-full border-collapse text-left">
             <caption className="sr-only">
               Public AI service compared with private AI on your servers, on six points
             </caption>
@@ -446,18 +443,41 @@ export default function SovereignAiPage() {
             </tbody>
           </table>
         </div>
+
+        <details className="group mt-8 rounded-lg bg-bg shadow-1 md:hidden">
+          <summary className="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 px-5 py-3 text-base font-semibold text-text marker:content-none [&::-webkit-details-marker]:hidden">
+            Compare with a public AI service, point by point
+            <Plus
+              aria-hidden="true"
+              className="size-5 shrink-0 text-muted transition-transform duration-[var(--motion-fast)] group-open:rotate-45 motion-reduce:transition-none"
+            />
+          </summary>
+          <dl className="px-5 pb-2">
+            {COMPARE.map((r) => (
+              <div key={r.row} className={`border-t ${rule} py-4`}>
+                <dt className="text-base font-semibold text-text">{r.row}</dt>
+                <dd className="mt-2 text-sm text-muted">
+                  <span className="font-semibold text-text-2">Public AI service: </span>
+                  {r.api}
+                </dd>
+                <dd className="mt-1 text-sm text-text">
+                  <span className="font-semibold">Private AI: </span>
+                  {r.sov}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </details>
       </Section>
 
       <ProofSection
-        cases={shipped ? [{ study: shipped, photo: shippedPhoto }] : []}
+        cases={shipped ? [{ study: shipped }] : []}
         products={built}
         ground="base"
         lede="One client system works this way: face recognition that never leaves the device. The prototypes come from sectors where private hosting matters, and none is for sale."
       />
 
-      <EngagementSection ground="band" />
-
-      <CostSection drivers={COST_DRIVERS} ground="base">
+      <CostSection drivers={COST_DRIVERS} ground="band">
         <p className="mt-12 max-w-measure text-base text-text-2">
           Owning the servers pays only when they stay busy. We measure your real workload first and
           show you where the break-even point sits.
@@ -471,8 +491,6 @@ export default function SovereignAiPage() {
           </Link>
         </p>
       </CostSection>
-
-      <StackSection tools={TOOLS} ground="band" />
 
       <FaqSection
         heading="What do data-protection and IT leads ask?"
@@ -498,7 +516,7 @@ export default function SovereignAiPage() {
 
       <RelatedSection
         services={related}
-        industries={domains.slice(0, 5).map((d) => ({ slug: d.slug, name: d.name, photo: photos.pick([`ind-${d.slug}`]) }))}
+        industries={domains.slice(0, 5).map((d) => ({ slug: d.slug, name: d.name }))}
         insights={reading}
         ground="band"
       />

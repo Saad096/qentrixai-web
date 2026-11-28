@@ -66,7 +66,9 @@ export function LineDrawing({ detect, drive }: { detect: boolean; drive: Tone })
 
       {/* Labels are real text so they can be translated. */}
       <ArtLabel className="left-[12.5%] top-[13.6%]">Press</ArtLabel>
-      <ArtLabel className="left-[61.5%] top-[29.8%] max-md:left-auto max-md:right-[46%]" muted={!detect}>
+      {/* Under 768px the label sits above the camera's arm, centred on it:
+          beside the camera it ran into the glyph (review round 2, defect 26). */}
+      <ArtLabel className="left-[61.5%] top-[29.8%] max-md:left-[56%] max-md:top-[1%] max-md:-translate-x-1/2" muted={!detect}>
         {detect ? "Camera check" : "Camera off"}
       </ArtLabel>
       <ArtLabel className="left-[79%] top-[21.7%]">Packing</ArtLabel>

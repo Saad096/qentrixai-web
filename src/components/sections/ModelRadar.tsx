@@ -38,6 +38,7 @@ import {
   PRESETS,
   RADAR_REVIEWED_ISO,
   RADAR_REVIEWED_LABEL,
+  RADAR_PRICE_NOTE,
   RADAR_SOURCES,
   bandOf,
   rank,
@@ -62,6 +63,10 @@ export function ModelRadar() {
   const [weights, setWeights] = React.useState<Record<Axis, number>>(PRESETS[0].weights);
   const [expanded, setExpanded] = React.useState(false);
   const [slidersOpen, setSlidersOpen] = React.useState(false);
+  /* Below md the whole tool sits behind one button (review round 2,
+     defect 7): the heading and lede say what it is, and a phone reader
+     who wants it opens it. From md up it is always shown. */
+  const [open, setOpen] = React.useState(false);
 
   const ranked = React.useMemo(() => rank(modality, weights), [modality, weights]);
   const grouped = BANDS.map((band) => ({
@@ -74,6 +79,25 @@ export function ModelRadar() {
   const activePreset = PRESETS.find((p) =>
     AXES.every((a) => p.weights[a.key] === weights[a.key])
   );
+
+  /* A polite status line, so a screen-reader user hears that the list
+     reordered (review round 2, defect 20; WCAG 4.1.3). Silent on first
+     render, and only spoken once the reader stops dragging. */
+  const top = ranked.slice(0, 2).map((m) => m.name).join("|");
+  const [status, setStatus] = React.useState("");
+  const firstRender = React.useRef(true);
+  React.useEffect(() => {
+    if (firstRender.current) {
+      firstRender.current = false;
+      return;
+    }
+    const [first, second] = top.split("|");
+    const id = window.setTimeout(
+      () => setStatus(`Shortlist updated. Top pick: ${first}${second ? `, then ${second}` : ""}.`),
+      400
+    );
+    return () => window.clearTimeout(id);
+  }, [top, weights, modality]);
 
   return (
     <section id="model-radar" className="section rule">
@@ -91,6 +115,21 @@ export function ModelRadar() {
           </p>
         </div>
 
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls="radar-body"
+          onClick={() => setOpen((o) => !o)}
+          className={cn(control, "mt-6 text-base md:hidden", controlState(open))}
+        >
+          {open ? "Hide the model comparison" : "Compare AI models"}
+        </button>
+
+        <p role="status" aria-live="polite" className="sr-only">
+          {status}
+        </p>
+
+        <div id="radar-body" className={cn(open ? "block" : "hidden", "md:block")}>
         {/* Type of model. Each is a different market, so the lede changes
             with the tab rather than trying to say one thing about all three. */}
         <div {...tabs.tablistProps("Type of AI model")} className="mt-8 flex flex-wrap gap-2 md:mt-10">
@@ -276,9 +315,9 @@ export function ModelRadar() {
           <time dateTime={RADAR_REVIEWED_ISO} className="font-semibold text-text-2">
             {RADAR_REVIEWED_LABEL}
           </time>
-          <span className="font-semibold text-text-2">:</span> {RADAR_SOURCES} Text prices are US
-          dollars per million tokens (a token is about three-quarters of a word), in and out.
+          <span className="font-semibold text-text-2">:</span> {RADAR_SOURCES} {RADAR_PRICE_NOTE}
         </p>
+        </div>
       </Container>
     </section>
   );

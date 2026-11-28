@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/Button";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { DeviceFrame, StatusChip } from "@/components/ui/DeviceFrame";
 import { CtaBlock, CLOSING } from "@/components/sections/FaqCta";
+import { ScreenGallery } from "@/components/sections/product/ScreenGallery";
 import { products } from "@/data/products";
 import { services } from "@/data/services";
 import { industries } from "@/data/industries";
@@ -282,18 +283,12 @@ export default async function ProductDetail({ params }: { params: Promise<Params
 
       {shots.length > 1 && (
         <Section heading="More screens, with demo data" ground="band">
-          <ul className={`mt-10 grid gap-8 md:grid-cols-2 ${shots.length - 1 === 3 ? "xl:grid-cols-3" : ""}`}>
-            {shots.slice(1).map((src, i) => (
-              <li key={src}>
-                <DeviceFrame
-                  src={src}
-                  alt={`${product.name} prototype, screen ${i + 2}, showing demo data`}
-                  orientation={product.orientation}
-                  sizes="(min-width: 768px) 50vw, 100vw"
-                />
-              </li>
-            ))}
-          </ul>
+          <ScreenGallery
+            name={product.name}
+            shots={shots.slice(1)}
+            orientation={product.orientation}
+            className={`mt-10 grid gap-8 md:grid-cols-2 ${shots.length - 1 === 3 ? "xl:grid-cols-3" : ""}`}
+          />
         </Section>
       )}
 

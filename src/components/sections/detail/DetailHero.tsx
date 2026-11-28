@@ -74,7 +74,7 @@ export function DetailHero({
                 slug={photo}
                 aspect="aspect-[4/3]"
                 priority
-                sizes="(min-width: 1024px) 46vw, 100vw"
+                sizes="(min-width: 1440px) 640px, (min-width: 1024px) 46vw, calc(100vw - 40px)"
                 className="photo-settle rounded-lg"
               />
             </div>

@@ -112,6 +112,15 @@ export const RADAR_REVIEWED_LABEL = "November 27, 2026";
 export const RADAR_SOURCES =
   "prices from each supplier's published price list (some read through price-comparison sites); text-model quality from the Artificial Analysis Intelligence Index; speech accuracy from Artificial Analysis and the Hugging Face Open ASR Leaderboard; image-model results from the test scores their makers publish. The 0 to 100 fit scores are our own assessment built from these figures, and a few carry over from our September 2026 review. We haven't run these tests ourselves.";
 
+/**
+ * How the prices are written (review round 2, defect 7). Suppliers price
+ * text per million "tokens"; the page converts to words, a unit a buyer
+ * already thinks in, and says how. Every figure is the listed price x 4/3,
+ * rounded: $3 per million tokens -> $4 per million words.
+ */
+export const RADAR_PRICE_NOTE =
+  "Prices are US dollars. Suppliers charge for text in tokens, pieces of words; we converted at the usual rate of about three-quarters of a word per token, so a million words is about 1.33 million tokens, or about 2,000 pages of 500 words. \u201cRead\u201d is what you send the model, \u201cwritten\u201d is what it sends back.";
+
 export type Axis = "quality" | "cost" | "latency" | "sovereignty" | "multimodality";
 
 export type Modality = "language" | "speech" | "vision";
@@ -216,105 +225,105 @@ export const CANDIDATES: Record<Modality, Candidate[]> = {
       vendor: "Anthropic",
       access: "hosted",
       scores: { quality: 98, cost: 15, latency: 52, sovereignty: 8, multimodality: 72 },
-      note: "$8 in, $40 out. Top of the Artificial Analysis index at 65. Built for long, many-step tasks, and priced for them.",
+      note: "About $11 per million words read and $53 per million written. First on the independent quality ranking. Built for long, many-step tasks, and priced for them.",
     },
     {
       name: "GPT-6.2 Astra",
       vendor: "OpenAI",
       access: "hosted",
       scores: { quality: 96, cost: 15, latency: 58, sovereignty: 8, multimodality: 74 },
-      note: "$8 in, $40 out. Second on the same index. Reads text and images.",
+      note: "About $11 per million words read and $53 per million written. Second on the same ranking. Reads text and images.",
     },
     {
       name: "Gemini 4 Neon",
       vendor: "Google",
       access: "hosted",
       scores: { quality: 93, cost: 38, latency: 74, sovereignty: 10, multimodality: 92 },
-      note: "$3 in, $15 out. Scores 61 on the index and answers quickly. Reads text, images, video and files together.",
+      note: "$4 per million words read and $20 per million written. Close behind the top two on quality, and answers quickly. Reads text, images, video and files together.",
     },
     {
       name: "Claude Opus 5.5",
       vendor: "Anthropic",
       access: "hosted",
       scores: { quality: 91, cost: 30, latency: 62, sovereignty: 8, multimodality: 72 },
-      note: "$4 in, $20 out, the same price however long the document. Scores 59 on the index.",
+      note: "About $5.30 per million words read and $27 per million written, the same price however long the document. Just below Gemini 4 Neon on quality.",
     },
     {
       name: "GPT-6.2 Sol",
       vendor: "OpenAI",
       access: "hosted",
       scores: { quality: 88, cost: 50, latency: 72, sovereignty: 8, multimodality: 74 },
-      note: "$2 in, $10 out. Scores 57, close to the top models at a fraction of the price.",
+      note: "About $2.70 per million words read and $13 per million written. Close to the top models on quality, at a fraction of the price.",
     },
     {
       name: "Claude Sonnet 5.5",
       vendor: "Anthropic",
       access: "hosted",
       scores: { quality: 86, cost: 50, latency: 74, sovereignty: 8, multimodality: 72 },
-      note: "$2 in, $10 out. The everyday choice: most day-to-day work runs well on a model of this size.",
+      note: "About $2.70 per million words read and $13 per million written. The everyday choice: most day-to-day work runs well on a model of this size.",
     },
     {
       name: "Grok 4.7",
       vendor: "xAI",
       access: "hosted",
       scores: { quality: 80, cost: 62, latency: 74, sovereignty: 8, multimodality: 66 },
-      note: "$2 in, $6 out for normal-length work, double for very long documents. The cheapest output among the top cloud models.",
+      note: "About $2.70 per million words read and $8 per million written for normal-length work, double for very long documents. The cheapest writing among the top cloud models.",
     },
     {
       name: "Gemini 3.8 Flash",
       vendor: "Google",
       access: "hosted",
       scores: { quality: 72, cost: 76, latency: 92, sovereignty: 10, multimodality: 90 },
-      note: "$0.75 in, $3.75 out until December 31, then $1.50 and $7.50. The fastest to start answering, and takes audio and video.",
+      note: "$1 per million words read and $5 per million written until December 31, then $2 and $10. The fastest to start answering, and takes audio and video.",
     },
     {
       name: "Claude Haiku 5.5",
       vendor: "Anthropic",
       access: "hosted",
       scores: { quality: 62, cost: 94, latency: 90, sovereignty: 8, multimodality: 66 },
-      note: "$0.10 in, $0.50 out. Scores 36. Suits large volumes of simple sorting and form-reading.",
+      note: "About 13 cents per million words read and 67 cents per million written. Well below the top models on quality, but suits large volumes of simple sorting and form-reading.",
     },
     {
       name: "Kimi K3.1 Pro",
       vendor: "Moonshot",
       access: "rack",
       scores: { quality: 75, cost: 52, latency: 56, sovereignty: 46, multimodality: 64 },
-      note: "The best-scoring model you can run yourself, at 46.6 on the index, but it needs a server room. The license adds terms for large resellers.",
+      note: "The highest-quality model you can run yourself, but it needs a server room. Its license adds conditions for large resellers.",
     },
     {
       name: "DeepSeek V4.1 Flash",
       vendor: "DeepSeek",
       access: "rack",
       scores: { quality: 60, cost: 88, latency: 70, sovereignty: 56, multimodality: 50 },
-      note: "Scores 32.4, the best under a simple MIT license. $0.30 in, $1.20 out at peak on DeepSeek's own service.",
+      note: "The highest-quality model that's free to use commercially with no conditions. On DeepSeek's own service, about 40 cents per million words read and $1.60 per million written at peak times.",
     },
     {
       name: "Qwen3.8 Max",
       vendor: "Alibaba",
       access: "rack",
       scores: { quality: 60, cost: 68, latency: 58, sovereignty: 46, multimodality: 50 },
-      note: "Very large, and needs a server room. The version you can download reads text only, and the license has revenue conditions.",
+      note: "Very large, and needs a server room. The version you can download reads text only, and its license limits use by companies above a set revenue.",
     },
     {
       name: "GLM-5.3",
       vendor: "Z.ai",
       access: "rack",
       scores: { quality: 59, cost: 70, latency: 60, sovereignty: 46, multimodality: 45 },
-      note: "Large, and needs a server room. Scores 31.6. A smaller version under an MIT license also reads images.",
+      note: "Large, and needs a server room. A smaller version, free to use commercially, also reads images.",
     },
     {
       name: "MiniMax M3.1 Flash",
       vendor: "MiniMax",
       access: "rack",
       scores: { quality: 55, cost: 92, latency: 68, sovereignty: 50, multimodality: 64 },
-      note: "Scores 29.1 at $0.15 in, $0.60 out. Firms with over $20M revenue need written permission to use it commercially.",
+      note: "About 20 cents per million words read and 80 cents per million written. Firms with over $20M revenue need written permission to use it commercially.",
     },
     {
       name: "Qwen3.8 27B",
       vendor: "Alibaba",
       access: "server",
       scores: { quality: 50, cost: 90, latency: 78, sovereignty: 92, multimodality: 76 },
-      note: "Free to use commercially (Apache 2.0) and reads images and video. Runs on one graphics card in a single server.",
+      note: "Free to use commercially, and reads images and video. Runs on one graphics card in a single server.",
     },
     {
       name: "Mistral Small 4",
@@ -387,14 +396,14 @@ export const CANDIDATES: Record<Modality, Candidate[]> = {
       vendor: "NVIDIA",
       access: "server",
       scores: { quality: 86, cost: 94, latency: 58, sovereignty: 94, multimodality: 34 },
-      note: "Transcription you can run yourself. About 6 words in 100 wrong on the harder Open ASR tests, close to the best cloud service. 40 languages.",
+      note: "Transcription you can run yourself. About 6 words in 100 wrong on the harder public accuracy tests, close to the best cloud service. 40 languages.",
     },
     {
       name: "Qwen3-ASR 1.7B",
       vendor: "Alibaba",
       access: "server",
       scores: { quality: 85, cost: 96, latency: 70, sovereignty: 95, multimodality: 30 },
-      note: "Transcription you can run yourself, with similar accuracy on the same tests. Small, and free to use commercially (Apache 2.0).",
+      note: "Transcription you can run yourself, with similar accuracy on the same tests. Small, and free to use commercially.",
     },
     {
       name: "Whisper large-v3",
@@ -408,14 +417,14 @@ export const CANDIDATES: Record<Modality, Candidate[]> = {
       vendor: "ElevenLabs",
       access: "hosted",
       scores: { quality: 94, cost: 46, latency: 84, sovereignty: 8, multimodality: 26 },
-      note: "A synthetic voice. Top of a public blind listening test, at $0.04 per 1,000 characters. Starts speaking in about a quarter of a second.",
+      note: "A synthetic voice. Top of a public blind listening test, at $0.04 per 1,000 characters of text read aloud. Starts speaking in about a quarter of a second.",
     },
     {
       name: "Eleven v4",
       vendor: "ElevenLabs",
       access: "hosted",
       scores: { quality: 96, cost: 30, latency: 60, sovereignty: 8, multimodality: 26 },
-      note: "A synthetic voice. The most expressive here, in more than 90 languages, at $0.08 per 1,000 characters.",
+      note: "A synthetic voice. The most expressive here, in more than 90 languages, at $0.08 per 1,000 characters of text read aloud.",
     },
     {
       name: "Sonic 3.6",
@@ -460,7 +469,7 @@ export const CANDIDATES: Record<Modality, Candidate[]> = {
       vendor: "Roboflow",
       access: "server",
       scores: { quality: 92, cost: 92, latency: 86, sovereignty: 92, multimodality: 20 },
-      note: "Spots objects in images. The most accurate detector here on the standard COCO test, fast on a modest graphics card, and free to use commercially.",
+      note: "Spots objects in images. The most accurate here on the standard public test, fast on a modest graphics card, and free to use commercially.",
     },
     {
       name: "YOLO26-N",
@@ -509,14 +518,14 @@ export const CANDIDATES: Record<Modality, Candidate[]> = {
       vendor: "Alibaba",
       access: "rack",
       scores: { quality: 92, cost: 58, latency: 44, sovereignty: 50, multimodality: 92 },
-      note: "Reads documents and photos of text in 32 languages, scoring 92 on the OCRBench test. Needs a server room. Free to use commercially.",
+      note: "Reads documents and photos of text in 32 languages, the best here on a public text-reading test. Needs a server room. Free to use commercially.",
     },
     {
       name: "InternVL3.5-241B",
       vendor: "Shanghai AI Lab",
       access: "rack",
       scores: { quality: 88, cost: 62, latency: 46, sovereignty: 60, multimodality: 88 },
-      note: "Reads documents and images, scoring 90.7 on OCRBench. Needs a server room. Free to use commercially.",
+      note: "Reads documents and images, close behind Qwen3-VL on the same test. Needs a server room. Free to use commercially.",
     },
     {
       name: "Gemma 4 31B",
@@ -544,14 +553,14 @@ export const CANDIDATES: Record<Modality, Candidate[]> = {
       vendor: "OpenAI",
       access: "hosted",
       scores: { quality: 92, cost: 50, latency: 70, sovereignty: 8, multimodality: 90 },
-      note: "The best chart reader here (75.1% on the Chartography test), at $2 in, $10 out.",
+      note: "The best chart reader here on a public chart-reading test, at the same price as GPT-6.2 Sol.",
     },
     {
       name: "Gemini 4 Neon vision",
       vendor: "Google",
       access: "hosted",
       scores: { quality: 92, cost: 38, latency: 66, sovereignty: 10, multimodality: 96 },
-      note: "Strongest on long videos (89% on LVBench), and reads PDFs, charts and audio together.",
+      note: "The strongest here on a public test of long videos, and reads PDFs, charts and audio together.",
     },
   ],
 };

@@ -185,7 +185,12 @@ export function Footer() {
                 href={`mailto:${publicEnv.profile.email}`}
                 className={LINK}
               >
-                {publicEnv.profile.email}
+                {/* May break after the "@", never inside the domain's
+                    hyphen (review round 2, defect 25). */}
+                <span>
+                  {publicEnv.profile.email.split("@")[0]}@<wbr />
+                  <span className="whitespace-nowrap">{publicEnv.profile.email.split("@").slice(1).join("@")}</span>
+                </span>
               </a>
               {/* Grouped for reading, E.164 in the href. "+13026653382" is
                   what a database stores; nobody reads a ten-digit run. */}

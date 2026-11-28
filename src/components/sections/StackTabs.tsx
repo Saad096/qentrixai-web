@@ -9,10 +9,13 @@
  * tabs show one layer at a time (full tabs pattern: roving tabindex, arrow
  * keys, and a tabpanel for every tab so each aria-controls resolves).
  * Items are tags (control radius), not pills.
+ *
+ * Review round 2 (defect 14): as a section of its own it was an empty band
+ * (a heading, a line and a closed button). It now sits inside "Company
+ * facts" on /about as a sub-block, so it has no band of its own.
  */
 import * as React from "react";
 import { Plus } from "lucide-react";
-import { Section } from "@/components/ui/Section";
 import { TabPill, useTabs } from "@/components/ui/Tabs";
 import { techStack } from "@/data/techStack";
 
@@ -21,17 +24,17 @@ export function StackTabs() {
   const [open, setOpen] = React.useState(false);
 
   return (
-    <Section
-      heading="The tools we build with"
-      lede="For your IT team: the software we use at each layer of a system."
-      className="rule"
-    >
+    <div className="mt-12 border-t border-[color:var(--color-border)] pt-8">
+      <h3 className="text-xl text-text">The tools we build with</h3>
+      <p className="mt-2 max-w-measure text-base text-text-2">
+        For your IT team: the software we use at each layer of a system.
+      </p>
       <button
         type="button"
         aria-expanded={open}
         aria-controls="stack-tools"
         onClick={() => setOpen((o) => !o)}
-        className="mt-8 inline-flex min-h-[44px] items-center gap-2 rounded-sm px-4 text-base font-semibold text-text shadow-1 transition-colors duration-[var(--motion-fast)] hover:bg-text/[0.06]"
+        className="mt-5 inline-flex min-h-[44px] items-center gap-2 rounded-sm px-4 text-base font-semibold text-text shadow-1 transition-colors duration-[var(--motion-fast)] hover:bg-text/[0.06]"
       >
         <Plus
           aria-hidden="true"
@@ -71,6 +74,6 @@ export function StackTabs() {
           )
         )}
       </div>
-    </Section>
+    </div>
   );
 }

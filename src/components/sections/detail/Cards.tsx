@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Photo } from "@/components/ui/Photo";
 import { DeviceFrame, DevicePlaceholder, StatusChip } from "@/components/ui/DeviceFrame";
 import type { CaseStudy } from "@/data/caseStudies";
+import { caseStudyDetail } from "@/data/caseStudyDetail";
 import type { Product } from "@/data/products";
 import { cn } from "@/lib/utils";
 
@@ -14,6 +15,15 @@ export { StatusChip };
 
 const card =
   "group flex h-full flex-col overflow-hidden rounded-lg bg-bg shadow-1 transition-shadow duration-[var(--motion-base)] hover:shadow-3";
+
+/**
+ * What changed, in one line: the first "now" line of the study's own result
+ * section (caseStudyDetail.ts), so a card shows the outcome next to the
+ * problem (review round 2, defect 10). Qualitative, like the study itself.
+ */
+export function caseNow(study: CaseStudy) {
+  return caseStudyDetail[study.slug]?.change.now[0];
+}
 
 export function CaseCard({
   study,
@@ -30,6 +40,7 @@ export function CaseCard({
   className?: string;
 }) {
   const H = headingLevel;
+  const now = caseNow(study);
   if (wide) {
     return (
       <Link
@@ -52,15 +63,23 @@ export function CaseCard({
         <div className={cn("flex flex-col gap-4 p-7 md:p-10", photo ? "md:col-span-7" : "md:col-span-12")}>
           <span className="text-sm font-semibold text-link">{study.category}</span>
           <H className="text-2xl text-text">{study.title}</H>
-          <dl className="grid gap-5 sm:grid-cols-2">
+          <dl className={cn("grid gap-5 sm:grid-cols-2", now && "lg:grid-cols-3")}>
             <div>
               <dt className="text-sm text-muted">The problem</dt>
               <dd className="mt-1 text-base text-text-2">{study.problem}</dd>
             </div>
-            <div>
+            {/* On a phone the problem and what changed are enough to choose
+                by; the build is the first thing the study itself covers. */}
+            <div className="hidden sm:block">
               <dt className="text-sm text-muted">What we built</dt>
               <dd className="mt-1 text-base text-text-2">{study.solution}</dd>
             </div>
+            {now && (
+              <div className="sm:col-span-2 lg:col-span-1">
+                <dt className="text-sm text-muted">What changed</dt>
+                <dd className="mt-1 text-base text-text">{now}</dd>
+              </div>
+            )}
           </dl>
           <span className="mt-auto pt-2 text-sm font-semibold text-link group-hover:underline group-hover:underline-offset-4">
             Read the case study
@@ -84,6 +103,12 @@ export function CaseCard({
         <span className="text-sm font-semibold text-link">{study.category}</span>
         <H className="mt-2 text-xl text-text">{study.title}</H>
         <p className="mt-3 text-base text-text-2">{study.problem}</p>
+        {now && (
+          <p className="mt-4 border-t border-[color:var(--color-border)] pt-4 text-base text-text">
+            <span className="font-semibold">Now: </span>
+            {now}
+          </p>
+        )}
         <span className="mt-auto pt-6 text-sm font-semibold text-link group-hover:underline group-hover:underline-offset-4">
           Read the case study
         </span>

@@ -140,9 +140,19 @@ export function InferenceEconomics() {
       lede="Every question your staff or customers put to an AI system is billed by the supplier. At high volume, running the AI on servers you rent can cost less. These four changes are what make that pay, in the order we usually make them."
       ground="base"
     >
-      <div ref={rootRef} className="mt-12 grid items-center gap-12 lg:grid-cols-12">
+      <div ref={rootRef} className="mt-8 grid items-center gap-6 md:mt-12 md:gap-12 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <div className="relative mx-auto grid aspect-square w-full max-w-[320px] place-items-center">
+          {/* On a phone the dial is a screen tall and repeats the list
+              beside it, so the summary figure stands in for it (review
+              round 2, defect 9). */}
+          <p className="text-md text-text-2 md:hidden">
+            After all four steps, the running cost is{" "}
+            <span className="font-data font-semibold text-text">{100 - STEPS[STEPS.length - 1].cost}%</span>{" "}
+            lower than at the start, and the slowest answers take{" "}
+            <span className="font-data font-semibold text-text">{100 - STEPS[STEPS.length - 1].p99}%</span>{" "}
+            less time.
+          </p>
+          <div className="relative mx-auto hidden aspect-square w-full max-w-[320px] place-items-center md:grid">
             <svg viewBox="0 0 120 120" className="size-full -rotate-90" aria-hidden="true">
               <circle cx="60" cy="60" r="52" fill="none" strokeWidth="9"
                 className="stroke-[color:var(--color-border)]" />
@@ -168,7 +178,7 @@ export function InferenceEconomics() {
               </span>
             </div>
           </div>
-          <p className="mx-auto mt-6 max-w-[40ch] text-sm text-muted">
+          <p className="mt-3 max-w-[40ch] text-sm text-muted md:mx-auto md:mt-6">
             Illustrative figures, with the starting point set to 100. They show the shape of
             the change. They are not a measured client result.
           </p>

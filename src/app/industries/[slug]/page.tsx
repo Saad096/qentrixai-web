@@ -1,11 +1,9 @@
 import { notFound } from "next/navigation";
 import { Section } from "@/components/ui/Section";
-import { Photo } from "@/components/ui/Photo";
 import { IndustryScene, type IndustrySceneId } from "@/components/scenes/IndustryScene";
 import { CtaBlock, CLOSING } from "@/components/sections/FaqCta";
 import { industryPhoto } from "@/components/sections/IndustriesGrid";
 import { DetailHero } from "@/components/sections/detail/DetailHero";
-import { photoPicker } from "@/components/sections/detail/photoPicker";
 import { ProofSection, RelatedSection } from "@/components/sections/service/ServiceSections";
 import { BLOG_SERVICE } from "@/components/sections/service/serviceCopy";
 import { industries } from "@/data/industries";
@@ -13,7 +11,6 @@ import { industryDetail } from "@/data/industryDetail";
 import { caseStudies } from "@/data/caseStudies";
 import { products } from "@/data/products";
 import { services } from "@/data/services";
-import { CASE_PHOTOS, SERVICE_PHOTOS, SUPPORT_PHOTOS } from "@/data/servicePhotos";
 import { allInsights } from "@/lib/insights";
 import { buildMetadata, breadcrumbJsonLd, serviceJsonLd } from "@/lib/seo";
 
@@ -23,26 +20,36 @@ import { buildMetadata, breadcrumbJsonLd, serviceJsonLd } from "@/lib/seo";
  * off. It is labeled as an illustration on screen; nothing in it is a
  * client result.
  */
-const SCENES: Record<string, { scene: IndustrySceneId; heading: string; lede: string }> = {
+/**
+ * `lede` speaks to the interactive scene; `still` describes the still
+ * picture that phones and reduced-motion visitors get, so neither is told
+ * to click something that can't be clicked (review round 2, defect 13).
+ * The page shows one or the other with the same media query SceneGate uses.
+ */
+const SCENES: Record<string, { scene: IndustrySceneId; heading: string; lede: string; still: string }> = {
   manufacturing: {
     scene: "manufacturing",
     heading: "See it on a production line",
     lede: "Camera inspection and machine monitoring are on: faulty parts are held for review, and a worn drive is serviced at shift change instead of stopping the line. Switch either one off and watch what changes.",
+    still: "Here is one shift on the line, with camera inspection and machine monitoring on. Faulty parts are held for review, and a worn drive is booked for service at shift change instead of stopping the line.",
   },
   "property-and-real-estate": {
     scene: "property",
     heading: "See it across a building",
     lede: "Tenant questions, repair requests, rent estimates and lease checks arrive for each unit. Select a unit to see what was handled for it, and what still needs your approval.",
+    still: "Tenant questions, repair requests, rent estimates and lease checks arrive for each unit. Here is one unit, 3B: what was handled for it, and what still needs your approval.",
   },
   "professional-services": {
     scene: "professional-services",
     heading: "See a document go through the office",
     lede: "Pick a contract, an invoice or a letter. Watch it get sorted, read and checked, and see where a person steps in before anything is approved or filed.",
+    still: "Here is a contract partway through the office. It has been sorted, read and checked, and it waits for a person before anything is approved or filed.",
   },
   construction: {
     scene: "construction",
     heading: "See a site's paperwork sorted",
     lede: "Drawings, design questions, daily reports and safety photos come in from site. Each one is sorted and flagged; select a card to see the summary and the suggested next step.",
+    still: "Drawings, design questions, daily reports and safety photos come in from site. Here they have been sorted and flagged, with one item open to show its summary and the suggested next step.",
   },
 };
 
@@ -212,12 +219,11 @@ export default async function IndustryPage({ params }: { params: Promise<Params>
   const caseSlugs = shipped ? ind.cases : (closest?.cases ?? []);
   const productSlugs = (ind.products?.length ?? 0) > 0 ? ind.products! : (closest?.products ?? []);
 
-  const photos = photoPicker([`ind-${ind.slug}`]);
   const cases = caseSlugs
     .map((s) => caseStudies.find((c) => c.slug === s))
     .filter((c): c is (typeof caseStudies)[number] => Boolean(c))
     .slice(0, 3)
-    .map((c) => ({ study: c, photo: photos.pick(CASE_PHOTOS[c.slug] ?? []) }));
+    .map((c) => ({ study: c }));
   const owned = productSlugs
     .map((s) => products.find((p) => p.slug === s))
     .filter((p): p is (typeof products)[number] => Boolean(p))
@@ -226,8 +232,9 @@ export default async function IndustryPage({ params }: { params: Promise<Params>
     .map((s) => services.find((x) => x.slug === s))
     .filter((s): s is (typeof services)[number] => Boolean(s));
 
-  // A second photograph for the build section: the lead service's own.
-  const buildPhoto = photos.pick([...(SERVICE_PHOTOS[detail.services[0]] ?? []), ...SUPPORT_PHOTOS]);
+  /* One photo per page, the industry's own in the hero. The build section,
+     case cards and neighbouring sectors are text-only, so service and
+     case photos don't repeat here (review round 2, defect 3). */
 
   // Neighbouring sectors: those that draw on the same services.
   const neighbours = industries
@@ -236,7 +243,7 @@ export default async function IndustryPage({ params }: { params: Promise<Params>
     .filter((r) => r.n > 0)
     .sort((a, b) => b.n - a.n)
     .slice(0, 5)
-    .map(({ i }) => ({ slug: i.slug, name: i.name, photo: photos.pick([`ind-${i.slug}`]) }));
+    .map(({ i }) => ({ slug: i.slug, name: i.name }));
 
   const reading = allInsights()
     .filter((p) => detail.services.includes(p.external ? p.scene : (BLOG_SERVICE[p.scene] ?? "")))
@@ -333,15 +340,6 @@ export default async function IndustryPage({ params }: { params: Promise<Params>
             <p className="mt-5 max-w-measure text-md text-text-2">
               Each system is designed around the rules above before any AI model is chosen.
             </p>
-            {buildPhoto && (
-              <Photo
-                slug={buildPhoto}
-                small
-                aspect="aspect-[4/3]"
-                sizes="(min-width: 1024px) 38vw, 100vw"
-                className="mt-9 rounded-lg"
-              />
-            )}
           </div>
           <ul className="grid content-start gap-4 lg:col-span-7">
             {detail.build.map((b) => (
@@ -364,7 +362,8 @@ export default async function IndustryPage({ params }: { params: Promise<Params>
           <div className="grid grid-cols-1 gap-10 xl:grid-cols-12 xl:gap-12">
             <div className="max-w-measure xl:col-span-4">
               <h2 className="text-3xl text-text">{SCENES[ind.slug].heading}</h2>
-              <p className="mt-5 text-md text-text-2">{SCENES[ind.slug].lede}</p>
+              <p className="mt-5 hidden text-md text-text-2 md:motion-safe:block">{SCENES[ind.slug].lede}</p>
+              <p className="mt-5 text-md text-text-2 md:motion-safe:hidden">{SCENES[ind.slug].still}</p>
             </div>
             <IndustryScene scene={SCENES[ind.slug].scene} className="xl:col-span-8" />
           </div>

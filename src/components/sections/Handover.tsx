@@ -8,7 +8,6 @@
  * is about a third shorter at 360 without losing any item.
  */
 import { Section } from "@/components/ui/Section";
-import { Photo } from "@/components/ui/Photo";
 
 const ITEMS: { item: string; detail: string }[] = [
   { item: "The software", detail: "All of the code, kept in your company's own accounts, with the instructions it gives the AI." },
@@ -28,7 +27,6 @@ export function Handover() {
             Whatever we build, the same five things are yours at the end. Your own staff or another
             supplier can run it without us.
           </p>
-          <Photo slug="code-desk" small aspect="aspect-[4/3]" sizes="38vw" className="mt-9 hidden rounded-lg lg:block" />
         </div>
         <ul className="lg:col-span-7">
           {ITEMS.map((h) => (

@@ -402,6 +402,10 @@ function Calendar({ today }: { today: Date }) {
                 type="button"
                 disabled={disabled}
                 onClick={() => selectDate(d)}
+                /* The full date, not just "30" (review round 2, defect 22). */
+                aria-label={d.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" })}
+                aria-pressed={selected ? true : disabled ? undefined : false}
+                aria-current={isToday ? "date" : undefined}
                 className={cn(
                   "aspect-square min-h-[44px] min-w-[44px] rounded-sm font-data text-sm transition-[background-color,color] duration-[var(--motion-fast)]",
                   disabled && "cursor-not-allowed text-muted",
@@ -425,8 +429,8 @@ function Calendar({ today }: { today: Date }) {
 
         {selectedDate && (
           <div className="mt-6">
-            <p className="flex items-center gap-2 text-sm font-semibold text-text">
-              <Clock className="size-3.5" /> Pick a time on {formatDateLabel(selectedDate)}
+            <p id="booking-time-heading" className="flex items-center gap-2 text-sm font-semibold text-text">
+              <Clock aria-hidden="true" className="size-3.5" /> Pick a time on {formatDateLabel(selectedDate)}
             </p>
             {daySlots.length === 0 && (
               <p className="mt-3 text-sm text-muted">No times left on this day. Please pick another.</p>
@@ -435,6 +439,8 @@ function Calendar({ today }: { today: Date }) {
               ref={timesRef}
               role="group"
               aria-label={`Times on ${formatDateLabel(selectedDate)}`}
+              /* The label already carries the full date, so the slot buttons
+                 are announced inside "Times on Monday, November 30, 2026". */
               aria-describedby={timeError ? "booking-time-error" : undefined}
               className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-4"
             >
