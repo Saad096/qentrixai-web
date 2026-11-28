@@ -20,10 +20,10 @@ import { reasons } from "@/data/company";
  * 01/02/03 markers on content that is not ordered.
  */
 const MARKS: Record<string, typeof Boxes> = {
-  "Senior-only delivery": UserCheck,
-  "We run our own products": Boxes,
-  "Evals before launch": ShieldCheck,
-  "Six weeks to an MVP": Clock4,
+  "Advice and build from one team": UserCheck,
+  "Prototypes, not promises": Boxes,
+  "Tested before it goes live": ShieldCheck,
+  "Six weeks to a first release": Clock4,
 };
 
 /** Spelled out, so the heading can never claim a count the data doesn't hold. */

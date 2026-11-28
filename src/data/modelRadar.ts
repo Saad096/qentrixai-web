@@ -81,7 +81,7 @@
  *   https://docs.ultralytics.com/models/yolo26
  *   https://github.com/facebookresearch/sam3
  *   https://arxiv.org/html/2508.18265 (InternVL3.5)
- *   https://vdf.ai/blog/best-local-vision-models/ (licences)
+ *   https://vdf.ai/blog/best-local-vision-models/ (licenses)
  *   https://arxiv.org/html/2607.02770 (Gemma 4 technical report)
  *   https://llm-stats.com/benchmarks/ocrbench
  *
@@ -98,6 +98,20 @@ export const RADAR_UPDATED = "November 2026";
 /** The day the list was last checked against its sources. */
 export const RADAR_REVIEWED_ISO = "2026-11-27";
 
+/** The same day, written out for the page (US format). */
+export const RADAR_REVIEWED_LABEL = "November 27, 2026";
+
+/**
+ * The visible sources line. It names only where the figures in this file
+ * came from (see the source list above): supplier price pages, some of them
+ * read through price-comparison sites; the Artificial Analysis index and
+ * speech tests; the Hugging Face Open ASR Leaderboard; and the test results
+ * model makers publish. The 0-100 scores are ours, built from those, and
+ * some are carried forward from September, so the line says so.
+ */
+export const RADAR_SOURCES =
+  "prices from each supplier's published price list (some read through price-comparison sites); text-model quality from the Artificial Analysis Intelligence Index; speech accuracy from Artificial Analysis and the Hugging Face Open ASR Leaderboard; image-model results from the test scores their makers publish. The 0 to 100 fit scores are our own assessment built from these figures, and a few carry over from our September 2026 review. We haven't run these tests ourselves.";
+
 export type Axis = "quality" | "cost" | "latency" | "sovereignty" | "multimodality";
 
 export type Modality = "language" | "speech" | "vision";
@@ -111,10 +125,10 @@ export type Modality = "language" | "speech" | "vision";
 export type Access = "hosted" | "rack" | "server" | "edge";
 
 export const ACCESS_LABEL: Record<Access, string> = {
-  hosted: "hosted API",
-  rack: "open weights, rack",
-  server: "open weights, one server",
-  edge: "open weights, edge",
+  hosted: "Supplier's cloud only",
+  rack: "Self-run, needs a server room",
+  server: "Self-run, one server",
+  edge: "Self-run, small on-site device",
 };
 
 export type Candidate = {
@@ -128,47 +142,47 @@ export type Candidate = {
 export const AXES: { key: Axis; label: string; hint: Record<Modality, string> }[] = [
   {
     key: "quality",
-    label: "Quality",
+    label: "Answer quality",
     hint: {
-      language: "Reasoning, instruction following, tool use",
-      speech: "Word error rate, or naturalness for synthesis",
-      vision: "Benchmark standing on its own task",
+      language: "How well it reasons and follows instructions",
+      speech: "How accurately it hears, or how natural it sounds",
+      vision: "How accurately it finds and reads what's in a picture",
     },
   },
   {
     key: "cost",
-    label: "Cost",
+    label: "Low running cost",
     hint: {
-      language: "Lower spend per million tokens scores higher",
-      speech: "Lower spend per minute or per million characters",
-      vision: "Lower compute per frame or per page",
+      language: "Cheaper per page of text scores higher",
+      speech: "Cheaper per minute of audio scores higher",
+      vision: "Less computer time per image scores higher",
     },
   },
   {
     key: "latency",
-    label: "Latency",
+    label: "Speed",
     hint: {
-      language: "Time to first token, and tail behaviour",
-      speech: "Time to first partial, or to first audio",
-      vision: "Milliseconds per frame at production resolution",
+      language: "How fast it starts answering, every time",
+      speech: "How fast it starts transcribing or speaking",
+      vision: "How fast it handles each image or video frame",
     },
   },
   {
     key: "sovereignty",
-    label: "Sovereignty",
+    label: "Keeps data in-house",
     hint: {
-      language: "Can inference run inside your own boundary",
-      speech: "Can audio stay on your infrastructure",
-      vision: "Can it run on your own hardware, including edge",
+      language: "Can run on your own servers, so text never leaves",
+      speech: "Recordings can stay on your own servers",
+      vision: "Can run on your own computers or on-site devices",
     },
   },
   {
     key: "multimodality",
-    label: "Multimodality",
+    label: "Works beyond text",
     hint: {
-      language: "Native inputs and outputs beyond text",
-      speech: "Handles both directions, or reasons about audio",
-      vision: "Reads language and layout, not just pixels",
+      language: "Can also read images, audio or video",
+      speech: "Can both listen and speak, or pick up tone",
+      vision: "Reads words and page layout, not just shapes",
     },
   },
 ];
@@ -177,21 +191,21 @@ export const AXES: { key: Axis; label: string; hint: Record<Modality, string> }[
 export const MODALITIES: { key: Modality; label: string; lede: string }[] = [
   {
     key: "language",
-    label: "Language",
+    label: "Text",
     lede:
-      "The tier where sovereignty costs the most. The strongest open-weight models are 700B to 2.8T parameters, so they are open by licence and rented in practice, and on the independent index they still trail the hosted frontier by a clear margin. The models you can actually run on one server sit a step below that again on quality and a long way above on everything else.",
+      "For text, keeping data in-house costs the most. The strongest models you can run yourself need a server room and still trail the best cloud models. Models that fit on one server are a step lower on quality, but far cheaper and fully under your control.",
   },
   {
     key: "speech",
-    label: "Speech",
+    label: "Voice",
     lede:
-      "Two pipelines, not one. Speech-to-speech behind a single socket keeps tone and pacing a transcript throws away. A cascaded stack keeps deterministic barge-in, per-stage traces and the freedom to swap any one stage. Weight latency against control and the list splits along that seam.",
+      "One model that listens and speaks keeps tone and pacing, but ties you to one supplier. A chain of separate parts (listen, think, speak) is easier to check, and any part can be swapped. Choose speed or control and the list splits along that line.",
   },
   {
     key: "vision",
-    label: "Vision",
+    label: "Images and video",
     lede:
-      "The modality where sovereignty is nearly free. The strongest detectors and segmenters are open-weight, permissively licensed and small enough for a Jetson. Push sovereignty to the top here and the top of the list barely moves: the hosted models drop off and the open ones that were already winning stay put. On the language tab the same drag inverts the whole ranking.",
+      "For images, keeping data in-house costs almost nothing. The best models for spotting objects are free to run yourself and small enough for a device on site, so raising \u201cKeeps data in-house\u201d hardly moves the top of this list.",
   },
 ];
 
@@ -202,126 +216,126 @@ export const CANDIDATES: Record<Modality, Candidate[]> = {
       vendor: "Anthropic",
       access: "hosted",
       scores: { quality: 98, cost: 15, latency: 52, sovereignty: 8, multimodality: 72 },
-      note: "$8/$40 per million. Tops the Artificial Analysis Intelligence Index at 65. Built for long agentic runs, and priced for them.",
+      note: "$8 in, $40 out. Top of the Artificial Analysis index at 65. Built for long, many-step tasks, and priced for them.",
     },
     {
       name: "GPT-6.2 Astra",
       vendor: "OpenAI",
       access: "hosted",
       scores: { quality: 96, cost: 15, latency: 58, sovereignty: 8, multimodality: 74 },
-      note: "$8/$40 per million. Second on the same index, and on most of its cost-per-task frontier. Text and images in.",
+      note: "$8 in, $40 out. Second on the same index. Reads text and images.",
     },
     {
       name: "Gemini 4 Neon",
       vendor: "Google",
       access: "hosted",
       scores: { quality: 93, cost: 38, latency: 74, sovereignty: 10, multimodality: 92 },
-      note: "$3/$15 per million. Scores 61 on the index at around 110 output tokens a second. Text, images, video and files in one 1M window.",
+      note: "$3 in, $15 out. Scores 61 on the index and answers quickly. Reads text, images, video and files together.",
     },
     {
       name: "Claude Opus 5.5",
       vendor: "Anthropic",
       access: "hosted",
       scores: { quality: 91, cost: 30, latency: 62, sovereignty: 8, multimodality: 72 },
-      note: "$4/$20 per million, flat across the 1M context window. Scores 59, level with Neon on the coding-agent index.",
+      note: "$4 in, $20 out, the same price however long the document. Scores 59 on the index.",
     },
     {
       name: "GPT-6.2 Sol",
       vendor: "OpenAI",
       access: "hosted",
       scores: { quality: 88, cost: 50, latency: 72, sovereignty: 8, multimodality: 74 },
-      note: "$2/$10 per million. Scores 57, the level of the previous Astra at about 15% of its cost per task.",
+      note: "$2 in, $10 out. Scores 57, close to the top models at a fraction of the price.",
     },
     {
       name: "Claude Sonnet 5.5",
       vendor: "Anthropic",
       access: "hosted",
       scores: { quality: 86, cost: 50, latency: 74, sovereignty: 8, multimodality: 72 },
-      note: "$2/$10 per million. The workhorse tier: most production traffic ends up here rather than on Opus.",
+      note: "$2 in, $10 out. The everyday choice: most day-to-day work runs well on a model of this size.",
     },
     {
       name: "Grok 4.7",
       vendor: "xAI",
       access: "hosted",
       scores: { quality: 80, cost: 62, latency: 74, sovereignty: 8, multimodality: 66 },
-      note: "$2/$6 per million under 200K tokens, double above. Output pricing is the cheapest of the frontier hosted tier.",
+      note: "$2 in, $6 out for normal-length work, double for very long documents. The cheapest output among the top cloud models.",
     },
     {
       name: "Gemini 3.8 Flash",
       vendor: "Google",
       access: "hosted",
       scores: { quality: 72, cost: 76, latency: 92, sovereignty: 10, multimodality: 90 },
-      note: "$0.75/$3.75 per million until 31 December, then $1.50/$7.50. Leads time to first token and takes audio and video.",
+      note: "$0.75 in, $3.75 out until December 31, then $1.50 and $7.50. The fastest to start answering, and takes audio and video.",
     },
     {
       name: "Claude Haiku 5.5",
       vendor: "Anthropic",
       access: "hosted",
       scores: { quality: 62, cost: 94, latency: 90, sovereignty: 8, multimodality: 66 },
-      note: "$0.10/$0.50 per million up to 100K tokens. Scores 36, where high-volume classification and extraction belong.",
+      note: "$0.10 in, $0.50 out. Scores 36. Suits large volumes of simple sorting and form-reading.",
     },
     {
       name: "Kimi K3.1 Pro",
       vendor: "Moonshot",
       access: "rack",
       scores: { quality: 75, cost: 52, latency: 56, sovereignty: 46, multimodality: 64 },
-      note: "2.8T parameters, 104B active. The top open-weight model on the index at 46.6, under a licence with terms for large API resellers.",
+      note: "The best-scoring model you can run yourself, at 46.6 on the index, but it needs a server room. The license adds terms for large resellers.",
     },
     {
       name: "DeepSeek V4.1 Flash",
       vendor: "DeepSeek",
       access: "rack",
       scores: { quality: 60, cost: 88, latency: 70, sovereignty: 56, multimodality: 50 },
-      note: "The highest-scoring open model under a plain MIT licence, at 32.4. $0.30/$1.20 per million at peak on DeepSeek's own API.",
+      note: "Scores 32.4, the best under a simple MIT license. $0.30 in, $1.20 out at peak on DeepSeek's own service.",
     },
     {
       name: "Qwen3.8 Max",
       vendor: "Alibaba",
       access: "rack",
       scores: { quality: 60, cost: 68, latency: 58, sovereignty: 46, multimodality: 50 },
-      note: "2.4T parameters, 95B active, the first Max-class Qwen with open weights. The open checkpoint is text-only, and the licence has revenue clauses.",
+      note: "Very large, and needs a server room. The version you can download reads text only, and the license has revenue conditions.",
     },
     {
       name: "GLM-5.3",
       vendor: "Z.ai",
       access: "rack",
       scores: { quality: 59, cost: 70, latency: 60, sovereignty: 46, multimodality: 45 },
-      note: "753B. Scores 31.6, and leads the open models on vendor-reported terminal coding. The smaller Flash build is MIT and takes images.",
+      note: "Large, and needs a server room. Scores 31.6. A smaller version under an MIT license also reads images.",
     },
     {
       name: "MiniMax M3.1 Flash",
       vendor: "MiniMax",
       access: "rack",
       scores: { quality: 55, cost: 92, latency: 68, sovereignty: 50, multimodality: 64 },
-      note: "220B. Scores 29.1 at $0.15/$0.60 per million. Commercial use needs a notice, and written permission above $20M revenue.",
+      note: "Scores 29.1 at $0.15 in, $0.60 out. Firms with over $20M revenue need written permission to use it commercially.",
     },
     {
       name: "Qwen3.8 27B",
       vendor: "Alibaba",
       access: "server",
       scores: { quality: 50, cost: 90, latency: 78, sovereignty: 92, multimodality: 76 },
-      note: "Apache 2.0, dense, and reads images and video. Fits one 24GB GPU at 4-bit, which no frontier-scale open model does.",
+      note: "Free to use commercially (Apache 2.0) and reads images and video. Runs on one graphics card in a single server.",
     },
     {
       name: "Mistral Small 4",
       vendor: "Mistral",
       access: "server",
       scores: { quality: 42, cost: 94, latency: 86, sovereignty: 94, multimodality: 52 },
-      note: "Small, fast, EU-hosted options. The pragmatic default when the data cannot leave the building.",
+      note: "Small and fast, from a European company. The practical default when data can't leave the building.",
     },
     {
       name: "Gemma 4",
       vendor: "Google",
       access: "edge",
       scores: { quality: 40, cost: 95, latency: 90, sovereignty: 95, multimodality: 74 },
-      note: "Apache 2.0, from 2.3B to 31B. Every size reads images, and the small ones take audio. A router's second hop.",
+      note: "Free to use commercially, in sizes down to a laptop. Every size reads images. Good for routine questions before a bigger model is needed.",
     },
     {
       name: "Phi",
       vendor: "Microsoft",
       access: "edge",
       scores: { quality: 30, cost: 96, latency: 94, sovereignty: 96, multimodality: 54 },
-      note: "Edge-sized. Good at the classification step that decides whether a bigger model is needed at all.",
+      note: "Small enough for a laptop or on-site device. Good at deciding whether a question needs a bigger model at all.",
     },
   ],
 
@@ -331,112 +345,112 @@ export const CANDIDATES: Record<Modality, Candidate[]> = {
       vendor: "Microsoft",
       access: "hosted",
       scores: { quality: 97, cost: 96, latency: 60, sovereignty: 10, multimodality: 30 },
-      note: "Recognition. 2.0% WER on Artificial Analysis, the lowest listed. $1.67 per 1,000 minutes is a promotion that ends 31 December.",
+      note: "Transcription. 2 wrong words in 100 on Artificial Analysis, the fewest listed. $1.67 per 1,000 minutes is an offer that ends December 31.",
     },
     {
       name: "Scribe v3",
       vendor: "ElevenLabs",
       access: "hosted",
       scores: { quality: 96, cost: 90, latency: 64, sovereignty: 8, multimodality: 32 },
-      note: "Recognition. $0.20 an hour in batch. Scribe v2 scored 2.2%; ElevenLabs reports 27% fewer errors for v3.",
+      note: "Transcription of recordings, at $0.20 an hour. Version 2 got 2.2 words in 100 wrong; ElevenLabs reports 27% fewer errors for version 3.",
     },
     {
       name: "Scribe v3 Live",
       vendor: "ElevenLabs",
       access: "hosted",
       scores: { quality: 95, cost: 89, latency: 92, sovereignty: 8, multimodality: 30 },
-      note: "Recognition, streaming. $0.22 an hour. Its predecessor returned final text in 141ms on the streaming board, across 90-plus languages.",
+      note: "Live transcription, at $0.22 an hour. Its previous version returned text in about a seventh of a second, in more than 90 languages.",
     },
     {
       name: "STT-3.7",
       vendor: "AssemblyAI",
       access: "hosted",
       scores: { quality: 93, cost: 90, latency: 64, sovereignty: 10, multimodality: 44 },
-      note: "Recognition. 2.51% WER at $0.21 an hour, with the strongest transcript-intelligence add-ons on top.",
+      note: "Transcription. About 2.5 words in 100 wrong, at $0.21 an hour, with the most extras for summarizing calls.",
     },
     {
       name: "Flux",
       vendor: "Deepgram",
       access: "hosted",
       scores: { quality: 82, cost: 82, latency: 94, sovereignty: 12, multimodality: 30 },
-      note: "Recognition. A model, not a silence timer, decides end of turn, in about 260ms. $0.0065 a minute on a promotional rate.",
+      note: "Live transcription that can tell when a caller has finished speaking, in about a quarter of a second. $0.0065 a minute on an offer price.",
     },
     {
       name: "Nova-3",
       vendor: "Deepgram",
       access: "hosted",
       scores: { quality: 82, cost: 88, latency: 84, sovereignty: 12, multimodality: 28 },
-      note: "Recognition. $0.0043 a minute in batch, $0.0048 streaming on a promotion. Budget on the $0.0077 list rate.",
+      note: "Transcription. $0.0043 a minute for recordings, $0.0048 live on an offer. Budget on the $0.0077 list price.",
     },
     {
       name: "Nemotron 3.5 Transcribe",
       vendor: "NVIDIA",
       access: "server",
       scores: { quality: 86, cost: 94, latency: 58, sovereignty: 94, multimodality: 34 },
-      note: "Recognition, open weights. 6.13% on the harder Open ASR board, where Scribe v2 scores 5.93%. 40 languages, OpenMDW licence.",
+      note: "Transcription you can run yourself. About 6 words in 100 wrong on the harder Open ASR tests, close to the best cloud service. 40 languages.",
     },
     {
       name: "Qwen3-ASR 1.7B",
       vendor: "Alibaba",
       access: "server",
       scores: { quality: 85, cost: 96, latency: 70, sovereignty: 95, multimodality: 30 },
-      note: "Recognition, open weights. 6.15% on the same board at 1.7B parameters, under Apache 2.0.",
+      note: "Transcription you can run yourself, with similar accuracy on the same tests. Small, and free to use commercially (Apache 2.0).",
     },
     {
       name: "Whisper large-v3",
       vendor: "OpenAI",
       access: "server",
       scores: { quality: 74, cost: 94, latency: 54, sovereignty: 95, multimodality: 32 },
-      note: "Recognition, open weights. Batch-shaped rather than streaming, and still the safest self-host default.",
+      note: "Transcription you can run yourself. Best for recordings rather than live calls, and still the safest default to run in-house.",
     },
     {
       name: "Eleven v4 Turbo",
       vendor: "ElevenLabs",
       access: "hosted",
       scores: { quality: 94, cost: 46, latency: 84, sovereignty: 8, multimodality: 26 },
-      note: "Synthesis. Leads the blind-vote board at $0.04 per 1,000 characters. Vendor figure about 100ms; measured 261ms from outside.",
+      note: "A synthetic voice. Top of a public blind listening test, at $0.04 per 1,000 characters. Starts speaking in about a quarter of a second.",
     },
     {
       name: "Eleven v4",
       vendor: "ElevenLabs",
       access: "hosted",
       scores: { quality: 96, cost: 30, latency: 60, sovereignty: 8, multimodality: 26 },
-      note: "Synthesis. The most expressive voice here, with audio tags and 90-plus languages, at $0.08 per 1,000 characters.",
+      note: "A synthetic voice. The most expressive here, in more than 90 languages, at $0.08 per 1,000 characters.",
     },
     {
       name: "Sonic 3.6",
       vendor: "Cartesia",
       access: "hosted",
       scores: { quality: 88, cost: 62, latency: 80, sovereignty: 10, multimodality: 26 },
-      note: "Synthesis. 278ms mean to first audio and 1.3% WER on an independent daily benchmark, second of 30 on accuracy.",
+      note: "A synthetic voice. Starts speaking in about a quarter of a second, and second of 30 on accuracy in an independent daily test.",
     },
     {
       name: "Orpheus",
       vendor: "Canopy",
       access: "server",
       scores: { quality: 82, cost: 92, latency: 82, sovereignty: 92, multimodality: 24 },
-      note: "Synthesis, open weights. Around 200ms streaming, 100ms with input streaming, Apache 2.0. Last commit December 2025.",
+      note: "A synthetic voice you can run yourself, quick to start and free to use commercially. Not updated since December 2025.",
     },
     {
       name: "Kokoro 82M",
       vendor: "Hexgrad",
       access: "edge",
       scores: { quality: 66, cost: 97, latency: 90, sovereignty: 97, multimodality: 20 },
-      note: "Synthesis, open weights. 82M parameters under Apache 2.0, and the most downloaded open TTS model.",
+      note: "A small synthetic voice you can run yourself, free to use commercially, and the most downloaded of its kind.",
     },
     {
       name: "GPT-Live",
       vendor: "OpenAI",
       access: "hosted",
       scores: { quality: 88, cost: 60, latency: 90, sovereignty: 8, multimodality: 86 },
-      note: "Speech to speech. $0.05 a minute active, $0.02 on standby. One socket, and your model choice locked to one vendor.",
+      note: "One model that listens and speaks. $0.05 a minute while talking, $0.02 on standby. Ties you to one supplier.",
     },
     {
       name: "Gemini 3.8 Live",
       vendor: "Google",
       access: "hosted",
       scores: { quality: 86, cost: 80, latency: 90, sovereignty: 10, multimodality: 92 },
-      note: "Speech to speech. About $0.005 a minute in and $0.018 out, and it takes video on the same connection.",
+      note: "One model that listens and speaks. About $0.005 a minute listening and $0.018 speaking, and it can also take video.",
     },
   ],
 
@@ -446,98 +460,98 @@ export const CANDIDATES: Record<Modality, Candidate[]> = {
       vendor: "Roboflow",
       access: "server",
       scores: { quality: 92, cost: 92, latency: 86, sovereignty: 92, multimodality: 20 },
-      note: "Detection. 56.5 AP on COCO at 6.8ms a frame on a T4, and 62.2 on the real-world RF100-VL. Apache 2.0.",
+      note: "Spots objects in images. The most accurate detector here on the standard COCO test, fast on a modest graphics card, and free to use commercially.",
     },
     {
       name: "YOLO26-N",
       vendor: "Ultralytics",
       access: "edge",
       scores: { quality: 58, cost: 97, latency: 98, sovereignty: 96, multimodality: 18 },
-      note: "Detection. 40.9 AP at 1.7ms on a T4, the fastest here. AGPL-3.0 or a commercial licence.",
+      note: "Spots objects in images, and the fastest here, though less accurate. Using it inside closed software needs a paid license.",
     },
     {
       name: "YOLO26-M",
       vendor: "Ultralytics",
       access: "server",
       scores: { quality: 76, cost: 90, latency: 86, sovereignty: 90, multimodality: 18 },
-      note: "Detection. 53.1 AP at 4.7ms with an NMS-free head. RF-DETR-S reaches 53.0 at 3.5ms under Apache 2.0.",
+      note: "Spots objects in images, accurately and fast. Closed software needs a paid license; RF-DETR's small version matches it for free.",
     },
     {
       name: "SAM 3.1",
       vendor: "Meta",
       access: "server",
       scores: { quality: 88, cost: 78, latency: 56, sovereignty: 86, multimodality: 34 },
-      note: "Segmentation. Masks every instance of a concept named in words. 3.1 tracks many objects at once, faster. Custom licence with use carve-outs.",
+      note: "Outlines every object you name in words, and follows many at once in video. Its own license, with some uses excluded.",
     },
     {
       name: "DINOv3",
       vendor: "Meta",
       access: "server",
       scores: { quality: 78, cost: 86, latency: 74, sovereignty: 92, multimodality: 22 },
-      note: "Backbone. Where to start when you have a domain and almost no labels.",
+      note: "A starting point for a custom model when you have images but almost none labeled.",
     },
     {
       name: "Grounding DINO",
       vendor: "IDEA",
       access: "server",
       scores: { quality: 68, cost: 80, latency: 60, sovereignty: 90, multimodality: 46 },
-      note: "Zero-shot annotation. Describe the object in words and it labels your corpus for you.",
+      note: "Describe an object in words and it labels your images for you, which saves weeks of manual labeling.",
     },
     {
       name: "Depth Anything 3",
       vendor: "TikTok",
       access: "server",
       scores: { quality: 74, cost: 88, latency: 78, sovereignty: 92, multimodality: 20 },
-      note: "Depth. Monocular scene depth good enough to skip a second sensor on a lot of jobs.",
+      note: "Judges distance from a single camera, often well enough to skip a second sensor.",
     },
     {
       name: "Qwen3-VL 235B",
       vendor: "Alibaba",
       access: "rack",
       scores: { quality: 92, cost: 58, latency: 44, sovereignty: 50, multimodality: 92 },
-      note: "Multimodal. 92.0 on OCRBench, OCR in 32 languages, Apache 2.0. Still the open pick for documents.",
+      note: "Reads documents and photos of text in 32 languages, scoring 92 on the OCRBench test. Needs a server room. Free to use commercially.",
     },
     {
       name: "InternVL3.5-241B",
       vendor: "Shanghai AI Lab",
       access: "rack",
       scores: { quality: 88, cost: 62, latency: 46, sovereignty: 60, multimodality: 88 },
-      note: "Multimodal. 77.7 on MMMU and 90.7 on OCRBench with 28B active, under Apache 2.0.",
+      note: "Reads documents and images, scoring 90.7 on OCRBench. Needs a server room. Free to use commercially.",
     },
     {
       name: "Gemma 4 31B",
       vendor: "Google",
       access: "server",
       scores: { quality: 80, cost: 90, latency: 72, sovereignty: 92, multimodality: 86 },
-      note: "Multimodal. 75.8 on MMMU Pro on one server, under Apache 2.0. Images and video in.",
+      note: "Reads images and video on one server, and is free to use commercially.",
     },
     {
       name: "Qwen3-VL 8B",
       vendor: "Alibaba",
       access: "server",
       scores: { quality: 72, cost: 92, latency: 76, sovereignty: 92, multimodality: 88 },
-      note: "Multimodal. Reads tilted, blurred and low-light text on one GPU, which covers most document work.",
+      note: "Reads tilted, blurred and dim text on one graphics card, which covers most document work.",
     },
     {
       name: "Phi-4 multimodal",
       vendor: "Microsoft",
       access: "edge",
       scores: { quality: 56, cost: 94, latency: 86, sovereignty: 94, multimodality: 72 },
-      note: "Multimodal. Small enough for a device, competitive on OCRBench and ChartQA.",
+      note: "Small enough for an on-site device, and good at reading documents and charts.",
     },
     {
       name: "GPT-6.2 Sol vision",
       vendor: "OpenAI",
       access: "hosted",
       scores: { quality: 92, cost: 50, latency: 70, sovereignty: 8, multimodality: 90 },
-      note: "Multimodal. 75.1% on Chartography, the best chart reading here, at $2/$10 per million tokens.",
+      note: "The best chart reader here (75.1% on the Chartography test), at $2 in, $10 out.",
     },
     {
       name: "Gemini 4 Neon vision",
       vendor: "Google",
       access: "hosted",
       scores: { quality: 92, cost: 38, latency: 66, sovereignty: 10, multimodality: 96 },
-      note: "Multimodal. 89.0% on LVBench long video, with PDFs, charts and audio in the same 1M window.",
+      note: "Strongest on long videos (89% on LVBench), and reads PDFs, charts and audio together.",
     },
   ],
 };
@@ -556,17 +570,17 @@ export const CANDIDATES: Record<Modality, Candidate[]> = {
    which is the argument. */
 export const PRESETS: { label: string; weights: Record<Axis, number> }[] = [
   { label: "Balanced", weights: { quality: 100, cost: 35, latency: 30, sovereignty: 10, multimodality: 25 } },
-  { label: "Sovereign first", weights: { quality: 55, cost: 40, latency: 35, sovereignty: 100, multimodality: 20 } },
-  { label: "Cost first", weights: { quality: 40, cost: 100, latency: 60, sovereignty: 35, multimodality: 15 } },
-  { label: "Real time", weights: { quality: 55, cost: 45, latency: 100, sovereignty: 25, multimodality: 30 } },
-  { label: "Quality first", weights: { quality: 100, cost: 10, latency: 25, sovereignty: 5, multimodality: 30 } },
+  { label: "Data stays in-house", weights: { quality: 55, cost: 40, latency: 35, sovereignty: 100, multimodality: 20 } },
+  { label: "Lowest cost", weights: { quality: 40, cost: 100, latency: 60, sovereignty: 35, multimodality: 15 } },
+  { label: "Fastest replies", weights: { quality: 55, cost: 45, latency: 100, sovereignty: 25, multimodality: 30 } },
+  { label: "Best answers", weights: { quality: 100, cost: 10, latency: 25, sovereignty: 5, multimodality: 30 } },
 ];
 
 export const BANDS: { name: string; min: number; blurb: string }[] = [
-  { name: "Adopt", min: 75, blurb: "Would put in front of users on this weighting" },
-  { name: "Trial", min: 62, blurb: "Worth a bake-off against your own evals" },
-  { name: "Assess", min: 48, blurb: "Keep on the list, watch the next release" },
-  { name: "Hold", min: 0, blurb: "Not what these weights are asking for" },
+  { name: "Use now", min: 75, blurb: "We'd put this in front of your staff or customers" },
+  { name: "Worth testing", min: 62, blurb: "Try it on real examples of your own work first" },
+  { name: "Keep an eye on", min: 48, blurb: "Not yet; we'd check it again at its next release" },
+  { name: "Not for this", min: 0, blurb: "Doesn't suit what you've chosen above" },
 ];
 
 export function bandOf(score: number) {

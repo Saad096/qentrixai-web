@@ -5,6 +5,15 @@ import { ContactForm } from "@/components/forms/ContactForm";
 import { faqs } from "@/data/faqs";
 import { PRIMARY_CTA } from "@/data/navigation";
 import { Plus } from "lucide-react";
+import Link from "next/link";
+
+/**
+ * How many questions the home page shows (review round 1, defect 5). The
+ * rest are one link away on /contact, which shows them all. The home
+ * page's FAQPage JSON-LD uses the same slice, so the schema matches what
+ * is on the page.
+ */
+export const HOME_FAQ_COUNT = 6;
 
 /**
  * Split in two on 2026-09-22.
@@ -21,7 +30,8 @@ import { Plus } from "lucide-react";
  * pages already have their own two specific questions, which is the right
  * amount of FAQ for a page about one capability.
  */
-export function Faq({ form = true }: { form?: boolean } = {}) {
+export function Faq({ form = true, limit }: { form?: boolean; limit?: number } = {}) {
+  const shown = limit ? faqs.slice(0, limit) : faqs;
   return (
     <Section id="faq" ground="band">
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
@@ -48,8 +58,9 @@ export function Faq({ form = true }: { form?: boolean } = {}) {
 
         {/* Answers come from src/data/faqs.ts, the single source that also
             feeds the FAQPage JSON-LD. */}
-        <ul className="lg:col-span-7">
-          {faqs.map((faq, i) => (
+        <div className="lg:col-span-7">
+        <ul>
+          {shown.map((faq, i) => (
             <li key={faq.question} className="border-t border-[color:var(--color-border)] last:border-b">
               {/* First one open, so the pattern is visible without a click. */}
               <details className="group" open={i === 0}>
@@ -65,6 +76,15 @@ export function Faq({ form = true }: { form?: boolean } = {}) {
             </li>
           ))}
         </ul>
+        {shown.length < faqs.length && (
+          <Link
+            href="/contact#faq"
+            className="mt-4 inline-flex min-h-[44px] items-center text-base font-semibold text-link underline underline-offset-4 hover:no-underline"
+          >
+            {`See all ${faqs.length} questions`}
+          </Link>
+        )}
+        </div>
       </div>
     </Section>
   );
@@ -133,7 +153,7 @@ export const CLOSING = {
 } satisfies Record<string, Closing>;
 
 /**
- * The closing ask. The one centred block on the site, on a flat brand fill:
+ * The closing ask. The one centered block on the site, on a flat brand fill:
  * no gradient, no glow (DESIGN.md › Banned). The button inverts to paper on
  * green so it stays the strongest thing in the band.
  */
@@ -176,10 +196,14 @@ export function CtaBlock({
  * Both halves, for the three pages that want them. Kept as a named export
  * so those call sites read as intent rather than as two adjacent imports.
  */
-export function FaqCta({ form = true, closing }: { form?: boolean; closing?: Partial<Closing> } = {}) {
+export function FaqCta({
+  form = true,
+  limit,
+  closing,
+}: { form?: boolean; limit?: number; closing?: Partial<Closing> } = {}) {
   return (
     <>
-      <Faq form={form} />
+      <Faq form={form} limit={limit} />
       <CtaBlock {...closing} />
     </>
   );

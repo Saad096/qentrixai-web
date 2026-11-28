@@ -2,6 +2,10 @@
  * "What you keep when we hand over". The handover list is the offer itself,
  * so it can be stated without a single invented number. Written for the
  * owner's real fear: being locked in to one supplier.
+ *
+ * Review round 1 (defect 5): tightened for phones. The photo shows from lg
+ * up only, and the items are a two-column list on tablets, so the section
+ * is about a third shorter at 360 without losing any item.
  */
 import { Section } from "@/components/ui/Section";
 import { Photo } from "@/components/ui/Photo";
@@ -17,24 +21,24 @@ const ITEMS: { item: string; detail: string }[] = [
 export function Handover() {
   return (
     <Section ground="base">
-      <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14">
+      <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-14">
         <div className="lg:sticky lg:top-28 lg:col-span-5">
           <h2 className="text-3xl text-text">What you keep when we hand over</h2>
           <p className="mt-5 max-w-measure text-md text-text-2">
             Whatever we build, the same five things are yours at the end. Your own staff or another
             supplier can run it without us.
           </p>
-          <Photo slug="code-desk" small aspect="aspect-[4/3]" sizes="(min-width: 1024px) 38vw, 100vw" className="mt-9 rounded-lg" />
+          <Photo slug="code-desk" small aspect="aspect-[4/3]" sizes="38vw" className="mt-9 hidden rounded-lg lg:block" />
         </div>
         <ul className="lg:col-span-7">
           {ITEMS.map((h) => (
-            <li key={h.item} className="flex gap-5 border-t border-[color:var(--color-border)] py-7 first:border-t-0 first:pt-0">
-              <svg aria-hidden="true" viewBox="0 0 24 24" className="mt-1 size-6 shrink-0 text-link">
+            <li key={h.item} className="flex gap-4 border-t border-[color:var(--color-border)] py-5 first:border-t-0 first:pt-0 md:gap-5 md:py-7">
+              <svg aria-hidden="true" viewBox="0 0 24 24" className="mt-1 size-5 shrink-0 text-link md:size-6">
                 <path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
               <div>
-                <h3 className="text-2xl text-text">{h.item}</h3>
-                <p className="mt-2 max-w-measure text-md text-text-2">{h.detail}</p>
+                <h3 className="text-xl text-text md:text-2xl">{h.item}</h3>
+                <p className="mt-1.5 max-w-measure text-base text-text-2 md:mt-2 md:text-md">{h.detail}</p>
               </div>
             </li>
           ))}

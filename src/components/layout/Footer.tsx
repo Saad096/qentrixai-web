@@ -112,9 +112,34 @@ export function Footer() {
             </div>
           </div>
 
+          {/* Phones: each column is a tap-to-open group, which takes about
+              1,000px off every page. The desktop grid below is display:none
+              on phones, so links are never in the accessibility tree twice. */}
+          <div className="mt-10 divide-y divide-[color:var(--color-border)] border-y border-[color:var(--color-border)] md:hidden">
+            {COLUMNS.map((col) => (
+              <details key={col.title} className="group">
+                <summary className="flex min-h-[52px] cursor-pointer list-none items-center justify-between text-base font-semibold text-text [&::-webkit-details-marker]:hidden">
+                  {col.title}
+                  <span aria-hidden="true" className="text-xl leading-none text-muted transition-transform duration-[var(--motion-fast)] group-open:rotate-45">
+                    +
+                  </span>
+                </summary>
+                <ul className="pb-3">
+                  {col.links.map((link) => (
+                    <li key={col.title + link.label}>
+                      <Link href={link.href} className={LINK}>
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            ))}
+          </div>
+
           {/* Four equal columns, so this row and the office row below line
               up with each other. */}
-          <div className="mt-14 grid grid-cols-2 gap-x-10 gap-y-8 lg:grid-cols-4">
+          <div className="mt-14 hidden grid-cols-2 gap-x-10 gap-y-8 md:grid lg:grid-cols-4">
             {COLUMNS.map((col) => (
               <div key={col.title}>
                 <h2 className="text-sm font-semibold text-muted">{col.title}</h2>

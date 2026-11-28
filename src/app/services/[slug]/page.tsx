@@ -11,7 +11,6 @@ import {
   ProofSection,
   EngagementSection,
   CostSection,
-  StackSection,
   FaqSection,
   RelatedSection,
   LastUpdated,
@@ -129,16 +128,16 @@ export default async function ServiceDetail({ params }: { params: Promise<Params
 
   const domains = industries
     .filter((i) => industryDetail[i.slug]?.services.includes(service.slug))
-    .slice(0, 5)
+    .slice(0, 3)
     .map((d) => ({ slug: d.slug, name: d.name, photo: photos.pick([`ind-${d.slug}`]) }));
 
   const siblings = services
     .filter((s) => s.group === service.group && s.slug !== service.slug)
-    .slice(0, 4);
+    .slice(0, 3);
 
   const reading = allInsights()
     .filter((p) => (p.external ? p.scene : BLOG_SERVICE[p.scene]) === service.slug)
-    .slice(0, 4);
+    .slice(0, 3);
 
   const faqs = [...(detail?.faqs ?? []), ...(copy?.faqs ?? [])];
   // "Agentic AI development" -> "agentic AI development"; "LLM ..." stays.
@@ -214,10 +213,11 @@ export default async function ServiceDetail({ params }: { params: Promise<Params
         stages={detail?.stages}
         scope={service.bullets}
         outcomes={service.outcomes}
+        tools={service.technologies}
         ground="base"
       />
 
-      <ProofSection cases={casePhotos} products={built} ground="band" />
+      <ProofSection cases={casePhotos} products={built} ground="band" compactProducts />
 
       {service.slug === "inference-engineering" && (
         <>
@@ -227,16 +227,21 @@ export default async function ServiceDetail({ params }: { params: Promise<Params
       )}
 
       <div id="engagement">
-        <EngagementSection steps={copy?.steps} ground="base" />
+        {/* The six-week pilot page is the one service page that spells the
+            whole process out; the rest show the compact version and link
+            to it (review round 1, defect 5). */}
+        <EngagementSection
+          steps={copy?.steps}
+          full={service.slug === "ai-mvp-development"}
+          ground="base"
+        />
       </div>
 
       {copy && <CostSection drivers={copy.cost} ground="band" />}
 
-      <StackSection tools={service.technologies} ground="base" />
+      {faqs.length > 0 && <FaqSection heading={`Questions about ${lower}`} faqs={faqs} ground="base" />}
 
-      {faqs.length > 0 && <FaqSection heading={`Questions about ${lower}`} faqs={faqs} ground="band" />}
-
-      <RelatedSection services={siblings} industries={domains} insights={reading} ground="base" />
+      <RelatedSection services={siblings} industries={domains} insights={reading} ground="band" />
 
       <CtaBlock {...CLOSING.service} />
       <LastUpdated />

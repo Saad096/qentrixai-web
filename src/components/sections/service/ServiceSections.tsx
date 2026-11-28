@@ -3,6 +3,12 @@
  * research/keywords-2026.md §4.2. Each one fills both halves of its row:
  * a list beside a panel, a photo or a second list, never a widget beside
  * empty space.
+ *
+ * Review round 1 (defect 5): every service page used to repeat the full
+ * five-stage process, the five handover items and the cost-tracking list,
+ * word for word. Those shared blocks are now compact here and link to the
+ * one full explanation (/about#how-we-work and the six-week pilot page),
+ * so each page's length goes to what is unique to that service.
  */
 import Link from "next/link";
 import { Check, Plus, X } from "lucide-react";
@@ -11,11 +17,12 @@ import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { Photo } from "@/components/ui/Photo";
 import { CaseCard, ProductCard, cardGrid, lastRowSpan } from "@/components/sections/detail/Cards";
+import { StatusChip } from "@/components/ui/DeviceFrame";
 import { phases } from "@/data/company";
 import { PRIMARY_CTA } from "@/data/navigation";
 import type { CaseStudy } from "@/data/caseStudies";
 import type { Product } from "@/data/products";
-import { COST_VISIBLE, LAST_UPDATED } from "./serviceCopy";
+import { COST_SUMMARY, LAST_UPDATED } from "./serviceCopy";
 import { cn, formatDate } from "@/lib/utils";
 
 type Ground = "base" | "band";
@@ -36,7 +43,7 @@ export function FitSection({
   return (
     <Section ground={ground} heading="When this fits, and when it doesn't">
       <div className="mt-10 grid gap-6 lg:grid-cols-2">
-        <div className="rounded-lg bg-surface p-7 md:p-9">
+        <div className="rounded-lg bg-surface p-6 md:p-9">
           <h3 className="text-xl text-text">It fits if</h3>
           <ul className="mt-5 space-y-4">
             {fits.map((f) => (
@@ -47,7 +54,7 @@ export function FitSection({
             ))}
           </ul>
         </div>
-        <div className={`rounded-lg border ${rule} p-7 md:p-9`}>
+        <div className={`rounded-lg border ${rule} p-6 md:p-9`}>
           <h3 className="text-xl text-text">Look elsewhere if</h3>
           <ul className="mt-5 space-y-4">
             {notFit.map((n) => (
@@ -96,7 +103,7 @@ export function ProblemsSection({
 }) {
   return (
     <Section ground={ground}>
-      <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-14">
         <div className="lg:col-span-5">
           <h2 className="text-3xl text-text">{heading}</h2>
           {intro && <p className="mt-5 max-w-measure text-md text-text-2">{intro}</p>}
@@ -105,15 +112,17 @@ export function ProblemsSection({
               slug={photo}
               small
               aspect="aspect-[4/3]"
-              sizes="(min-width: 1024px) 38vw, 100vw"
-              className="mt-9 rounded-lg"
+              sizes="38vw"
+              /* Beside the list on desktop; on a phone it only added a
+                 screen of height between the heading and the answers. */
+              className="mt-9 hidden rounded-lg lg:block"
             />
           )}
         </div>
         <ul className="lg:col-span-7 lg:pt-2">
           {problems.map((p) => (
-            <li key={p.q} className={`border-t ${rule} py-8 first:border-t-0 first:pt-0`}>
-              <h3 className="text-2xl text-text">{p.q}</h3>
+            <li key={p.q} className={`border-t ${rule} py-6 first:border-t-0 first:pt-0 md:py-8`}>
+              <h3 className="text-xl text-text md:text-2xl">{p.q}</h3>
               <p className="mt-3 max-w-measure text-md text-text-2">{p.a}</p>
             </li>
           ))}
@@ -132,6 +141,7 @@ export function BuildSection({
   stages,
   scope,
   outcomes,
+  tools,
   heading = "What we build",
   ground = "base",
 }: {
@@ -139,6 +149,12 @@ export function BuildSection({
   stages?: { title: string; body: string }[];
   scope: string[];
   outcomes: string[];
+  /**
+   * The tools for this service, shown under what we build. Folded in here
+   * from a section of its own (review round 1, defect 5); StackSection is
+   * kept for pages that still want it standalone.
+   */
+  tools?: string[];
   heading?: string;
   ground?: Ground;
 }) {
@@ -178,6 +194,27 @@ export function BuildSection({
           ))}
         </ul>
       </div>
+      {tools && tools.length > 0 && (
+        <div className="mt-12 grid gap-5 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-4">
+            <h3 className="text-xl text-text">The tools we use</h3>
+            <p className="mt-2 max-w-measure text-base text-text-2">
+              No lock-in to one AI supplier: the model can be switched with a settings change, and
+              the quality checks show whether the new one holds up.
+            </p>
+          </div>
+          <ul className="flex flex-wrap content-start gap-2 lg:col-span-8">
+            {tools.map((t) => (
+              <li
+                key={t}
+                className={`flex min-h-[44px] items-center rounded-md border ${rule} bg-bg px-4 text-base font-semibold text-text`}
+              >
+                {t}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </Section>
   );
 }
@@ -191,12 +228,19 @@ export function ProofSection({
   heading = "Where we've done this before",
   lede,
   ground = "band",
+  compactProducts = false,
 }: {
   cases: { study: CaseStudy; photo?: string }[];
   products: Product[];
   heading?: string;
   lede?: string;
   ground?: Ground;
+  /**
+   * Prototypes as a short linked list instead of screenshot cards. Service
+   * pages use it: client case studies are the stronger proof, and three
+   * screenshot cards made this the longest block on the page.
+   */
+  compactProducts?: boolean;
 }) {
   const none = cases.length === 0 && products.length === 0;
   return (
@@ -242,13 +286,36 @@ export function ProofSection({
       {products.length > 0 && (
         <>
           <h3 className={cn("text-xl text-text", cases.length > 0 ? "mt-14" : "mt-12")}>Our prototypes</h3>
-          <ul className={cn("mt-5", cardGrid(products.length))}>
-            {products.map((p, i) => (
-              <li key={p.slug} className={lastRowSpan(i, products.length)}>
-                <ProductCard product={p} wide={products.length === 1} />
-              </li>
-            ))}
-          </ul>
+          {compactProducts ? (
+            <ul
+              className={cn(
+                `mt-5 grid border-t ${rule} md:gap-x-10`,
+                products.length >= 3 ? "md:grid-cols-3" : products.length === 2 && "md:grid-cols-2"
+              )}
+            >
+              {products.map((p) => (
+                <li key={p.slug} className={`border-b ${rule}`}>
+                  <Link href={`/products/${p.slug}`} className="group block py-5">
+                    <span className="flex flex-wrap items-center gap-3">
+                      <span className="text-lg font-semibold text-text group-hover:text-link group-hover:underline group-hover:underline-offset-4">
+                        {p.name}
+                      </span>
+                      <StatusChip status={p.status} />
+                    </span>
+                    <span className="mt-2 block text-base text-text-2">{p.tagline}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <ul className={cn("mt-5", cardGrid(products.length))}>
+              {products.map((p, i) => (
+                <li key={p.slug} className={lastRowSpan(i, products.length)}>
+                  <ProductCard product={p} wide={products.length === 1} />
+                </li>
+              ))}
+            </ul>
+          )}
         </>
       )}
     </Section>
@@ -266,18 +333,79 @@ const HANDOVER = [
   { item: "Operating instructions", detail: "How to update it and undo an update. Your staff do both before we step back." },
 ];
 
+const textLink = "font-semibold text-link underline underline-offset-4 hover:no-underline";
+
 export function EngagementSection({
   steps,
+  full = false,
   ground = "base",
 }: {
   /** Overrides the five build phases for staffing, operations and strategy work. */
   steps?: { title: string; body: string }[];
+  /**
+   * The full timeline with the handover panel. Only the six-week pilot page
+   * uses it: it is the one place the whole process is spelled out for a
+   * service. Every other page shows the compact version and links there.
+   */
+  full?: boolean;
   ground?: Ground;
 }) {
   const seq = steps
     ? steps.map((s) => ({ title: s.title, body: s.body, keep: undefined as string | undefined }))
     : phases.map((p) => ({ title: p.title, body: p.body, keep: p.artifact }));
   const cols = seq.length === 5 ? "lg:grid-cols-5" : "lg:grid-cols-4";
+
+  if (!full) {
+    return (
+      <Section ground={ground} heading="How a project runs">
+        {steps ? (
+          /* This service's own steps are unique to the page, so they keep
+             their one-line descriptions. */
+          <ol className={cn("mt-8 grid gap-6 md:grid-cols-2", cols)}>
+            {seq.map((p, i) => (
+              <li key={p.title} className={`border-t-2 border-[color:var(--color-border-strong)] pt-4`}>
+                <span className="font-data text-sm font-semibold text-link">Step {i + 1}</span>
+                <h3 className="mt-1 text-lg text-text">{p.title}</h3>
+                <p className="mt-2 text-base text-text-2">{p.body}</p>
+              </li>
+            ))}
+          </ol>
+        ) : (
+          /* The shared five stages, named once, with the full version a link
+             away. */
+          <ol className="mt-8 flex flex-wrap gap-x-2 gap-y-3">
+            {seq.map((p, i) => (
+              <li key={p.title} className="flex items-center gap-2">
+                <span className="grid size-7 place-items-center rounded-full bg-brand text-sm font-semibold text-on-brand">
+                  {i + 1}
+                </span>
+                <span className="text-md font-semibold text-text">{p.title}</span>
+                {i < seq.length - 1 && (
+                  <span aria-hidden="true" className="px-1 text-muted">
+                    &rarr;
+                  </span>
+                )}
+              </li>
+            ))}
+          </ol>
+        )}
+        <p className="mt-8 max-w-[68ch] text-md text-text-2">
+          You see it working on your own data every week, measured against a target we agree in
+          week one. At handover you keep the code, its quality checks, a record of every answer, a
+          running-cost view and written operating instructions.
+        </p>
+        <p className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-base">
+          <Link href="/about#how-we-work" className={cn(textLink, "inline-flex min-h-[44px] items-center")}>
+            Each stage, and what you keep after it
+          </Link>
+          <Link href="/services/ai-mvp-development" className={cn(textLink, "inline-flex min-h-[44px] items-center")}>
+            What the six-week pilot includes
+          </Link>
+        </p>
+      </Section>
+    );
+  }
+
   return (
     <Section
       ground={ground}
@@ -338,7 +466,7 @@ export function CostSection({
 }) {
   return (
     <Section ground={ground}>
-      <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-14">
         <div className="lg:col-span-6">
           <h2 className="text-3xl text-text">What it costs</h2>
           <p className="mt-5 max-w-measure text-md text-text-2">
@@ -354,19 +482,14 @@ export function CostSection({
           </ul>
         </div>
         <div className="lg:col-span-6">
-          <div className="h-full rounded-lg bg-bg p-7 shadow-1 md:p-9">
+          {/* The same on every service page, so it's said in two lines
+              rather than as a four-item list repeated twenty times. */}
+          <div className="h-full rounded-lg bg-bg p-6 shadow-1 md:p-9">
             <h3 className="text-xl text-text">How you keep track of the cost</h3>
-            <ul className="mt-5 space-y-4">
-              {COST_VISIBLE.map((c) => (
-                <li key={c} className="flex gap-3 text-md text-text-2">
-                  <Check aria-hidden className="mt-1 size-5 shrink-0 text-link" />
-                  {c}
-                </li>
-              ))}
-            </ul>
-            <p className="mt-8 max-w-measure text-base text-text-2">
-              Bring rough numbers to a call (how many calls, documents or requests a month) and
-              we&rsquo;ll talk through what it would cost to build and to run.
+            <p className="mt-4 max-w-measure text-md text-text-2">{COST_SUMMARY}</p>
+            <p className="mt-4 max-w-measure text-base text-text-2">
+              Bring rough monthly volumes to a call and we&rsquo;ll talk through the cost to build
+              and to run.
             </p>
             <div className="mt-6">
               <Button href={PRIMARY_CTA.href}>{PRIMARY_CTA.label}</Button>
@@ -389,11 +512,11 @@ export function StackSection({ tools, ground = "base" }: { tools: string[]; grou
       heading="The tools we use, with no lock-in to one AI supplier"
       lede="We choose the tools for each project and change them when something works better. The AI model can be switched to another supplier's with a settings change, and the quality checks show whether the new one holds up."
     >
-      <ul className="mt-10 flex flex-wrap gap-3">
+      <ul className="mt-8 flex flex-wrap gap-2 md:mt-10 md:gap-3">
         {tools.map((t) => (
           <li
             key={t}
-            className={`flex min-h-[52px] items-center rounded-md border ${rule} bg-bg px-5 text-md font-semibold text-text`}
+            className={`flex min-h-[44px] items-center rounded-md border ${rule} bg-bg px-4 text-base font-semibold text-text md:min-h-[52px] md:px-5 md:text-md`}
           >
             {t}
           </li>
@@ -480,11 +603,13 @@ export function RelatedSection({
             <ul className={`mt-4 border-t ${rule}`}>
               {services.map((s) => (
                 <li key={s.slug} className={`border-b ${rule}`}>
-                  <Link href={`/services/${s.slug}`} className="group block py-4">
+                  <Link href={`/services/${s.slug}`} className="group flex min-h-[44px] flex-col justify-center py-3 md:block md:py-4">
                     <span className="block text-base font-semibold text-text group-hover:text-link group-hover:underline group-hover:underline-offset-4">
                       {s.title}
                     </span>
-                    <span className="mt-1 block text-sm text-text-2">{s.short}</span>
+                    {/* The one-line summary from md up; on a phone the title is
+                        enough to choose by, and the list stays short. */}
+                    <span className="mt-1 hidden text-sm text-text-2 md:block">{s.short}</span>
                   </Link>
                 </li>
               ))}

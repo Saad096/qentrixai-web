@@ -24,13 +24,13 @@ export type ServiceCopy = {
   steps?: { title: string; body: string }[];
 };
 
-/** How cost stays visible on every engagement. Shared, said once per page. */
-export const COST_VISIBLE = [
-  "The build is priced in writing after a scoping call, before any work starts.",
-  "The monthly running cost is estimated during design, from your expected volume.",
-  "AI, hosting and storage spend each get a monthly limit and an alert.",
-  "Cost is reported per feature from the first release, so you can see what each part costs.",
-];
+/**
+ * How cost stays visible on every engagement. Shared, said once per page,
+ * in two sentences (review round 1, defect 5: it was a four-item list
+ * repeated on every service page).
+ */
+export const COST_SUMMARY =
+  "The build is priced in writing after a scoping call, and the monthly running cost is estimated from your expected volume before we build. AI, hosting and storage each get a monthly spending limit with an alert, and cost is reported per feature from the first release.";
 
 export const LAST_UPDATED = "November 2026";
 

@@ -4,13 +4,12 @@ import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import { Photo } from "@/components/ui/Photo";
 import { Button } from "@/components/ui/Button";
-import { DeviceFrame } from "@/components/ui/DeviceFrame";
 import { HowWeWork } from "@/components/sections/HowWeWork";
 import { StackTabs } from "@/components/sections/StackTabs";
 import { Testimonials } from "@/components/sections/Testimonials";
-import { FaqCta } from "@/components/sections/FaqCta";
+import { CtaBlock, CLOSING } from "@/components/sections/FaqCta";
 import { company, offices } from "@/data/company";
-import { services, SERVICE_GROUPS } from "@/data/services";
+import { services } from "@/data/services";
 import { caseStudies } from "@/data/caseStudies";
 import { products } from "@/data/products";
 import { publicEnv } from "@/lib/env";
@@ -58,13 +57,7 @@ const FOCUS = [
   },
 ];
 
-const GALLERY = ["minutely", "neuromesh", "fintelia", "medaculous"];
-
 export default function AboutPage() {
-  const shots = GALLERY.map((slug) =>
-    products.find((p) => p.slug === slug),
-  ).filter((p): p is (typeof products)[number] => Boolean(p));
-
   return (
     <>
       {/* The entity home (03-strategy.md §2.5): this page is the AboutPage
@@ -184,7 +177,13 @@ export default function AboutPage() {
                 We build our own prototypes for the same reason. Building{" "}
                 {products.length} of them means living with our own design
                 decisions, so we test them early. It is also why the handover at
-                the end of a client project has its own checklist.
+                the end of a client project has its own checklist.{" "}
+                <Link
+                  href="/products"
+                  className="font-semibold text-link underline underline-offset-4 hover:no-underline"
+                >
+                  See the prototypes
+                </Link>
               </p>
             </div>
             <ul className="mt-8 space-y-3">
@@ -221,71 +220,6 @@ export default function AboutPage() {
 
       <Testimonials />
 
-      <Section
-        eyebrow="Built by us, not for sale"
-        heading="Prototypes we built to test our methods"
-        lede={`Four of our ${products.length} prototypes. None is for sale and none has customers. Each is where we try a method before a client relies on it.`}
-        ground="base"
-      >
-        <ul className="mt-12 grid gap-8 sm:grid-cols-2 xl:grid-cols-4">
-          {shots.map((p) => (
-            <li key={p.slug}>
-              <Link href={`/products/${p.slug}`} className="group block">
-                <DeviceFrame
-                  src={p.cover}
-                  alt={`${p.name} prototype screen, showing demo data`}
-                  orientation={p.orientation}
-                  sizes="(min-width: 1280px) 24vw, (min-width: 640px) 45vw, 100vw"
-                />
-                <span className="mt-3 block text-lg font-semibold text-text underline-offset-4 group-hover:underline">
-                  {p.name}
-                </span>
-                <span className="mt-1 block text-sm text-muted">
-                  {p.category}
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-        <SectionCta href="/products">{`See all ${products.length} prototypes`}</SectionCta>
-      </Section>
-
-      <Section
-        heading={`${services.length} services, in four groups`}
-        lede="Each service has its own page. These are the first few in each group."
-        ground="band"
-      >
-        <div className="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 xl:grid-cols-4">
-          {SERVICE_GROUPS.map((group) => {
-            const inGroup = services.filter((s) => s.group === group);
-            return (
-              <div
-                key={group}
-                className="border-t border-[color:var(--color-border)] pt-5"
-              >
-                <h3 className="text-lg text-text">{group}</h3>
-                <p className="mt-1 text-sm text-muted">
-                  <span className="font-data">{inGroup.length}</span> services
-                </p>
-                <ul className="mt-3">
-                  {inGroup.slice(0, 4).map((s) => (
-                    <li key={s.slug}>
-                      <Link
-                        href={`/services/${s.slug}`}
-                        className="flex min-h-[44px] items-center text-base text-link underline-offset-4 hover:underline"
-                      >
-                        {s.title}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            );
-          })}
-        </div>
-        <SectionCta href="/services">{`See all ${services.length} services`}</SectionCta>
-      </Section>
-
       <StackTabs />
 
       <Section heading="Four areas where we go deepest" ground="band">
@@ -313,6 +247,7 @@ export default function AboutPage() {
             </li>
           ))}
         </ul>
+        <SectionCta href="/services">{`See all ${services.length} services`}</SectionCta>
       </Section>
 
       <HowWeWork />
@@ -397,7 +332,10 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      <FaqCta />
+      {/* The FAQ and the contact form live on home and /contact. About
+          closes on the call-to-action band alone (review round 1,
+          defect 5). */}
+      <CtaBlock {...CLOSING.default} />
     </>
   );
 }

@@ -242,9 +242,10 @@ body > footer {
    being padded out rather than composed. 72px / 104px still separates two
    grounds clearly and takes roughly a viewport of dead scroll out of the
    homepage. */
+/* 56px on phones: 72px made every phone page about 30% padding. */
 .section {
-  padding-top: 4.5rem;
-  padding-bottom: 4.5rem;
+  padding-top: 3.5rem;
+  padding-bottom: 3.5rem;
 }
 @media (min-width: 768px) {
   .section {
