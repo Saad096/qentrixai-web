@@ -1,6 +1,6 @@
 # QentrixAI
 
-> QentrixAI (qentrix-ai.com, with a hyphen) is an AI product studio. It designs, builds and runs agentic AI, retrieval (RAG) and voice AI systems for production, then hands over the code, the eval harness and the runbook. QentrixAI is not affiliated with qentrixai.com (no hyphen), which is a different company.
+> QentrixAI (qentrix-ai.com, with a hyphen) is an AI consultancy that also builds. It advises owners and senior managers of established businesses in the US, UK and Germany on where AI pays, builds the system into the tools they already use, and hands over the code, the data and the documentation. QentrixAI is not affiliated with qentrixai.com (no hyphen), which is a different company.
 
 ## Entity facts
 
@@ -13,18 +13,25 @@
 - Email: talk@qentrix-ai.com
 - LinkedIn: https://www.linkedin.com/company/qentrixai
 
-## What we build
+## What we do
 
-Four groups of services: build AI products (generative AI, agentic AI, RAG and enterprise search, document AI, voice AI, computer vision, AI SaaS and mobile); launch fast (a six-week AI MVP, AI strategy, senior AI engineers for your team); run in production (sovereign and private AI, inference engineering, MLOps and LLMOps, managed AI, edge AI); models, data and reach (model training, data science and ML, responsible AI, AEO and GEO, workflow automation, blockchain).
+Services in four groups:
+- **Plan, pilot and staff:** AI strategy and readiness assessment, a six-week AI pilot, senior AI engineers for your team, and AI apps and software.
+- **Automate the routine work:** AI agents for business processes, AI phone answering and voice agents, document processing automation, workflow automation (n8n, Make, Zapier), and computer vision and camera inspection.
+- **Put your documents and data to work:** company document search, custom AI assistants, demand and sales forecasting, custom AI models trained on your data, visibility in AI search answers, and blockchain and smart contracts.
+- **Run it safely:** private AI on your own servers, AI governance and EU AI Act readiness, monitoring and operations for AI, managed AI support, lower AI running costs, and edge AI on site and offline.
 
-The products on the site are internal showcases built by QentrixAI. They are not for sale.
+Industries with their own pages include manufacturing, property and real estate, professional services, construction, logistics and distribution, healthcare, financial services and legal.
+
+The prototypes on the site were built by QentrixAI to test its methods. They run on demo data, have no customers, and are not for sale.
 
 ## Pages
 
 - [About](https://www.qentrix-ai.com/about): who we are, legal entity, locations, official profiles
-- [Services](https://www.qentrix-ai.com/services): every capability, in four groups
+- [Services](https://www.qentrix-ai.com/services): every service, in four groups
+- [Industries](https://www.qentrix-ai.com/industries): what AI can do in each sector
 - [Case studies](https://www.qentrix-ai.com/case-studies): client work, problem to outcome
-- [Products](https://www.qentrix-ai.com/products): products we built in-house as working showcases
-- [Insights](https://www.qentrix-ai.com/blogs): engineering articles
+- [Prototypes](https://www.qentrix-ai.com/products): prototypes we built in-house, not for sale
+- [Insights](https://www.qentrix-ai.com/blogs): articles for owners and managers
 - [QentrixAI blog](https://blog.qentrix-ai.com/blog): longer guides on retrieval, governance, cost and compliance
-- [Contact](https://www.qentrix-ai.com/contact): email, phone and booking
+- [Contact](https://www.qentrix-ai.com/contact): email, phones (+1 302 665 3382, +92 319 6828506) and booking

@@ -1,22 +1,24 @@
 /**
- * The one place the site makes the anti-demo argument (keyword: "AI pilot
- * to production"). Three causes, each answered by something we hand over.
+ * The one place the site makes the "pilots that stall" argument (keyword:
+ * "AI pilot to production"). Three causes, each answered by something we
+ * hand over. The figure is from docs/research-2026-11.md §B1, quoted with
+ * its source and year.
  */
 import { Section } from "@/components/ui/Section";
 import { Photo } from "@/components/ui/Photo";
 
 const CAUSES = [
   {
-    cause: "Nobody can tell if it got worse.",
-    fix: "An eval suite runs on every change, so a model update that drops quality fails the build.",
+    cause: "Nobody can tell whether it got worse.",
+    fix: "We build automatic quality checks from real examples of your work. Every change must pass them before it goes live, so a supplier's update can't quietly lower the quality.",
   },
   {
     cause: "The bill arrives before the value does.",
-    fix: "Cost is tracked per route and per model from the first release, with routing to cheaper models where quality holds.",
+    fix: "You see the running cost of each task from the first version. Simple tasks go to cheaper AI models wherever the quality checks still pass.",
   },
   {
-    cause: "Only the vendor knows how it works.",
-    fix: "The code, the prompts and the runbook live in your repository, and your team runs a deploy and a rollback before we leave.",
+    cause: "Only the supplier knows how it works.",
+    fix: "The software, its instructions to the AI and the written operating guide are yours. Your staff release an update and undo one themselves before we step back.",
   },
 ];
 
@@ -27,8 +29,8 @@ export function PilotGap() {
         <div className="lg:col-span-5">
           <h2 className="text-3xl text-text">Why AI pilots stall after the demo</h2>
           <p className="mt-5 max-w-measure text-md text-text-2">
-            Most AI projects work in a demo and stall before production. The model is rarely the
-            reason. These three are.
+            42% of companies abandoned most of their AI projects before they went live (S&amp;P
+            Global, 2025). The technology is rarely the reason. These three usually are.
           </p>
           <Photo
             slug="architecture-session"

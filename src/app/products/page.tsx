@@ -3,21 +3,21 @@ import { PageHero } from "@/components/sections/PageHero";
 import { DeviceFrame, DevicePlaceholder, StatusChip } from "@/components/ui/DeviceFrame";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
-import { CtaBlock } from "@/components/sections/FaqCta";
+import { CtaBlock, CLOSING } from "@/components/sections/FaqCta";
 import { products, type Product } from "@/data/products";
 import { buildMetadata, breadcrumbJsonLd, itemListJsonLd } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "Built by us: internal AI products",
+  title: "AI Prototypes We Built In-House",
   path: "/products",
   description:
-    "Minutely, NeuroMesh, SalesPire, VoxRoute, DocumentAI and more: internal AI products we built to test our architectures before a client depends on them.",
+    "Working prototypes we built to test our methods: meeting minutes, voice agents, document search and more. Not products for sale; status shown on each.",
 });
 
 const shotOf = (p: Product) => (p.coverMode === "dark" ? "" : p.cover || p.gallery[0] || "");
 
 /**
- * "Built by us". The screens are the content, so they start in the first
+ * "Prototypes" (docs/decisions.md #11). The screens are the content, so they start in the first
  * viewport: a compact text hero, one product large, then the rest two to a
  * row so every screenshot is big enough to read. The "not for sale" line is
  * said once, in the hero.
@@ -33,7 +33,7 @@ export default function ProductsPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(
-            itemListJsonLd("Products we build and run", products.map((p) => ({ name: p.name, path: `/products/${p.slug}` })))
+            itemListJsonLd("AI prototypes built by QentrixAI", products.map((p) => ({ name: p.name, path: `/products/${p.slug}` })))
           ),
         }}
       />
@@ -43,15 +43,16 @@ export default function ProductsPage() {
           __html: JSON.stringify(
             breadcrumbJsonLd([
               { name: "Home", path: "/" },
-              { name: "Products", path: "/products" },
+              { name: "Prototypes", path: "/products" },
             ])
           ),
         }}
       />
 
       <PageHero
-        title="Built by us"
-        lede={`${products.length} products across meetings, agents, voice, sales, documents, health and finance. They are internal showcases and not for sale: we build them to prove an architecture before a client depends on it, and each one shows its real status.`}
+        eyebrow="Built by us, not for sale"
+        title="Prototypes we built to test our methods"
+        lede={`${products.length} working demos and concept builds, covering meeting minutes, phone calls, sales research, documents, health and finance. None is for sale and none has customers. We build them to try a method before a client relies on it, and each shows its honest status. Any figures on the screens are demo data.`}
       />
 
       {/* The lead product, large: screen left, what it is right. */}
@@ -66,7 +67,7 @@ export default function ProductsPage() {
                 <DeviceFrame
                   src={leadShot}
                   orientation={lead.orientation}
-                  alt={`${lead.name} interface`}
+                  alt={`${lead.name} prototype screen, showing demo data`}
                   sizes="(min-width: 1024px) 60vw, 100vw"
                   priority
                 />
@@ -98,7 +99,7 @@ export default function ProductsPage() {
                     <DeviceFrame
                       src={shot}
                       orientation={p.orientation}
-                      alt={`${p.name} interface`}
+                      alt={`${p.name} prototype screen, showing demo data`}
                       sizes="(min-width: 768px) 46vw, 100vw"
                     />
                   ) : (
@@ -117,7 +118,7 @@ export default function ProductsPage() {
         </ul>
       </Section>
 
-      <CtaBlock />
+      <CtaBlock {...CLOSING.prototypesIndex} />
     </>
   );
 }

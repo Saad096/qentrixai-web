@@ -1,32 +1,34 @@
 import Link from "next/link";
 import { Section } from "@/components/ui/Section";
 import { Photo } from "@/components/ui/Photo";
-import { CtaBlock } from "@/components/sections/FaqCta";
+import { CtaBlock, CLOSING } from "@/components/sections/FaqCta";
+import { industryPhoto } from "@/components/sections/IndustriesGrid";
 import { DetailHero } from "@/components/sections/detail/DetailHero";
 import { industries, type Industry } from "@/data/industries";
 import { INDEX_PHOTOS } from "@/data/servicePhotos";
 import { buildMetadata, breadcrumbJsonLd, itemListJsonLd } from "@/lib/seo";
 
 /**
- * The industries hub. Every one of the sixteen domains keeps its own page.
- * Grouped by evidence: a domain is "shipped" only when a case study or one
- * of our products sits behind it (industries.ts holds both lists).
+ * The industries hub. Every industry keeps its own page. Grouped by client
+ * work: a sector counts as "worked in" only when a case study sits behind
+ * it. Our own prototypes are shown, but don't count as client work
+ * (audit §4.3).
  */
 export const metadata = buildMetadata({
-  title: "AI development by industry",
+  title: "AI Consulting by Industry",
   path: "/industries",
   description:
-    "Sixteen domains, each with the constraint that shapes the system: offline-first clinical, per-field extraction, on-device biometrics, cost per conversation.",
+    "How AI is used in manufacturing, property, professional services, logistics, healthcare and more, and what we build for each sector.",
 });
 
 function evidence(ind: Industry) {
   const c = ind.cases.length;
   const p = ind.products?.length ?? 0;
   const parts = [
-    c > 0 ? `${c} case ${c === 1 ? "study" : "studies"}` : "",
-    p > 0 ? `${p} ${p === 1 ? "product" : "products"} built by us` : "",
+    c > 0 ? `${c} client case ${c === 1 ? "study" : "studies"}` : "Taking first clients",
+    p > 0 ? `${p} ${p === 1 ? "prototype" : "prototypes"} of our own` : "",
   ].filter(Boolean);
-  return parts.length > 0 ? parts.join(", ") : "Taking first engagements";
+  return parts.join("; ");
 }
 
 function IndustryCard({ ind, featured = false }: { ind: Industry; featured?: boolean }) {
@@ -36,7 +38,7 @@ function IndustryCard({ ind, featured = false }: { ind: Industry; featured?: boo
       className="group flex h-full flex-col overflow-hidden rounded-lg bg-bg shadow-1 transition-shadow duration-[var(--motion-base)] hover:shadow-3"
     >
       <Photo
-        slug={`ind-${ind.slug}`}
+        slug={industryPhoto(ind.slug)}
         small
         /* A wide card's photo is a strip, so it ends level with its neighbour's. */
         aspect={featured ? "aspect-[16/10] lg:aspect-[16/5]" : "aspect-[16/10]"}
@@ -48,7 +50,7 @@ function IndustryCard({ ind, featured = false }: { ind: Industry; featured?: boo
         <h3 className="mt-2 text-xl text-text">{ind.name}</h3>
         <p className="mt-3 text-base text-text-2">{ind.line}</p>
         <span className="mt-auto pt-5 text-sm font-semibold text-link group-hover:underline group-hover:underline-offset-4">
-          Read about {ind.name.replace(/^[A-Z][a-z]+\b/, (m) => m.toLowerCase())}
+          AI for {ind.name.replace(/^[A-Z][a-z]+\b/, (m) => m.toLowerCase())}
         </span>
       </div>
     </Link>
@@ -56,8 +58,8 @@ function IndustryCard({ ind, featured = false }: { ind: Industry; featured?: boo
 }
 
 export default function IndustriesPage() {
-  const score = (i: Industry) => i.cases.length + (i.products?.length ?? 0);
-  // Most evidence first, so the strongest work leads the page.
+  const score = (i: Industry) => i.cases.length;
+  // Most client work first, so the strongest work leads the page.
   const shipped = industries.filter((i) => score(i) > 0).sort((a, b) => score(b) - score(a));
   const ready = industries.filter((i) => score(i) === 0);
 
@@ -78,7 +80,7 @@ export default function IndustriesPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(
-            itemListJsonLd("Industries we build for", industries.map((i) => ({ name: i.name, path: `/industries/${i.slug}` })))
+            itemListJsonLd("AI consulting by industry", industries.map((i) => ({ name: i.name, path: `/industries/${i.slug}` })))
           ),
         }}
       />
@@ -98,16 +100,16 @@ export default function IndustriesPage() {
       <DetailHero
         size="index"
         trail={[{ name: "Home", href: "/" }, { name: "Industries" }]}
-        title="AI development by industry"
-        sub="Where the data may be processed, what a wrong answer costs and who reviews it change by sector. Each page starts from that sector's rules."
+        title="AI for your industry"
+        sub="Every sector has its own rules on where data may go, what a wrong answer costs and who must sign off. Each page starts from those rules, then shows what we'd build."
         photo={INDEX_PHOTOS.industries}
-        secondary={{ label: "See case studies", href: "/case-studies" }}
+        secondary={{ label: "See client case studies", href: "/case-studies" }}
       />
 
       <Section
         ground="base"
-        heading="Where we've shipped"
-        lede={`${shipped.length} sectors with a case study or one of our own products behind them.`}
+        heading="Sectors where we've done client work"
+        lede={`${shipped.length} sectors with at least one client case study behind them.`}
       >
         <ul className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {shipped.map((ind, i) => {
@@ -123,8 +125,8 @@ export default function IndustriesPage() {
 
       <Section
         ground="band"
-        heading="Where we're ready to build"
-        lede="Sectors where we're taking first engagements. Each page describes the system we'd build and points to the closest work we've shipped."
+        heading="Sectors where we're taking first clients"
+        lede="We haven't done client work in these sectors yet. Each page describes what we'd build and points to the closest work we have done."
       >
         <ul className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {ready.map((ind, i) => (
@@ -135,7 +137,7 @@ export default function IndustriesPage() {
         </ul>
       </Section>
 
-      <CtaBlock />
+      <CtaBlock {...CLOSING.industriesIndex} />
     </>
   );
 }

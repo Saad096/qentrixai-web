@@ -15,5 +15,5 @@ export function generateStaticParams() {
 export default async function Image({ params }: { params: { slug: string } }) {
   const { slug } = await params;
   const s = services.find((x) => x.slug === slug);
-  return renderOg({ title: s?.title ?? "What we build", label: s ? `Capability / ${s.group}` : "Capability" });
+  return renderOg({ title: s?.title ?? "Services", label: s ? `Service / ${s.group}` : "Service" });
 }

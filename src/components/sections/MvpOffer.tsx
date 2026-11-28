@@ -1,5 +1,5 @@
 /**
- * "How a six-week AI MVP works", on petrol. The five phases are a real
+ * "A first working version in six weeks", on petrol. The five phases are a real
  * sequence, so they're numbered, and the rule under the timeline fills
  * once as it comes into view. Phases come from company.ts.
  */
@@ -14,16 +14,17 @@ export function MvpOffer() {
       <Container className="py-20 md:py-28">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <h2 className="text-3xl text-text">How a six-week AI MVP works</h2>
+            <h2 className="text-3xl text-text">A first working version in six weeks</h2>
             <p className="mt-5 max-w-measure text-md text-text-2">
-              One scoped problem, one working release in six weeks, built so your team can keep
-              running it. The evals, tracing and runbook ship with the first version.
+              We agree one problem with you and build a working version on your real data. It comes
+              with its quality checks, an activity log and written operating instructions, so your
+              staff can keep running it after we step back.
             </p>
           </div>
           <div className="flex items-end gap-3 lg:col-span-6 lg:justify-end">
             <Button href={PRIMARY_CTA.href}>{PRIMARY_CTA.label}</Button>
             <Button href="/services/ai-mvp-development" variant="secondary">
-              See what ships in six weeks
+              What the six weeks include
             </Button>
           </div>
         </div>

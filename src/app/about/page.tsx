@@ -2,7 +2,6 @@ import { Check } from "lucide-react";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
-import Image from "next/image";
 import { Photo } from "@/components/ui/Photo";
 import { Button } from "@/components/ui/Button";
 import { DeviceFrame } from "@/components/ui/DeviceFrame";
@@ -20,10 +19,10 @@ import { buildMetadata, breadcrumbJsonLd, aboutPageJsonLd } from "@/lib/seo";
 import { SectionCta } from "@/components/ui/SectionCta";
 
 export const metadata = buildMetadata({
-  title: "About the AI product studio",
+  title: "About QentrixAI: AI Consultancy and Build Team",
   path: "/about",
   description:
-    "QentrixAI is the trading name of Qentrix, Inc., an AI product studio incorporated in 2026, registered in Delaware, with its engineering hub in Lahore.",
+    "Qentrix, Inc. is an AI consultancy founded in 2026, registered in Wilmington, Delaware, with its engineering team in Lahore. How we work and who we serve.",
 });
 
 /**
@@ -36,26 +35,26 @@ const FOCUS = [
   {
     slug: "sovereign-ai",
     photo: "datacentre",
-    title: "Sovereign and private deployment",
-    line: "The whole lifecycle inside a boundary you own, inference included.",
+    title: "Private AI on your own servers",
+    line: "AI that runs where your rules say your data must stay, from the first test to daily use.",
   },
   {
     slug: "inference-engineering",
     photo: "network",
-    title: "Inference economics",
-    line: "Batching, cache reuse, quantisation and routing, for when the API bill passes the cost of self-hosting.",
+    title: "Lower AI running costs",
+    line: "Cutting the monthly bill for AI you already use, with quality checked before and after.",
   },
   {
     slug: "voice-ai",
     photo: "voice-calls",
-    title: "Voice AI in production",
-    line: "Streaming agents that hold a real conversation and hand over to a person when confidence drops.",
+    title: "Phone calls answered by AI",
+    line: "Voice agents that hold a real conversation and pass the call to a person when they're unsure.",
   },
   {
     slug: "rag-enterprise-search",
     photo: "documents",
-    title: "Retrieval you can audit",
-    line: "Hybrid retrieval with citations, checked against an eval set on every change.",
+    title: "Answers from your own documents",
+    line: "Search across your files that shows the source of every answer, tested on every change.",
   },
 ];
 
@@ -96,15 +95,16 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
             <div className="lg:col-span-6">
               <p className="text-sm font-semibold text-link">About QentrixAI</p>
-              <h1 className="mt-4 max-w-[16ch] text-[clamp(2.5rem,5vw,4.5rem)] leading-[1.03] text-text">
-                An AI development studio that hands over what it builds.
+              <h1 className="mt-4 max-w-[18ch] text-[clamp(2.5rem,5vw,4.5rem)] leading-[1.03] text-text">
+                An AI consultancy that builds what it recommends, then hands it over
               </h1>
               <p className="mt-6 max-w-[56ch] text-md text-text-2">
                 QentrixAI is the trading name of {company.legalName}, a US
                 company incorporated in Delaware in {company.founded}, with its
-                engineering hub in Lahore. We design, build and run AI agents,
-                RAG search and voice AI for startups and mid-market teams, then
-                hand over the repo, the eval harness and the runbook.
+                engineering team in Lahore. We advise established businesses in
+                the US, UK and Germany on where AI would pay, build it into the
+                systems they already use, and hand over the software, its
+                quality checks and the operating instructions.
               </p>
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -112,7 +112,7 @@ export default function AboutPage() {
                   {PRIMARY_CTA.label}
                 </Button>
                 <Button href="/case-studies" size="lg" variant="secondary">
-                  See case studies
+                  See client case studies
                 </Button>
               </div>
 
@@ -137,13 +137,13 @@ export default function AboutPage() {
         <Container>
           <dl className="grid grid-cols-2 border-y border-[color:var(--color-border)] xl:grid-cols-4">
             {[
-              [`${products.length}`, "products built in-house as showcases"],
+              [`${products.length}`, "prototypes built in-house, not for sale"],
               [
                 `${caseStudies.length}`,
                 "client case studies, problem to outcome",
               ],
               [`${services.length}`, "services across four groups"],
-              ["6 weeks", "to a first working release"],
+              ["6 weeks", "to a first working version"],
             ].map(([v, k], i) => (
               <div
                 key={k}
@@ -171,29 +171,27 @@ export default function AboutPage() {
       <Section ground="base">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-6">
-            <h2 className="text-3xl text-text">{`Incorporated in ${company.founded}, built in Lahore.`}</h2>
+            <h2 className="text-3xl text-text">{`A new company, founded in ${company.founded}`}</h2>
             <div className="mt-6 max-w-measure space-y-5 text-md text-text-2">
               <p>
-                QentrixAI is a small senior team. We do the part of AI work that
-                rarely gets demoed: the evaluation harness, the tracing and the
-                rollback path. The company is new; the engineers are not. Each
-                has five or more years shipping AI and data systems, much of it
-                fixing systems that worked in a notebook and failed under real
-                load.
+                QentrixAI is a small team. We do the part of AI work that rarely
+                gets shown in a demo: the quality checks, the record of every
+                answer, and a way to undo any change. Much of our engineers&rsquo;
+                past work was fixing systems that worked in a test and failed
+                once real staff and real volumes arrived.
               </p>
               <p>
-                We build our own products for the same reason. Running{" "}
-                {products.length} of them means living with our own architecture
-                decisions, so we argue about them early. It is also why the
-                handover at the end of a client engagement is a deliverable with
-                its own checklist.
+                We build our own prototypes for the same reason. Building{" "}
+                {products.length} of them means living with our own design
+                decisions, so we test them early. It is also why the handover at
+                the end of a client project has its own checklist.
               </p>
             </div>
             <ul className="mt-8 space-y-3">
               {[
-                "Senior engineers on every engagement",
+                "The people who advise you also build the system",
                 "Contracts with a US company, Qentrix, Inc.",
-                "You own the code, the prompts and the weights",
+                "Everything we build for you is yours to keep",
               ].map((c) => (
                 <li
                   key={c}
@@ -224,8 +222,9 @@ export default function AboutPage() {
       <Testimonials />
 
       <Section
-        heading="Products we built and run ourselves"
-        lede={`Four of the ${products.length} internal showcases. None is for sale; each is where we prove an architecture before a client depends on it.`}
+        eyebrow="Built by us, not for sale"
+        heading="Prototypes we built to test our methods"
+        lede={`Four of our ${products.length} prototypes. None is for sale and none has customers. Each is where we try a method before a client relies on it.`}
         ground="base"
       >
         <ul className="mt-12 grid gap-8 sm:grid-cols-2 xl:grid-cols-4">
@@ -234,7 +233,7 @@ export default function AboutPage() {
               <Link href={`/products/${p.slug}`} className="group block">
                 <DeviceFrame
                   src={p.cover}
-                  alt={`${p.name} interface`}
+                  alt={`${p.name} prototype screen, showing demo data`}
                   orientation={p.orientation}
                   sizes="(min-width: 1280px) 24vw, (min-width: 640px) 45vw, 100vw"
                 />
@@ -248,11 +247,11 @@ export default function AboutPage() {
             </li>
           ))}
         </ul>
-        <SectionCta href="/products">{`All ${products.length} products`}</SectionCta>
+        <SectionCta href="/products">{`See all ${products.length} prototypes`}</SectionCta>
       </Section>
 
       <Section
-        heading={`${services.length} services, in four groups.`}
+        heading={`${services.length} services, in four groups`}
         lede="Each service has its own page. These are the first few in each group."
         ground="band"
       >
@@ -284,12 +283,12 @@ export default function AboutPage() {
             );
           })}
         </div>
-        <SectionCta href="/services">{`All ${services.length} services`}</SectionCta>
+        <SectionCta href="/services">{`See all ${services.length} services`}</SectionCta>
       </Section>
 
       <StackTabs />
 
-      <Section heading="Four areas where we go deepest." ground="band">
+      <Section heading="Four areas where we go deepest" ground="band">
         <ul className="mt-12 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
           {FOCUS.map((f) => (
             <li key={f.slug}>

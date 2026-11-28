@@ -8,7 +8,7 @@ import { Section } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { DeviceFrame, StatusChip } from "@/components/ui/DeviceFrame";
-import { CtaBlock } from "@/components/sections/FaqCta";
+import { CtaBlock, CLOSING } from "@/components/sections/FaqCta";
 import { products } from "@/data/products";
 import { services } from "@/data/services";
 import { industries } from "@/data/industries";
@@ -21,15 +21,66 @@ export function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }));
 }
 
+/** Title and meta per prototype, from docs/seo-plan.md (2026-11-27).
+    NurtureHQ and Medaculous metas reworded so neither implies live use. */
+const SEO: Record<string, { title: string; meta: string }> = {
+  "minutely": {
+    title: "Minutely: AI Meeting Minutes Prototype",
+    meta: "Minutely drafts minutes with decisions, actions and owners, and a reviewer approves them before they go out. A QentrixAI prototype.",
+  },
+  "neuromesh": {
+    title: "NeuroMesh: Our Internal AI Agent Framework",
+    meta: "NeuroMesh is the internal framework we use to build AI agents, with approval steps and a log of every action. Not for sale.",
+  },
+  "salespire": {
+    title: "SalesPire: AI Sales Assistant Prototype",
+    meta: "SalesPire researches leads, drafts outreach and shows pipeline health in one view. A QentrixAI prototype; status and lessons on the page.",
+  },
+  "ala": {
+    title: "ALA: AI Learning Assistant Prototype",
+    meta: "ALA is an interfaith learning assistant that gives sourced facts first and reflections only when asked. A QentrixAI prototype.",
+  },
+  "multiagent-chatbot": {
+    title: "MultiAgent Chatbot: Assistant Concept",
+    meta: "A concept for one personal assistant whose study, health, finance and growth agents share context. Design and status explained.",
+  },
+  "documentai": {
+    title: "DocumentAI: Document Search Prototype",
+    meta: "DocumentAI searches and extracts from documents with cited answers and role-based access. Status, design and what it shows.",
+  },
+  "voxroute": {
+    title: "VoxRoute: Voice Agent to Replace IVR Menus",
+    meta: "VoxRoute replaces press-1 phone menus with a voice agent that answers known requests and hands off when unsure. Status and design.",
+  },
+  "voicebot": {
+    title: "Realtime Voice Bot: Voice AI Prototype",
+    meta: "A streaming voice assistant that stops talking when you interrupt it, as a person would. What we built, measured and learned.",
+  },
+  "medaculous": {
+    title: "Medaculous: Clinical Learning Companion",
+    meta: "Medaculous is a prototype clinical learning companion, built by QentrixAI and not for sale. Status, design and what it shows are on the page.",
+  },
+  "nurturhq": {
+    title: "NurtureHQ: AI Call Answering and Booking",
+    meta: "NurtureHQ is a prototype that answers calls, books the job and follows up. Built by QentrixAI, not for sale; status and design on the page.",
+  },
+  "fintelia": {
+    title: "Fintelia: Financial Planning Prototype",
+    meta: "Fintelia combines calculators, investment planning and a market feed, with every figure showing its working. A QentrixAI prototype.",
+  },
+};
+
 export async function generateMetadata({ params }: { params: Promise<Params> }) {
   const { slug } = await params;
   const p = products.find((x) => x.slug === slug);
-  if (!p) return buildMetadata({ title: "Product not found", path: `/products/${slug}` });
+  if (!p) return buildMetadata({ title: "Prototype not found", path: `/products/${slug}` });
   /* A tagline alone is often under the 70 characters Google will render,
      so the category and our relationship to it carry the rest. */
   return buildMetadata({
-    title: p.name,
-    description: `${p.tagline} ${p.category}, built in-house by QentrixAI to test the architecture before client work depends on it.`,
+    title: SEO[p.slug]?.title ?? `${p.name}: a QentrixAI prototype`,
+    description:
+      SEO[p.slug]?.meta ??
+      `${p.tagline} A prototype built by QentrixAI to test a method before a client relies on it. Not for sale.`,
     path: `/products/${p.slug}`,
   });
 }
@@ -101,7 +152,7 @@ export default async function ProductDetail({ params }: { params: Promise<Params
           __html: JSON.stringify(
             breadcrumbJsonLd([
               { name: "Home", path: "/" },
-              { name: "Built by us", path: "/products" },
+              { name: "Prototypes", path: "/products" },
               { name: product.name, path: `/products/${product.slug}` },
             ])
           ),
@@ -115,7 +166,7 @@ export default async function ProductDetail({ params }: { params: Promise<Params
               <Breadcrumb
                 trail={[
                   { name: "Home", href: "/" },
-                  { name: "Built by us", href: "/products" },
+                  { name: "Prototypes", href: "/products" },
                   { name: product.name },
                 ]}
               />
@@ -126,8 +177,8 @@ export default async function ProductDetail({ params }: { params: Promise<Params
               <h1 className="mt-4 text-[clamp(2.5rem,5vw,4.5rem)] leading-[1.03] text-text">{product.name}</h1>
               <p className="mt-5 max-w-measure text-md text-text">{product.tagline}</p>
               <p className="mt-4 max-w-measure text-base text-text-2">
-                An internal showcase, built by us to prove the architecture before client work
-                depends on it. It isn&rsquo;t for sale.
+                A prototype we built to test a method before a client relies on it. It isn&rsquo;t
+                for sale and has no customers. Any figures on the screens are demo data.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
                 <Button href={PRIMARY_CTA.href} size="lg" className="whitespace-nowrap">
@@ -135,7 +186,7 @@ export default async function ProductDetail({ params }: { params: Promise<Params
                 </Button>
                 {primary && (
                   <Button href={`/services/${primary.slug}`} size="lg" variant="secondary" className="whitespace-nowrap">
-                    How we&rsquo;d build yours
+                    How we&rsquo;d build one for you
                   </Button>
                 )}
               </div>
@@ -145,7 +196,7 @@ export default async function ProductDetail({ params }: { params: Promise<Params
               {shots[0] ? (
                 <DeviceFrame
                   src={shots[0]}
-                  alt={`${product.name} interface`}
+                  alt={`${product.name} prototype screen, showing demo data`}
                   orientation={product.orientation}
                   sizes="(min-width: 1024px) 56vw, 100vw"
                   priority
@@ -170,7 +221,7 @@ export default async function ProductDetail({ params }: { params: Promise<Params
             <p>{product.problem}</p>
             <p className="text-text">{product.solution}</p>
             <div className="pt-4">
-              <h3 className="text-lg text-text">Who it&rsquo;s for</h3>
+              <h3 className="text-lg text-text">Who a client version would suit</h3>
               <ul className="mt-3 flex flex-wrap gap-2">
                 {product.targetUsers.map((u) => (
                   <li key={u} className="rounded-sm bg-bg px-3 py-1.5 text-base text-text shadow-1">
@@ -191,11 +242,11 @@ export default async function ProductDetail({ params }: { params: Promise<Params
         </div>
       </Section>
 
-      <Section heading="How it's built" ground="base">
+      <Section heading="How we built it" ground="base">
         <div className="mt-10 grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <p className="max-w-measure text-md text-text-2">{product.novelty}</p>
-            <h3 className="mt-8 text-lg text-text">What it runs on</h3>
+            <h3 className="mt-8 text-lg text-text">Built with</h3>
             <ul className="mt-3 flex flex-wrap gap-2">
               {product.techStack.map((t) => (
                 <li key={t} className="rounded-sm bg-surface-2 px-3 py-1.5 text-base text-text">
@@ -212,8 +263,8 @@ export default async function ProductDetail({ params }: { params: Promise<Params
               </div>
               <p className="mt-3 text-base text-text-2">
                 {product.roadmap.length > 0
-                  ? "What we\u2019re building next:"
-                  : "No further work is scheduled on this product."}
+                  ? "What a client version would involve:"
+                  : "No further work is planned on this prototype."}
               </p>
               {product.roadmap.length > 0 && (
                 <ul className={`mt-3 border-t ${rule}`}>
@@ -230,13 +281,13 @@ export default async function ProductDetail({ params }: { params: Promise<Params
       </Section>
 
       {shots.length > 1 && (
-        <Section heading="Screens" ground="band">
+        <Section heading="More screens, with demo data" ground="band">
           <ul className={`mt-10 grid gap-8 md:grid-cols-2 ${shots.length - 1 === 3 ? "xl:grid-cols-3" : ""}`}>
             {shots.slice(1).map((src, i) => (
               <li key={src}>
                 <DeviceFrame
                   src={src}
-                  alt={`${product.name} screen ${i + 2}`}
+                  alt={`${product.name} prototype, screen ${i + 2}, showing demo data`}
                   orientation={product.orientation}
                   sizes="(min-width: 768px) 50vw, 100vw"
                 />
@@ -249,7 +300,7 @@ export default async function ProductDetail({ params }: { params: Promise<Params
       {(demonstrates.length > 0 || domains.length > 0) && (
         <Section
           heading="What it demonstrates"
-          lede="Most of these products started as a client problem. If one is close to yours, the service page shows how we'd build it for you."
+          lede="Most of these prototypes started from a problem a client brought us. If one is close to yours, the service page shows how we'd build it for you."
           ground={shots.length > 1 ? "base" : "band"}
         >
           <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-12">
@@ -296,7 +347,7 @@ export default async function ProductDetail({ params }: { params: Promise<Params
         </Section>
       )}
 
-      <CtaBlock />
+      <CtaBlock {...CLOSING.prototype} />
     </>
   );
 }

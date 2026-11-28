@@ -1,80 +1,92 @@
 /**
- * The buyer-risk FAQ, shown on the homepage and the CTA block and emitted as
+ * The buyer FAQ, shown on the homepage and the CTA block and emitted as
  * FAQPage JSON-LD. This is the single source for these answers: service
  * pages don't restate them (serviceDetail.ts).
  *
- * Four question strings are looked up by exact text on
- * /services/sovereign-ai (PAGE_FAQ_SLUGS). Change those questions there too.
+ * Written for owners and senior managers in the US, UK and Germany. Three
+ * sentences or fewer per answer. No prices are given (no owner-approved
+ * figure yet) and no compliance is claimed (docs/decisions.md #14).
  *
- * "Which clouds do you support?" was merged into the on-prem question
- * (audit/copy.md §3.9).
+ * Four question strings are looked up by exact text on
+ * /services/sovereign-ai (PAGE_FAQ_SLUGS): the data, own-servers, ownership
+ * and lock-in questions. Change those questions there too.
  */
 export type Faq = { question: string; answer: string };
 
 export const faqs: Faq[] = [
   {
-    question: "Who owns the code, the prompts and the fine-tuned weights?",
+    question: "How much does it cost, and how is it priced?",
     answer:
-      "You do, along with the eval sets and any embeddings built from your data. Ownership is written into the contract and survives termination. We keep no licence to reuse your data or anything derived from it.",
+      "There are three ways to work with us: a fixed-price assessment, a fixed-scope six-week pilot, or engineers by the month. Each is quoted in writing after a scoping call, before any work starts. We also estimate the monthly running cost, so you know both numbers before you commit.",
   },
   {
-    question: "How do we avoid being locked to you, or to one model vendor?",
+    question: "How long does a first project take?",
     answer:
-      "Model access sits behind one interface, so changing provider is a configuration change. Prompts, eval sets, traces and audit logs export in open formats. We also document the system so your team can run it without us.",
+      "An assessment usually takes two to three weeks. A first working release takes six weeks from kickoff. Larger projects are split into phases, and each phase goes live on its own.",
   },
   {
-    question: "How do you know the system still works after a change?",
+    question: "What is in the six-week pilot?",
     answer:
-      "A regression suite for prompts and agents runs in your CI, and a change that drops a metric doesn't merge. The suite is handed over with the repo.",
+      "One process, built on your real data and set up in your own accounts. You get the working system, the code, quality tests, monitoring and written instructions for running it. The week-by-week plan is on the six-week AI pilot page.",
   },
   {
-    question: "What does it cost to run each month?",
+    question: "Who owns what you build?",
     answer:
-      "We estimate token, inference, storage and observability cost during design and set a ceiling and an alert on each. You see the number before the build starts.",
+      "You do: the code, the AI instructions, the test sets and anything built from your data. Ownership is written into the contract and continues if the contract ends. We keep no right to reuse your data or anything made from it.",
   },
   {
-    question: "Where does our data live, and who can compel it?",
+    question: "Where is our data processed, and who can see it?",
     answer:
-      "Residency covers where data is stored. Sovereignty also covers where it's processed and whose law applies. We deploy to your cloud, your VPC or on-prem, and name every sub-processor so you can answer both.",
+      "We set systems up in your own cloud account or on your servers, in the region you choose, such as the EU, the UK or the US. Our engineering team is in Lahore, Pakistan, so if they would need access to personal data, we agree how that's handled under UK or EU data-protection rules in writing before work starts, or design the work so they don't need it. Every outside company that touches your data is named in writing.",
   },
   {
-    question: "Can you run entirely on-prem or in our VPC?",
+    question: "Can it run on our own servers?",
     answer:
-      "Yes. We deploy to AWS, GCP, Azure, a private VPC or your own hardware. Everything ships in Docker with CI/CD wired, so the target is a deployment choice.",
+      "Yes. We can set it up on your own hardware, a private cloud, or AWS, Google Cloud or Azure. Openly licensed AI models can run entirely inside your network.",
   },
   {
-    question: "What is actually in a 6-week MVP?",
+    question: "How do we avoid being locked in to you, or to one AI supplier?",
     answer:
-      "One workflow, deployed in your cloud. You get the repo, an eval suite in your CI, monitoring, a runbook and the architecture decision record. The week-by-week plan is on the AI MVP development page.",
+      "The AI model is connected through one point in the software, so changing supplier means changing a setting. Your instructions, test sets and records export in standard formats. We document the system so your team, or another firm, can run it without us.",
   },
   {
-    question: "What kind of AI work do you take on?",
+    question: "Do we need technical staff to work with you?",
     answer:
-      "LLM applications, agents, RAG and enterprise search, voice agents, computer vision, document AI, edge deployment, and the MLOps around them. If a project is research with no path to production, we'll say so.",
+      "No. You need one person who knows the process and can make decisions, and access to the systems involved. We write the instructions for the people who will use it, and can look after it for you after launch if you have no IT team.",
   },
   {
-    question: "Can you work alongside our engineering team?",
+    question: "What happens if it doesn't work?",
     answer:
-      "Yes, and it usually works best. We work in your repo, review process and CI, and agree from day one which parts your team will own.",
+      "We agree the measure of success in writing in week one, so you see progress against it at every weekly walk-through. If the evidence says it won't work, we tell you early, before more money is spent. You keep the code and the findings either way.",
+  },
+  {
+    question: "Should we just buy an off-the-shelf tool?",
+    answer:
+      "Often, yes, and we'll say so. We build when the work has to connect to your own systems and documents, or when your rules on data rule out a standard product.",
+  },
+  {
+    question: "We're in the US, the UK or Germany. How do time zones work?",
+    answer:
+      "Our engineering team in Lahore overlaps most of the UK and German working day, and we schedule calls in US mornings. Overlap hours are agreed in writing before work starts. A person replies to every message within one business day.",
+  },
+  {
+    question: "Will our AI be ready for the EU AI Act?",
+    answer:
+      "We don't claim compliance on anyone's behalf. We map each of your AI uses to the duties that apply, such as the staff AI-literacy duty in force since February 2025, and build in the records, checks and human approval those duties call for. Your legal adviser makes the final call.",
   },
   {
     question: "Who do we sign the contract with?",
     answer:
-      "QentrixAI is a US company incorporated in Delaware, with its engineering hub in Lahore. We work with clients in the US, the EU and the Gulf.",
+      "Qentrix, Inc., a US company registered in Wilmington, Delaware. Its engineering team works from Lahore, Pakistan.",
   },
   {
     question: "What happens after handover?",
     answer:
-      "Your team runs the system with the runbook, dashboards and eval suite we leave behind. If you'd rather we keep watching it, managed AI services covers on-call, scheduled evals and cost reviews.",
-  },
-  {
-    question: "What does pricing look like?",
-    answer:
-      "There are three shapes: a fixed-scope MVP, a retained engineering team, or a two-to-three-week strategy sprint when the problem isn't clear yet. We quote after a framing call, once we know the scope and the data.",
+      "Your team runs the system with the instructions, dashboards and quality tests we leave behind. If you'd rather we kept watching it, managed AI support covers monitoring, fixes and monthly reports.",
   },
   {
     question: "Do you sign NDAs?",
     answer:
-      "Yes, routinely. The case studies on this site are anonymised for that reason.",
+      "Yes, routinely. That's why the case studies on this site don't name the clients.",
   },
 ];

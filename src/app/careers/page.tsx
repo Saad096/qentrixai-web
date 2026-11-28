@@ -1,21 +1,21 @@
 import { Section } from "@/components/ui/Section";
 import { PageHeading } from "@/components/ui/PageHeading";
 import { Button } from "@/components/ui/Button";
-import { CtaBlock } from "@/components/sections/FaqCta";
+import { CtaBlock, CLOSING } from "@/components/sections/FaqCta";
 import { buildMetadata, breadcrumbJsonLd } from "@/lib/seo";
 import { publicEnv } from "@/lib/env";
 
 export const metadata = buildMetadata({
-  title: "Careers",
+  title: "Careers: AI Engineers and Consultants",
   path: "/careers",
   description:
-    "Open roles at QentrixAI: senior AI, voice AI, cloud and product design roles on a small senior team building production AI systems.",
+    "Join a small, senior team that advises businesses on AI and builds the systems. Open roles for engineers and consultants in Lahore and remote.",
 });
 
 const principles = [
   {
     title: "A small, senior team",
-    body: "We keep the team small and senior on purpose. If you've shipped AI systems to production and want a clean engineering culture, we should talk.",
+    body: "We keep the team small and senior on purpose. If you've put AI systems into daily use and want a clean engineering culture, we should talk.",
   },
   {
     title: "Production first",
@@ -78,8 +78,8 @@ export default function CareersPage() {
         }}
       />
       <PageHeading
-        title="Build AI systems that stay in production."
-        lede="We're a small senior team building agentic, retrieval and voice systems for clients and for our own products. Apply by email; a person reads every application."
+        title="Work with us"
+        lede="We're a small, senior team that advises established businesses on AI and builds the systems: agents, document search and voice. Apply by email; a person reads every application."
         photoSlug="code-desk"
       >
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -150,7 +150,13 @@ export default function CareersPage() {
         </p>
       </Section>
 
-      <CtaBlock />
+      <CtaBlock
+        {...CLOSING.careers}
+        primary={{
+          label: "Email us about a role",
+          href: `mailto:${publicEnv.profile.email}?subject=${encodeURIComponent("Careers at QentrixAI")}`,
+        }}
+      />
     </>
   );
 }

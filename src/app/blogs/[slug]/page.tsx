@@ -17,13 +17,66 @@ export function generateStaticParams() {
   return blogs.map((b) => ({ slug: b.slug }));
 }
 
+/** Title and meta per article, from docs/seo-plan.md (2026-11-27). The
+    visible H1 stays the article's own (plan, note 3). */
+const SEO: Record<string, { title: string; meta: string }> = {
+  "jev-typed-decisions-not-text": {
+    title: "Why Some AI Should Decide, Not Chat",
+    meta: "For many business tasks, AI should return a clear decision, not a paragraph. Why that makes AI more reliable and easier to check.",
+  },
+  "mcp-how-agents-reach-your-systems": {
+    title: "MCP: How AI Agents Connect to Your Systems",
+    meta: "The Model Context Protocol is now how AI agents reach your CRM, files and ERP. What it is, what it means for security, and when to use it.",
+  },
+  "context-engineering-beat-prompting": {
+    title: "Context Engineering Beat Prompt Engineering",
+    meta: "Good AI answers come from giving the model the right information, not clever wording. What context engineering is and why it matters.",
+  },
+  "computer-use-agents-narrow-work": {
+    title: "Computer-Use AI Agents: Ready for Narrow Work",
+    meta: "AI that clicks through software like a person now works for narrow, repeated tasks. Where it helps, where it fails and how to supervise it.",
+  },
+  "production-ready-ai-not-demos": {
+    title: "Why AI Pilots Stall Before Production",
+    meta: "Most AI pilots never reach daily use. The usual reasons (data, integration, ownership) and what a pilot needs to survive.",
+  },
+  "agentic-ai-business-automation": {
+    title: "How AI Agents Are Changing Business Automation",
+    meta: "What AI agents can now do in day-to-day operations, how they differ from older automation and where people still need to approve.",
+  },
+  "rag-enterprise-knowledge-search": {
+    title: "AI Search for Company Knowledge: What Works",
+    meta: "How AI search over your own documents works, why answers go wrong and what makes them trustworthy: sources, permissions and testing.",
+  },
+  "voice-ai-call-centers": {
+    title: "Voice AI for Call Centers and Customer Support",
+    meta: "Where AI voice agents work on the phones today, what callers tolerate, how hand-off to staff works and what to measure.",
+  },
+  "mlops-observability-llm-systems": {
+    title: "Monitoring AI Systems After Launch",
+    meta: "What to watch once AI is live: answer quality, cost, failures and supplier model changes, and the tools that catch problems early.",
+  },
+  "build-ai-mvp-safely": {
+    title: "How to Run a First AI Project Safely",
+    meta: "A first AI project with a fixed scope, real data and a clear test of success. Steps, risks and what to own at the end.",
+  },
+  "ai-product-roadmap-startups": {
+    title: "An AI Roadmap: From First Idea to Daily Use",
+    meta: "How to sequence AI work: pick the first use case, prove it, then scale. A roadmap any business can adapt.",
+  },
+  "edge-ai-when-cloud-isnt-enough": {
+    title: "Edge AI: When the Cloud Isn't Enough",
+    meta: "When AI should run on devices or on-site servers instead of the cloud: speed, privacy, connectivity and cost compared.",
+  },
+};
+
 export async function generateMetadata({ params }: { params: Promise<Params> }) {
   const { slug } = await params;
   const blog = getBlog(slug);
   if (!blog) return buildMetadata({ title: "Article not found", path: `/blogs/${slug}` });
   return buildMetadata({
-    title: blog.title,
-    description: blog.excerpt,
+    title: SEO[blog.slug]?.title ?? blog.title,
+    description: SEO[blog.slug]?.meta ?? blog.excerpt,
     path: `/blogs/${blog.slug}`,
     type: "article",
     publishedTime: blog.date,
@@ -163,10 +216,10 @@ export default async function BlogDetail({ params }: { params: Promise<Params> }
                   </div>
                 )}
                 <div className="on-petrol rounded-lg p-6">
-                  <h2 className="text-lg text-text">Working on something like this?</h2>
+                  <h2 className="text-lg text-text">Facing this in your business?</h2>
                   <p className="mt-2 text-base text-text-2">
-                    Bring the problem to a 30-minute call. We&rsquo;ll tell you how we&rsquo;d
-                    approach it and what it would take.
+                    Tell us about it on a 30-minute call. We&rsquo;ll say how we&rsquo;d approach
+                    it, and roughly what it would cost and how long it would take.
                   </p>
                   <Button href={PRIMARY_CTA.href} className="mt-5 w-full">
                     {PRIMARY_CTA.label}
@@ -178,7 +231,7 @@ export default async function BlogDetail({ params }: { params: Promise<Params> }
         </Container>
       </article>
 
-      <Section heading="More from Insights" ground="band">
+      <Section heading="More articles" ground="band">
         <ul className="mt-10 grid gap-6 md:grid-cols-3">
           {more.map((b) => (
             <li key={b.slug}>

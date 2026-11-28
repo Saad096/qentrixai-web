@@ -1,8 +1,8 @@
 /**
- * Petrol hero (2026-11-27). Left: what we build, for whom, and the two
- * actions, in the words buyers search with (research/keywords-2026.md §3).
- * Right: a real photograph of engineers at work, with a live agent trace
- * docked over it, the kind of interface a client gets at handover.
+ * Petrol hero (2026-11-27). Left: what we do, for whom, and the two
+ * actions, in the owner's words (docs/seo-plan.md: H1 for "/").
+ * Right: a real photograph of the team at work, with a plain business
+ * example docked over it: one customer email handled step by step.
  * The <h1> is the LCP element and is server-rendered, never animated.
  */
 import { Container } from "@/components/ui/Container";
@@ -17,21 +17,21 @@ export function Hero() {
       <Container className="relative pb-16 pt-14 md:pb-24 md:pt-20">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-6">
-            <p className="hero-in text-sm font-semibold text-link">AI development studio</p>
-            <h1 className="mt-4 max-w-[15ch] text-hero text-text">
-              Custom AI agents your team can run, audit and afford.
+            <p className="hero-in text-sm font-semibold text-link">AI consultancy that also builds</p>
+            <h1 className="mt-4 max-w-[18ch] text-hero text-text">
+              AI consultants who also build what they recommend
             </h1>
             <p className="hero-in hero-in-1 mt-7 max-w-[54ch] text-md text-text-2">
-              We build agents, RAG search, voice and document AI for startups and mid-market teams.
-              Every release ships with evals, cost tracking and the code in your repository. First
-              release in six weeks.
+              For owners and managers of established businesses in the US, UK and Germany. We find
+              the work AI can safely take off your staff, build it into the systems you already
+              use, and hand everything over to you. The first working version takes six weeks.
             </p>
             <div className="hero-in hero-in-2 mt-9 flex flex-col gap-3 sm:flex-row">
               <Button href={PRIMARY_CTA.href} size="lg">
                 {PRIMARY_CTA.label}
               </Button>
               <Button href="/case-studies" size="lg" variant="secondary">
-                See case studies
+                See client case studies
               </Button>
             </div>
 

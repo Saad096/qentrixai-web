@@ -26,18 +26,18 @@ export function Faq({ form = true }: { form?: boolean } = {}) {
     <Section id="faq" ground="band">
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
         <div className="lg:col-span-5" data-reveal>
-          <h2 className="text-3xl text-text">What buyers ask us before a first call.</h2>
+          <h2 className="text-3xl text-text">Questions owners ask before a first call</h2>
           <p className="mt-5 max-w-measure text-md text-text-2">
-            If your question isn&rsquo;t here, ask it on the call. We answer scoping and
-            architecture questions before there&rsquo;s a contract.
+            If yours isn&rsquo;t here, ask it on the call. We answer questions about scope, cost
+            and how we&rsquo;d build it before there&rsquo;s any contract.
           </p>
           {/* The form, not a second booking button: CtaBlock below already
               carries the booking ask, and this gives the other way in. */}
           {form && (
             <div className="mt-8 rounded-md bg-surface p-6 shadow-1 md:p-7">
-              <h3 className="text-lg text-text">Send a brief</h3>
+              <h3 className="text-lg text-text">Prefer to write it down?</h3>
               <p className="mt-1 text-base text-muted">
-                For when writing it down suits you better than a call.
+                Describe the problem and we&rsquo;ll reply within one business day.
               </p>
               <div className="mt-5">
                 <ContactForm compact />
@@ -70,38 +70,100 @@ export function Faq({ form = true }: { form?: boolean } = {}) {
   );
 }
 
+type Closing = {
+  heading: string;
+  body: string;
+  /** The main button. Defaults to the booking CTA; careers overrides it. */
+  primary?: { label: string; href: string };
+  /** The low-commitment second button. Defaults to the written brief. */
+  secondary?: { label: string; href: string };
+};
+
+/**
+ * Closing lines by page type. The same sentence used to close about 75
+ * pages (audit V7); each page type now gets a line that fits what the
+ * reader has just read. Pages pass one of these, or their own.
+ */
+export const CLOSING = {
+  default: {
+    heading: "Tell us what slows your team down. We’ll tell you if AI is worth it.",
+    body: "Thirty minutes with a senior consultant, without a sales deck. You get a straight answer, and if we’re the wrong fit, we’ll say so on the call.",
+  },
+  service: {
+    heading: "Not sure this is the right fit? Ask us.",
+    body: "Bring one example of the work you’d hand over. In 30 minutes we’ll tell you whether this approach suits it, roughly what it would cost and how long it would take.",
+  },
+  servicesIndex: {
+    heading: "Not sure which of these you need?",
+    body: "Most owners aren’t, and that’s fine. Describe the problem in your own words and we’ll tell you which service fits it, or whether none does.",
+  },
+  industry: {
+    heading: "Show us where your team’s hours go",
+    body: "Walk us through one process your staff repeat every week. We’ll say what AI could take on, what it should never touch in your sector, and what it would cost to find out.",
+  },
+  industriesIndex: {
+    heading: "Your sector not listed? Talk to us anyway.",
+    body: "The problems repeat across industries: paperwork, phone calls, searching for answers. Tell us how they show up in your business.",
+  },
+  caseStudy: {
+    heading: "Have a problem like this one?",
+    body: "Tell us how it shows up in your business. On the call we’ll say whether the same approach fits, and what we’d change for you.",
+  },
+  caseStudiesIndex: {
+    heading: "Want to know what we’d build for you?",
+    body: "Thirty minutes on one problem in your business. You leave with a plain answer on whether AI would help, and a rough cost and timeline if it would.",
+  },
+  prototype: {
+    heading: "Want something like this for your business?",
+    body: "This prototype isn’t for sale, but the approach behind it is what we build for clients. Tell us the problem and we’ll say whether it carries over.",
+  },
+  prototypesIndex: {
+    heading: "Seen something close to what you need?",
+    body: "None of these is for sale, but each one is a method we can build into your own systems, on your data, owned by you.",
+  },
+  articles: {
+    heading: "Rather talk it through?",
+    body: "If an article raised a question about your own business, bring it to a 30-minute call with a senior consultant.",
+  },
+  careers: {
+    heading: "No role that fits? Write to us anyway.",
+    body: "We read every message from experienced engineers and consultants, and we keep good ones on file for when a role opens.",
+    secondary: { label: "See open roles", href: "/careers#open-roles" },
+  },
+} satisfies Record<string, Closing>;
+
 /**
  * The closing ask. The one centred block on the site, on a flat brand fill:
  * no gradient, no glow (DESIGN.md › Banned). The button inverts to paper on
  * green so it stays the strongest thing in the band.
  */
-export function CtaBlock() {
+export function CtaBlock({
+  heading = CLOSING.default.heading,
+  body = CLOSING.default.body,
+  primary = { label: PRIMARY_CTA.label, href: PRIMARY_CTA.href },
+  secondary = { label: "Write to us instead", href: "/contact" },
+}: Partial<Closing> = {}) {
   return (
     <section className="py-12 md:py-16">
       <Container>
         <div className="rounded-md bg-brand px-6 py-14 text-center text-on-brand sm:px-9 md:px-12 md:py-20">
-          <h2 className="mx-auto max-w-[26ch] text-2xl">
-            Bring the problem. Leave with an architecture and a timeline.
-          </h2>
-          <p className="mx-auto mt-5 max-w-[56ch] text-md">
-            Thirty minutes on your problem, with no pitch deck. If we&rsquo;re the wrong fit,
-            we&rsquo;ll say so on the call.
-          </p>
+          <h2 className="mx-auto max-w-[30ch] text-2xl">{heading}</h2>
+          <p className="mx-auto mt-5 max-w-[56ch] text-md">{body}</p>
           <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Button
-              href={PRIMARY_CTA.href}
+              href={primary.href}
               size="lg"
               className="w-full bg-on-brand text-brand hover:bg-on-brand/90 sm:w-auto"
             >
-              {PRIMARY_CTA.label}
+              {primary.label}
             </Button>
             <Button
-              href="/contact"
+              href={secondary.href}
               size="lg"
               variant="secondary"
               className="w-full border-on-brand/50 text-on-brand hover:border-on-brand hover:bg-on-brand/10 sm:w-auto"
             >
-              Send a brief
+              {secondary.label}
             </Button>
           </div>
         </div>
@@ -114,11 +176,11 @@ export function CtaBlock() {
  * Both halves, for the three pages that want them. Kept as a named export
  * so those call sites read as intent rather than as two adjacent imports.
  */
-export function FaqCta({ form = true }: { form?: boolean } = {}) {
+export function FaqCta({ form = true, closing }: { form?: boolean; closing?: Partial<Closing> } = {}) {
   return (
     <>
       <Faq form={form} />
-      <CtaBlock />
+      <CtaBlock {...closing} />
     </>
   );
 }

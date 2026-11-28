@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { ModelRadar } from "@/components/sections/ModelRadar";
-import { CtaBlock } from "@/components/sections/FaqCta";
+import { CtaBlock, CLOSING } from "@/components/sections/FaqCta";
 import { DetailHero } from "@/components/sections/detail/DetailHero";
 import { photoPicker } from "@/components/sections/detail/photoPicker";
 import {
@@ -165,8 +165,8 @@ export default async function ServiceDetail({ params }: { params: Promise<Params
         photo={heroPhoto}
         secondary={
           copy?.mvp
-            ? { label: "See what ships in six weeks", href: service.slug === "ai-mvp-development" ? "#engagement" : "/services/ai-mvp-development" }
-            : { label: "See case studies", href: cases.length > 0 ? "#work" : "/case-studies" }
+            ? { label: "What the six weeks include", href: service.slug === "ai-mvp-development" ? "#engagement" : "/services/ai-mvp-development" }
+            : { label: "See client case studies", href: cases.length > 0 ? "#work" : "/case-studies" }
         }
       />
 
@@ -205,7 +205,7 @@ export default async function ServiceDetail({ params }: { params: Promise<Params
 
       <RelatedSection services={siblings} industries={domains} insights={reading} ground="base" />
 
-      <CtaBlock />
+      <CtaBlock {...CLOSING.service} />
       <LastUpdated />
     </>
   );

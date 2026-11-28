@@ -41,8 +41,18 @@ const COLUMNS = [
     title: "Industries",
     // Every one of these used to point at /#industries -- six labels, one
     // destination. They have their own pages now.
+    // The sectors the site leads with (docs/research-2026-11.md §C), then
+    // the first of the rest, so the column always holds five.
     links: [
-      ...industries.slice(0, 5).map((i) => ({ label: i.name, href: `/industries/${i.slug}` })),
+      ...[
+        ...["manufacturing", "property-and-real-estate", "professional-services", "construction"]
+          .map((slug) => industries.find((i) => i.slug === slug))
+          .filter((i): i is (typeof industries)[number] => Boolean(i)),
+        ...industries,
+      ]
+        .filter((i, idx, all) => all.findIndex((j) => j.slug === i.slug) === idx)
+        .slice(0, 5)
+        .map((i) => ({ label: i.name, href: `/industries/${i.slug}` })),
       { label: "All industries", href: "/industries" },
     ],
   },
@@ -51,7 +61,7 @@ const COLUMNS = [
     links: [
       { label: "About", href: "/about" },
       { label: "Case studies", href: "/case-studies" },
-      { label: "Built by us", href: "/products" },
+      { label: "Prototypes", href: "/products" },
       { label: "Insights", href: "/blogs" },
       { label: "Careers", href: "/careers" },
       { label: "Contact", href: "/contact" },
@@ -64,10 +74,11 @@ const LINK =
   "flex min-h-[44px] items-center py-1.5 text-base leading-snug text-text-2 underline-offset-4 transition-colors duration-[var(--motion-fast)] hover:text-text hover:underline";
 
 const SOCIALS = [
-  /* WhatsApp first: it is the only one of these that is a way to reach us
-     rather than a place to read about us, and on a phone it is one tap. */
-  { label: "WhatsApp", href: publicEnv.socials.whatsapp },
+  /* LinkedIn first: it is where an owner checks a firm is real. WhatsApp
+     stays, but no longer leads (audit §3.7: it reads as informal to this
+     buyer). */
   { label: "LinkedIn", href: publicEnv.socials.linkedin },
+  { label: "WhatsApp", href: publicEnv.socials.whatsapp },
   { label: "Instagram", href: publicEnv.socials.instagram },
   { label: "Facebook", href: publicEnv.socials.facebook },
 ].filter((s) => s.href);

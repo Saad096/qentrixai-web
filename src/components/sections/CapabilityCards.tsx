@@ -1,5 +1,5 @@
 /**
- * "AI development services: what we build". Six featured services as
+ * "What we're asked to build most". Six featured services as
  * photo tiles that open their pages, then the link to all of them. Each
  * tile names the outcome in one line from services.ts.
  */
@@ -26,8 +26,8 @@ export function CapabilityCards() {
   return (
     <Section
       ground="band"
-      heading="AI development services: what we build"
-      lede={`The six we're asked for most. There are ${services.length} in all, from a first agent to running it in production.`}
+      heading="What we're asked to build most"
+      lede={`Six of our ${services.length} services, from answering phones to reading paperwork. The rest run from a first assessment of where AI would pay to looking after the system once it's live.`}
     >
       <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {tiles.map(({ s, photo }) => (
@@ -41,14 +41,14 @@ export function CapabilityCards() {
                 <h3 className="text-xl text-text">{s.title}</h3>
                 <p className="mt-2 text-base text-text-2">{s.short}</p>
                 <span className="mt-auto pt-5 text-sm font-semibold text-link group-hover:underline group-hover:underline-offset-4">
-                  How we build it
+                  What this involves
                 </span>
               </div>
             </Link>
           </li>
         ))}
       </ul>
-      <SectionCta href="/services">{`All ${services.length} services`}</SectionCta>
+      <SectionCta href="/services">{`See all ${services.length} services`}</SectionCta>
     </Section>
   );
 }

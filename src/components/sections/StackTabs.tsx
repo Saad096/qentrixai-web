@@ -14,8 +14,8 @@ export function StackTabs() {
 
   return (
     <Section
-      heading="The tools we build with, by layer."
-      lede="Pick a layer to see what we use in production there."
+      heading="The tools we build with"
+      lede="For your IT team: the software we use at each layer of a system. Pick a layer to see it."
       className="rule"
     >
       <div className="mt-11">

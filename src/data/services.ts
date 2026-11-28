@@ -1,9 +1,16 @@
 /**
- * Service catalogue. `title` is the page H1 and <title>, so it leads with the
- * term a buyer searches for. `short` is the one-line outcome used on the hub,
- * the homepage row and sibling links. `description` is the lede, and on the
- * overlapping pairs (03-strategy.md §2.2) it names the sibling page that
- * covers the other half.
+ * Service catalogue, written for owners and senior managers of established
+ * businesses in the US, UK and Germany (docs/decisions.md #5). Plain
+ * operational words come first. An engineering term appears only where a
+ * buyer might search for it, and is explained once on the page.
+ *
+ * `title`        short name for the menu, footer, hub cards, breadcrumbs and
+ *                the "Questions about ..." heading. The page H1 is
+ *                `serviceCopy[slug].h1` (docs/seo-plan.md).
+ * `short`        one-line outcome for the hub, the homepage row and siblings.
+ * `description`  the page lede and the meta description (155 chars or fewer).
+ * `technologies` factual stack data. It also drives related-work matching on
+ *                service pages, so it is not reworded.
  */
 import {
   Bot,
@@ -27,17 +34,17 @@ import {
 } from "lucide-react";
 
 export type ServiceGroup =
-  | "Build AI products"
-  | "Launch fast"
-  | "Run in production"
-  | "Models, data and reach";
+  | "Plan, pilot and staff"
+  | "Automate the routine work"
+  | "Put your documents and data to work"
+  | "Run it safely";
 
-/** Column order in the header menu and on the hub (03-strategy.md §2.2). */
+/** Column order in the header menu and on the hub. Advice comes first. */
 export const SERVICE_GROUPS: ServiceGroup[] = [
-  "Build AI products",
-  "Launch fast",
-  "Run in production",
-  "Models, data and reach",
+  "Plan, pilot and staff",
+  "Automate the routine work",
+  "Put your documents and data to work",
+  "Run it safely",
 ];
 
 export type Service = {
@@ -57,487 +64,489 @@ export type Service = {
 
 export const services: Service[] = [
   /* ---------------------------------------------------------------- *
-   * Build AI products
+   * Plan, pilot and staff
    * ---------------------------------------------------------------- */
-  {
-    slug: "generative-ai",
-    group: "Build AI products",
-    featured: true,
-    title: "LLM application development",
-    short: "Custom LLM apps that ship with auth, usage limits, an admin view and an eval suite.",
-    description:
-      "We build LLM applications on your data and measure them against your definition of a correct answer. You get the app, the eval set and the tracing. If the work is mainly an agent that takes actions, see agentic AI development.",
-    icon: BrainCircuit,
-    outcomes: [
-      "An eval set built from your real inputs, running in your CI",
-      "Cost and latency traced per call and per route",
-      "Model access behind one interface, so switching vendors is a config change",
-    ],
-    technologies: ["GPT-4o", "Claude", "Gemini", "Llama", "DeepSeek", "LangChain"],
-    bullets: [
-      "Custom LLM apps and copilots",
-      "Prompt and system-prompt design",
-      "Multimodal inputs: text, image and voice",
-      "Structured output and refusal paths",
-      "Evaluation suites with automated regression",
-    ],
-  },
-  {
-    slug: "agentic-ai",
-    group: "Build AI products",
-    featured: true,
-    title: "Agentic AI development",
-    short: "Agents with typed tools, retries and an approval step before anything irreversible.",
-    description:
-      "We build agents that run multi-step work inside your systems: tickets, records, follow-ups. Each run leaves a trace you can replay, and consequential actions wait for a person to approve them.",
-    icon: Network,
-    outcomes: [
-      "A replayable trace for every run, down to each tool call",
-      "Approval gates on actions that spend money or contact a customer",
-      "Step budgets and a cost ceiling per run, enforced in code",
-    ],
-    technologies: ["LangGraph", "LangChain", "CrewAI", "AutoGen", "LlamaIndex"],
-    bullets: [
-      "LangGraph and stateful agent design",
-      "Tool-using agents with retries and guardrails",
-      "Human-in-the-loop approvals",
-      "Multi-agent orchestration and role specialisation",
-      "Observability with Langfuse or LangSmith",
-    ],
-  },
-  {
-    slug: "rag-enterprise-search",
-    group: "Build AI products",
-    featured: true,
-    title: "RAG development and enterprise search",
-    short: "Hybrid search with re-ranking, so every answer cites a passage you can open and check.",
-    description:
-      "We build retrieval-augmented generation over your wiki, drives and PDFs, scoped to what each user is allowed to see. Retrieval recall is measured on a labelled question set. To pull fields out of documents into a system of record, see document AI.",
-    icon: Database,
-    outcomes: [
-      "Answers that cite the passage they came from",
-      "Permission filtering at retrieval, against your identity provider",
-      "Retrieval recall reported separately from answer quality",
-    ],
-    technologies: ["FAISS", "Pinecone", "Qdrant", "Azure AI Search", "Elasticsearch", "LlamaIndex"],
-    bullets: [
-      "Structure-aware ingestion and chunking",
-      "Hybrid keyword and vector retrieval",
-      "Vector databases: FAISS, Pinecone, Qdrant, Chroma",
-      "Citation, grounding and hallucination checks",
-      "Retrieval evaluation with recall and precision metrics",
-    ],
-  },
-  {
-    slug: "nlp-document-ai",
-    group: "Build AI products",
-    featured: true,
-    title: "Document AI and data extraction",
-    short: "Fields pulled from contracts, forms and scans, each scored for accuracy on its own.",
-    description:
-      "Intelligent document processing for invoices, contracts, claims and forms. Values land in the systems your team already uses, and uncertain ones go to a reviewer. To answer questions across a document library, see RAG and enterprise search.",
-    icon: Languages,
-    outcomes: [
-      "Per-field accuracy and confidence, measured on your own documents",
-      "Low-confidence values routed to a review queue",
-      "A labelled eval corpus that fails the build when a field regresses",
-    ],
-    technologies: ["spaCy", "Hugging Face", "Llama", "Whisper", "LayoutLM", "Tesseract"],
-    bullets: [
-      "Extraction from PDFs, scans, photographs and forms",
-      "Entity, intent and sentiment classification",
-      "Multilingual translation and summarisation",
-      "Topic modelling and feedback analytics",
-      "PII detection and redaction",
-    ],
-  },
-  {
-    slug: "voice-ai",
-    group: "Build AI products",
-    featured: true,
-    title: "AI voice agent development",
-    short: "Streaming voice agents that take calls and hand off to a person when confidence drops.",
-    description:
-      "Speech recognition, an LLM and speech synthesis wired into one streaming loop. We build inbound and outbound call agents, IVR replacements and screening calls, with latency measured on your telephony.",
-    icon: Phone,
-    outcomes: [
-      "Turn latency measured at p50 and p99 on your own phone line",
-      "Containment and transfer rates reported per intent",
-      "Searchable transcripts written to your CRM",
-    ],
-    technologies: ["Whisper", "WhisperX", "Parakeet", "Twilio", "ElevenLabs"],
-    bullets: [
-      "Streaming ASR and TTS voice agents",
-      "Inbound, outbound and screening call agents",
-      "IVR replacement and intent routing",
-      "Real-time transcription and call analytics",
-      "Call-centre automation with CRM sync",
-    ],
-  },
-  {
-    slug: "computer-vision",
-    group: "Build AI products",
-    title: "Computer vision development",
-    short: "Detection, recognition and OCR measured on footage from your own cameras.",
-    description:
-      "Vision systems for identity, safety, inspection and counting. Accuracy is measured on your footage, in your lighting, before anyone signs off. For running models on cameras and devices with no cloud round trip, see edge AI.",
-    icon: Eye,
-    outcomes: [
-      "Accuracy reported on your footage, including night and glare",
-      "Liveness and anti-spoofing checks on biometric pipelines",
-      "Degraded-camera states detected and alerted",
-    ],
-    technologies: ["PyTorch", "YOLO", "MMDetection", "OpenCV", "MediaPipe", "ONNX Runtime"],
-    bullets: [
-      "Object detection and tracking",
-      "Face recognition and anti-spoofing",
-      "OCR and document layout analysis",
-      "Video understanding and event detection",
-      "Labelled datasets from your real cameras",
-    ],
-  },
-  {
-    slug: "ai-saas-and-mobile",
-    group: "Build AI products",
-    title: "AI SaaS and mobile app development",
-    short: "The full product around the model: tenancy, billing, web and mobile clients.",
-    description:
-      "Full web and mobile builds where the model is one component among auth, billing, offline state and an admin view. This is the build after an MVP. For the fixed six-week first version, see AI MVP development.",
-    icon: Boxes,
-    outcomes: [
-      "Tenancy, roles and metered billing in the data model from day one",
-      "Web, iOS and Android clients that behave on a bad network",
-      "An operator dashboard for the team running it",
-    ],
-    technologies: ["Next.js", "React Native", "FastAPI", "Postgres", "Stripe", "Expo"],
-    bullets: [
-      "Cross-platform mobile with native modules where needed",
-      "Auth, roles, billing and usage metering",
-      "Offline cache and conflict-safe sync",
-      "Admin and analytics views for the operating team",
-      "App Store and Play Store submission",
-    ],
-  },
-
-  /* ---------------------------------------------------------------- *
-   * Launch fast
-   * ---------------------------------------------------------------- */
-  {
-    slug: "ai-mvp-development",
-    group: "Launch fast",
-    title: "6-week AI MVP development",
-    short: "One workflow, built and deployed in six weeks, with the repo and runbook handed over.",
-    description:
-      "A fixed-scope build from problem framing to a deployed MVP in six weeks. You keep the repo, the eval suite, CI/CD and a runbook. The full product build that follows is covered under AI SaaS and mobile.",
-    icon: Rocket,
-    outcomes: [
-      "A deployed system your team can redeploy without us",
-      "The success metric agreed in writing in week one",
-      "An eval suite in your CI and a runbook at handover",
-    ],
-    technologies: ["Next.js", "FastAPI", "Postgres", "Docker", "Vercel", "AWS"],
-    bullets: [
-      "Problem framing and MVP scoping",
-      "UI design and prototyping",
-      "Frontend, backend and AI integration",
-      "Dockerised deploy with CI/CD",
-      "Weekly demos on your data",
-    ],
-  },
   {
     slug: "ai-strategy-consulting",
-    group: "Launch fast",
-    title: "AI strategy consulting",
-    short: "A ranked shortlist of AI projects, each with a target number and a data check.",
+    group: "Plan, pilot and staff",
+    title: "AI strategy and readiness assessment",
+    short: "A ranked list of where AI would pay in your business, and a written list of what to leave alone.",
     description:
-      "For teams who need to decide before they spend. In two to three weeks we audit your data, rank the candidate use cases and record the architecture options. You own the document and can build with anyone.",
+      "Find where AI would pay in your business, and where it won't. A ranked, costed list of uses and a written list of what not to automate.",
     icon: Bot,
     outcomes: [
-      "Use cases ranked by value and by what the data supports",
-      "Build-or-buy calls recorded with the options rejected",
-      "A sequenced roadmap with the riskiest assumption tested first",
+      "Possible uses ranked by what they would save and whether your data can support them",
+      "A written list of what not to automate, with the reason for each",
+      "A buy-or-build call for each use, with the options we ruled out",
+      "A plan you own and can hand to any supplier, including us",
     ],
     technologies: ["Strategy", "Architecture", "Governance", "Compliance"],
     bullets: [
-      "AI readiness and data audit",
-      "Use-case discovery and value modelling",
-      "Architecture and vendor selection",
-      "Build-or-buy decisions",
-      "AI governance and risk review",
+      "Interviews with the people who do the work today",
+      "A check of your data: spreadsheets, ERP, email and shared drives",
+      "An estimate of build cost and monthly running cost for each use",
+      "Off-the-shelf tool or custom build, decided case by case",
+      "Data-protection and EU AI Act questions flagged for each use",
+    ],
+  },
+  {
+    slug: "ai-mvp-development",
+    group: "Plan, pilot and staff",
+    title: "Six-week AI pilot",
+    short: "One process, built on your real data in six weeks and measured against the work it replaces.",
+    description:
+      "A fixed-scope first release in six weeks, built on your real data and measured against the work it replaces. You keep the code either way.",
+    icon: Rocket,
+    outcomes: [
+      "The target agreed in writing in week one, with today's figure beside it",
+      "A working system your staff use on real work by week six",
+      "The code, the documentation and the accounts in your company's name",
+    ],
+    technologies: ["Next.js", "FastAPI", "Postgres", "Docker", "Vercel", "AWS"],
+    bullets: [
+      "Choosing the one process to start with",
+      "A weekly walk-through on your own data",
+      "Connections to the one or two systems the process needs",
+      "Setup in your own cloud account",
+      "Written instructions for running and updating it",
     ],
   },
   {
     slug: "hire-ai-engineers",
-    group: "Launch fast",
-    title: "Hire senior AI engineers",
-    short: "Senior engineers who work in your repo, your review process and your standup.",
+    group: "Plan, pilot and staff",
+    title: "Senior AI engineers for your team",
+    short: "Experienced engineers who join your team for a project or by the month, during your working hours.",
     description:
-      "Senior AI engineers placed in your team for a defined stretch. They use your tooling and your definition of done. They write their decisions down so the knowledge stays after they leave.",
+      "Senior AI engineers who join your team for a project or by the month, with overlap across US, UK and European working hours.",
     icon: Users,
     outcomes: [
-      "Commits in your repo and your CI from week one",
-      "A written handover at the end of every rotation",
-      "Team size adjusted at a month's notice",
+      "Engineers you meet before they start",
+      "Working hours agreed to overlap with your team's day",
+      "A written handover at the end of every assignment",
+      "Team size changed at one month's notice",
     ],
     technologies: ["Python", "TypeScript", "PyTorch", "Kubernetes", "Terraform"],
     bullets: [
-      "AI, platform, data and MLOps engineers",
-      "Your sprint cadence and review standards",
-      "Pairing and written decision records",
-      "Scale up or down at a month's notice",
+      "AI, data and infrastructure engineers",
+      "Work inside your team's existing tools and review process",
+      "Decisions written down as they're made, so the knowledge stays with you",
+      "Start with one engineer and add more once the work is clear",
+    ],
+  },
+  {
+    slug: "ai-saas-and-mobile",
+    group: "Plan, pilot and staff",
+    title: "AI apps and software",
+    short: "Web and mobile software with AI built in, for your staff or your customers.",
+    description:
+      "Web and mobile software with AI features built in, for internal teams or your customers. You own the code, the accounts and the data.",
+    icon: Boxes,
+    outcomes: [
+      "Sign-in, user roles and billing designed in from the start",
+      "Apps that keep working on a weak mobile signal",
+      "An admin view for the people who run it day to day",
+    ],
+    technologies: ["Next.js", "React Native", "FastAPI", "Postgres", "Stripe", "Expo"],
+    bullets: [
+      "Web apps, and iPhone and Android apps",
+      "User accounts, permissions and usage-based billing",
+      "Offline use that syncs when the connection returns",
+      "Reports and admin screens for your operations team",
+      "App Store and Google Play submission",
     ],
   },
 
   /* ---------------------------------------------------------------- *
-   * Run in production
+   * Automate the routine work
    * ---------------------------------------------------------------- */
   {
-    slug: "sovereign-ai",
-    group: "Run in production",
+    slug: "agentic-ai",
+    group: "Automate the routine work",
     featured: true,
-    title: "Private and sovereign AI deployment",
-    short: "Data, models and inference kept inside a jurisdiction and an estate you control.",
+    title: "AI agents for business processes",
+    short: "Software that works through repeat tasks across your email, CRM and ERP, and asks before anything important.",
     description:
-      "Private LLM deployments where storage, the model and inference all stay inside boundaries you choose. Storage residency is the easy half. We also pin down where the tokens are processed and who handles them.",
-    icon: ShieldCheck,
+      "AI agents that handle repeat work across your email, CRM and ERP, with approval steps and a log of every action. Built, tested and handed over.",
+    icon: Network,
     outcomes: [
-      "Inference that runs in the same jurisdiction as the data",
-      "A named list of every sub-processor in the request path",
-      "Prompts, eval sets, traces and audit logs exportable at any time",
+      "A log of every action the agent takes, which anyone can review later",
+      "Your approval before it spends money, contacts a customer or changes an account",
+      "A spending cap per task, enforced in the software",
     ],
-    technologies: ["vLLM", "Llama", "Mistral", "Qwen", "Kubernetes", "Postgres", "Langfuse"],
+    technologies: ["LangGraph", "LangChain", "CrewAI", "AutoGen", "LlamaIndex"],
     bullets: [
-      "On-prem, private VPC or in-country cloud region",
-      "Open-weight models served on your own hardware",
-      "Jurisdiction mapping against the EU AI Act, GDPR, DPDP and local rules",
-      "Key management and tenancy isolation",
-      "Exit plan written before the build starts",
+      "Order, invoice and ticket handling across several systems",
+      "Approval steps at the points you choose",
+      "Retries, and a clear stop when something fails",
+      "Several agents splitting a larger process between them",
+      "A dashboard of what ran, what failed and what it cost",
     ],
   },
   {
-    slug: "inference-engineering",
-    group: "Run in production",
+    slug: "voice-ai",
+    group: "Automate the routine work",
     featured: true,
-    title: "LLM inference cost optimisation",
-    short: "Batching, quantisation and model routing, with cost per thousand requests tracked per route.",
+    title: "AI phone answering and voice agents",
+    short: "Calls answered, appointments booked and difficult callers passed to your staff with the details attached.",
     description:
-      "Self-hosted and hybrid inference tuned for throughput, tail latency and cost. Past a certain volume, running the model yourself costs less than the API. We measure where that point is for your traffic.",
-    icon: Cpu,
+      "Voice agents that answer calls, book appointments and pass difficult calls to your staff. Built to your call scripts, with recordings you can review.",
+    icon: Phone,
     outcomes: [
-      "Throughput and p99 latency measured on your traffic",
-      "Cost per thousand requests tracked for each route",
-      "A small model serving the requests that don't need a large one",
+      "Response speed measured on your own phone line before launch",
+      "A report of which call types it handles and which go to staff",
+      "Call transcripts saved to your CRM and searchable",
     ],
-    technologies: ["vLLM", "TensorRT-LLM", "Triton", "ONNX Runtime", "Ray", "Prometheus"],
+    technologies: ["Whisper", "WhisperX", "Parakeet", "Twilio", "ElevenLabs"],
     bullets: [
-      "KV-cache reuse, continuous batching and speculative decoding",
-      "Quantisation with a quality gate on the eval suite",
-      "Model routing: small model first, escalate when it fails",
-      "GPU sizing and autoscaling against real traffic",
-      "Cost ceilings and per-route alerts",
+      "Inbound calls, outbound calls and screening calls",
+      "Replacing press-1 phone menus",
+      "Booking into your calendar or job system",
+      "Transfer to a person with the caller's details attached",
+      "Call recordings and transcripts for review",
     ],
   },
   {
-    slug: "cloud-devops-mlops",
-    group: "Run in production",
+    slug: "nlp-document-ai",
+    group: "Automate the routine work",
     featured: true,
-    title: "MLOps and LLMOps for production AI",
-    short: "Pipelines, tracing and a tested rollback, set up so your own team can run them.",
+    title: "Document processing automation",
+    short: "Data from invoices, orders and forms keyed into your ERP or spreadsheet, with doubtful values checked by a person.",
     description:
-      "Containers, CI/CD, observability and LLM evals, built into your cloud and handed to your team. If you'd rather we operate the system after launch, see managed AI services.",
-    icon: Cloud,
+      "Pull data from invoices, orders, forms and PDFs into your ERP or spreadsheet, with low-confidence fields sent to a person to check.",
+    icon: Languages,
     outcomes: [
-      "A deploy and a rollback any engineer on your team can run",
-      "Eval suite gating every merge in CI",
-      "Token, GPU and storage spend on one dashboard",
+      "Accuracy measured field by field on your own documents",
+      "Doubtful values sent to a person before they reach your systems",
+      "A test set of your documents that catches any drop in accuracy",
     ],
-    technologies: ["Docker", "Kubernetes", "AWS", "GCP", "Azure", "Langfuse", "Grafana"],
+    technologies: ["spaCy", "Hugging Face", "Llama", "Whisper", "LayoutLM", "Tesseract"],
     bullets: [
-      "Dockerised services and Kubernetes-ready architecture",
-      "CI/CD with GitHub Actions or GitLab",
-      "LLM observability with Langfuse or LangSmith",
-      "System observability with Grafana, Prometheus and Loki",
-      "Cost dashboards and token budgets",
-    ],
-  },
-  {
-    slug: "managed-ai-services",
-    group: "Run in production",
-    title: "Managed AI services and AI operations",
-    short: "We watch the traces, evals and bill of a live AI system, whoever built it.",
-    description:
-      "An operating retainer for AI in production. We run the on-call, the scheduled evals and the cost reviews, with an agreed response time. If you want your own team to run it, see MLOps and LLMOps.",
-    icon: LifeBuoy,
-    outcomes: [
-      "An agreed response time written into the retainer",
-      "A monthly eval and cost review with the numbers attached",
-      "Drift caught by a scheduled report before users notice",
-    ],
-    technologies: ["Langfuse", "Grafana", "Prometheus", "PagerDuty", "GitHub Actions"],
-    bullets: [
-      "On-call rota and incident response",
-      "Regression suite kept current as the product changes",
-      "Token, inference and infrastructure spend reviewed monthly",
-      "Model upgrades tested against your evals before they land",
-      "Handover back to your team whenever you want it",
-    ],
-  },
-  {
-    slug: "edge-ai",
-    group: "Run in production",
-    title: "Edge AI and on-device model deployment",
-    short: "Models on phones, kiosks, cameras and site hardware, with no cloud round trip.",
-    description:
-      "When latency, privacy or connectivity rule out the cloud, we move the model to the device. This page covers where the model runs and how it's updated. For what a vision model detects, see computer vision.",
-    icon: Cpu,
-    outcomes: [
-      "Inference on the device, with no network round trip",
-      "Sensitive data kept on the device",
-      "Signed over-the-air model updates with a rollback",
-    ],
-    technologies: ["ONNX Runtime", "TensorRT", "OpenVINO", "Core ML", "TFLite", "NVIDIA Jetson"],
-    bullets: [
-      "Quantisation and pruning for edge hardware",
-      "On-device LLMs and vision models",
-      "Hybrid edge and cloud routing",
-      "Jetson, Coral and mobile deployments",
-      "Over-the-air model updates and remote evals",
-    ],
-  },
-
-  /* ---------------------------------------------------------------- *
-   * Models, data and reach
-   * ---------------------------------------------------------------- */
-  {
-    slug: "model-training",
-    group: "Models, data and reach",
-    title: "LLM fine-tuning and custom model training",
-    short: "Fine-tunes and custom vision models, scored against a held-out set agreed up front.",
-    description:
-      "Supervised fine-tuning, LoRA adapters and custom detection or classification models, trained on your labelled data. We agree the held-out test set before the first run. For forecasting and scoring on tabular data, see data science and ML.",
-    icon: GraduationCap,
-    outcomes: [
-      "A held-out benchmark agreed before training starts",
-      "A model card recording data, method and known failure modes",
-      "Weights, dataset and training code handed over",
-    ],
-    technologies: ["PyTorch", "LoRA", "Ultralytics", "Hugging Face", "Weights & Biases"],
-    bullets: [
-      "Data audit, labelling plan and annotator agreement checks",
-      "Fine-tuning and adapter training on open-weight models",
-      "Custom detection, segmentation and classification",
-      "Evaluation against the baseline you're replacing",
-      "Retraining schedule and drift monitoring",
-    ],
-  },
-  {
-    slug: "data-science-ml",
-    group: "Models, data and reach",
-    title: "Data science and ML forecasting",
-    short: "Forecasting, churn and scoring models that beat your current baseline, or we say they don't.",
-    description:
-      "Classic machine learning on tabular and time-series data, deployed with monitoring and a retraining path. Every model is compared with the spreadsheet or rule it replaces. For LLM and vision fine-tuning, see model training.",
-    icon: BrainCircuit,
-    outcomes: [
-      "A measured comparison against your current baseline",
-      "Feature attributions for each prediction",
-      "Drift alerts when inputs stop matching the training data",
-    ],
-    technologies: ["PyTorch", "TensorFlow", "scikit-learn", "MLflow", "W&B", "BigQuery"],
-    bullets: [
-      "Forecasting, churn and propensity models",
-      "Recommendation systems",
-      "Data pipelines and feature stores",
-      "Model deployment, monitoring and retraining",
-      "Experimentation and A/B testing",
-    ],
-  },
-  {
-    slug: "responsible-ai",
-    group: "Models, data and reach",
-    title: "Responsible AI: evals and governance",
-    short: "Bias, safety and privacy checks that run in CI, plus the evidence a reviewer asks for.",
-    description:
-      "Eval harnesses, red-team tests, PII controls and governance documents, built into the system and kept running. The output is evidence you can hand to a procurement or compliance reviewer.",
-    icon: ShieldCheck,
-    outcomes: [
-      "Harms defined per use case, with an acceptable rate for each",
-      "Bias and safety checks running in CI and on production samples",
-      "Model cards, decision traces and audit logs on request",
-    ],
-    technologies: ["Langfuse", "Promptfoo", "Giskard", "Presidio", "Custom evals"],
-    bullets: [
-      "Eval suites with regression on every change",
-      "Red-team and jailbreak testing",
-      "Bias and fairness assessments",
-      "PII detection, redaction and data minimisation",
-      "Model cards, system cards and governance documents",
-    ],
-  },
-  {
-    slug: "aeo-and-geo",
-    group: "Models, data and reach",
-    title: "AEO and GEO: get cited by AI answer engines",
-    short: "Structured data and question-led content, so assistants can quote you accurately.",
-    description:
-      "An engineering project for your own website: the structured data and question-led content that let ChatGPT, Perplexity and AI Overviews cite you accurately.",
-    icon: Search,
-    outcomes: [
-      "A baseline of what assistants currently say about you",
-      "Schema.org markup that validates without warnings",
-      "Citation tracking across assistants, reviewed over time",
-    ],
-    technologies: ["JSON-LD", "Schema.org", "Next.js Metadata", "Sitemaps"],
-    bullets: [
-      "Organization, Service, FAQPage, Article and Breadcrumb markup",
-      "Entity and topic clustering across the site",
-      "Content rewritten to answer first, then elaborate",
-      "Citation tracking across assistants",
-      "Crawlability and render checks",
+      "Invoices, purchase orders, delivery notes, contracts and claim forms",
+      "Scans, phone photos and emailed PDFs",
+      "Documents in several languages, with translation and summaries",
+      "Personal data found and blacked out where needed",
+      "Values written into your ERP, accounting system or spreadsheet",
     ],
   },
   {
     slug: "no-code-automation",
-    group: "Models, data and reach",
-    title: "AI workflow automation (n8n, Make, Zapier)",
-    short: "Repetitive handoffs between your tools automated, with AI only where judgement is needed.",
+    group: "Automate the routine work",
+    title: "Workflow automation (n8n, Make, Zapier)",
+    short: "Copying between email, CRM, spreadsheets and accounting automated, with AI only where judgment is needed.",
     description:
-      "We extend n8n, Make, Zapier and your CRM with AI steps for classification, extraction and routing. It's quicker than a custom build, and your ops team can edit the result.",
+      "Connect your email, CRM, spreadsheets and accounting with automations that use AI where it helps. Built, documented and handed to your team.",
     icon: Zap,
     outcomes: [
-      "Workflows your ops team can read and edit",
-      "Alerts and a manual fallback when a step fails",
-      "A note on which parts should become code later",
+      "Automations your office team can read and change",
+      "An alert and a manual fallback when a step fails",
+      "A note on which parts should become custom software later",
     ],
     technologies: ["n8n", "Make.com", "Zapier", "HubSpot", "Airtable", "Slack"],
     bullets: [
-      "n8n, Make and Zapier workflow design",
-      "CRM and lead-generation automation",
-      "AI enrichment, scoring and routing",
-      "Slack and email automations",
-      "Documentation your ops team can own",
+      "Workflows in n8n, Make or Zapier",
+      "Enquiries and leads routed into your CRM",
+      "AI steps that sort, summarize and route messages",
+      "Email, Slack or Teams notifications",
+      "Written documentation your team can own",
+    ],
+  },
+  {
+    slug: "computer-vision",
+    group: "Automate the routine work",
+    title: "Computer vision and camera inspection",
+    short: "Cameras that spot defects, count stock and check safety, tested on footage from your own site.",
+    description:
+      "Camera-based AI that spots defects, counts stock and checks safety, using cameras you may already have. Runs on site or in the cloud.",
+    icon: Eye,
+    outcomes: [
+      "Accuracy measured on your own footage, including night and glare",
+      "Checks that stop someone fooling face recognition with a photo",
+      "An alert when a camera is knocked, fogged or offline",
+    ],
+    technologies: ["PyTorch", "YOLO", "MMDetection", "OpenCV", "MediaPipe", "ONNX Runtime"],
+    bullets: [
+      "Defect spotting on a production line",
+      "Counting stock, vehicles or people",
+      "Face recognition with photo-spoofing checks",
+      "Reading labels, serial numbers and forms from images",
+      "Training data labeled from your own cameras",
+    ],
+  },
+
+  /* ---------------------------------------------------------------- *
+   * Put your documents and data to work
+   * ---------------------------------------------------------------- */
+  {
+    slug: "rag-enterprise-search",
+    group: "Put your documents and data to work",
+    featured: true,
+    title: "Company document search",
+    short: "Ask questions of your policies, contracts and manuals, and get answers that show the source page.",
+    description:
+      "Ask questions of your policies, contracts and manuals and get answers with the source shown. Respects who may see which file. Built for your systems.",
+    icon: Database,
+    outcomes: [
+      "Every answer links to the passage it came from",
+      "Staff only get answers from files they're allowed to open",
+      "Accuracy tested on a set of real questions from your staff",
+    ],
+    technologies: ["FAISS", "Pinecone", "Qdrant", "Azure AI Search", "Elasticsearch", "LlamaIndex"],
+    bullets: [
+      "Shared drives, intranet pages, PDFs and email archives",
+      "Search by meaning, and by exact terms such as part or clause numbers",
+      "Answers with the source page shown",
+      "Access rules taken from your existing logins",
+      "Regular accuracy checks as documents change",
+    ],
+  },
+  {
+    slug: "generative-ai",
+    group: "Put your documents and data to work",
+    featured: true,
+    title: "Custom AI assistants",
+    short: "An assistant that answers from your own documents and systems, with each answer checked against its source.",
+    description:
+      "AI assistants built on your own documents and systems, with answers checked against sources. For teams that have outgrown off-the-shelf ChatGPT.",
+    icon: BrainCircuit,
+    outcomes: [
+      "A test set built from your real questions, run before every change",
+      "Running cost shown per feature, so you know what each use costs",
+      "Freedom to switch AI provider without a rebuild",
+    ],
+    technologies: ["GPT-4o", "Claude", "Gemini", "Llama", "DeepSeek", "LangChain"],
+    bullets: [
+      "Internal assistants for staff, and assistants for customers",
+      "Drafting quotes, replies and reports in your house style",
+      "Reading text, images and voice notes",
+      "Answers in a fixed format your other systems can use",
+      "A clear refusal when the assistant doesn't know",
+    ],
+  },
+  {
+    slug: "data-science-ml",
+    group: "Put your documents and data to work",
+    title: "Demand and sales forecasting",
+    short: "Forecasts for demand, stock and sales from your own history, compared with your current spreadsheet.",
+    description:
+      "Forecasts for demand, stock and sales built from your own history, tested against past months and compared with your current spreadsheet.",
+    icon: BrainCircuit,
+    outcomes: [
+      "A side-by-side test against your current forecast on past months",
+      "The main reasons behind each forecast, shown to planners",
+      "An alert when your data stops looking like the history it learned from",
+    ],
+    technologies: ["PyTorch", "TensorFlow", "scikit-learn", "MLflow", "W&B", "BigQuery"],
+    bullets: [
+      "Demand, stock and sales forecasts",
+      "Customer churn and lead scoring",
+      "Product recommendations",
+      "Data pulled from your ERP, CRM and spreadsheets",
+      "Regular retraining and accuracy reports",
+    ],
+  },
+  {
+    slug: "model-training",
+    group: "Put your documents and data to work",
+    title: "Custom AI models trained on your data",
+    short: "Models tuned on your own documents and examples, used only when simpler options fall short.",
+    description:
+      "When a general model isn't enough: models tuned on your own documents and examples. We tell you first if document search would do the job.",
+    icon: GraduationCap,
+    outcomes: [
+      "A test agreed before training starts, so the result can be judged fairly",
+      "A written record of the data used, the method and the known weak spots",
+      "The trained model, the data and the training code handed to you",
+    ],
+    technologies: ["PyTorch", "LoRA", "Ultralytics", "Hugging Face", "Weights & Biases"],
+    bullets: [
+      "Checking and labeling your data",
+      "Tuning open models on your own examples",
+      "Custom image models for inspection and sorting",
+      "Comparison against the tool or process you use today",
+      "A retraining schedule as your data changes",
+    ],
+  },
+  {
+    slug: "aeo-and-geo",
+    group: "Put your documents and data to work",
+    title: "Visibility in AI search answers",
+    short: "Your website set up so ChatGPT, Google AI Overviews and Perplexity can quote you accurately.",
+    description:
+      "Make your firm show up in answers from ChatGPT, Google AI Overviews and Perplexity: content, structured data and an AI visibility check.",
+    icon: Search,
+    outcomes: [
+      "A record of what AI assistants say about you today",
+      "Website code that tells search engines who you are and what you offer",
+      "Regular checks of whether assistants cite you",
+    ],
+    technologies: ["JSON-LD", "Schema.org", "Next.js Metadata", "Sitemaps"],
+    bullets: [
+      "Pages rewritten to answer buyers' questions directly",
+      "Structured data for your organization, services and FAQs",
+      "Checks that search and AI crawlers can read every page",
+      "The same facts about you across your site and your listings",
+      "Tracking of citations across the main assistants",
     ],
   },
   {
     slug: "blockchain-web3",
-    group: "Models, data and reach",
-    title: "Blockchain and smart contract development",
-    short: "Smart contracts and dApps, built only after we've checked a database won't do.",
+    group: "Put your documents and data to work",
+    title: "Blockchain and smart contracts",
+    short: "Shared records and smart contracts, built only after we've checked an ordinary database won't do.",
     description:
-      "Smart contracts, dApps and token systems on EVM chains. We also connect AI agents to wallets, oracles and on-chain state. Anything holding value gets an external audit before launch.",
+      "Smart contracts, tokenization and blockchain records where they solve a real problem, with security review and a plain explanation of the trade-offs.",
     icon: Boxes,
     outcomes: [
-      "Contracts with unit, property-based and fork tests",
-      "An upgrade path and failure path designed before deploy",
-      "An external audit before anything holds value",
+      "Contracts tested against the edge cases before anything goes live",
+      "An upgrade plan and a failure plan written before launch",
+      "An independent security audit before anything holds value",
     ],
     technologies: ["Solidity", "Foundry", "Hardhat", "Viem", "Ethers.js", "The Graph"],
     bullets: [
-      "Smart contract design, written for review",
-      "EVM dApp engineering on Ethereum, Polygon, Base and Arbitrum",
-      "Token design, vesting and governance modules",
-      "On-chain indexers and analytics pipelines",
-      "AI agents connected to wallets, oracles and contracts",
+      "Smart contracts written to be reviewed",
+      "Apps on Ethereum, Polygon, Base and Arbitrum",
+      "Tokens, vesting and voting rules",
+      "Reports and records drawn from on-chain data",
+      "AI agents connected to wallets and contracts",
+    ],
+  },
+
+  /* ---------------------------------------------------------------- *
+   * Run it safely
+   * ---------------------------------------------------------------- */
+  {
+    slug: "sovereign-ai",
+    group: "Run it safely",
+    featured: true,
+    title: "Private AI on your own servers",
+    short: "AI that runs on your servers or in a cloud region you choose, so your data stays under your control.",
+    description:
+      "AI that runs on your servers or in an EU or UK cloud region, so your data isn't used to train anyone's model. For firms with GDPR or client-secrecy duties.",
+    icon: ShieldCheck,
+    outcomes: [
+      "The AI runs in the same country or region as the data",
+      "A named list of every outside company that handles your data",
+      "Your instructions, test sets and logs exportable at any time",
+    ],
+    technologies: ["vLLM", "Llama", "Mistral", "Qwen", "Kubernetes", "Postgres", "Langfuse"],
+    bullets: [
+      "Your own servers, a private cloud or a chosen cloud region",
+      "Open models that run on hardware you control",
+      "Each use mapped against GDPR, UK GDPR and the EU AI Act",
+      "Encryption keys and access held by your company",
+      "An exit plan written before the build starts",
+    ],
+  },
+  {
+    slug: "responsible-ai",
+    group: "Run it safely",
+    title: "AI governance and EU AI Act readiness",
+    short: "An AI policy, risk checks, staff training and testing, mapped to EU AI Act and UK GDPR duties.",
+    description:
+      "AI policy, risk checks, staff AI-literacy training and testing for the AI you use or build, mapped to the EU AI Act and UK GDPR duties.",
+    icon: ShieldCheck,
+    outcomes: [
+      "The risks of each use written down, with an acceptable level for each",
+      "Fairness and safety checks that keep running after launch",
+      "Records an auditor or a customer's procurement team can read",
+    ],
+    technologies: ["Langfuse", "Promptfoo", "Giskard", "Presidio", "Custom evals"],
+    bullets: [
+      "An AI use policy for staff",
+      "AI-literacy training, which the EU AI Act has required since February 2025",
+      "Testing for bias, unsafe answers and data leaks",
+      "Personal data found and removed where it isn't needed",
+      "Documentation for each AI system you run",
+    ],
+  },
+  {
+    slug: "cloud-devops-mlops",
+    group: "Run it safely",
+    featured: true,
+    title: "Monitoring and operations for AI",
+    short: "Checks, alerts and a tested way to undo a bad update, set up so your own team can run them.",
+    description:
+      "Logs, quality checks, cost alerts and a tested undo for AI in daily use, so a supplier's model change shows up in a report before it reaches customers.",
+    icon: Cloud,
+    outcomes: [
+      "An update and an undo that any engineer on your team can run",
+      "Quality checks that must pass before any change goes live",
+      "AI, server and storage spend on one dashboard",
+    ],
+    technologies: ["Docker", "Kubernetes", "AWS", "GCP", "Azure", "Langfuse", "Grafana"],
+    bullets: [
+      "Packaging and automated deployment",
+      "A log of every AI request and answer",
+      "System health dashboards and alerts",
+      "Cost dashboards with monthly limits",
+      "Setup in AWS, Google Cloud or Azure",
+    ],
+  },
+  {
+    slug: "managed-ai-services",
+    group: "Run it safely",
+    title: "Managed AI support",
+    short: "We watch, fix and report on a live AI system, whoever built it, within agreed response times.",
+    description:
+      "We run and maintain AI after launch, ours or someone else's: monitoring, fixes when suppliers change their models, monthly reports, agreed response times.",
+    icon: LifeBuoy,
+    outcomes: [
+      "A response time written into the agreement",
+      "A monthly report on quality and cost, with the figures attached",
+      "Quality problems caught by scheduled checks before users notice",
+    ],
+    technologies: ["Langfuse", "Grafana", "Prometheus", "PagerDuty", "GitHub Actions"],
+    bullets: [
+      "Someone on call when it breaks",
+      "Fixes when an AI supplier changes or retires a model",
+      "A monthly review of AI and hosting spend",
+      "New model versions tested before they're switched on",
+      "Handover to your own team whenever you want it",
+    ],
+  },
+  {
+    slug: "inference-engineering",
+    group: "Run it safely",
+    featured: true,
+    title: "Lower AI running costs",
+    short: "A smaller monthly AI bill, with answer quality measured before and after every change.",
+    description:
+      "Lower the monthly bill for AI you already run: cheaper models for easy requests, reused answers and right-sized hosting, with quality checked throughout.",
+    icon: Cpu,
+    outcomes: [
+      "Cost per thousand requests shown for each feature",
+      "A small, cheap model handling the requests that don't need a large one",
+      "Speed measured on your real traffic, including the slowest requests",
+    ],
+    technologies: ["vLLM", "TensorRT-LLM", "Triton", "ONNX Runtime", "Ray", "Prometheus"],
+    bullets: [
+      "A breakdown of where the AI bill goes",
+      "Easy requests routed to cheaper models",
+      "Saved answers reused for repeated questions",
+      "Running your own models when the volume justifies it",
+      "Spending limits and alerts per feature",
+    ],
+  },
+  {
+    slug: "edge-ai",
+    group: "Run it safely",
+    title: "Edge AI on site and offline",
+    short: "AI that runs on machines, cameras and local servers, without sending data to the cloud.",
+    description:
+      "AI that runs on devices, machines and local servers, fast and without an internet connection. For sites where the cloud is too slow or not allowed.",
+    icon: Cpu,
+    outcomes: [
+      "Results on the device straight away, with no trip to the internet",
+      "Sensitive data kept on the device",
+      "Secure remote updates that can be undone",
+    ],
+    technologies: ["ONNX Runtime", "TensorRT", "OpenVINO", "Core ML", "TFLite", "NVIDIA Jetson"],
+    bullets: [
+      "Models shrunk to fit the hardware, with the accuracy cost measured",
+      "Language and vision models on devices",
+      "Offline working that syncs when the link returns",
+      "NVIDIA Jetson, industrial PCs and phones",
+      "Remote updates and accuracy checks across a fleet of devices",
     ],
   },
 ];

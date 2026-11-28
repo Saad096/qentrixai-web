@@ -32,8 +32,8 @@ export function InsightsRow() {
 
   return (
     <Section
-      heading="Insights from the work"
-      lede="Notes on agents, retrieval, voice and running AI in production, written by our engineers."
+      heading="Recent articles"
+      lede="What we've learned from building AI for businesses: what pays, what fails, and what it costs to keep running."
       ground="base"
     >
       <ul className="mt-11 grid gap-6 md:grid-cols-3">
@@ -71,7 +71,7 @@ export function InsightsRow() {
         })}
       </ul>
 
-      <SectionCta href="/blogs">All articles</SectionCta>
+      <SectionCta href="/blogs">Read all articles</SectionCta>
     </Section>
   );
 }

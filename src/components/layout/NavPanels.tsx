@@ -91,7 +91,7 @@ export function ServicesMenu({ active }: { active: boolean }) {
         href="/services"
         photo="hero-engineering"
         title="Services overview"
-        blurb={`All ${services.length} services, grouped by what you need built.`}
+        blurb={`All ${services.length} services, grouped by the problem they solve.`}
       />
       <div className="grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
         {SERVICE_GROUPS.map((group) => (
@@ -117,10 +117,10 @@ export function ServicesMenu({ active }: { active: boolean }) {
       >
         <ShieldCheck aria-hidden="true" className="mt-0.5 size-[18px] shrink-0" />
         <span>
-          <span className="block text-md font-semibold">Sovereign and private AI</span>
+          <span className="block text-md font-semibold">Private AI on your own servers</span>
           <span className="mt-1 block text-base">
-            Open-weight models on your servers, in your own cloud account or at the edge. Inference
-            stays inside your boundary as well as the data.
+            AI that runs on your servers or in your own cloud account, so your documents and the
+            questions asked about them stay with you.
           </span>
         </span>
       </Link>
@@ -130,7 +130,7 @@ export function ServicesMenu({ active }: { active: boolean }) {
           {`All ${industries.length} industries`}
         </Link>
         <Link href="/services/inference-engineering#model-radar" className={footClass}>
-          Compare models
+          How we choose an AI model
         </Link>
       </PanelFoot>
     </NavMenu>
@@ -144,7 +144,7 @@ export function CaseStudiesMenu({ active }: { active: boolean }) {
         href="/case-studies"
         photo="architecture-session"
         title={`All ${caseStudies.length} case studies`}
-        blurb="Client systems in production, from the problem to what changed."
+        blurb="Work for clients: the problem, what we built and what changed for their staff."
       />
       <ul className="grid gap-x-8 gap-y-1 sm:grid-cols-2">
         {caseStudies.map((c) => (
@@ -162,15 +162,15 @@ export function CaseStudiesMenu({ active }: { active: boolean }) {
 
 export function SolutionsMenu({ active }: { active: boolean }) {
   return (
-    <NavMenu id="menu-solutions" label="Built by us" active={active} width="w-[min(94vw,860px)]">
+    <NavMenu id="menu-solutions" label="Prototypes" active={active} width="w-[min(94vw,860px)]">
       <Overview
         href="/products"
         photo="code-desk"
-        title="Built by us"
-        blurb={`${products.length} products we built and run ourselves, as working showcases.`}
+        title="Prototypes"
+        blurb={`${products.length} working demos and concept builds. Built by us, not for sale.`}
       />
       <div className="grid gap-x-8 gap-y-7 sm:grid-cols-3">
-        <NavColumn title="Products">
+        <NavColumn title="Prototypes">
           {products.slice(0, 6).map((p) => (
             <li key={p.slug}>
               <Link href={`/products/${p.slug}`} className={itemClass}>
@@ -179,7 +179,7 @@ export function SolutionsMenu({ active }: { active: boolean }) {
             </li>
           ))}
         </NavColumn>
-        <NavColumn title="More products">
+        <NavColumn title="More prototypes">
           {products.slice(6).map((p) => (
             <li key={p.slug}>
               <Link href={`/products/${p.slug}`} className={itemClass}>
@@ -214,7 +214,7 @@ export function HowWeWorkMenu({ active }: { active: boolean }) {
         href="/about"
         photo="product-sprint"
         title="About QentrixAI"
-        blurb="Who we are, where we are, and the company facts."
+        blurb="Who we are, where we work from, and how a project runs."
       />
       <p className="text-sm font-semibold text-muted">How we work</p>
       <ol className="mt-2 grid gap-x-8 gap-y-2 sm:grid-cols-2 lg:grid-cols-3">
@@ -225,7 +225,7 @@ export function HowWeWorkMenu({ active }: { active: boolean }) {
                 <span className="font-data text-sm text-muted">{p.step}</span>
                 <span className="text-base font-semibold text-text">{p.title}</span>
               </span>
-              <span className="mt-0.5 block text-sm text-text-2">You own {p.artifact}</span>
+              <span className="mt-0.5 block text-sm text-text-2">You keep {p.artifact}</span>
             </Link>
           </li>
         ))}
@@ -250,7 +250,7 @@ export function InsightsMenu({ active }: { active: boolean }) {
         href="/blogs"
         photo="documents"
         title={`All ${blogs.length} articles`}
-        blurb="Notes from building and running AI systems."
+        blurb="Plain-English articles on what AI pays for, what fails and what it costs."
       />
       <ul className="grid gap-x-8 gap-y-1 sm:grid-cols-2">
         {recent.map((b) => (

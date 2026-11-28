@@ -1,9 +1,11 @@
 "use client";
 
 /**
- * A working interface, not a drawing: one agent run stepping through its
- * calls with timing and cost, the way our tracing views show it. The run is
- * an illustrative example (labelled as such) and loops while on screen.
+ * One plain business example, step by step: a customer asks for a refund,
+ * the system checks the order and the policy, drafts a reply, and a refund
+ * over the limit goes to a manager. Each step shows its time and cost, the
+ * way the activity log a client gets at handover shows it. The example is
+ * illustrative (labelled as such on screen) and loops while visible.
  *
  * Motion answers the content: each step lands when its call "finishes",
  * the totals count with it. Under prefers-reduced-motion the finished run
@@ -14,14 +16,15 @@ import * as React from "react";
 type Step = { label: string; detail: string; ms: number; cost: number; kind: "model" | "tool" | "review" };
 
 const RUN: Step[] = [
-  { label: "Classify request", detail: "small model, routed", ms: 180, cost: 0.0002, kind: "model" },
-  { label: "Search knowledge base", detail: "hybrid retrieval, 6 passages", ms: 240, cost: 0.0001, kind: "tool" },
-  { label: "Draft answer", detail: "large model, cited", ms: 1320, cost: 0.0041, kind: "model" },
-  { label: "Check against policy", detail: "eval rule set", ms: 90, cost: 0, kind: "tool" },
-  { label: "Refund over limit", detail: "sent to a person to approve", ms: 0, cost: 0, kind: "review" },
+  { label: "Read the customer's email", detail: "Refund request: item arrived damaged", ms: 180, cost: 0.0002, kind: "model" },
+  { label: "Checked order history", detail: "Order found, delivered three days ago", ms: 240, cost: 0.0001, kind: "tool" },
+  { label: "Checked the refund policy", detail: "Damaged on arrival: full refund allowed", ms: 90, cost: 0, kind: "tool" },
+  { label: "Drafted a reply", detail: "Apology and refund offer, ready to send", ms: 1320, cost: 0.0041, kind: "model" },
+  { label: "Refund over $200", detail: "Sent to a manager to approve", ms: 0, cost: 0, kind: "review" },
 ];
 
-const fmtMs = (ms: number) => (ms >= 1000 ? `${(ms / 1000).toFixed(2)} s` : `${ms} ms`);
+/** Seconds, one decimal: an owner reads "1.8 s" faster than "1,830 ms". */
+const fmtMs = (ms: number) => `${(ms / 1000).toFixed(1)} s`;
 
 export function LiveRun({ className = "" }: { className?: string }) {
   const [done, setDone] = React.useState(RUN.length);
@@ -62,7 +65,7 @@ export function LiveRun({ className = "" }: { className?: string }) {
       ref={ref}
       className={`rounded-md bg-surface text-text shadow-2 ${className}`}
       role="group"
-      aria-label="Example trace of one agent run: classify, search, draft, check, then a person approves"
+      aria-label="Illustrative example: a customer's refund email is read, the order and refund policy are checked, a reply is drafted, and a refund over $200 goes to a manager to approve"
     >
       <div className="flex items-center justify-between gap-4 border-b border-[color:var(--color-border)] px-5 py-3.5">
         <div className="flex items-center gap-2.5">
@@ -70,9 +73,9 @@ export function LiveRun({ className = "" }: { className?: string }) {
             aria-hidden="true"
             className={`size-2 rounded-full ${finished ? "bg-success" : "bg-brand live-dot"}`}
           />
-          <span className="text-sm font-semibold">Support agent, run 4,812</span>
+          <span className="text-sm font-semibold">Customer email: refund request</span>
         </div>
-        <span className="text-xs text-muted">Example trace</span>
+        <span className="text-xs text-muted">Illustrative example</span>
       </div>
 
       <ol className="px-5 py-2" aria-live="off">
@@ -103,7 +106,7 @@ export function LiveRun({ className = "" }: { className?: string }) {
                 <span className={`block truncate text-xs ${isDone ? "text-text-2" : "text-muted"}`}>{s.detail}</span>
               </span>
               <span className="font-data shrink-0 text-right text-xs text-text-2">
-                {s.kind === "review" ? (isDone ? "waiting" : "") : isDone ? fmtMs(s.ms) : isNext ? "running" : ""}
+                {s.kind === "review" ? (isDone ? "waiting" : "") : isDone ? fmtMs(s.ms) : isNext ? "working" : ""}
               </span>
             </li>
           );
@@ -112,9 +115,9 @@ export function LiveRun({ className = "" }: { className?: string }) {
 
       <dl className="grid grid-cols-3 border-t border-[color:var(--color-border)] text-center">
         {[
-          ["Latency", fmtMs(totalMs)],
-          ["Cost", `$${totalCost.toFixed(4)}`],
-          ["Traced", `${done}/${RUN.length} steps`],
+          ["Time taken", fmtMs(totalMs)],
+          ["AI cost", `$${totalCost.toFixed(4)}`],
+          ["Logged", `${done} of ${RUN.length} steps`],
         ].map(([k, v]) => (
           <div key={k} className="border-r border-[color:var(--color-border)] px-2 py-3 last:border-r-0">
             <dt className="text-xs text-muted">{k}</dt>

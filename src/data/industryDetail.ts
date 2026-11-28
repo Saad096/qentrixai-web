@@ -4,22 +4,29 @@
  * Kept separate from industries.ts because that file feeds the homepage tab
  * strip and the footer, which only read `name`, `line` and the photograph.
  *
- * Honesty rule: every page's evidence section is generated from the `cases`
- * and `products` arrays in industries.ts, so a page can't claim work that
- * isn't in the data. Public sector, agriculture and logistics have no
- * engagement yet. Their intro leads with the domain problem and the system
- * we'd build, says we're taking first engagements, and names the closest
- * work we've shipped. That pointer sits in the intro because IndustryDetail
- * has no field for it.
+ * Written for owners and senior managers who are not technical
+ * (docs/decisions.md #5): the problems they face in their own words, what
+ * we'd build, and honest proof.
  *
- * Overlap rules (03-strategy.md §2.3):
- * - `regulated-industries` is the hub. It states the compliance points once:
- *   cited answers, per-field accuracy, audit trails, residency and a reviewer
- *   in the loop. Legal, insurance and financial services refer to it.
+ * Honesty rules:
+ * - Evidence on the page is generated from the `cases` and `products`
+ *   arrays in industries.ts, so a page can't claim work that isn't in the
+ *   data. Products are our own prototypes, never client work.
+ * - Sectors with no client engagement say "We're taking first engagements"
+ *   in the intro and name the closest work we've done.
+ * - Market figures come only from docs/research-2026-11.md §B, each with its
+ *   source and year (docs/decisions.md #16).
+ *
+ * Overlap rules:
+ * - `regulated-industries` is the hub. It states the compliance points once.
+ *   Legal, insurance and financial services refer to it.
+ * - `professional-services` covers accountancy, consulting and engineering
+ *   firms. Contract review for law firms lives on `legal-tech`.
+ * - `logistics` covers distribution and wholesale too (no second page).
  * - `ai-automation` and `consumer-ai` open as cross-industry pages.
  *
- * `pressures` is about the domain, not about us: what goes wrong before any
- * model is involved.
+ * `pressures` is about the business, not about us: what goes wrong before
+ * any AI is involved.
  */
 export type IndustryDetail = {
   /** Two or three sentences. Sets the constraint that shapes the work. */
@@ -33,35 +40,205 @@ export type IndustryDetail = {
 };
 
 export const industryDetail: Record<string, IndustryDetail> = {
-  "customer-operations": {
+  manufacturing: {
     intro:
-      "Support teams are measured on two numbers that pull against each other: how fast a contact is resolved, and how often it's resolved correctly. Automation usually improves the first and quietly hurts the second. A model that can't say \"I don't know\" will always say something. We design these systems around the handoff to a person.",
+      "Manufacturers rarely need a chatbot. They need customer orders and supplier invoices entered without retyping, defects caught before they ship, and forecasts that don't live in one planner's spreadsheet. We're taking first engagements in this sector. The closest work we've done is document reading in our document search case study and DocumentAI prototype, and on-device camera work in our attendance case study.",
     pressures: [
       {
-        title: "Volume arrives in spikes",
-        body: "Headcount is sized for the average and the queue is set by the peak. The hour that hurts is the one nobody is rostered for.",
+        title: "Orders arrive in every format",
+        body: "Purchase orders come by email, PDF, fax scan and portal, each laid out differently. Someone types them into the ERP, and a wrong quantity or part number surfaces weeks later as a short shipment or a credit note.",
       },
       {
-        title: "Confidence is rarely measured",
-        body: "Most assistants have no calibrated sense of when they're wrong. Escalation happens when the customer gives up, and the system never notices.",
+        title: "Your competitors are already trying it",
+        body: "In Germany, 58.7% of industrial firms said they use AI in their business processes (ifo Institute, June 2026). Most still buy off-the-shelf tools, so the gap is in fitting AI to your own systems and products.",
       },
       {
-        title: "Context lives in four systems",
-        body: "The CRM, the ticketing tool, the knowledge base and billing each hold a piece. An answer built from one of them is often wrong in a way that costs money.",
+        title: "The data sits in the ERP and in spreadsheets",
+        body: "Production, stock and sales history is spread across an ERP that's hard to get data out of and spreadsheets only one person understands. Any AI plan that assumes clean data fails here first.",
       },
     ],
     build: [
       {
-        title: "Voice agents that hand off cleanly",
-        body: "Streaming speech with barge-in and a confidence threshold. The transfer carries the transcript and the caller's intent, so the agent doesn't start from zero.",
+        title: "Order and invoice entry into your ERP",
+        body: "Orders, invoices and delivery notes read field by field, checked against your price lists and customer records, and entered into the ERP. Doubtful values wait for a person.",
       },
       {
-        title: "Retrieval over the knowledge base",
-        body: "Answers cite the article they came from. A supervisor can audit a week of conversations instead of spot-checking three.",
+        title: "Camera checks on the line",
+        body: "Defects, labels and counts checked by cameras, tested on footage from your own line, including bad light. It can run on a local computer, so video stays on site.",
       },
       {
-        title: "Agents for the back-office half",
-        body: "The work after the call: updating records, raising the follow-up, routing the exception. Code handles the fixed steps, and a model handles only the judgement calls.",
+        title: "Forecasts compared with your spreadsheet",
+        body: "Demand and stock forecasts from your own order history, tested on past months beside the method you use today. If it doesn't do better, we say so.",
+      },
+    ],
+    services: ["nlp-document-ai", "computer-vision", "data-science-ml", "edge-ai"],
+  },
+
+  "property-and-real-estate": {
+    intro:
+      "Property businesses run on phone calls, documents and follow-ups: tenants reporting repairs, buyers asking about viewings, leases with dates buried in the small print. Many firms have tried AI tools, but few have got the results they wanted. We're taking first engagements in this sector. The closest work we've done is the phone-menu replacement in our call center case study, plus our VoxRoute, NurtureHQ and DocumentAI prototypes.",
+    pressures: [
+      {
+        title: "Pilots everywhere, results rarely",
+        body: "About 90% of real estate occupiers were piloting AI, but only about 5% had achieved all their AI program goals (JLL Global Real Estate Technology Survey, 2025). Use is high too: 45% of UK real estate businesses use at least one AI technology (UK Department for Science, Innovation and Technology, 2026).",
+      },
+      {
+        title: "The phones never stop",
+        body: "Repair reports, rent questions, viewing requests and contractor calls arrive all day and after hours. A missed call is a frustrated tenant or a lost instruction.",
+      },
+      {
+        title: "Key dates hide in the leases",
+        body: "Break clauses, rent reviews and notice periods sit in hundreds of documents. Missing one can cost a year's rent or a negotiating position.",
+      },
+    ],
+    build: [
+      {
+        title: "Tenant and maintenance calls answered",
+        body: "A voice agent that takes repair reports, answers common questions and books contractors or viewings into your system. Urgent calls, such as a leak, go straight to a person.",
+      },
+      {
+        title: "Leases read and dates tracked",
+        body: "Rent reviews, breaks, notice periods and service-charge terms pulled from each lease, with a link to the clause. Uncertain readings go to a person to check.",
+      },
+      {
+        title: "Off-the-shelf or custom, decided honestly",
+        body: "Many property tools already do a good job. We tell you when one will do, and build only what has to connect to your own systems and documents.",
+      },
+    ],
+    services: ["voice-ai", "nlp-document-ai", "rag-enterprise-search", "agentic-ai"],
+  },
+
+  "professional-services": {
+    intro:
+      "Accountancy, consulting and engineering firms take in documents and send out decisions. Much of the time between the two goes on reading, re-keying, minuting and drafting, and none of it is billable. Our client work here is the approved meeting minutes in our consulting-firm case study, where nothing reaches a client until a person releases it.",
+    pressures: [
+      {
+        title: "Pilots that didn't pay",
+        body: "In RSM's 2026 survey of mid-sized firms, 59% of professional-services respondents reported only moderate or limited success with their AI pilots; those firms named data quality (45%) and integration (41%) as the main causes. Only 22% of professionals say their organization has a visible, defined AI strategy (Thomson Reuters, 2025).",
+      },
+      {
+        title: "Client documents arrive in every shape",
+        body: "Statements, engagement letters, specifications and reports come as PDFs, scans and spreadsheets. Staff spend hours finding the few numbers or clauses that matter.",
+      },
+      {
+        title: "Anything that leaves the firm carries its name",
+        body: "A proposal, a set of minutes or a client letter can't be a rough draft. Nothing should go out until a partner or manager has approved it.",
+      },
+    ],
+    build: [
+      {
+        title: "Client documents read and summarized",
+        body: "Figures, dates and obligations pulled from client documents into your practice system or working papers, each linked to its page.",
+      },
+      {
+        title: "Proposals and reports drafted from your own work",
+        body: "Drafts built from your past proposals, rates and templates, for a person to edit and approve. Client data stays in your systems.",
+      },
+      {
+        title: "Meetings turned into approved records",
+        body: "Decisions, actions and owners captured from meetings and released only after a reviewer approves them.",
+      },
+    ],
+    services: ["nlp-document-ai", "rag-enterprise-search", "generative-ai", "agentic-ai"],
+  },
+
+  logistics: {
+    intro:
+      "Logistics firms and distributors run on other people's paperwork: emailed orders, manifests, bills of lading and customs forms in every format. One misread field can hold a container at a border or send the wrong pallet. We're taking first engagements in this sector. The closest work we've done is field-by-field document reading in our document search case study and our DocumentAI prototype.",
+    pressures: [
+      {
+        title: "Most distributors are still at the start",
+        body: "63% of distributors are in the early stages of AI or moving pilots into daily use, and only 4% describe their use as strategically integrated (Distribution Strategy Group, State of AI in Distribution 2026).",
+      },
+      {
+        title: "Orders arrive by email, not by system",
+        body: "Customers send orders as emails, PDFs and spreadsheets. Someone retypes each one into the ERP, and errors become wrong deliveries and credit notes.",
+      },
+      {
+        title: "One wrong field stops the shipment",
+        body: "An average accuracy figure means little when a single wrong code holds the load. The easy documents were automated years ago, and what's left is the long tail.",
+      },
+    ],
+    build: [
+      {
+        title: "Emailed orders keyed into your ERP",
+        body: "Orders read from the inbox, matched to customer and product records, and entered into your ERP. Anything doubtful is held for a person.",
+      },
+      {
+        title: "Shipping paperwork read field by field",
+        body: "Manifests, customs forms and bills of lading, including photos of printouts, with each field scored and doubtful ones checked before anything moves.",
+      },
+      {
+        title: "Exceptions handled and forecasts built",
+        body: "Late deliveries, shortages and damage reports routed to the right person with the details attached, and demand forecast from your own order history.",
+      },
+    ],
+    services: ["nlp-document-ai", "agentic-ai", "data-science-ml", "managed-ai-services"],
+  },
+
+  construction: {
+    intro:
+      "Construction firms spend unpaid hours reading tenders, measuring quantities and pricing work they may not win. Meanwhile the office phone keeps ringing with site and customer calls. We're taking first engagements in this sector. The closest work we've done is document reading in our document search case study and our DocumentAI and NurtureHQ prototypes.",
+    pressures: [
+      {
+        title: "Low use so far, and moving fast",
+        body: "Under 10% of US construction businesses used AI in early 2026 (US Census Bureau survey, reported by the Federal Reserve Bank of Minneapolis, May 2026). In Germany, AI use in construction rose to 39.8% in May 2026, from 7.1% three years earlier (ifo Institute, 2026).",
+      },
+      {
+        title: "Tenders are long and the deadlines short",
+        body: "A tender pack can run to hundreds of pages of drawings, specifications and conditions. Estimators read them under time pressure, and a missed requirement becomes a loss on the job.",
+      },
+      {
+        title: "Quotes depend on one person's spreadsheet",
+        body: "Rates, past jobs and supplier prices often live in one estimator's files. When that person is busy or leaves, quoting slows down.",
+      },
+    ],
+    build: [
+      {
+        title: "Tender documents read and summarized",
+        body: "Scope, key dates, penalties and unusual conditions pulled from the tender pack, each linked to its page, so the estimator reads the parts that matter first.",
+      },
+      {
+        title: "Estimates and quotes drafted from your rates",
+        body: "Draft quotes built from your own rates, past jobs and supplier prices, for an estimator to check and sign off.",
+      },
+      {
+        title: "Site and customer calls answered",
+        body: "A voice agent that takes messages, answers common questions and books visits, and passes urgent calls straight to a person.",
+      },
+    ],
+    services: ["nlp-document-ai", "rag-enterprise-search", "voice-ai", "generative-ai"],
+  },
+
+  "customer-operations": {
+    intro:
+      "Customer teams are judged on two things that pull against each other: how fast a call or email is dealt with, and how often it's dealt with correctly. Automation usually helps the first and quietly hurts the second, because an AI that can't say \"I don't know\" will always say something. We design these systems around the handover to a person.",
+    pressures: [
+      {
+        title: "Calls arrive in waves",
+        body: "Staffing is planned for the average day, but the queue is set by the busiest hour, which is often the one nobody is rostered for.",
+      },
+      {
+        title: "Nobody checks how sure the system is",
+        body: "Most chat and phone bots can't tell when they're wrong. The customer gives up, and the system never notices.",
+      },
+      {
+        title: "The answer is spread across four systems",
+        body: "The CRM, the ticket system, the knowledge base and billing each hold part of the picture. An answer built from one of them is often wrong in a way that costs money.",
+      },
+    ],
+    build: [
+      {
+        title: "Phone agents that hand over cleanly",
+        body: "A voice agent that can be interrupted and knows when it's unsure. The transfer carries the transcript and the reason for the call, so your staff don't start from zero.",
+      },
+      {
+        title: "Answers from your knowledge base",
+        body: "Answers cite the article they came from, so a supervisor can review a week of conversations instead of spot-checking three.",
+      },
+      {
+        title: "The paperwork after the call",
+        body: "Updating records, raising the follow-up and routing the exception. Fixed steps follow rules, and the AI handles only the judgment calls.",
       },
     ],
     services: ["voice-ai", "agentic-ai", "rag-enterprise-search"],
@@ -69,475 +246,135 @@ export const industryDetail: Record<string, IndustryDetail> = {
 
   healthcare: {
     intro:
-      "Clinical software gets one chance in a two-minute window on a ward round. It has to answer from a source the clinician trusts, show where the answer came from, and keep working when the network drops. Regulation shapes the architecture before anyone picks a model.",
+      "Clinics and healthcare businesses lose staff time to scheduling, documentation and patient calls. Any AI here has to answer from a trusted source, show where the answer came from and respect patient-data rules before anything else. Our work in this sector so far is a prototype, Medaculous, a clinical reference built for learning and not for clinical use. We're taking first client engagements.",
     pressures: [
       {
-        title: "The data can't leave",
-        body: "Protected health information comes with rules on where it's stored and who may process it. A hosted assistant is the wrong shape for it, whatever the contract says.",
+        title: "Patient data can't go just anywhere",
+        body: "Health information comes with rules on where it's stored and who may process it. That decides the design before anyone chooses an AI model.",
       },
       {
-        title: "Wrong is worse than slow",
-        body: "A confident answer with no source is a liability. Every response needs a citation a clinician can open in one tap.",
+        title: "A wrong answer is worse than a slow one",
+        body: "A confident answer with no source is a liability. Every response needs a source a clinician can open in one tap.",
       },
       {
-        title: "Connectivity isn't a given",
-        body: "Wards, theatres and field sites lose the network. A tool that stops answering then stops being used at all.",
+        title: "Front desks are overloaded",
+        body: "Appointment calls, reminders and paperwork take staff away from patients, and missed calls become missed appointments.",
       },
     ],
     build: [
       {
-        title: "Private clinical retrieval",
-        body: "Guidelines, formularies and internal protocols indexed on your own hardware. Answers quote the passage and the page.",
+        title: "Private search over your own guidance",
+        body: "Protocols, formularies and internal guidance searchable on your own servers, with answers that quote the passage and page.",
       },
       {
-        title: "Offline-first delivery",
-        body: "The model and index on the device, with signed updates, so a dropped connection doesn't interrupt the round.",
+        title: "Appointment calls and reminders",
+        body: "A voice agent that books, moves and confirms appointments in your system, and passes anything clinical to a person.",
       },
       {
-        title: "An audit trail by default",
-        body: "Every prompt, retrieved source and answer logged in your systems. Someone will ask how it reached an answer.",
+        title: "A record of every answer",
+        body: "Every question, source and answer logged in your systems, because someone will ask how it reached an answer.",
       },
     ],
-    services: ["sovereign-ai", "rag-enterprise-search", "edge-ai"],
+    services: ["sovereign-ai", "rag-enterprise-search", "voice-ai", "edge-ai"],
   },
 
   "financial-services": {
     intro:
-      "Finance teams don't want a chatbot with opinions about money. They want a workspace where every figure traces back to its inputs and formula. The model fetches, structures and explains, and the calculations stay deterministic. Audit and residency requirements are covered on the regulated industries page.",
+      "Advisers, lenders and finance teams don't want a chatbot with opinions about money. They want document checks, onboarding and research where every figure traces back to its inputs. The AI fetches, sorts and explains, and the calculations stay fixed and checkable. Our work in this sector so far is a prototype, Fintelia. Audit and data-location points are covered on the regulated industries page.",
     pressures: [
       {
-        title: "An unsourced number is unusable",
-        body: "A projection nobody can reconstruct won't clear review, however good it is.",
+        title: "A number nobody can trace is unusable",
+        body: "A projection nobody can reconstruct won't get through review, however good it is.",
       },
       {
-        title: "Market context goes stale fast",
-        body: "Research that was current last quarter can mislead this one, and a static index can't tell the difference.",
+        title: "Onboarding is a pile of documents",
+        body: "Statements, IDs and proof-of-address documents arrive in every format, and each one must be checked and recorded.",
       },
       {
-        title: "Advice rules differ by market",
-        body: "What may be shown or advised changes by jurisdiction, so the system has to know which rules it's under.",
+        title: "Rules differ by market",
+        body: "What may be shown or advised changes between the US, the UK and the EU, so the system has to know which rules it's under.",
       },
     ],
     build: [
       {
-        title: "Calculators that show their working",
-        body: "Every output carries its inputs and steps, so the number and the working arrive together.",
+        title: "Calculations that show their working",
+        body: "Every figure comes with its inputs and steps, so the number and the working arrive together.",
       },
       {
-        title: "Retrieval over filings and research",
-        body: "Hybrid search across your documents and the public record, with citations and dates on every answer.",
+        title: "Document checks for onboarding",
+        body: "Statements and forms read field by field, checked against each other, and anything that doesn't reconcile sent to a person.",
       },
       {
-        title: "Freshness as an engineering concern",
-        body: "Re-indexing on a schedule that matches how fast the material moves. Stale sources are flagged in the answer.",
+        title: "Research with dates and sources",
+        body: "Answers drawn from your documents and public filings, each with its source and date, and stale material flagged.",
       },
     ],
-    services: ["rag-enterprise-search", "nlp-document-ai", "data-science-ml"],
+    services: ["nlp-document-ai", "rag-enterprise-search", "data-science-ml"],
   },
 
   "regulated-industries": {
     intro:
-      "This page holds the requirements every regulated domain shares, so the legal, insurance and financial pages don't repeat them. Answers must cite their source. Accuracy is measured per field. Every run leaves an audit trail, data is processed where the rules allow, and a reviewer signs off on consequential output.",
+      "This page holds the requirements every regulated firm shares, so the legal, insurance and financial pages don't repeat them. Answers must show their source, accuracy is measured field by field, every action is recorded, data is processed where the rules allow, and a person signs off important output. We describe how a system can be designed for these rules. Whether it meets them for your firm is a question for your legal adviser.",
     pressures: [
       {
-        title: "Aggregate accuracy hides the failure",
-        body: "A 96% average across twenty fields can mean one field is close to useless. Nobody finds out until a filing is wrong.",
+        title: "An average hides the failure",
+        body: "A high average across twenty fields can mean one field is close to useless. Nobody finds out until a filing is wrong.",
       },
       {
         title: "Evidence is requested months later",
-        body: "\"Why did the system do this?\" arrives long after the run. A reconstruction isn't an answer, so every run is logged when it happens.",
+        body: "\"Why did the system do this?\" arrives long after the event. A reconstruction isn't an answer, so every action is recorded when it happens.",
       },
       {
         title: "Where data is processed is a legal question",
-        body: "Residency covers storage. Regulators also ask where inference runs and which sub-processors touch the data.",
+        body: "Regulators ask where data is stored, where the AI runs and which outside companies touch it. All three need an answer.",
       },
     ],
     build: [
       {
-        title: "Cited answers and per-field scores",
-        body: "Answers point at the paragraph and page. Extracted fields are scored one by one, and low-confidence values go to a reviewer.",
+        title: "Sourced answers and field-by-field scores",
+        body: "Answers point to the paragraph and page. Extracted fields are scored one by one, and doubtful values go to a reviewer.",
       },
       {
-        title: "An audit trail on every run",
-        body: "Prompt, retrieved sources, output, confidence and the reviewer's decision, stored in your systems and queryable later.",
+        title: "A record of every action",
+        body: "The question, the sources, the answer, the confidence and the reviewer's decision, stored in your systems and searchable later.",
       },
       {
-        title: "Deployment inside your boundary",
-        body: "On-prem, your VPC or an in-country region, with every sub-processor named. The eval set ships with the system and runs in your CI.",
+        title: "AI run inside your boundary",
+        body: "On your own servers, a private cloud or a chosen region, with every outside company in the chain named in writing.",
       },
     ],
-    services: ["nlp-document-ai", "rag-enterprise-search", "responsible-ai"],
-  },
-
-  "professional-services": {
-    intro:
-      "Firms that bill for judgement lose hours recording it. Minutes, decisions and follow-ups are real work nobody is paid for. Tools that automate them tend to send confident, wrong summaries to the client. Here a reviewer approves everything before it goes out.",
-    pressures: [
-      {
-        title: "Decisions get lost between the call and the file",
-        body: "What was agreed sits in someone's notes and someone else's memory, and never reaches the system of record.",
-      },
-      {
-        title: "Attribution is harder than transcription",
-        body: "A summary that gives a commitment to the wrong person is worse than no summary.",
-      },
-      {
-        title: "Client-facing output can't be a first draft",
-        body: "Anything that leaves the firm carries its name, so nothing goes out until a person releases it.",
-      },
-    ],
-    build: [
-      {
-        title: "Transcription with reliable speaker labels",
-        body: "Speaker separation and vocabulary tuned to your domain and your meeting rooms.",
-      },
-      {
-        title: "Minutes, actions and decisions as records",
-        body: "Typed records your system of record can accept, so nobody retypes a paragraph of prose.",
-      },
-      {
-        title: "An approval step before anything is published",
-        body: "The draft waits. The reviewer edits and releases it, and the trail records who did.",
-      },
-    ],
-    services: ["generative-ai", "agentic-ai", "ai-saas-and-mobile"],
-  },
-
-  "sales-and-revenue": {
-    intro:
-      "Revenue teams already have a CRM they don't fully keep up to date. A second system that also needs feeding makes that worse. We wire enrichment, signals and sequencing into the tool the team already uses. The model does the reading, and the rep makes the call.",
-    pressures: [
-      {
-        title: "The CRM is only as good as the data entry",
-        body: "Every automation built on top of it inherits whatever the rep didn't type in.",
-      },
-      {
-        title: "Signals arrive scattered",
-        body: "Product usage, support tickets, news and inbound each say something about an account, in four places, on four schedules.",
-      },
-      {
-        title: "Generic outreach gets filtered",
-        body: "Volume without specifics doesn't land. Writing specific messages at volume is something a model does well.",
-      },
-    ],
-    build: [
-      {
-        title: "Enrichment that writes back",
-        body: "Research and firmographics resolved and pushed into the record, so the CRM gets better with use.",
-      },
-      {
-        title: "Account signals with the evidence attached",
-        body: "Each score lists the events that produced it. A score without evidence gets ignored.",
-      },
-      {
-        title: "Drafts grounded in the account",
-        body: "Outreach written from what's true about that account, for a person to review and send.",
-      },
-    ],
-    services: ["agentic-ai", "no-code-automation", "rag-enterprise-search"],
-  },
-
-  "enterprise-it-and-workforce": {
-    intro:
-      "Identity, access and attendance systems handle biometric data. The key engineering question is what must never leave the device. We build these edge-first: templates encrypted locally, matching on the device, and a central log that records the event without the biometric.",
-    pressures: [
-      {
-        title: "Biometric data is a liability in transit",
-        body: "Any system that sends a face to a server has to justify that to a regulator and to the people being scanned.",
-      },
-      {
-        title: "Sites lose connectivity",
-        body: "Attendance can't stop because the link did. The device decides locally and reconciles later.",
-      },
-      {
-        title: "Spoofing is the real threat",
-        body: "A photo held up to a camera fools a naive matcher, and nothing flags it.",
-      },
-    ],
-    build: [
-      {
-        title: "On-device matching",
-        body: "Templates created and compared locally and encrypted at rest. No plain-text biometric crosses the network.",
-      },
-      {
-        title: "Liveness and anti-spoofing checks",
-        body: "Presentation-attack detection inside the pipeline, tuned on the hardware actually deployed.",
-      },
-      {
-        title: "A central record that holds up",
-        body: "Auditable attendance events, reconciled after an outage. The biometric itself is never centralised.",
-      },
-    ],
-    services: ["computer-vision", "edge-ai", "responsible-ai"],
-  },
-
-  "consumer-ai": {
-    intro:
-      "This applies across industries: education, wellbeing, personal finance, anywhere an assistant talks to the public. Conversation quality is the entry fee. Whether the product survives depends on cost per message and tail latency, broken down by conversation type. We instrument both in the first week.",
-    pressures: [
-      {
-        title: "Cost is invisible until it's large",
-        body: "A monthly per-token bill says nothing about which conversation type is expensive.",
-      },
-      {
-        title: "P99 is what users feel",
-        body: "Median latency looks fine on the dashboard. The slowest one in twenty is what gets the app deleted.",
-      },
-      {
-        title: "Safety has to be in the pipeline",
-        body: "Consumers will ask anything, so guardrails run inside the request path. A filter added at the end misses too much.",
-      },
-    ],
-    build: [
-      {
-        title: "Cost per conversation type",
-        body: "Spend tracked by route and intent, so the expensive path can be found and made cheaper.",
-      },
-      {
-        title: "Model routing",
-        body: "A small model takes the traffic that doesn't need a large one, and escalates on a measured trigger.",
-      },
-      {
-        title: "Guardrails in the path",
-        body: "Input and output policy checks inside the request, with refusals logged for review.",
-      },
-    ],
-    services: ["generative-ai", "inference-engineering", "responsible-ai"],
-  },
-
-  "public-sector": {
-    intro:
-      "Public bodies need AI that stays inside the jurisdiction, including where the model runs and who could be compelled to hand over data. We'd build open-weight models on department-controlled infrastructure, with keys, logs and an exit plan held by the department. We're taking first engagements in this sector. The closest work we've shipped is the permission-aware, cited document search in our enterprise document intelligence case study.",
-    pressures: [
-      {
-        title: "Storage residency isn't enough",
-        body: "Storing data in-country while inference runs elsewhere meets the contract and misses the requirement.",
-      },
-      {
-        title: "Procurement outlives the vendor",
-        body: "If the department can't operate the system after handover, it's a dependency.",
-      },
-      {
-        title: "Every decision has to be explainable",
-        body: "\"The model said so\" isn't a defensible basis for an action that affects a citizen.",
-      },
-    ],
-    build: [
-      {
-        title: "Open weights inside the jurisdiction",
-        body: "Models served on infrastructure the department controls, with every sub-processor named before anything ships.",
-      },
-      {
-        title: "Keys and logs held by the department",
-        body: "We never hold them. The exit plan is written before the build starts.",
-      },
-      {
-        title: "A decision trail per output",
-        body: "The retrieved sources, the prompt and the answer, logged and queryable months later.",
-      },
-    ],
-    services: ["sovereign-ai", "responsible-ai", "rag-enterprise-search"],
-  },
-
-  logistics: {
-    intro:
-      "Logistics runs on paperwork from other people: manifests, bills of lading and customs forms in every format. One misread field can hold a container at a border. We'd build field-level extraction that scores each value and routes doubtful ones to a person. We're taking first engagements in this sector. The closest work we've shipped is per-field extraction in our enterprise document intelligence case study and our DocumentAI product.",
-    pressures: [
-      {
-        title: "The documents come from everyone else",
-        body: "Manifests, customs forms and bills of lading arrive in the counterparty's format, including photos of printouts.",
-      },
-      {
-        title: "One wrong field stops the shipment",
-        body: "Average accuracy is the wrong measure when a single wrong code holds the load.",
-      },
-      {
-        title: "Exceptions are the job",
-        body: "The easy documents were automated years ago. What's left is the long tail.",
-      },
-    ],
-    build: [
-      {
-        title: "Per-field extraction with routing",
-        body: "Each field scored separately, with low-confidence values sent to a person before anything moves downstream.",
-      },
-      {
-        title: "One pipeline for every format",
-        body: "Scans, photos and structured files through the same pipeline, with layout treated as a variable.",
-      },
-      {
-        title: "Measured on your own paperwork",
-        body: "Your documents become the eval set, so accuracy figures describe your paperwork. A public benchmark tells you little.",
-      },
-    ],
-    services: ["nlp-document-ai", "computer-vision", "managed-ai-services"],
-  },
-
-  "agriculture-and-agritech": {
-    intro:
-      "In farming, the decision is needed in the field, where the connection is worst and the hardware gets carried through mud. We'd build crop disease and stress detection that runs on the drone, the handset or a local box. We're taking first engagements in this sector. The closest work we've shipped is on-device vision that works offline, in our identity and attendance case study.",
-    pressures: [
-      {
-        title: "The field has no network",
-        body: "A model that needs a data centre is useless in a crop row when someone has to decide whether to spray.",
-      },
-      {
-        title: "Training data doesn't generalise",
-        body: "A disease model trained on one region, variety and season fails quietly on the next. Labelling cost decides whether it works.",
-      },
-      {
-        title: "A wrong call costs a season",
-        body: "Missed disease loses the crop, and false alarms waste chemical and trust. Both error rates need to be known before anyone acts.",
-      },
-    ],
-    build: [
-      {
-        title: "Detection on the device",
-        body: "Models quantised and compiled for the drone, handset or local box, so the answer arrives without a signal.",
-      },
-      {
-        title: "An eval set that covers the variance",
-        body: "Region, variety, growth stage and light, labelled and held out. Accuracy measured on anything narrower won't hold on your farm.",
-      },
-      {
-        title: "Uncertain detections go to an agronomist",
-        body: "Low-confidence results go to a person before they reach a spray plan. The system shortens the walk, and the agronomist still decides.",
-      },
-    ],
-    services: ["computer-vision", "edge-ai", "data-science-ml"],
-  },
-
-  "education-and-learning": {
-    intro:
-      "Learning assistants fail in a way specific to education: a confident wrong answer teaches the wrong thing, and the learner can't tell. So the corpus is vetted before indexing, every answer carries its passage, and the system declines questions it can't source.",
-    pressures: [
-      {
-        title: "A fluent wrong answer is worse than none",
-        body: "A learner can't audit what they're learning. Confidence without a source is the failure that matters, and demos never show it.",
-      },
-      {
-        title: "The corpus is the product",
-        body: "What the assistant may answer from decides whether it's trustworthy. That's an editorial decision before it's an engineering one.",
-      },
-      {
-        title: "Sensitive subjects need a refusal path",
-        body: "Some questions should get a pointer to a source or a person. That boundary has to be designed before launch.",
-      },
-    ],
-    build: [
-      {
-        title: "Retrieval over a vetted corpus only",
-        body: "Indexed from approved sources, with provenance kept through the pipeline. Any answer traces back to a document and edition.",
-      },
-      {
-        title: "Citations the learner can open",
-        body: "The passage comes with the answer, which makes the assistant a reading aid.",
-      },
-      {
-        title: "A designed refusal",
-        body: "Out-of-corpus questions get a route to a person or a source. We write that boundary with you before the build.",
-      },
-    ],
-    services: ["rag-enterprise-search", "responsible-ai", "generative-ai"],
-  },
-
-  "saas-and-platform": {
-    intro:
-      "For SaaS companies, the model is usually the part that works. What decides whether an AI feature reaches users is everything around it. That means auth, tenancy, billing, integrations, mobile clients and a deploy pipeline someone besides its author can run.",
-    pressures: [
-      {
-        title: "Tenancy can't be retrofitted",
-        body: "Multi-tenancy shapes the data model. Adding it to a shipped product means a rewrite and a migration.",
-      },
-      {
-        title: "Usage-based pricing needs honest metering",
-        body: "If the meter and the invoice disagree, the finance conversation ends the contract faster than any outage.",
-      },
-      {
-        title: "The deploy is a single point of failure",
-        body: "In most teams we meet, one person knows how the deploy works. That's a risk.",
-      },
-    ],
-    build: [
-      {
-        title: "Web and mobile around the model",
-        body: "Next.js on the web, and Flutter or React Native on mobile, whichever your team can maintain. Streaming, cancellation and offline states are designed up front.",
-      },
-      {
-        title: "The commercial layer",
-        body: "Auth, roles, tenancy, quotas and metered billing, wired so the customer's number matches the system's count.",
-      },
-      {
-        title: "A pipeline anyone can run",
-        body: "Dockerised, with CI running the eval suite, CD that can deploy and revert, and infrastructure in code.",
-      },
-    ],
-    services: ["ai-saas-and-mobile", "cloud-devops-mlops", "ai-mvp-development"],
-  },
-
-  "ai-automation": {
-    intro:
-      "This applies across industries: operations, finance, support, sales and HR all have it. It's the work too small for a project and too repetitive to keep doing by hand. Most of it needs no model. The skill is spotting the few steps that do.",
-    pressures: [
-      {
-        title: "It never reaches the backlog",
-        body: "Each instance takes fifteen minutes, so it never earns a ticket. The cost shows up when someone adds up the year.",
-      },
-      {
-        title: "The documented process isn't the real one",
-        body: "The exceptions people handle quietly are where the value is, and no runbook records them.",
-      },
-      {
-        title: "A silent failure is worse than the manual version",
-        body: "An automation that stops without telling anyone loses trust faster than the old process ever cost.",
-      },
-    ],
-    build: [
-      {
-        title: "Rules where it's rules",
-        body: "Most of this work is deterministic and belongs in code. A model on a branch an if-statement could handle is slower, dearer and harder to debug.",
-      },
-      {
-        title: "A model only at the judgement",
-        body: "Classification, extraction and routing, with a confidence threshold and a person on the other side. That's usually one or two steps in a dozen.",
-      },
-      {
-        title: "Loud failure and a manual path",
-        body: "Alerts with meaningful thresholds, and the old process still available. An automation you can't fall back from is a dependency.",
-      },
-    ],
-    services: ["agentic-ai", "no-code-automation", "managed-ai-services"],
+    services: ["nlp-document-ai", "rag-enterprise-search", "responsible-ai", "sovereign-ai"],
   },
 
   "legal-tech": {
     intro:
-      "Legal work is reading under time pressure, and a miss costs far more than a slow read. A confident summary that cites nothing is worse than no system, because it looks checked. We build so a reviewer can verify in one click. Audit trail and residency requirements are covered on the regulated industries page.",
+      "Legal work is careful reading under time pressure, and a miss costs far more than a slow read. A confident summary that cites nothing is worse than no system, because it looks checked. For law firms, solicitors and in-house teams, we build so a lawyer can verify any answer in one click. Audit and data-location points are covered on the regulated industries page.",
     pressures: [
       {
-        title: "A summary without a clause is unusable",
-        body: "Nobody signs off on a paraphrase. The answer has to arrive with its paragraph, from the version of the document that governs.",
+        title: "A summary without its clause is unusable",
+        body: "Nobody signs off a paraphrase. The answer has to come with its paragraph, from the version of the document that governs.",
       },
       {
-        title: "Obligations hide in the exhibits",
-        body: "The terms that matter are often outside the main agreement. Extraction that skips the exhibits misses the ones that create liability.",
+        title: "Obligations hide in the schedules",
+        body: "The terms that matter often sit outside the main agreement. Review that skips the schedules and side letters misses the ones that create liability.",
       },
       {
-        title: "Privilege sets the architecture",
-        body: "Where privileged documents may be processed is decided before any model is chosen.",
+        title: "Client confidentiality decides the design",
+        body: "Where privileged documents may be processed is settled before any AI model is chosen.",
       },
     ],
     build: [
       {
-        title: "Clause-level retrieval with citations",
-        body: "Chunked on document structure so a clause is never split, with the pin cite attached to the answer.",
+        title: "Clause search with citations",
+        body: "Documents split along their own clauses, so a clause is never cut in half, with the exact reference attached to each answer.",
       },
       {
-        title: "Obligations and dates as typed values",
-        body: "Renewal windows, notice periods, caps and indemnities pulled as fields, each with its own confidence.",
+        title: "Deadlines and obligations as a list",
+        body: "Renewal dates, notice periods, liability caps and indemnities pulled out one by one, each with its own confidence.",
       },
       {
-        title: "Version-aware answers",
-        body: "Amendments and side letters linked to the agreement they change, so answers come from the governing text.",
+        title: "Answers from the current version",
+        body: "Amendments and side letters linked to the agreement they change, so answers come from the text that applies today.",
       },
     ],
     services: ["nlp-document-ai", "rag-enterprise-search", "sovereign-ai"],
@@ -545,35 +382,307 @@ export const industryDetail: Record<string, IndustryDetail> = {
 
   "insurance-tech": {
     intro:
-      "Insurance runs on documents nobody controls: broker submissions in any format, claims with photos attached, policies with endorsements stacked on top. The work is getting each document read and routed correctly on the first pass. Audit and explainability requirements are covered on the regulated industries page.",
+      "Insurance runs on documents nobody controls: broker submissions in any format, claims with photos attached, and policies with endorsements stacked on top. The work is getting each document read and sent to the right handler the first time. Audit and explanation points are covered on the regulated industries page.",
     pressures: [
       {
         title: "Submissions arrive in every format",
-        body: "Spreadsheets, PDFs, scans and email bodies from hundreds of counterparties, none of whom will change how they send them.",
+        body: "Spreadsheets, PDFs, scans and email text from hundreds of brokers and customers, none of whom will change how they send them.",
       },
       {
-        title: "Triage is where the loss ratio moves",
-        body: "Getting a claim to the right handler first time is worth more than any later efficiency. That call is made on incomplete information.",
+        title: "Getting triage right is worth the most",
+        body: "Sending a claim to the right handler first time saves more than any later efficiency, and the decision is made on incomplete information.",
       },
       {
         title: "Endorsements change the policy",
-        body: "The coverage that applies is the base wording plus every endorsement since. Reading only the base policy gives the wrong answer.",
+        body: "The cover that applies is the base wording plus every endorsement since. Reading only the base policy gives the wrong answer.",
       },
     ],
     build: [
       {
-        title: "Intake that handles the long tail",
-        body: "One pipeline for scans, photos and structured files, with layout treated as a variable.",
+        title: "Intake that copes with anything",
+        body: "Scans, photos and spreadsheets read the same way, whatever the layout.",
       },
       {
-        title: "Claims triage with routing",
-        body: "Claims classified and sent to the right handler, with low-confidence cases flagged for a person before pricing.",
+        title: "Claims sorted and routed",
+        body: "Claims classified and sent to the right handler, with doubtful cases flagged for a person before anything is decided.",
       },
       {
         title: "Policy answers from the current wording",
-        body: "Retrieval across the base policy and its endorsements, citing the clause that applies today.",
+        body: "Answers drawn from the base policy and every endorsement, citing the clause that applies today.",
       },
     ],
     services: ["nlp-document-ai", "responsible-ai", "agentic-ai"],
+  },
+
+  "sales-and-revenue": {
+    intro:
+      "Sales teams already have a CRM they don't keep fully up to date. A second system that also needs feeding makes that worse. We connect research, account signals and follow-ups to the tool your team already uses, where the AI does the reading and the salesperson makes the call. Our work in this sector so far is a prototype, SalesPire.",
+    pressures: [
+      {
+        title: "The CRM is only as good as what's typed in",
+        body: "Every report and automation built on it inherits whatever the salesperson didn't record.",
+      },
+      {
+        title: "Signals arrive scattered",
+        body: "Orders, support tickets, news and enquiries each say something about an account, in four places and on four schedules.",
+      },
+      {
+        title: "Generic emails get ignored",
+        body: "Volume without specifics doesn't land. Writing specific messages at volume is something AI does well, if a person checks them.",
+      },
+    ],
+    build: [
+      {
+        title: "Research written back to the CRM",
+        body: "Company details and recent news found and added to the record, so the CRM gets better with use.",
+      },
+      {
+        title: "Account signals with the evidence shown",
+        body: "Each score lists the events behind it. A score without evidence gets ignored.",
+      },
+      {
+        title: "Follow-ups drafted from the facts",
+        body: "Emails written from what's true about that account, for a salesperson to review and send.",
+      },
+    ],
+    services: ["agentic-ai", "no-code-automation", "rag-enterprise-search"],
+  },
+
+  "enterprise-it-and-workforce": {
+    intro:
+      "IT and HR teams answer the same questions every week and run identity and attendance systems that handle sensitive personal data. Our client work here is on-device face recognition for attendance, built so the biometric data never leaves the device. The same care applies to helpdesk and HR assistants that answer from your own policies.",
+    pressures: [
+      {
+        title: "Biometric data is a liability in transit",
+        body: "Any system that sends a face to a server has to justify that to a regulator and to the people being scanned.",
+      },
+      {
+        title: "Sites lose their connection",
+        body: "Attendance can't stop because the network did. The device has to decide locally and catch up later.",
+      },
+      {
+        title: "The same questions, every week",
+        body: "Password resets, leave rules and expense policies take up helpdesk and HR time that should go on harder cases.",
+      },
+    ],
+    build: [
+      {
+        title: "Matching on the device",
+        body: "Face templates created and compared locally and encrypted on the device. No readable biometric data crosses the network.",
+      },
+      {
+        title: "Checks against photos and screens",
+        body: "Liveness checks that stop someone holding up a photo, tuned on the cameras actually installed.",
+      },
+      {
+        title: "Helpdesk and HR answers from your policies",
+        body: "Staff questions answered from your own handbook and IT guides, with the source shown and harder cases passed to a person.",
+      },
+    ],
+    services: ["computer-vision", "edge-ai", "rag-enterprise-search", "responsible-ai"],
+  },
+
+  "public-sector": {
+    intro:
+      "Public bodies need AI that stays inside the jurisdiction, including where it runs and who could be compelled to hand over data. We'd run openly licensed models on infrastructure the organization controls, with keys, logs and an exit plan held by the organization. We're taking first engagements in this sector. The closest work we've done is the access-controlled document search with sources in our document search case study.",
+    pressures: [
+      {
+        title: "Storing data locally isn't enough",
+        body: "Keeping data in-country while the AI runs elsewhere meets the contract and misses the point.",
+      },
+      {
+        title: "Contracts outlive suppliers",
+        body: "If the organization can't run the system after handover, it has bought a dependency.",
+      },
+      {
+        title: "Every decision has to be explainable",
+        body: "\"The computer said so\" isn't a defensible basis for a decision that affects a citizen.",
+      },
+    ],
+    build: [
+      {
+        title: "AI run inside the jurisdiction",
+        body: "Models on infrastructure the organization controls, with every outside company named before anything goes live.",
+      },
+      {
+        title: "Keys and logs held by the organization",
+        body: "We never hold them. The exit plan is written before the build starts.",
+      },
+      {
+        title: "A record behind every answer",
+        body: "The sources, the question and the answer, logged and searchable months later.",
+      },
+    ],
+    services: ["sovereign-ai", "responsible-ai", "rag-enterprise-search"],
+  },
+
+  "agriculture-and-agritech": {
+    intro:
+      "On a farm, the decision is needed in the field, where the signal is worst and the hardware gets carried through mud. We'd build crop disease and stress detection that runs on the drone, the handset or a small local computer. We're taking first engagements in this sector. The closest work we've done is on-device camera work that keeps running offline, in our attendance case study.",
+    pressures: [
+      {
+        title: "The field has no signal",
+        body: "A model that needs a data center is useless in a crop row when someone has to decide whether to spray.",
+      },
+      {
+        title: "What works in one region fails in the next",
+        body: "A disease model trained on one region, variety and season can fail quietly on another. The cost of labeling images decides whether it works.",
+      },
+      {
+        title: "A wrong call costs a season",
+        body: "A missed disease loses the crop, and false alarms waste chemicals and trust. Both error rates need to be known before anyone acts.",
+      },
+    ],
+    build: [
+      {
+        title: "Detection on the device",
+        body: "Models shrunk to run on the drone, the handset or a local computer, so the answer arrives without a signal.",
+      },
+      {
+        title: "Tests that cover your conditions",
+        body: "Images across regions, varieties, growth stages and light, labeled and kept aside for testing. Accuracy measured on anything narrower won't hold on your farm.",
+      },
+      {
+        title: "Doubtful results go to an agronomist",
+        body: "Uncertain detections go to a person before they reach a spray plan. The system shortens the walk, and the agronomist still decides.",
+      },
+    ],
+    services: ["computer-vision", "edge-ai", "data-science-ml"],
+  },
+
+  "education-and-learning": {
+    intro:
+      "Learning assistants can fail in a way that's particular to education: a confident wrong answer teaches the wrong thing, and the learner can't tell. So the material is approved before it's searchable, every answer shows its passage, and the assistant declines questions it can't source. Our work here so far is a prototype, ALA.",
+    pressures: [
+      {
+        title: "A fluent wrong answer is worse than none",
+        body: "A learner can't check what they're learning. Confidence without a source is the failure that matters, and demonstrations never show it.",
+      },
+      {
+        title: "The approved material is the product",
+        body: "What the assistant may answer from decides whether it can be trusted. That's an editorial decision before it's a technical one.",
+      },
+      {
+        title: "Sensitive subjects need a way out",
+        body: "Some questions should get a pointer to a source or a person. That boundary has to be set before launch.",
+      },
+    ],
+    build: [
+      {
+        title: "Answers from approved material only",
+        body: "Only approved sources are searchable, and every answer traces back to a document and edition.",
+      },
+      {
+        title: "Sources the learner can open",
+        body: "The passage comes with the answer, which turns the assistant into a reading aid.",
+      },
+      {
+        title: "A planned refusal",
+        body: "Questions outside the material get a route to a person or a source. We agree that boundary with you before the build.",
+      },
+    ],
+    services: ["rag-enterprise-search", "responsible-ai", "generative-ai"],
+  },
+
+  "saas-and-platform": {
+    intro:
+      "For software companies, the AI is usually the part that works. Whether an AI feature reaches customers depends on everything around it: sign-in, separate customer accounts, billing, connections to other tools and an update process more than one person can run.",
+    pressures: [
+      {
+        title: "Customer separation can't be added later",
+        body: "Keeping each customer's data apart shapes the whole design. Adding it to software that's already live means a rewrite.",
+      },
+      {
+        title: "Usage billing has to match the invoice",
+        body: "If what you count and what you charge disagree, the finance conversation ends the contract faster than any outage.",
+      },
+      {
+        title: "AI costs grow with every customer",
+        body: "Each customer adds AI fees. Without cost per customer on a dashboard, a growing account can quietly become a loss-making one.",
+      },
+    ],
+    build: [
+      {
+        title: "Web and mobile around the AI",
+        body: "Screens that show progress, a cancel button and offline states, in technology your team can maintain.",
+      },
+      {
+        title: "The commercial layer",
+        body: "Sign-in, roles, customer accounts, usage limits and billing, set up so the customer's invoice matches the system's count.",
+      },
+      {
+        title: "Updates anyone on the team can run",
+        body: "Automated releases with quality tests first and a one-step undo.",
+      },
+    ],
+    services: ["ai-saas-and-mobile", "cloud-devops-mlops", "inference-engineering", "ai-mvp-development"],
+  },
+
+  "consumer-ai": {
+    intro:
+      "This applies across industries: education, wellbeing, personal finance, anywhere an assistant talks to the public. A good conversation is only the start. Whether the product lasts depends on what each conversation costs and how fast the slowest answers are. Our work here so far is prototypes, ALA and MultiAgent Chatbot.",
+    pressures: [
+      {
+        title: "Cost is invisible until it's large",
+        body: "A monthly AI bill says nothing about which kind of conversation is expensive.",
+      },
+      {
+        title: "Users feel the slowest answers",
+        body: "The average speed looks fine on a dashboard. The slowest one in twenty is what gets an app deleted.",
+      },
+      {
+        title: "The public will ask anything",
+        body: "Safety checks have to run inside every request. A filter added at the end misses too much.",
+      },
+    ],
+    build: [
+      {
+        title: "Cost per conversation type",
+        body: "Spend tracked by type of conversation, so the expensive one can be found and made cheaper.",
+      },
+      {
+        title: "The right model for each question",
+        body: "A small, cheap model answers the easy questions and passes hard ones to a larger one.",
+      },
+      {
+        title: "Safety checks in every request",
+        body: "Checks on what goes in and what comes out, with refusals logged for review.",
+      },
+    ],
+    services: ["generative-ai", "inference-engineering", "responsible-ai"],
+  },
+
+  "ai-automation": {
+    intro:
+      "This applies across industries: operations, finance, customer service, sales and HR all have it. It's the work too small for a project and too repetitive to keep doing by hand, such as re-keying, chasing and weekly reports. Most of it needs no AI at all, and the skill is spotting the few steps that do.",
+    pressures: [
+      {
+        title: "It never gets onto the list",
+        body: "Each instance takes fifteen minutes, so it never earns a project. The cost shows up when someone adds up the year.",
+      },
+      {
+        title: "The written procedure isn't the real one",
+        body: "The exceptions people handle quietly are where the time goes, and no procedure records them.",
+      },
+      {
+        title: "A silent failure is worse than doing it by hand",
+        body: "An automation that stops without telling anyone loses trust faster than the old process ever cost.",
+      },
+    ],
+    build: [
+      {
+        title: "Rules where it's rules",
+        body: "Most of this work follows fixed rules and belongs in ordinary software. Using AI for a step a simple rule could handle makes it slower, dearer and harder to fix.",
+      },
+      {
+        title: "AI only at the judgment calls",
+        body: "Sorting, reading and routing, with a confidence level and a person on the other side. That's usually one or two steps in a dozen.",
+      },
+      {
+        title: "Loud failure and a manual fallback",
+        body: "Alerts when something breaks, and the old process still available. An automation you can't fall back from is a dependency.",
+      },
+    ],
+    services: ["agentic-ai", "no-code-automation", "managed-ai-services"],
   },
 };

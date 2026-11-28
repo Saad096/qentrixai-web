@@ -19,8 +19,8 @@ export function HowWeWork() {
     <Section
       id="how-we-work"
       eyebrow="How we work"
-      heading={`${phases.length} phases, and what you own after each one.`}
-      lede="Each phase ends with an artifact your team keeps. It's named under the phase, so you know what to expect before we start."
+      heading={`${phases.length} stages, and what you keep after each one`}
+      lede="Each stage ends with something your company keeps. It's named under the stage, so you know what you'll have before we start. If the evidence says it won't work, we tell you early."
       ground="base"
     >
       <div data-pin-sequence>

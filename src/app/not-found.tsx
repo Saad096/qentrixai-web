@@ -19,7 +19,7 @@ export default function NotFound() {
   const links = [
     { label: "Services", href: "/services" },
     { label: "Case studies", href: "/case-studies" },
-    { label: "Built by us", href: "/products" },
+    { label: "Prototypes", href: "/products" },
     { label: "Insights", href: "/blogs" },
     { label: "About", href: "/about" },
   ];

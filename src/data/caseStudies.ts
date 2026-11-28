@@ -1,13 +1,24 @@
 /**
- * Case studies. All six are NDA-anonymised.
+ * Case studies. All six are NDA-anonymised client engagements
+ * (docs/decisions.md #15: flagged for the owner to confirm each is client
+ * work; any that was a pitch must be relabelled).
  *
- * `metric` is the hard-number slot. The owner has no publishable figures
- * (LOG.md, 2026-11-27), so every slot is empty and outcomes are qualitative:
- * what now runs, and what was handed over. Never fill `metric` or add a
- * number to `outcome` without an owner-supplied figure.
+ * Written for owners and senior managers, not engineers: the problem in
+ * business terms, what we built in plain words, and what changed. Facts are
+ * unchanged from the earlier version; only the wording moved.
+ *
+ * `metric` is the hard-number slot. The owner has no publishable figures,
+ * so every slot is empty and outcomes are qualitative: what now runs, and
+ * what was handed over. Never fill `metric` or add a number to `outcome`
+ * without an owner-supplied figure.
+ *
+ * `category` is the short label on cards. It is also matched against
+ * service titles in services.ts to pick related services, so keep its words
+ * inside the matching service title ("Document search", "Voice agents",
+ * "Computer vision").
  *
  * [NEEDS: owner-approved outcome figures for any study, e.g. the share of
- *  in-scope tasks automated on the multi-agent platform, which an earlier
+ *  in-scope tasks automated on the back-office project, which an earlier
  *  draft quoted as "0 to 70%" without a publishable source.]
  */
 export type CaseStudy = {
@@ -26,89 +37,90 @@ export type CaseStudy = {
 export const caseStudies: CaseStudy[] = [
   {
     slug: "multi-agent-ai-platform",
-    title: "Multi-agent AI for back-office operations",
-    category: "Agentic AI",
-    client: "Enterprise (NDA)",
+    title: "AI agents for back-office operations",
+    category: "Back-office automation",
+    client: "Large company, operations team (NDA)",
     // [NEEDS: owner to confirm a publishable figure for hours lost; an earlier draft said "200+ hours a month".]
     problem:
-      "An operations team ran repetitive multi-step workflows across a CRM, a helpdesk and back-office tools. A person carried the state between systems by hand.",
+      "An operations team ran the same multi-step procedures many times a day across a CRM, a helpdesk and back-office tools. A person carried the details from one system to the next by hand.",
     solution:
-      "A LangGraph multi-agent system with typed tools, retries, and human approval before any irreversible action. Every run is traced in Langfuse.",
+      "A set of AI agents that work through the procedure step by step. Each action has fixed limits and retries, and a person approves anything that can't be undone. Every run is recorded.",
     outcome:
-      "In-scope workflows now run through the agent graph, with a person approving consequential actions and a replayable trace for every run. Handed over: the graph, the tool contracts, an eval suite for the judgement steps and the tracing dashboards.",
+      "The procedures in scope now run through the agents, with a person approving the important actions and a full record of every run. Handed over: the system, the rules for each action, the quality tests for the judgment steps and the monitoring dashboards.",
     stack: ["LangGraph", "FastAPI", "Postgres", "Redis", "Langfuse", "Docker"],
     cover: "/products/neuromesh-1.png",
   },
   {
     slug: "enterprise-document-intelligence",
-    title: "RAG document search for a regulated enterprise",
-    category: "RAG",
-    client: "Regulated Industry (NDA)",
+    title: "AI document search for a regulated enterprise",
+    category: "Document search",
+    client: "Regulated company (NDA)",
     // [NEEDS: owner to confirm a publishable corpus size; an earlier draft said "100k+ documents".]
+    // [NEEDS: owner to confirm the size of the test question set before it is quoted; an earlier draft said "500 questions".]
     problem:
-      "Contracts, SOPs and manuals sat behind a keyword search that only found documents people already knew about. Legal and operations fielded a growing stream of questions the documents already answered.",
+      "Contracts, procedures and manuals sat behind a keyword search that only found documents people already knew about. The legal and operations teams fielded a growing stream of questions the documents already answered.",
     solution:
-      "Hybrid retrieval with BM25, dense vectors and a re-ranker, plus structured extraction and cited answers. A regression eval suite runs on every change.",
+      "Search that finds passages by meaning and by exact terms, pulls out key details, and answers with the source passage shown. A set of test questions is re-run on every change.",
     outcome:
-      "Staff get answers with a citation to the source passage, filtered by what they're allowed to open. Answer quality is checked against a 500-question eval set, an input we built with the client. Handed over: the ingestion pipeline, the eval suite and a quality dashboard.",
+      "Staff get answers with a link to the source passage, limited to the documents they're allowed to open. Answer quality is checked against a set of test questions we built with the client. Handed over: the document pipeline, the tests and a quality dashboard.",
     stack: ["LlamaIndex", "Qdrant", "Elasticsearch", "FastAPI", "Langfuse"],
     cover: "",
   },
   {
     slug: "voice-recruitment-automation",
     title: "AI voice agent for recruitment screening calls",
-    category: "Voice AI",
-    client: "Recruitment Agency",
+    category: "Voice agents",
+    client: "Recruitment agency (NDA)",
     problem:
       "Recruiters spent hours on first-round screening calls: the same questions, the same note-taking, and follow-ups that slipped.",
     solution:
-      "An outbound voice agent for first-round screening, with streaming ASR and TTS, structured note extraction and direct CRM sync. Edge cases go to a recruiter.",
+      "A voice agent that makes first-round screening calls, writes structured notes and sends them straight to the recruitment system. Unusual calls go to a recruiter.",
     outcome:
-      "First-round screening calls run without a recruiter on the line. Structured candidate data lands in the ATS with a searchable transcript, and unusual calls transfer to a person. Handed over: the call flow, the ATS integration and latency dashboards.",
+      "First-round screening calls run without a recruiter on the line. Candidate details land in the applicant tracking system with a searchable transcript, and unusual calls transfer to a person. Handed over: the call flow, the connection to the tracking system and speed dashboards.",
     stack: ["Twilio", "WhisperX", "Parakeet", "FastAPI", "PostgreSQL", "Docker"],
     cover: "",
   },
   {
     slug: "meeting-intelligence-platform",
     title: "Meeting minutes AI with reviewer approval",
-    category: "Voice AI",
-    client: "Consulting Firm",
+    category: "Meeting minutes",
+    client: "Consulting firm (NDA)",
     problem:
-      "Client meetings left scattered notes. Minutes arrived days late, action items were missed and decisions were disputed.",
+      "Client meetings left scattered notes. Minutes arrived days late, actions were missed and decisions were disputed.",
     solution:
-      "A meeting platform with transcription, speaker separation, structured minutes, reviewer-approved publishing, and CRM and email sync.",
-    // [NEEDS: owner to confirm "same day instead of next week" is still accurate.]
+      "A system that transcribes meetings, labels who spoke, drafts minutes as decisions and actions, and publishes only after a reviewer approves. Approved minutes go to the CRM and email.",
+    // [NEEDS: owner to confirm "same day instead of up to a week" is still accurate.]
     outcome:
-      "Approved minutes go out the same day, where they used to take up to a week. Each decision and action links to its meeting and to the person who approved it. Handed over: the platform, the approval workflow and an attribution test set.",
+      "Approved minutes go out the same day, where they used to take up to a week. Each decision and action links to its meeting and to the person who approved it. Handed over: the system, the approval workflow and a test set for speaker labels.",
     stack: ["Next.js", "FastAPI", "WhisperX", "Postgres", "Redis", "Langfuse"],
     cover: "/products/minutely-2.png",
   },
   {
     slug: "ai-ivr-platform",
-    title: "Voice AI IVR replacement for a call centre",
-    category: "Voice AI",
-    client: "Mid-market Call Center",
+    title: "Replacing a call center's phone menu with a voice agent",
+    category: "Voice agents",
+    client: "Mid-sized call center (NDA)",
     problem:
-      "A legacy IVR contained few calls and frustrated callers. Live agents repeated the same handful of resolutions all day.",
+      "An old press-1 phone menu (IVR) resolved few calls and frustrated callers. Staff repeated the same handful of answers all day.",
     solution:
-      "A real-time voice layer with confidence gating. Answers come from a curated knowledge base, and calls transfer to a person when confidence drops below the threshold.",
+      "A voice agent that answers from an approved knowledge base and checks how sure it is. When it isn't sure enough, the call goes to a person.",
     outcome:
-      "The voice agent resolves the in-scope intents, and other calls reach an agent with the transcript and intent attached. Live agents spend their time on the complex cases. Ops leads get a dashboard of containment and zero-press rates by intent.",
+      "The voice agent resolves the call types in scope, and other calls reach a person with the transcript and reason attached. Staff spend their time on the harder calls. Managers get a dashboard showing, by call type, how many calls it resolved and how many callers pressed zero.",
     stack: ["Twilio", "WhisperX", "FastAPI", "Redis", "Postgres", "Grafana"],
     cover: "",
   },
   {
     slug: "computer-vision-systems",
     title: "On-device face recognition for attendance",
-    category: "Computer Vision",
-    client: "Enterprise IT",
+    category: "Computer vision",
+    client: "Large company, IT department (NDA)",
     problem:
-      "Attendance was verified by hand across several sites. It was slow, error-prone and hard to audit.",
+      "Attendance was checked by hand across several sites. It was slow, inconsistent and hard to audit.",
     solution:
-      "On-device face recognition with anti-spoofing checks, encrypted templates and a central audit log. Built edge-first so sites keep working offline.",
-    // [NEEDS: owner-approved verification latency before quoting a figure; an earlier draft said "sub-second".]
+      "Face recognition that runs on the device at each site, with checks against photos held up to the camera, encrypted face data and a central audit log. Sites keep working when the network drops.",
+    // [NEEDS: owner-approved verification speed before quoting a figure; an earlier draft said "sub-second".]
     outcome:
-      "Verification runs on the device and keeps working through network outages. Every attendance event is auditable, and no plain-text biometric data leaves the device. Handed over: the device build, the liveness tests and the audit log.",
+      "Checks run on the device and keep working through network outages. Every attendance event can be audited, and no readable face data leaves the device. Handed over: the device software, the photo-spoofing tests and the audit log.",
     stack: ["PyTorch", "ONNX Runtime", "FastAPI", "Postgres", "Docker"],
     cover: "",
   },

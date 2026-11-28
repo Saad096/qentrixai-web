@@ -1,7 +1,8 @@
 import { notFound } from "next/navigation";
 import { Section } from "@/components/ui/Section";
 import { Photo } from "@/components/ui/Photo";
-import { CtaBlock } from "@/components/sections/FaqCta";
+import { CtaBlock, CLOSING } from "@/components/sections/FaqCta";
+import { industryPhoto } from "@/components/sections/IndustriesGrid";
 import { DetailHero } from "@/components/sections/detail/DetailHero";
 import { photoPicker } from "@/components/sections/detail/photoPicker";
 import { ProofSection, RelatedSection } from "@/components/sections/service/ServiceSections";
@@ -37,15 +38,117 @@ function industryTitle(slug: string, name: string): string {
   return `AI for ${words.join(" ")}`;
 }
 
+/** Title, meta and H1 per industry, from docs/seo-plan.md (2026-11-27). */
+const SEO: Record<string, { title: string; meta: string; h1: string }> = {
+  "manufacturing": {
+    title: "AI Consulting for Manufacturers",
+    meta: "AI for manufacturers: order and invoice processing into your ERP, visual quality checks and demand forecasts, built around the systems you already run.",
+    h1: "AI consulting for manufacturers",
+  },
+  "property-and-real-estate": {
+    title: "AI for Property Management and Real Estate",
+    meta: "AI for property managers and estate agents: tenant and maintenance calls answered, leases read, and enquiries followed up. Off-the-shelf or custom.",
+    h1: "AI for property management and real estate",
+  },
+  "customer-operations": {
+    title: "AI for Customer Service Operations",
+    meta: "Voice agents, call screening and back-office follow-up for customer teams, with a confidence threshold that passes hard cases to a person.",
+    h1: "AI for customer operations",
+  },
+  "healthcare": {
+    title: "AI Consulting for Healthcare Providers",
+    meta: "AI for clinics and healthcare businesses: scheduling, documentation and patient calls, built with patient-data rules from day one.",
+    h1: "AI for healthcare providers",
+  },
+  "financial-services": {
+    title: "AI for Financial Services Firms",
+    meta: "AI for advisers, lenders and finance teams: document checks, client onboarding and research, with audit trails regulators can follow.",
+    h1: "AI for financial services",
+  },
+  "regulated-industries": {
+    title: "AI for Regulated Industries",
+    meta: "AI built for firms that answer to a regulator: private hosting, access control, audit logs and human approval where decisions matter.",
+    h1: "AI for regulated industries",
+  },
+  "professional-services": {
+    title: "AI for Professional Services Firms",
+    meta: "AI for accountancy, consulting and engineering firms: document review, proposal drafting and knowledge search, without client data leaving your control.",
+    h1: "AI for professional services firms",
+  },
+  "sales-and-revenue": {
+    title: "AI for Sales Teams and Revenue Operations",
+    meta: "AI that researches leads, drafts follow-ups and keeps the CRM current, so salespeople spend their time selling. Built around your pipeline.",
+    h1: "AI for sales and revenue teams",
+  },
+  "enterprise-it-and-workforce": {
+    title: "AI for IT, HR and Internal Teams",
+    meta: "AI for internal teams: helpdesk answers, HR questions, onboarding and staff training on safe AI use, connected to the tools you already have.",
+    h1: "AI for IT and workforce teams",
+  },
+  "consumer-ai": {
+    title: "AI Features for Consumer Apps",
+    meta: "AI features for apps your customers use: assistants, recommendations and voice, with costs per user kept visible and privacy built in.",
+    h1: "AI for consumer products",
+  },
+  "public-sector": {
+    title: "AI for the Public Sector",
+    meta: "AI for public bodies: document handling, enquiries and case work, with transparency, accessibility and data-protection duties designed in.",
+    h1: "AI for the public sector",
+  },
+  "agriculture-and-agritech": {
+    title: "AI for Agriculture and Agritech",
+    meta: "AI for farms and agritech firms: crop and field imagery, yield forecasts and offline tools that work where the signal doesn't.",
+    h1: "AI for agriculture and agritech",
+  },
+  "education-and-learning": {
+    title: "AI for Education and Training Providers",
+    meta: "AI for schools, training firms and learning teams: tutors that cite sources, marking help and course search, with safeguards for learners.",
+    h1: "AI for education and learning",
+  },
+  "saas-and-platform": {
+    title: "Add AI to Your Software Product",
+    meta: "For software companies: AI features added to your product, with cost per customer tracked, quality tests and no lock-in to one AI vendor.",
+    h1: "AI for SaaS and software platforms",
+  },
+  "ai-automation": {
+    title: "AI Business Process Automation",
+    meta: "Find the processes that eat your team's week and automate them with AI: approvals, re-keying, chasing and reports, with people in control.",
+    h1: "AI automation for business processes",
+  },
+  "legal-tech": {
+    title: "AI for Law Firms and Compliance Teams",
+    meta: "AI for law firms and compliance teams: contract review, matter search and intake, private by design and checked against professional rules.",
+    h1: "AI for law firms and compliance teams",
+  },
+  "insurance-tech": {
+    title: "AI for Insurers and Insurance Brokers",
+    meta: "AI for brokers and insurers: claims intake, document extraction and policy questions answered, with every decision logged for review.",
+    h1: "AI for insurance",
+  },
+  "logistics": {
+    title: "AI for Logistics and Distribution",
+    meta: "AI for logistics firms and distributors: emailed orders keyed into your ERP, delivery exceptions handled and demand forecast from your own data.",
+    h1: "AI for logistics and distribution",
+  },
+  "construction": {
+    title: "AI Consulting for Construction Companies",
+    meta: "AI for contractors and builders: tender documents read, quotes and estimates drafted, and site calls answered. Built around your current tools.",
+    h1: "AI for construction companies",
+  },
+};
+
 /**
- * Sectors with no engagement yet. Their intro in industryDetail.ts names
- * the closest shipped work; these are the same pointers, so the page can
- * show that work instead of only naming it.
+ * Sectors with no client work yet. Their intro in industryDetail.ts names
+ * the closest work; these are the same pointers, so the page can show that
+ * work instead of only naming it.
  */
 const CLOSEST: Record<string, { cases: string[]; products: string[] }> = {
   "public-sector": { cases: ["enterprise-document-intelligence"], products: [] },
   logistics: { cases: ["enterprise-document-intelligence"], products: ["documentai"] },
   "agriculture-and-agritech": { cases: ["computer-vision-systems"], products: [] },
+  manufacturing: { cases: ["computer-vision-systems", "enterprise-document-intelligence"], products: ["documentai"] },
+  "property-and-real-estate": { cases: ["ai-ivr-platform"], products: ["voxroute", "nurturhq", "documentai"] },
+  construction: { cases: ["enterprise-document-intelligence"], products: ["documentai", "nurturhq"] },
 };
 
 export async function generateMetadata({ params }: { params: Promise<Params> }) {
@@ -53,8 +156,8 @@ export async function generateMetadata({ params }: { params: Promise<Params> }) 
   const ind = industries.find((i) => i.slug === slug);
   if (!ind) return buildMetadata({ title: "Industry not found", path: `/industries/${slug}` });
   return buildMetadata({
-    title: industryTitle(ind.slug, ind.name),
-    description: industryDetail[ind.slug]?.intro ?? ind.line,
+    title: SEO[ind.slug]?.title ?? industryTitle(ind.slug, ind.name),
+    description: SEO[ind.slug]?.meta ?? industryDetail[ind.slug]?.intro ?? ind.line,
     path: `/industries/${ind.slug}`,
   });
 }
@@ -62,9 +165,10 @@ export async function generateMetadata({ params }: { params: Promise<Params> }) 
 const rule = "border-[color:var(--color-border)]";
 
 /**
- * Evidence is generated from the data, never written into the page. A
- * sector with no case study and no product says so and shows the closest
- * work instead.
+ * Evidence is generated from the data, never written into the page. Only
+ * case studies count as client work: prototypes are our own builds, so a
+ * sector with prototypes but no case study still says it has no client
+ * work yet (audit §4.3), and shows the closest work instead.
  */
 export default async function IndustryPage({ params }: { params: Promise<Params> }) {
   const { slug } = await params;
@@ -73,10 +177,10 @@ export default async function IndustryPage({ params }: { params: Promise<Params>
   const detail = industryDetail[ind.slug];
   if (!detail) notFound();
 
-  const shipped = ind.cases.length + (ind.products?.length ?? 0) > 0;
+  const shipped = ind.cases.length > 0;
   const closest = CLOSEST[ind.slug];
   const caseSlugs = shipped ? ind.cases : (closest?.cases ?? []);
-  const productSlugs = shipped ? (ind.products ?? []) : (closest?.products ?? []);
+  const productSlugs = (ind.products?.length ?? 0) > 0 ? ind.products! : (closest?.products ?? []);
 
   const photos = photoPicker([`ind-${ind.slug}`]);
   const cases = caseSlugs
@@ -108,8 +212,9 @@ export default async function IndustryPage({ params }: { params: Promise<Params>
     .filter((p) => detail.services.includes(p.external ? p.scene : (BLOG_SERVICE[p.scene] ?? "")))
     .slice(0, 4);
 
-  const title = industryTitle(ind.slug, ind.name);
-  const inDomain = title.startsWith("AI for ") ? `in ${title.slice("AI for ".length)}` : "across industries";
+  const domainTitle = industryTitle(ind.slug, ind.name);
+  const title = SEO[ind.slug]?.h1 ?? domainTitle;
+  const inDomain = domainTitle.startsWith("AI for ") ? `in ${domainTitle.slice("AI for ".length)}` : "across industries";
   const forDomain = inDomain === "across industries" ? "across industries" : inDomain.replace(/^in /, "for ");
 
   return (
@@ -136,23 +241,23 @@ export default async function IndustryPage({ params }: { params: Promise<Params>
         ]}
         title={title}
         sub={ind.line}
-        photo={`ind-${ind.slug}`}
-        secondary={{ label: "See case studies", href: cases.length > 0 ? "#work" : "/case-studies" }}
+        photo={industryPhoto(ind.slug)}
+        secondary={{ label: "See client case studies", href: cases.length > 0 ? "#work" : "/case-studies" }}
         facts={[
           {
-            label: "Evidence",
-            value: shipped
-              ? [
-                  ind.cases.length > 0 ? `${ind.cases.length} case ${ind.cases.length === 1 ? "study" : "studies"}` : "",
-                  (ind.products?.length ?? 0) > 0
-                    ? `${ind.products!.length} ${ind.products!.length === 1 ? "product" : "products"} built by us`
-                    : "",
-                ]
-                  .filter(Boolean)
-                  .join(", ")
-              : "Taking first engagements in this sector",
+            label: "Our work here",
+            value: [
+              shipped
+                ? `${ind.cases.length} client case ${ind.cases.length === 1 ? "study" : "studies"}`
+                : "Taking first clients in this sector",
+              (ind.products?.length ?? 0) > 0
+                ? `${ind.products!.length} ${ind.products!.length === 1 ? "prototype" : "prototypes"} of our own`
+                : "",
+            ]
+              .filter(Boolean)
+              .join("; "),
           },
-          { label: "Draws on", value: related.map((s) => s.title).join(", ") },
+          { label: "Services used", value: related.map((s) => s.title).join(", ") },
         ]}
       />
 
@@ -160,7 +265,7 @@ export default async function IndustryPage({ params }: { params: Promise<Params>
       <Section ground="base">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-5">
-            <h2 className="text-3xl text-text">{`What makes AI hard ${inDomain}?`}</h2>
+            <h2 className="text-3xl text-text">{`What's different about AI ${inDomain}?`}</h2>
             <p className="mt-6 max-w-measure text-md text-text-2">{detail.intro}</p>
           </div>
           <ul className="lg:col-span-7 lg:pt-2">
@@ -180,7 +285,7 @@ export default async function IndustryPage({ params }: { params: Promise<Params>
           <div className="lg:col-span-5">
             <h2 className="text-3xl text-text">{`What we build ${forDomain}`}</h2>
             <p className="mt-5 max-w-measure text-md text-text-2">
-              Each system answers to the constraints above before any model is chosen.
+              Each system is designed around the rules above before any AI model is chosen.
             </p>
             {buildPhoto && (
               <Photo
@@ -207,23 +312,23 @@ export default async function IndustryPage({ params }: { params: Promise<Params>
         cases={cases}
         products={owned}
         ground="base"
-        heading={shipped ? `What we've shipped ${inDomain}` : "The closest work we've shipped"}
+        heading={shipped ? `Client work ${inDomain}` : "The closest work we've done"}
         lede={
           shipped
-            ? "Listed from our case studies and our own products, so this page only shows work that exists. Client names are withheld under NDA, and our products are internal showcases, not for sale."
-            : "We're taking first engagements in this sector. These systems use the techniques we'd bring to it."
+            ? "Taken from our case studies and our own prototypes, so this page shows only work that exists. Our contracts keep client names private, and the prototypes are not for sale."
+            : "We haven't done client work in this sector yet. These projects use the methods we'd bring to it. The prototypes are our own builds and not for sale."
         }
       />
 
       <RelatedSection
-        heading="Related services, industries and reading"
+        heading="Related services, industries and articles"
         services={related}
         industries={neighbours}
         insights={reading}
         ground="band"
       />
 
-      <CtaBlock />
+      <CtaBlock {...CLOSING.industry} />
     </>
   );
 }

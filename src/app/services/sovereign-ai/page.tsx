@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Check, X } from "lucide-react";
 import { Section } from "@/components/ui/Section";
-import { CtaBlock } from "@/components/sections/FaqCta";
+import { CtaBlock, CLOSING } from "@/components/sections/FaqCta";
 import { DetailHero } from "@/components/sections/detail/DetailHero";
 import { photoPicker } from "@/components/sections/detail/photoPicker";
 import {
@@ -39,215 +39,205 @@ import { buildMetadata, serviceJsonLd, breadcrumbJsonLd, faqJsonLd } from "@/lib
  */
 const service = services.find((s) => s.slug === "sovereign-ai")!;
 
-const H1 = "On-premise LLM deployment and sovereign AI";
+const H1 = "Private AI that keeps your data in your hands";
 
 export const metadata = buildMetadata({
-  title: "On-premise LLM deployment and sovereign AI",
+  title: "Private AI on Your Own Servers or EU Cloud",
   path: "/services/sovereign-ai",
   description:
-    "Open-weight models served inside your own estate: air-gapped, in your VPC or in an in-country region. Inference stays in your jurisdiction as well as storage.",
+    "AI that runs on your servers or in an EU or UK cloud region, so your data never trains anyone's model. For firms with GDPR or client-secrecy duties.",
 });
 
-/** Attributed on the page, because they are other people's research. */
+/**
+ * Attributed on the page, because they are other people's research. Only
+ * figures from docs/research-2026-11.md §B (decision 16); the earlier
+ * Deloitte and Kyndryl figures weren't in that set and were removed.
+ */
 const EVIDENCE = [
-  { stat: "83%", line: "treat sovereign AI as at least moderately important to strategy", source: "Deloitte, 2026" },
-  { stat: "77%", line: "factor a vendor's country of origin into the purchasing decision", source: "Deloitte, 2026" },
-  { stat: "65%", line: "have already restructured cloud strategy under geopolitical pressure", source: "Kyndryl, 2026" },
+  {
+    stat: "61%",
+    line: "of German firms that considered AI but don't use it name data-protection concerns",
+    source: "Destatis, 2026",
+  },
+  {
+    stat: "60%",
+    line: "of the same firms name unclear legal consequences",
+    source: "Destatis, 2026",
+  },
+  {
+    stat: "53%",
+    line: "of German companies rank legal uncertainty among the biggest barriers to AI",
+    source: "Bitkom, 2025",
+  },
 ];
 
 const COMPARE = [
   {
-    row: "Where the tokens are processed",
-    api: "On the provider's hardware, in whichever region they route to.",
-    sov: "On hardware inside the estate and jurisdiction you chose.",
+    row: "Where your questions are processed",
+    api: "On the supplier's servers, in whichever region they choose.",
+    sov: "On servers in the place and the country you chose.",
   },
   {
-    row: "Network dependency",
-    api: "No connection, no answers.",
-    sov: "Runs air-gapped and keeps working through an outage.",
+    row: "If the internet goes down",
+    api: "It stops answering until the connection is back.",
+    sov: "It keeps working, because it runs on your own network.",
   },
   {
-    row: "Model ownership",
-    api: "Rented access to a model you can't inspect or keep.",
-    sov: "Open weights, your fine-tunes and your artifacts, kept after the engagement.",
+    row: "Who owns the model",
+    api: "You rent access to a model you can't inspect or keep.",
+    sov: "An openly licensed model, plus any tuning on your data, yours to keep.",
   },
   {
-    row: "Cost shape",
-    api: "Per-token and per-seat, growing with use.",
-    sov: "Your own hardware or cloud account, sized against real traffic.",
+    row: "How the cost grows",
+    api: "Per question or per user, rising as use grows.",
+    sov: "Your own servers or cloud account, sized to your real workload.",
   },
   {
-    row: "Audit trail",
-    api: "Whatever the provider chooses to expose.",
-    sov: "Every prompt, retrieved source and answer logged in your systems.",
+    row: "Record of use",
+    api: "Whatever the supplier chooses to show you.",
+    sov: "Every question, source and answer logged in your own systems.",
   },
   {
-    row: "Exit",
-    api: "A rewrite, because the model and the orchestration came together.",
-    sov: "An exit plan written before the build starts.",
+    row: "Leaving",
+    api: "Usually a rebuild, because the model and the software came as one.",
+    sov: "A written exit plan, agreed before the build starts.",
   },
 ];
 
 const STAGES = [
   {
-    title: "Map the jurisdiction before the architecture",
-    body: "Which rules apply, which data classes are in scope, and which sub-processors would touch the path. Your security team reviews this document before any model is chosen.",
-    tools: ["EU AI Act", "GDPR", "DPDP", "sub-processor map"],
+    title: "Agree the rules before the design",
+    body: "Which laws apply, which kinds of data are involved, and which outside companies would handle any of it. Your data-protection or IT lead reviews this before any AI model is chosen.",
+    tools: ["EU AI Act", "GDPR", "UK GDPR", "list of outside processors"],
   },
   {
-    title: "Choose open weights that fit the hardware",
-    body: "Models are tested against your accuracy bar, the licence terms and the GPUs you have or will buy. Quantisation has to pass a quality gate before it ships.",
-    tools: ["Llama", "Mistral", "Qwen", "quality-gated quantisation"],
+    title: "Choose a model that fits your hardware",
+    body: "We test openly licensed models against the accuracy you need, their license terms and the servers you have or plan to buy. A compressed version goes live only if it passes the same quality checks.",
+    tools: ["Llama", "Mistral", "Qwen"],
   },
   {
-    title: "Serve inference on your own hardware",
-    body: "Open-weight models served with vLLM on your GPUs, in your VPC or in an in-country region. Batching and cache reuse are tuned against your own traffic.",
-    tools: ["vLLM", "Kubernetes", "continuous batching"],
+    title: "Run it on servers you control",
+    body: "The model runs on your own servers, in your own cloud account or in a cloud region inside your country, tuned to your real workload.",
+    tools: ["vLLM", "Kubernetes"],
   },
   {
-    title: "Keep retrieval inside the boundary",
-    body: "Documents are chunked and embedded on your machines and indexed in your database. Answers cite the passage they came from, so a reviewer can check them.",
-    tools: ["local embeddings", "Postgres", "citations"],
+    title: "Keep your documents inside",
+    body: "Your documents are prepared and indexed on your own machines. Every answer shows the passage it came from, so a reviewer can check it.",
+    tools: ["Postgres", "source citations"],
   },
   {
-    title: "Add guardrails, access control and audit logs",
-    body: "Input and output filters, retrieval scoped to the person asking, and a trace for every prompt, source and answer. When a regulator asks for evidence, it's one query away.",
-    tools: ["Langfuse", "tenancy isolation", "key management"],
+    title: "Add access rules and an audit log",
+    body: "Staff only get answers from documents they're allowed to see, and every question, source and answer is logged. When an auditor asks for evidence, you can produce it.",
+    tools: ["Langfuse", "access control", "key management"],
   },
   {
-    title: "Operate it, then hand it over",
-    body: "Dashboards, drift checks, a rollback path and a runbook, then a supervised handover. The exit plan from stage one is one your team can carry out.",
-    tools: ["runbook", "rollback path", "exit plan"],
+    title: "Run it, then hand it over",
+    body: "Monitoring, a way to undo any update and written operating instructions, then a supervised handover. The exit plan from step one is one your own team can carry out.",
+    tools: ["operating instructions", "monitoring", "exit plan"],
   },
 ];
 
 const DEPLOYMENTS = [
   {
-    title: "Air-gapped on-premises",
-    body: "Models run on servers inside your facility with no route to the public internet. Nothing goes to a third party, and the system keeps answering when the outside network is down.",
-    fit: "Regulated data, secure facilities, hospitals",
+    title: "On your premises, cut off from the internet",
+    body: "The AI runs on servers inside your building with no route to the public internet. Nothing goes to an outside company, and it keeps answering when the outside network is down.",
+    fit: "Regulated data, secure sites, hospitals",
   },
   {
-    title: "Private VPC",
-    body: "Deployed into your own AWS, GCP or Azure account. Your cloud team keeps networking, identity and keys, and the model endpoints are never public.",
-    fit: "Teams already standardised on one cloud",
+    title: "In your own cloud account",
+    body: "Set up in your own AWS, Google Cloud or Azure account. Your IT team keeps control of access and keys, and the AI is never reachable from the public internet.",
+    fit: "Firms already using one cloud provider",
   },
   {
-    title: "In-country region",
-    body: "A managed deployment in a region inside the jurisdiction that governs the data, with every sub-processor in the path named in the contract.",
-    fit: "Residency obligations without on-prem hardware",
+    title: "In a cloud region in your country",
+    body: "Hosted in a data center inside the country whose rules govern the data, with every outside company in the chain named in the contract.",
+    fit: "Rules on where data is kept, without buying servers",
   },
   {
-    title: "Edge devices",
-    body: "Models quantised and compiled to run on the device, built offline-first with signed model updates. A dropped connection doesn't stop them.",
-    fit: "Cameras, factory lines, field and remote sites",
+    title: "On devices at your sites",
+    body: "The AI runs on the device itself, works without an internet connection and receives signed updates. A dropped connection doesn't stop it.",
+    fit: "Cameras, factory lines and remote sites",
     href: "/services/edge-ai",
   },
 ];
 
-/**
- * Running it yourself is where the cost argument is won or lost, so the page
- * says how. Every figure here belongs to somebody else and is attributed.
- * None of them are our results.
- */
-const ECONOMICS = [
-  {
-    title: "KV cache, the biggest single lever",
-    body: "Past about 32K tokens the KV cache outgrows the model weights in memory, and past 128K it dominates. Paged attention, prefix caching and INT8 or FP8 cache quantisation make a long-context workload fit on hardware you can buy.",
-    note: "Google's TurboQuant reports 3-bit KV at no measured accuracy cost.",
-    source: "TurboQuant, March 2026",
-  },
-  {
-    title: "Route by token budget",
-    body: "Requests differ in size. Route each one to a right-sized pool by its estimated token budget, and keep the large model for the requests that need it. We size the pools against your traffic.",
-    note: "Published pool-routing work reports 17 to 39% GPU reduction at fleet scale.",
-    source: "arXiv 2604.09613",
-  },
-  {
-    title: "P99, because that's what users feel",
-    body: "Median latency looks fine on every dashboard while the slowest request in twenty loses the user. We budget time-to-first-token and inter-token latency separately, and size the prefill budget against your P99 prompt length.",
-    note: "Continuous batching typically buys 3 to 5x throughput on the same hardware.",
-    source: "vLLM continuous batching",
-  },
-  {
-    title: "Small typed models where they fit",
-    body: "Classification, routing, scoring and extraction are decisions with short answers. A small model returning a typed answer with a calibrated confidence handles them faster and far cheaper than a large one.",
-    note: "TypeSafe's Jev quotes 70 to 500ms and $42 per billion input tokens. It's API-only with no open weights, so it can't sit inside an air-gapped boundary. We'll tell you which way that trade falls for you.",
-    source: "TypeSafe AI, September 2026",
-  },
-];
+/* The "serving levers" block (KV cache, P99, token-budget routing) was
+ * removed in the copy rewrite of 2026-11-28: engineering detail with
+ * third-party figures outside docs/research-2026-11.md §B, aimed at the
+ * wrong reader. The inference-engineering page covers the subject. */
 
 /** Terms a security reviewer asks about first, said once, beside the FAQ. */
 const TERMS = [
   {
-    title: "An NDA before the first data share",
-    body: "We sign NDAs routinely, and we'll sign one before you show us a single document.",
+    title: "An NDA before you share any data",
+    body: "We'll sign an NDA before you show us a single document.",
   },
   {
     title: "No training on your data",
-    body: "Your documents, images and logs are used for your project. We keep no licence to reuse them or anything derived from them.",
+    body: "Your documents, images and records are used for your project only. We keep no right to reuse them or anything made from them.",
   },
 ];
 
-/** Questions a security reviewer opens with, four reused verbatim. */
+/** Questions a data-protection or IT lead opens with, four reused verbatim
+    from src/data/faqs.ts (matched on the question text). */
 const PAGE_FAQ_SLUGS = [
-  "Where does our data live, and who can compel it?",
-  "Can you run entirely on-prem or in our VPC?",
-  "Who owns the code, the prompts and the fine-tuned weights?",
-  "How do we avoid being locked to you, or to one model vendor?",
+  "Where is our data processed, and who can see it?",
+  "Can it run on our own servers?",
+  "Who owns what you build?",
+  "How do we avoid being locked in to you, or to one AI supplier?",
 ];
 
 const EXTRA_FAQ = [
   {
-    question: "Which open-weight models do you run?",
+    question: "Which AI models do you run?",
     answer:
-      "We choose per use case, against your accuracy bar, the licence terms and the hardware available. In practice that's usually a Llama, Mistral or Qwen variant served with vLLM. If a hosted model would be better and the data allows it, we'll say so.",
+      "We choose for each use, against the accuracy you need, the license terms and the hardware available. In practice that's usually a model from the Llama, Mistral or Qwen families. If a hosted model would serve you better and your data rules allow it, we'll say so.",
   },
   {
     question: "What hardware do we need?",
     answer:
-      "It depends on the model size, the number of concurrent users or video streams, and your latency target. We size it during design and give you the number before you buy anything. Quantisation often moves a workload onto hardware you already have.",
+      "It depends on the size of the model, how many people or cameras use it at once, and how fast answers must come back. We size it during design and give you the figure before you buy anything. A compressed model often runs on hardware you already have.",
   },
   {
     question: "Who runs it after launch?",
     answer:
-      "Your team, ours, or both. The handover includes the runbook, the dashboards and the rollback path either way, so you can change the arrangement later.",
+      "Your team, ours, or both. Either way the handover includes the written operating instructions, the monitoring and a way to undo any update, so you can change the arrangement later.",
   },
 ];
 
 /** Template sections (research/keywords-2026.md §4.2). */
 const FITS = [
   "Health, financial or personal records with rules on where they may be processed",
-  "Documents, research or pricing you won't send to an external API",
+  "Documents, research or pricing you won't send to an outside AI service",
   "Sites that must keep answering when the outside network is down",
 ];
 const NOT_FIT = [
-  { text: "Your data may legally go to a hosted API and volumes are low. The API will cost less, and we'll say so." },
-  { text: "Nobody will operate the hardware after launch.", href: "/services/managed-ai-services", link: "Managed AI services" },
+  { text: "Your data may legally go to a public AI service and your volumes are low. That will cost less, and we'll say so." },
+  { text: "Nobody will look after the servers after launch.", href: "/services/managed-ai-services", link: "See our managed support" },
 ];
 const PROBLEMS = [
   {
-    q: "We don't want internal documents going to an external API. What are the options?",
-    a: "Open-weight models served inside your estate: air-gapped, in your VPC or in an in-country region. Nothing leaves the boundary you choose.",
+    q: "We don't want internal documents going to an outside AI service. What are the options?",
+    a: "An openly licensed AI model running where you choose: on your premises, in your own cloud account or in a cloud region in your country. Nothing leaves that boundary.",
   },
   {
-    q: "Is self-hosting an LLM cheaper than the API?",
-    a: "Only when the hardware stays busy. We measure your traffic and show where the break-even sits before you buy anything.",
+    q: "Is running our own AI cheaper than paying per use?",
+    a: "Only when the servers stay busy. We measure your real workload and show where the break-even point sits before you buy anything.",
   },
   {
     q: "Our clients need guarantees that their data stays in the country. Can we give one?",
-    a: "Yes, for storage and for processing. Every sub-processor in the request path is named, so the guarantee holds up in a contract.",
+    a: "Yes, for where it's stored and where it's processed. Every outside company in the chain is named, so the promise holds up in a contract.",
   },
   {
     q: "What if a hosted provider changes its terms, its region or its owner?",
-    a: "Your workflow runs on your weights and your hardware, with an exit plan written before the build starts.",
+    a: "Your system runs on your own model and your own servers, with an exit plan written before the build starts.",
   },
 ];
 const COST_DRIVERS = [
-  "Model size, and the GPUs it needs at your latency target",
-  "Concurrent users or video streams at peak",
-  "Air-gapped, private VPC or in-country region",
-  "Who operates it after launch",
+  "The size of the model, and the servers it needs to answer fast enough",
+  "How many people or cameras use it at the busiest time",
+  "Your premises, your own cloud account or a cloud region in your country",
+  "Who looks after it after launch",
 ];
 const TOOLS = ["vLLM", "Kubernetes", "Llama", "Mistral", "Qwen", "Postgres", "Langfuse", "Docker"];
 
@@ -304,7 +294,7 @@ export default function SovereignAiPage() {
             breadcrumbJsonLd([
               { name: "Home", path: "/" },
               { name: "Services", path: "/services" },
-              { name: "Sovereign AI", path: "/services/sovereign-ai" },
+              { name: "Private AI", path: "/services/sovereign-ai" },
             ])
           ),
         }}
@@ -319,12 +309,12 @@ export default function SovereignAiPage() {
         trail={[
           { name: "Home", href: "/" },
           { name: "Services", href: "/services" },
-          { name: "Sovereign AI" },
+          { name: "Private AI" },
         ]}
         title={H1}
-        sub="Open-weight models on hardware you control: air-gapped, in your VPC or in an in-country region, so inference stays in your jurisdiction as well as storage."
+        sub="AI that runs on servers you control: on your premises, in your own cloud account or in a cloud region in your country. Your documents, and the questions staff ask about them, stay where your rules say they must."
         photo={heroPhoto}
-        secondary={{ label: "See case studies", href: "#work" }}
+        secondary={{ label: "See client case studies", href: "#work" }}
       />
 
       <FitSection fits={FITS} notFit={NOT_FIT} ground="base" />
@@ -356,7 +346,7 @@ export default function SovereignAiPage() {
       <Section
         ground="base"
         heading="What we build"
-        lede="Most sovereign projects are retrieval systems: an open model that reads your documents at question time and cites where each answer came from. Every stage runs on hardware you control."
+        lede="Most private AI projects are document search: an openly licensed model reads your documents when a question is asked and shows where each answer came from. Every step runs on hardware you control."
       >
         {/* Six stages in order, so they carry numbers. */}
         <ol className="mt-12 grid gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
@@ -377,15 +367,15 @@ export default function SovereignAiPage() {
             href="/services/rag-enterprise-search"
             className="inline-flex min-h-[44px] items-center text-base font-semibold text-link underline underline-offset-4 hover:no-underline"
           >
-            Read how we build retrieval
+            How AI search over your documents works
           </Link>
         </p>
       </Section>
 
       <Section
         ground="band"
-        heading="Where it can run, and how that differs from an API"
-        lede="The right option depends on your rules, your latency target and who will operate it. Teams often mix them: train in a private cloud, serve on-premises or at the edge."
+        heading="Where it can run, and how that differs from a public AI service"
+        lede="The right option depends on your rules, how fast answers must come back and who will look after it. Firms often mix them, for example tuning in a private cloud and running on their own premises."
       >
         <ul className="mt-10 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
           {DEPLOYMENTS.map(({ title, body, fit, href }) => (
@@ -414,11 +404,11 @@ export default function SovereignAiPage() {
           className="mt-14 overflow-x-auto rounded-lg bg-bg p-2 shadow-1 md:p-6"
           tabIndex={0}
           role="region"
-          aria-label="Public AI API compared with a sovereign deployment"
+          aria-label="Public AI service compared with private AI on your servers"
         >
           <table className="w-full min-w-[720px] border-collapse text-left">
             <caption className="sr-only">
-              Public AI API compared with a sovereign deployment across six dimensions
+              Public AI service compared with private AI on your servers, on six points
             </caption>
             <thead>
               <tr>
@@ -426,10 +416,10 @@ export default function SovereignAiPage() {
                   <span className="sr-only">Dimension</span>
                 </th>
                 <th scope="col" className="w-[39%] px-4 py-4 text-base font-semibold text-muted">
-                  Public AI API
+                  Public AI service
                 </th>
                 <th scope="col" className="w-[39%] px-4 py-4 text-base font-semibold text-text">
-                  Sovereign deployment
+                  Private AI on your servers
                 </th>
               </tr>
             </thead>
@@ -462,33 +452,22 @@ export default function SovereignAiPage() {
         cases={shipped ? [{ study: shipped, photo: shippedPhoto }] : []}
         products={built}
         ground="base"
-        lede="One shipped system is sovereign-shaped: biometrics that never leave the device. The products are internal showcases from the industries where private deployment matters, not for sale."
+        lede="One client system works this way: face recognition that never leaves the device. The prototypes come from sectors where private hosting matters, and none is for sale."
       />
 
       <EngagementSection ground="band" />
 
       <CostSection drivers={COST_DRIVERS} ground="base">
-        <h3 className="mt-16 text-xl text-text">What decides whether owning the hardware pays</h3>
-        <p className="mt-2 max-w-measure text-base text-text-2">
-          Four serving levers, each with the published work behind it. None of these figures are our
-          results.
+        <p className="mt-12 max-w-measure text-base text-text-2">
+          Owning the servers pays only when they stay busy. We measure your real workload first and
+          show you where the break-even point sits.
         </p>
-        <ul className={`mt-6 grid grid-cols-1 border-t ${rule} md:grid-cols-2 md:gap-x-12`}>
-          {ECONOMICS.map(({ title, body, note, source }) => (
-            <li key={title} className={`border-b ${rule} py-7`}>
-              <h4 className="text-lg text-text">{title}</h4>
-              <p className="mt-2 max-w-measure text-base text-text-2">{body}</p>
-              <p className="mt-4 max-w-measure text-base text-text">{note}</p>
-              <p className="mt-1 text-sm text-muted">Source: {source}</p>
-            </li>
-          ))}
-        </ul>
         <p className="mt-8">
           <Link
             href="/services/inference-engineering"
             className="inline-flex min-h-[44px] items-center text-base font-semibold text-link underline underline-offset-4 hover:no-underline"
           >
-            Read how we cut inference cost
+            How we lower the running cost of AI
           </Link>
         </p>
       </CostSection>
@@ -496,13 +475,14 @@ export default function SovereignAiPage() {
       <StackSection tools={TOOLS} ground="band" />
 
       <FaqSection
-        heading="What do security teams ask?"
+        heading="What do data-protection and IT leads ask?"
         faqs={pageFaqs}
         ground="base"
         aside={
           <>
             <p className="mt-5 max-w-measure text-md text-text-2">
-              We answer architecture and data-handling questions before anyone signs anything.
+              We answer questions about where your data goes, and how it&rsquo;s handled, before
+              anyone signs anything.
             </p>
             <dl className={`mt-8 max-w-measure border-t ${rule}`}>
               {TERMS.map((t) => (
@@ -523,7 +503,7 @@ export default function SovereignAiPage() {
         ground="band"
       />
 
-      <CtaBlock />
+      <CtaBlock {...CLOSING.service} />
       <LastUpdated />
     </>
   );

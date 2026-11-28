@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Section } from "@/components/ui/Section";
 import { Photo } from "@/components/ui/Photo";
-import { CtaBlock } from "@/components/sections/FaqCta";
+import { CtaBlock, CLOSING } from "@/components/sections/FaqCta";
 import { DetailHero } from "@/components/sections/detail/DetailHero";
 import { EngagementSection, LastUpdated } from "@/components/sections/service/ServiceSections";
 import { serviceCopy } from "@/components/sections/service/serviceCopy";
@@ -10,28 +10,34 @@ import { GROUP_PHOTOS, INDEX_PHOTOS } from "@/data/servicePhotos";
 import { buildMetadata, breadcrumbJsonLd, itemListJsonLd } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "AI development services: agents, RAG, voice AI",
+  title: "AI Consulting and Implementation Services",
   path: "/services",
   description:
-    "Agentic AI, RAG, voice AI, private LLM deployment and 6-week AI MVPs. 21 services, each delivered with the code, an eval suite, tracing and a runbook.",
+    "Advice, build and support from one team: AI strategy, document processing, voice agents, private AI and automation for established businesses.",
 });
 
-/** One line per group: what a buyer comes to it for. */
+/** One line per group: what an owner comes to it for. Keys follow
+    SERVICE_GROUPS in src/data/services.ts. */
 const GROUP_LINE: Record<string, string> = {
-  "Build AI products": "The system itself: agents, retrieval, voice, documents, vision and the app around them.",
-  "Launch fast": "A first release in six weeks, a plan before you spend, or senior engineers inside your team.",
-  "Run in production": "Where it runs, what it costs to run, and who looks after it once it's live.",
-  "Models, data and reach": "Custom models, forecasting, governance, automation, answer-engine visibility and smart contracts.",
+  "Plan, pilot and staff":
+    "Before you spend much: where AI would pay, a first working version in six weeks, or experienced engineers joining your team.",
+  "Automate the routine work":
+    "Phone calls, emails, paperwork and repeated steps between your systems, handled by AI with a person approving what matters.",
+  "Put your documents and data to work":
+    "Answers from your own files, forecasts from your own history, and AI tuned to how your business writes and works.",
+  "Run it safely":
+    "Where the AI runs, what it costs each month, who checks it, and who looks after it once it's live.",
 };
+
 
 /** "Which one do we need?" in the buyer's words, pointing at one page each. */
 const CHOOSER: { need: string; slug: string }[] = [
-  { need: "Answers from your own documents, with the source attached", slug: "rag-enterprise-search" },
-  { need: "Multi-step work done across your systems, with a person approving what matters", slug: "agentic-ai" },
-  { need: "Calls answered or made, with a clean handoff to a person", slug: "voice-ai" },
-  { need: "Fields pulled out of PDFs, scans and forms into your systems", slug: "nlp-document-ai" },
-  { need: "A first working version in front of users in six weeks", slug: "ai-mvp-development" },
-  { need: "Models and data kept inside your own infrastructure", slug: "sovereign-ai" },
+  { need: "We don't know where AI would pay in our business", slug: "ai-strategy-consulting" },
+  { need: "Staff re-type invoices, orders and forms into our systems", slug: "nlp-document-ai" },
+  { need: "Calls go unanswered, or staff spend the day on the phone", slug: "voice-ai" },
+  { need: "People can't find answers in our own policies and files", slug: "rag-enterprise-search" },
+  { need: "The same steps are repeated across email, CRM and accounts", slug: "agentic-ai" },
+  { need: "Our data can't leave our own servers", slug: "sovereign-ai" },
 ];
 
 export default function ServicesPage() {
@@ -42,7 +48,7 @@ export default function ServicesPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(
-            itemListJsonLd("AI development services", services.map((s) => ({ name: s.title, path: `/services/${s.slug}` })))
+            itemListJsonLd("AI consulting and implementation services", services.map((s) => ({ name: s.title, path: `/services/${s.slug}` })))
           ),
         }}
       />
@@ -62,16 +68,16 @@ export default function ServicesPage() {
       <DetailHero
         size="index"
         trail={[{ name: "Home", href: "/" }, { name: "Services" }]}
-        title="AI development services"
-        sub={`${services.length} services, from a first agent to running it in production. Every engagement ends with the code, an eval suite, tracing and a runbook in your hands.`}
+        title="AI consulting and implementation services"
+        sub={`${services.length} services from one team: advice on where AI would pay, building it into your systems, and looking after it once it's live. At the end, the software, its quality checks and the operating instructions are yours.`}
         photo={INDEX_PHOTOS.services}
-        secondary={{ label: "See case studies", href: "/case-studies" }}
+        secondary={{ label: "See client case studies", href: "/case-studies" }}
       />
 
       <Section
         ground="base"
         heading="Which service do you need?"
-        lede="Start from the outcome. Each line opens the page that delivers it. If yours isn't here, bring it to a call."
+        lede="Start from the problem. Each line opens the service that solves it. If yours isn't here, describe it on a call."
       >
         <ul className="mt-10 grid gap-x-10 border-t border-[color:var(--color-border)] md:grid-cols-2">
           {CHOOSER.map((c) => {
@@ -101,7 +107,7 @@ export default function ServicesPage() {
                   <h2 className="text-3xl text-text">{group}</h2>
                   <p className="mt-4 max-w-measure text-md text-text-2">{GROUP_LINE[group]}</p>
                   <Photo
-                    slug={GROUP_PHOTOS[group]}
+                    slug={GROUP_PHOTOS[group] ?? "code-desk"}
                     small
                     aspect="aspect-[4/3]"
                     sizes="(min-width: 1024px) 30vw, 100vw"
@@ -122,7 +128,7 @@ export default function ServicesPage() {
                       <h3 className="text-xl text-text">{s.title}</h3>
                       <p className="mt-2 text-base text-text-2">{s.short}</p>
                       <span className="mt-auto pt-5 text-sm font-semibold text-link group-hover:underline group-hover:underline-offset-4">
-                        How we build it
+                        What this involves
                       </span>
                     </Link>
                   </li>
@@ -135,7 +141,7 @@ export default function ServicesPage() {
 
       <EngagementSection ground="band" />
 
-      <CtaBlock />
+      <CtaBlock {...CLOSING.servicesIndex} />
       <LastUpdated />
     </>
   );

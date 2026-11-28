@@ -1,18 +1,20 @@
 /**
- * "Built by us": internal products QentrixAI built to prove and test its own
- * engineering. They aren't for sale. `status` must stay truthful, and the
- * copy must match it: a Concept is described as a design, an MVP or Beta as
- * work in progress. No per-product operating metrics are published yet
- * (owner, 2026-11-27). Hidden products (e.g. RoseNode) stay out of this list.
+ * Prototypes: concept builds and demos QentrixAI made to test its own
+ * methods. None is for sale, none has paying customers, and no usage or
+ * result figures are published (owner, 2026-11-27). Hidden products (e.g.
+ * RoseNode) stay out of this list.
+ *
+ * `status` has three honest values (docs/decisions.md #12):
+ *   "Working demo"  runs end to end on demo data (was Live, Beta, Client Delivery)
+ *   "Prototype"     a partial build or an internal tool (was MVP, Internal Framework)
+ *   "Concept"       a design, not a running system
+ *
+ * Copy rules: say what the build shows and what problem it explores; say
+ * what a client version would involve (`roadmap`); never imply customers,
+ * live use or results. Screenshots use demo data; any figures in them are
+ * not real usage.
  */
-export type ProductStatus =
-  | "Live"
-  | "Beta"
-  | "MVP"
-  | "Coming Soon"
-  | "Internal Framework"
-  | "Client Delivery"
-  | "Concept";
+export type ProductStatus = "Working demo" | "Prototype" | "Concept";
 
 export type Product = {
   slug: string;
@@ -42,12 +44,17 @@ export type Product = {
    * browser-chrome plate. Defaults to desktop.
    */
   orientation?: "desktop" | "mobile";
+  /** The business problem the build explores. */
   problem: string;
+  /** What the build does. */
   solution: string;
+  /** Why we built it and what it shows about how we work. */
   novelty: string;
   features: string[];
+  /** Who a client version would suit. */
   targetUsers: string[];
   techStack: string[];
+  /** What a client version would involve. */
   roadmap: string[];
 };
 
@@ -55,9 +62,9 @@ export const products: Product[] = [
   {
     slug: "minutely",
     name: "Minutely",
-    tagline: "Meeting minutes with decisions, actions and owners, approved by a reviewer before they go out.",
-    category: "Meeting Intelligence Platform",
-    status: "Beta",
+    tagline: "A working demo that drafts meeting minutes with decisions, actions and owners, for a reviewer to approve before they go out.",
+    category: "Meeting minutes",
+    status: "Working demo",
     cover: "/images/products/minutely-1.webp",
     coverMode: "image",
     gallery: [
@@ -66,24 +73,24 @@ export const products: Product[] = [
       "/images/products/minutely-4.webp",
     ],
     problem:
-      "Meetings produce decisions, actions and follow-ups that get lost across notes, recordings and side chats. Teams either redo the work or skip the follow-through.",
+      "Meetings produce decisions and actions that get lost between notes, recordings and side conversations. Minutes arrive late, and nobody is sure who agreed to what.",
     solution:
-      "Minutely joins a meeting, transcribes it with speaker labels, and drafts structured minutes: decisions, actions, owners and deadlines. A reviewer approves the draft before it's published.",
+      "Minutely transcribes a meeting, labels who said what, and drafts minutes listing decisions, actions, owners and deadlines. A reviewer edits and approves the draft before anything is sent.",
     novelty:
-      "We built it to test speaker attribution, structured extraction and approval flows on real meeting audio. It adds a reviewer step and an ASR accuracy dashboard, and sends actions to a task tracker. It's in beta.",
+      "We built it to test the hard parts of meeting minutes: getting the speaker right, turning talk into a list of actions, and making approval part of the flow. It runs on demo recordings.",
     features: [
-      "Multilingual transcription with Whisper and WhisperX",
-      "Speaker diarization and segment-level edits",
-      "Structured minutes: decisions, actions, owners and deadlines",
-      "Approval workflow with reviewer roles",
-      "ASR and TTS benchmarking dashboard",
-      "Integrations: Slack, email, task trackers",
+      "Transcription in several languages",
+      "Speaker labels you can correct",
+      "Minutes as decisions, actions, owners and deadlines",
+      "An approval step with reviewer roles",
+      "A dashboard comparing transcription accuracy",
+      "Sending to email, Slack and task lists",
     ],
     targetUsers: [
-      "Operations and PMO teams",
-      "Consulting firms with client meeting cadence",
+      "Accountancy and consulting firms",
+      "Operations and project offices",
+      "Boards and management teams",
       "Recruitment and sales teams",
-      "Engineering leadership running weekly reviews",
     ],
     techStack: [
       "Next.js",
@@ -96,18 +103,18 @@ export const products: Product[] = [
       "Langfuse",
     ],
     roadmap: [
-      "Live transcription mode for in-room meetings",
-      "Custom minutes templates per department",
-      "Voice agent for pre-meeting prep and post-meeting recap calls",
-      "On-prem deployment for regulated industries",
+      "Your own minutes templates for each department or client",
+      "Actions written into your task or practice-management system",
+      "Hosting on your own servers where meetings are confidential",
+      "Vocabulary tuned to your client names and terms",
     ],
   },
   {
     slug: "neuromesh",
     name: "NeuroMesh",
-    tagline: "Our internal LangGraph framework for agents with typed tools, approvals and full tracing.",
-    category: "Agentic AI Framework",
-    status: "Internal Framework",
+    tagline: "Our internal framework for building AI agents, with approval steps and a full record of every action.",
+    category: "AI agent framework",
+    status: "Prototype",
     cover: "/images/products/neuromesh-1.webp",
     coverMode: "image",
     gallery: [
@@ -115,36 +122,36 @@ export const products: Product[] = [
       "/images/products/neuromesh-2.webp",
     ],
     problem:
-      "Multi-agent systems are often stitched together from brittle prompts, manual state and hand-rolled retries. They're hard to debug and harder to maintain.",
+      "AI agents, software that works through multi-step tasks, are often stitched together from loose instructions and improvised error handling. They're hard to check and harder to maintain.",
     solution:
-      "NeuroMesh is our internal framework on top of LangGraph for stateful, traceable agent teams. It standardises tool contracts, retries, approval checkpoints and tracing across our agent work.",
+      "NeuroMesh is the set of building blocks we start agent projects from. It standardizes how an agent's actions are defined, retried, approved and recorded.",
     novelty:
-      "We built it so every agent project starts from the same tested parts. Each run is stored with its versioned prompts, tool calls and results, and can be replayed end to end. It isn't sold separately.",
+      "We built it so every agent project starts from the same tested parts. Each run is stored with its instructions, actions and results, and can be replayed step by step. It's an internal tool and isn't sold.",
     features: [
-      "Stateful agent graphs with checkpointing",
-      "Tool registry with typed input/output schemas",
-      "Human-in-the-loop approval nodes",
-      "Built-in retries, timeouts and circuit breakers",
-      "First-class evaluation harness",
-      "Langfuse and LangSmith tracing built in",
+      "Agents that remember where they are in a task",
+      "Clearly defined actions with fixed inputs and outputs",
+      "Approval steps before important actions",
+      "Retries, time limits and safe stops",
+      "Built-in quality tests",
+      "A full record of every run",
     ],
     targetUsers: [
-      "QentrixAI engineers on agent projects",
+      "Our own engineers on agent projects",
       "Client agent systems we build and hand over",
     ],
     techStack: ["LangGraph", "LangChain", "Python", "FastAPI", "Postgres", "Redis", "Langfuse"],
     roadmap: [
-      "Visual graph editor for non-engineers",
-      "Marketplace of typed tool integrations",
-      "Multi-tenant agent runtime for SaaS use cases",
+      "In a client project, these parts are built into your system and handed over with it",
+      "Actions connected to your own CRM, ERP or ticket system",
+      "Approval steps placed where your own sign-off rules require",
     ],
   },
   {
     slug: "salespire",
     name: "SalesPire",
-    tagline: "A sales assistant MVP: lead enrichment, drafted outreach and pipeline health in one view.",
-    category: "Sales Automation",
-    status: "MVP",
+    tagline: "A sales assistant prototype that researches leads, drafts follow-ups and flags stalled deals.",
+    category: "Sales assistant",
+    status: "Prototype",
     cover: "/images/products/salespire-1.webp",
     coverMode: "image",
     gallery: [
@@ -153,33 +160,33 @@ export const products: Product[] = [
       "/images/products/salespire-3.webp",
     ],
     problem:
-      "Sales teams lose hours to manual enrichment, follow-up writing and pipeline upkeep. Generic AI tools send bland messages that miss the account's context.",
+      "Salespeople lose hours researching leads, writing follow-ups and updating the CRM. Generic AI tools write bland emails that miss what matters about the account.",
     solution:
-      "SalesPire combines lead enrichment, drafted outreach grounded in each lead, and a pipeline view that flags stuck deals, missing actions and a suggested next step.",
+      "SalesPire researches each lead from public sources, drafts a follow-up based on what it found, and shows which deals are stuck and what to do next.",
     novelty:
-      "We built it as an MVP to test grounded drafting and CRM write-back. Each draft draws on the lead's public footprint and the rep's voice, and a person approves it before it's sent.",
+      "We built it to test two things: drafts based on facts about the account, and writing results back into the CRM. A person approves every draft before it's sent.",
     features: [
-      "Lead enrichment from public sources",
-      "Drafted outreach grounded in lead context",
-      "Pipeline health scoring",
-      "Next-best-action recommendations",
-      "CRM sync (HubSpot, Salesforce, Pipedrive)",
-      "Tone-matching to the rep's voice",
+      "Lead research from public sources",
+      "Follow-up drafts based on the lead's details",
+      "A view of which deals have stalled",
+      "A suggested next step for each deal",
+      "Connection to HubSpot, Salesforce or Pipedrive",
+      "Drafts written in the salesperson's own style",
     ],
-    targetUsers: ["B2B SaaS sales teams", "Agencies running outbound", "SDR and BDR teams"],
+    targetUsers: ["Business-to-business sales teams", "Account managers", "Firms running outbound sales"],
     techStack: ["Next.js", "FastAPI", "LangChain", "Postgres", "Pinecone", "Redis", "Docker"],
     roadmap: [
-      "Voice AI follow-up calls",
-      "Auto-A/B testing on outreach variants",
-      "Multi-channel sequences across email, LinkedIn and WhatsApp",
+      "Connection to your own CRM and email",
+      "Research rules agreed with your sales leadership",
+      "Approval and sending rules that match your compliance policy",
     ],
   },
   {
     slug: "ala",
     name: "ALA",
-    tagline: "An interfaith learning assistant: sourced facts first, reflections only when you ask.",
-    category: "Responsible Conversational AI",
-    status: "Beta",
+    tagline: "A working demo of a learning assistant that gives sourced facts first, and reflections only when asked.",
+    category: "Learning assistant with sources",
+    status: "Working demo",
     cover: "/images/products/ala-1.webp",
     coverMode: "image",
     gallery: [
@@ -189,24 +196,24 @@ export const products: Product[] = [
       "/images/products/ala-4.webp",
     ],
     problem:
-      "Off-the-shelf chatbots handle religious, cultural and ethical questions badly. They invent details, flatten nuance and default to one tradition's voice. The answers are often wrong, disrespectful or oversimplified.",
+      "General chatbots handle religious, cultural and ethical questions badly. They invent details, flatten nuance and default to one tradition's view.",
     solution:
-      "ALA gives a sourced, factual answer first, and adds faith-based or secular reflection only on request. Every response comes from a curated corpus and says when a question is outside its scope.",
+      "ALA answers interfaith questions with sourced facts first, and adds faith-based or secular reflection only on request. It answers only from approved sources and says when a question is outside them.",
     novelty:
-      "We built it to test retrieval and refusal design on sensitive subjects. Retrieval is scoped per tradition and region so sources don't blend. Answers come in two stages, facts then optional reflection, with sources shown in the interface. It's in beta.",
+      "We built it to test how an assistant should handle sensitive subjects: keeping sources from different traditions apart, showing every source, and refusing when it can't answer properly. The same approach applies to any assistant that must stay within approved material.",
     features: [
-      "Neutral facts first, optional reflective layer on request",
-      "Multi-tradition retrieval with per-source provenance",
-      "Multi-region and multilingual support",
-      "Inline citations and transparent source attribution",
-      "Sensitive-topic guardrails with human-review hooks",
-      "Scholar-mode for longer, fully-cited responses",
+      "Facts first, reflection only on request",
+      "Sources kept separate by tradition and region",
+      "Answers in several languages",
+      "The source shown with every answer",
+      "Safeguards on sensitive topics, with a route to a person",
+      "Longer answers with full references on request",
     ],
     targetUsers: [
-      "Researchers and students of comparative religion",
-      "Multi-faith community platforms",
-      "Cultural and heritage organisations",
-      "Educators preparing nuanced curricula",
+      "Schools, colleges and training providers",
+      "Faith and community organizations",
+      "Cultural and heritage organizations",
+      "Any organization whose assistant must stay within approved material",
     ],
     techStack: [
       "Next.js",
@@ -218,17 +225,16 @@ export const products: Product[] = [
       "Langfuse",
     ],
     roadmap: [
-      "Regional dialect coverage (Urdu, Arabic, Bahasa, Swahili, Hindi, Turkish)",
-      "Voice-mode reflective answers",
-      "Editorial dashboard for tradition curators",
-      "Public source-attribution graph",
+      "Your own approved material as the only source",
+      "Refusal and escalation rules agreed with your editors",
+      "A dashboard for the people who approve the material",
     ],
   },
   {
     slug: "multiagent-chatbot",
     name: "MultiAgent Chatbot",
-    tagline: "A concept for one personal assistant whose study, health, finance and growth agents share context.",
-    category: "Consumer Multi-Agent Platform",
+    tagline: "A concept for one personal assistant whose study, health, finance and growth helpers share what they know.",
+    category: "Personal assistant concept",
     status: "Concept",
     cover: "/images/products/multiagent-1.webp",
     coverMode: "image",
@@ -236,56 +242,56 @@ export const products: Product[] = [
       "/images/products/multiagent-1.webp",
     ],
     problem:
-      "Most personal AI tools are single-purpose chatbots. Users end up juggling tabs for study help, fitness, finance, and personal growth, and none of the contexts talk to each other.",
+      "Most personal AI tools do one thing. People juggle separate apps for study, fitness, money and personal goals, and none of them know about the others.",
     solution:
-      "The concept is one multimodal app with specialised agents for study, health, finance and personal growth. They'd share one user context so advice stays consistent across them.",
+      "The concept is one app with separate AI helpers for study, health, finance and personal growth. They would share one picture of the user, so their advice stays consistent.",
     novelty:
-      "This is a concept, used to explore shared long-term memory across specialised agents. In the design, study load would shape the health coach's pacing, and no user data would leave the platform.",
+      "This is a design, not a running system. It explores how several specialized assistants could share memory safely, for example letting a heavy study week shape the fitness plan, with user data kept on the platform.",
     features: [
-      "Specialised agents per life domain",
-      "Shared long-term user memory",
-      "Multimodal inputs (voice, image, text)",
-      "Goal tracking and weekly reviews",
-      "Local-first storage options for privacy",
+      "A separate helper for each area of life",
+      "Shared memory across the helpers",
+      "Voice, photo and text input",
+      "Goals and weekly reviews",
+      "An option to keep data on the device",
     ],
-    targetUsers: ["Students", "Knowledge workers", "Early-career professionals"],
+    targetUsers: ["Students", "Office workers", "Early-career professionals"],
     techStack: ["Next.js", "FastAPI", "LangGraph", "Qdrant", "Postgres", "WhisperX"],
     roadmap: [
-      "Shared family or group spaces",
-      "Wearable integrations with Apple Health and Fitbit",
-      "Custom agent marketplace",
+      "A working prototype before any client build",
+      "Privacy design reviewed before any personal data is stored",
+      "The same shared-memory design applied to staff or customer assistants",
     ],
   },
   {
     slug: "documentai",
     name: "DocumentAI",
-    tagline: "Document search and extraction with cited answers and role-based access.",
-    category: "RAG & Knowledge Platform",
-    status: "Client Delivery",
+    tagline: "A working demo of document search and data extraction, with sources shown and access controlled by role.",
+    category: "Document search",
+    status: "Working demo",
     cover: "/images/products/documentai-1.webp",
     coverMode: "image",
     gallery: [
       "/images/products/documentai-1.webp",
     ],
     problem:
-      "Large organisations hold contracts, SOPs, manuals and tickets that keyword search can't find by meaning. Off-the-shelf chat tools answer without reliable sources.",
+      "Contracts, procedures, manuals and tickets pile up where keyword search can't find them by meaning. General chat tools answer without reliable sources.",
     solution:
-      "A retrieval platform with hybrid search (BM25 and dense vectors), structured extraction, cited answers, and access controls per document and per role.",
+      "DocumentAI searches documents by meaning and by exact terms, pulls out key fields, and answers questions with the source passage shown. Each user sees only the documents their role allows.",
     novelty:
-      "We built it from client delivery work on document retrieval. A retrieval eval suite runs on every change and reports precision, recall and grounding rate.",
+      "It's our own build of the methods described in our document search case study. Accuracy tests run on every change and check whether the right passage was found.",
     features: [
-      "Hybrid retrieval: BM25, vectors and re-ranking",
-      "Structured extraction from PDFs, scans, contracts",
-      "Citation-grounded answers",
-      "Role-based document access",
-      "Retrieval eval suite and quality dashboard",
-      "Cloud-agnostic deployment",
+      "Search by meaning and by exact terms",
+      "Data pulled from PDFs, scans and contracts",
+      "The source passage shown with every answer",
+      "Access controlled by role and by document",
+      "Accuracy tests and a quality dashboard",
+      "Runs in any major cloud or on your own servers",
     ],
     targetUsers: [
       "Legal and compliance teams",
-      "Engineering knowledge bases",
-      "Customer support deflection",
-      "Regulated teams in finance and healthcare",
+      "Accountancy and professional-services firms",
+      "Customer service teams",
+      "Regulated firms in finance and healthcare",
     ],
     techStack: [
       "FastAPI",
@@ -297,41 +303,42 @@ export const products: Product[] = [
       "Langfuse",
     ],
     roadmap: [
-      "Multi-tenant SaaS edition",
-      "Native Microsoft Teams and Slack assistants",
-      "Fine-tuned re-rankers per domain",
+      "Your own documents and access rules from your existing logins",
+      "Accuracy tested on a set of real questions from your staff",
+      "Hosting in your own cloud account or on your servers",
+      "Answers available inside Microsoft Teams or Slack",
     ],
   },
   {
     slug: "voxroute",
     name: "VoxRoute",
-    tagline: "A voice agent that replaces IVR menus, answers known intents and hands off when unsure.",
-    category: "Voice AI Platform",
-    status: "Client Delivery",
+    tagline: "A working demo of a voice agent that replaces press-1 phone menus, answers common requests and hands over when unsure.",
+    category: "Phone answering",
+    status: "Working demo",
     cover: "/images/products/voxroute-1.webp",
     coverMode: "image",
     gallery: [
       "/images/products/voxroute-1.webp",
     ],
     problem:
-      "Legacy IVRs frustrate callers and dump everyone into long queues. Live agents repeat the same handful of resolutions all day.",
+      "Press-1 phone menus frustrate callers and push everyone into the same queue. Staff spend the day repeating the same handful of answers.",
     solution:
-      "A voice layer that detects the caller's intent, answers from a knowledge base, and escalates when it can't resolve the call. Call analytics and CRM sync are included.",
+      "VoxRoute works out why someone is calling, answers from an approved knowledge base, and transfers the call to a person when it can't resolve it.",
     novelty:
-      "We built it from client delivery work on IVR replacement. Turn-taking is tuned for noisy phone lines. When confidence drops below the threshold, the call goes to a person with the transcript attached.",
+      "It's our own build of the approach described in our call center case study. It's tuned for noisy phone lines, and when it's unsure the call goes to a person with the transcript attached.",
     features: [
-      "Streaming ASR and TTS conversation layer",
-      "Intent detection and knowledge-grounded answers",
-      "Escalation to human agents with context",
-      "Call analytics dashboard",
-      "Twilio and SIP integrations",
-      "Multilingual support",
+      "Natural conversation in place of a menu",
+      "Answers from an approved knowledge base",
+      "Transfer to staff with the call details attached",
+      "Reports by type of call",
+      "Works with Twilio and standard phone systems",
+      "Several languages",
     ],
     targetUsers: [
-      "Mid-market call centers",
-      "Recruitment agencies (voice screening)",
-      "Healthcare and clinic appointment lines",
-      "Telco support",
+      "Call centers and customer service teams",
+      "Property managers and letting agents",
+      "Clinic and practice appointment lines",
+      "Recruitment firms running screening calls",
     ],
     techStack: [
       "Twilio",
@@ -343,17 +350,17 @@ export const products: Product[] = [
       "Docker",
     ],
     roadmap: [
-      "Outbound campaign agents",
-      "Whisper-based fraud-pattern detection",
-      "Native CRM connectors for HubSpot and Salesforce",
+      "Your own call types, scripts and knowledge base",
+      "Connection to your phone system, CRM and booking calendar",
+      "Call announcements and recording rules set by your adviser",
     ],
   },
   {
     slug: "voicebot",
     name: "Realtime Voice Bot",
-    tagline: "A streaming voice-to-voice assistant that stops talking when you interrupt it.",
-    category: "Conversational Voice AI",
-    status: "MVP",
+    tagline: "A voice assistant prototype that stops talking when you interrupt it, as a person would.",
+    category: "Voice assistant",
+    status: "Prototype",
     cover: "/images/products/voicebot-1.webp",
     coverMode: "image",
     gallery: [
@@ -361,24 +368,24 @@ export const products: Product[] = [
       "/images/products/voicebot-2.webp",
     ],
     problem:
-      "Many voice assistants feel slow and robotic, or answer confidently and wrongly. Voice features need a layer that responds fast enough to feel natural and still stays grounded.",
+      "Many voice assistants feel slow and robotic, or answer confidently and wrongly. A voice feature has to reply fast enough to feel natural and still stay accurate.",
     solution:
-      "A streaming voice-to-voice bot that transcribes live audio, reasons with an LLM and replies with streaming TTS. It keeps context across turns and logs audio and transcript for review.",
+      "The bot listens, works out a reply and speaks it while the user is still in the conversation. It keeps track of what was said and saves the audio and transcript for review.",
     novelty:
-      "We built it as an MVP to test turn-taking and interruption on real-world audio. The bot stops talking when the user starts. The same core can run behind a phone line, a web widget, a kiosk or a mobile app.",
+      "We built it to test turn-taking on real-world audio: the bot stops speaking as soon as the user starts. The same core could sit behind a phone line, a website, a kiosk or an app.",
     features: [
-      "Streaming ASR with speaker turn detection",
-      "Streaming TTS with natural voice options",
-      "Interruption handling (the bot yields when you speak)",
-      "Audio and transcript replay for every conversation",
-      "Swappable LLM backend: GPT-4o, Claude, Gemini or Llama",
-      "Web widget, phone, and kiosk deployment targets",
+      "Live speech recognition that notices when the speaker changes",
+      "Natural-sounding voice replies",
+      "Stops talking when the user speaks",
+      "Audio and transcript saved for every conversation",
+      "A choice of AI model: GPT-4o, Claude, Gemini or Llama",
+      "Website, phone and kiosk versions",
     ],
     targetUsers: [
-      "Product teams adding voice to web apps",
-      "Customer support and concierge lines",
-      "Education and language-learning platforms",
-      "Accessibility-first product builders",
+      "Businesses adding voice to a website or app",
+      "Reception and concierge lines",
+      "Training and language-learning providers",
+      "Services designed for people who prefer to speak",
     ],
     techStack: [
       "Python",
@@ -390,18 +397,17 @@ export const products: Product[] = [
       "Docker",
     ],
     roadmap: [
-      "Persistent multi-session memory",
-      "Tool calls from voice: search, lookup and transactions",
-      "Multilingual code-switching mid-conversation",
-      "On-device variant for privacy-sensitive deployments",
+      "Lookups in your own systems during the conversation",
+      "Several languages, including switching mid-conversation",
+      "A version that runs on the device where privacy requires it",
     ],
   },
   {
     slug: "medaculous",
     name: "Medaculous",
-    tagline: "Clinical companion for learning, practice and patient care.",
-    category: "Health AI",
-    status: "Live",
+    tagline: "A working demo of a clinical reference app for learning and study. It isn't a medical device and isn't for patient care.",
+    category: "Clinical learning companion",
+    status: "Working demo",
     cover: "/images/products/medaculous/1.webp",
     coverMode: "image",
     orientation: "mobile",
@@ -419,77 +425,78 @@ export const products: Product[] = [
       "/images/products/medaculous/11.webp",
     ],
     problem:
-      "A clinician on a ward round needs a differential, a drug dose and a guideline within the same two minutes. Usually those live in three different places.",
+      "Medical students and trainees look up a condition, a drug and a guideline in three different places. Reference material that disagrees with itself makes learning harder.",
     solution:
-      "One mobile companion with disease topics by body system, symptom workups with differentials, and symptom-based drug suggestions. It also has a formulary with interactions, notes, clinical calculators, a knowledge hub and a ward dashboard.",
+      "One mobile app with disease topics by body system, symptom workups, a drug reference with interactions, calculators, notes and a study planner. An AI assistant explains topics using the app's own content.",
     novelty:
-      "We built it to test grounded answers in a clinical setting. The assistant answers from the same structured content as the rest of the app, so an explanation and its formulary entry agree. Core content is cached on the device for low-signal wards.",
+      "We built it to test whether an assistant can stay consistent with a structured reference: its explanations come from the same content as the rest of the app. Core content is stored on the phone so it works with a weak signal.",
     features: [
-      "Systems and disease topics across all body systems",
-      "Symptom workup with differentials, red flags and investigations",
-      "Symptom-based drug recommendations with safety checks",
-      "Formulary: indications, doses, contraindications, interactions",
-      "Medaculous AI for explanations and decision support",
-      "Clinical calculators at the point of care",
-      "Notes with rich text, images and drawings",
-      "Ward Companion for patients, tasks and handovers",
-      "Exam Planner for study tracking",
+      "Disease topics across all body systems",
+      "Symptom workups with possible causes and warning signs",
+      "Drug reference with doses, cautions and interactions",
+      "An AI assistant that explains from the app's own content",
+      "Clinical calculators",
+      "Notes with text, images and drawings",
+      "An exam and study planner",
     ],
-    targetUsers: ["Junior doctors", "Medical students", "Ward teams", "Clinical educators"],
+    targetUsers: ["Medical students", "Clinical educators", "Training programs"],
     techStack: ["React Native", "FastAPI", "Postgres", "Retrieval + re-ranking", "On-device cache"],
     roadmap: [
-      "Institution-wide deployments with local formularies",
-      "Handover export into hospital systems",
-      "Offline-first sync for low-signal wards",
+      "Your own approved content and local guidance as the source",
+      "Clinical and regulatory review before any use in patient care",
+      "Offline use that syncs when the connection returns",
     ],
   },
   {
     slug: "nurturhq",
     name: "NurtureHQ",
-    tagline: "Answers calls 24/7, books the job and follows up.",
-    category: "AI Receptionist",
-    status: "Live",
+    tagline: "A working demo of a phone receptionist that answers calls, books the job and follows up.",
+    category: "Phone answering",
+    status: "Working demo",
     cover: "/images/products/nurturhq-1.webp",
     coverMode: "image",
     gallery: ["/images/products/nurturhq-1.webp", "/images/products/nurturhq-2.webp"],
     problem:
-      "Small businesses miss calls outside working hours, and a missed call is often a booking for the next firm on the list. Calls during the day interrupt the work with the same questions about hours and prices. Answering services catch the call, but someone still retypes the details into the CRM.",
+      "Small and mid-sized businesses miss calls outside working hours, and a missed call is often a job for the next firm on the list. During the day, the same questions about prices and availability interrupt the work.",
     solution:
-      "A voice receptionist that answers calls at any hour and handles routine questions itself. Urgent calls get a warm transfer or a priority alert. Bookings go into the existing calendar and CRM with a call summary and lead tags. Callers who don't book get an SMS and a follow-up sequence, and finished jobs get a review request.",
+      "A voice receptionist that answers at any hour, handles routine questions, and books jobs into the calendar and CRM with a call summary. Urgent calls are transferred or flagged. Callers who don't book get a text and a follow-up.",
     novelty:
-      "We built it to test a voice agent that runs a whole sequence after the call. Booking, reminder, follow-up and review request are one flow. That's where enquiries that didn't book on the first call get recovered.",
+      "We built it to test a voice agent that carries on after the call: booking, reminder, follow-up and review request in one flow. The screenshots show demo data, not real calls or reviews.",
     features: [
-      "24/7/365 voice reception, including nights, weekends and holidays",
-      "Resolves service and pricing questions without interrupting the owner",
-      "Warm transfer and priority alerts when a call needs a person",
-      "Bookings, call summaries and lead tags written into the existing CRM",
-      "Follow-up SMS within a minute, then a nurture sequence",
-      "Automated review requests once a job is marked complete",
+      "Calls answered at any hour, including weekends",
+      "Common questions about services and prices handled",
+      "Transfer or an urgent alert when a call needs a person",
+      "Bookings and call summaries written into your calendar and CRM",
+      "A follow-up text for callers who didn't book",
+      "A review request once a job is marked complete",
     ],
     targetUsers: [
-      "Home services and trades taking booked work",
+      "Trades and home-service firms",
+      "Property managers and letting agents",
       "Clinics and practices with a front desk",
-      "Any small business losing after-hours enquiries",
+      "Any business losing out-of-hours enquiries",
     ],
     techStack: [
-      "Streaming ASR/TTS",
-      "LLM intent and FAQ resolution",
+      "Streaming speech recognition and voice",
+      "AI intent and FAQ handling",
       "Twilio",
       "Google Calendar and Outlook sync",
       "CRM webhooks",
       "Next.js",
     ],
     roadmap: [
-      "Multilingual reception on the same number",
-      "Per-caller history so a repeat caller is recognised",
+      "Your own call scripts, prices and opening hours",
+      "Connection to your phone number, calendar and CRM",
+      "Text-message and recording rules checked for your country",
+      "Repeat callers recognized from your customer records",
     ],
   },
   {
     slug: "fintelia",
     name: "Fintelia",
-    tagline: "Calculators, investment planning and a market feed in one workspace, with every figure showing its working.",
-    category: "Financial services AI",
-    status: "Beta",
+    tagline: "A working demo of a financial planning workspace where every figure shows how it was worked out.",
+    category: "Financial planning",
+    status: "Working demo",
     cover: "/images/products/fintelia-1.webp",
     coverMode: "image",
     gallery: [
@@ -498,24 +505,23 @@ export const products: Product[] = [
       "/images/products/fintelia-3.webp",
     ],
     problem:
-      "Choosing a deductible, an investment plan or a retirement path means pulling data from portals, PDFs and news. Most tools cover one slice and leave the user to join the rest. General chatbots get the maths wrong.",
+      "Choosing an insurance excess, an investment plan or a retirement path means pulling figures from portals, PDFs and news. Most tools cover one piece, and general chatbots get the arithmetic wrong.",
     solution:
-      "Fintelia is one workspace with three connected modules. Calculators cover deductibles, ROI, tax and claim decisions. The Planner builds goal-based plans from a risk profile. Market Intelligence is a personal-finance feed with sentiment and a daily digest.",
+      "Fintelia puts calculators, goal-based planning and a personal-finance news digest in one workspace. The three parts share one profile, so the calculators reflect the goals set in the planner.",
     novelty:
-      "We built it to test traceable numbers in an AI product. The modules share one user context, so calculator results reflect the goals set in the Planner. Every figure shows its calculation path and assumptions. It's in beta.",
+      "We built it to test numbers you can trace in an AI product. The arithmetic is done by fixed formulas, not by the AI, and every figure shows its calculation and assumptions.",
     features: [
-      "Deductible optimiser with scenario analysis",
-      "ROI, tax, and claim-decision calculators",
-      "Goal-based investment planning with risk profiling",
-      "Personal-finance market intelligence feed",
-      "Daily digest with sentiment and topic-level signals",
-      "Answers that show their calculation path",
+      "Insurance excess comparison with scenarios",
+      "Return, tax and claim calculators",
+      "Goal-based investment planning with a risk profile",
+      "A personal-finance news digest",
+      "A daily summary by topic",
+      "Every figure shows its calculation",
     ],
     targetUsers: [
-      "Insurance buyers comparing plans",
-      "Retail investors and personal-finance enthusiasts",
-      "Independent financial advisors",
-      "Insurance and fintech product teams",
+      "Independent financial advisers",
+      "Insurance brokers",
+      "Finance and insurance product teams",
     ],
     techStack: [
       "Next.js",
@@ -527,10 +533,9 @@ export const products: Product[] = [
       "Pinecone",
     ],
     roadmap: [
-      "Bank and broker account connectors via Plaid and Tink",
-      "Portfolio-aware market alerts",
-      "Tax rules for the US, UK, EU, Pakistan and the GCC",
-      "Advisor-mode with client-facing reports",
+      "Your own products, rates and calculation rules",
+      "Tax and advice rules for the markets you serve",
+      "Client-facing reports reviewed by your compliance team",
     ],
   },
 ];

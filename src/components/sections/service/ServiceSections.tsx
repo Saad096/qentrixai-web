@@ -37,7 +37,7 @@ export function FitSection({
     <Section ground={ground} heading="When this fits, and when it doesn't">
       <div className="mt-10 grid gap-6 lg:grid-cols-2">
         <div className="rounded-lg bg-surface p-7 md:p-9">
-          <h3 className="text-xl text-text">It fits when</h3>
+          <h3 className="text-xl text-text">It fits if</h3>
           <ul className="mt-5 space-y-4">
             {fits.map((f) => (
               <li key={f} className="flex gap-3 text-md text-text">
@@ -48,7 +48,7 @@ export function FitSection({
           </ul>
         </div>
         <div className={`rounded-lg border ${rule} p-7 md:p-9`}>
-          <h3 className="text-xl text-text">Look elsewhere when</h3>
+          <h3 className="text-xl text-text">Look elsewhere if</h3>
           <ul className="mt-5 space-y-4">
             {notFit.map((n) => (
               <li key={n.text} className="flex gap-3 text-md text-text-2">
@@ -83,7 +83,7 @@ export function ProblemsSection({
   intro,
   problems,
   photo,
-  heading = "Problems we solve",
+  heading = "Problems this solves",
   ground = "band",
   children,
 }: {
@@ -157,7 +157,7 @@ export function BuildSection({
         </ol>
       )}
       <div className={`mt-12 grid gap-6 rounded-lg border ${rule} p-7 md:p-9 lg:grid-cols-12 lg:gap-10`}>
-        <h3 className="text-xl text-text lg:col-span-3">In scope</h3>
+        <h3 className="text-xl text-text lg:col-span-3">What&rsquo;s included</h3>
         <ul className="grid gap-x-10 sm:grid-cols-2 lg:col-span-9">
           {scope.map((b) => (
             <li key={b} className={`flex gap-3 border-b ${rule} py-3.5 text-base text-text-2`}>
@@ -168,7 +168,7 @@ export function BuildSection({
         </ul>
       </div>
       <div className="mt-6 rounded-lg bg-surface p-7 md:p-9">
-        <h3 className="text-xl text-text">What you can check at launch</h3>
+        <h3 className="text-xl text-text">What you can check on day one</h3>
         <ul className="mt-6 grid gap-6 md:grid-cols-3">
           {outcomes.map((o) => (
             <li key={o} className="flex gap-3 text-md text-text">
@@ -188,7 +188,7 @@ export function BuildSection({
 export function ProofSection({
   cases,
   products,
-  heading = "Where we've built this",
+  heading = "Where we've done this before",
   lede,
   ground = "band",
 }: {
@@ -208,18 +208,19 @@ export function ProofSection({
         lede ??
         (none
           ? undefined
-          : "Client names are withheld under NDA. Our own products are internal showcases, built and run by us, and not for sale.")
+          : "Our contracts keep client names private. The prototypes are our own builds, made to test a method, and not for sale.")
       }
     >
       {none && (
         <div className={`mt-10 rounded-lg border ${rule} p-7 md:p-9`}>
           <p className="max-w-measure text-md text-text-2">
-            We haven&rsquo;t published a case study for this service yet. The same engineering
-            (evals, tracing, cost tracking and handover) runs through every study we have.
+            We haven&rsquo;t published a case study for this service yet. The same way of working
+            (quality checks, a record of every answer, cost tracking and a full handover) runs
+            through every case study we have.
           </p>
           <div className="mt-6">
             <Button href="/case-studies" variant="secondary">
-              Read the case studies
+              Read our case studies
             </Button>
           </div>
         </div>
@@ -240,7 +241,7 @@ export function ProofSection({
 
       {products.length > 0 && (
         <>
-          <h3 className={cn("text-xl text-text", cases.length > 0 ? "mt-14" : "mt-12")}>Built by us</h3>
+          <h3 className={cn("text-xl text-text", cases.length > 0 ? "mt-14" : "mt-12")}>Our prototypes</h3>
           <ul className={cn("mt-5", cardGrid(products.length))}>
             {products.map((p, i) => (
               <li key={p.slug} className={lastRowSpan(i, products.length)}>
@@ -258,11 +259,11 @@ export function ProofSection({
 /* How the engagement runs, and what you own                           */
 /* ------------------------------------------------------------------ */
 const HANDOVER = [
-  { item: "The code", detail: "In your repository, with the prompts and configs." },
-  { item: "An eval suite", detail: "Running in your CI on every change." },
-  { item: "Tracing", detail: "Every model and tool call, searchable." },
-  { item: "A cost view", detail: "Spend per route, per model and per day." },
-  { item: "The runbook", detail: "Deploy, roll back and respond. Your team runs both before we leave." },
+  { item: "The software", detail: "All the code, in your company's own accounts." },
+  { item: "Quality checks", detail: "Tests that stop a change making answers worse." },
+  { item: "A record of every answer", detail: "What the system did and why, searchable." },
+  { item: "A running-cost view", detail: "Spend per task, per day and per supplier." },
+  { item: "Operating instructions", detail: "How to update it and undo an update. Your staff do both before we step back." },
 ];
 
 export function EngagementSection({
@@ -280,8 +281,8 @@ export function EngagementSection({
   return (
     <Section
       ground={ground}
-      heading="How the engagement runs"
-      lede="Weekly demos on your data, in your repository, measured against a number we agree in week one."
+      heading="How a project runs"
+      lede="You see it working on your own data every week, measured against a target we agree with you in week one."
     >
       <div className="relative mt-12">
         <div aria-hidden="true" className="absolute left-0 right-0 top-[15px] hidden h-px bg-[color:var(--color-border-strong)] lg:block" />
@@ -305,7 +306,7 @@ export function EngagementSection({
       </div>
 
       <div className="mt-14 rounded-lg bg-surface p-7 md:p-9">
-        <h3 className="text-xl text-text">What you own at handover</h3>
+        <h3 className="text-xl text-text">What you keep at handover</h3>
         <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
           {HANDOVER.map((h) => (
             <li key={h.item} className="flex gap-3">
@@ -341,8 +342,8 @@ export function CostSection({
         <div className="lg:col-span-6">
           <h2 className="text-3xl text-text">What it costs</h2>
           <p className="mt-5 max-w-measure text-md text-text-2">
-            Every build is scoped before it&rsquo;s priced, so we don&rsquo;t publish a rate card.
-            These are the things that move the number.
+            We agree the scope before we quote, so there&rsquo;s no rate card. These are the
+            things that move the price.
           </p>
           <ul className={`mt-8 border-t ${rule}`}>
             {drivers.map((d) => (
@@ -354,7 +355,7 @@ export function CostSection({
         </div>
         <div className="lg:col-span-6">
           <div className="h-full rounded-lg bg-bg p-7 shadow-1 md:p-9">
-            <h3 className="text-xl text-text">How the cost stays visible</h3>
+            <h3 className="text-xl text-text">How you keep track of the cost</h3>
             <ul className="mt-5 space-y-4">
               {COST_VISIBLE.map((c) => (
                 <li key={c} className="flex gap-3 text-md text-text-2">
@@ -364,8 +365,8 @@ export function CostSection({
               ))}
             </ul>
             <p className="mt-8 max-w-measure text-base text-text-2">
-              Bring your volumes to a call and we&rsquo;ll talk through the build and running cost
-              for your case.
+              Bring rough numbers to a call (how many calls, documents or requests a month) and
+              we&rsquo;ll talk through what it would cost to build and to run.
             </p>
             <div className="mt-6">
               <Button href={PRIMARY_CTA.href}>{PRIMARY_CTA.label}</Button>
@@ -385,8 +386,8 @@ export function StackSection({ tools, ground = "base" }: { tools: string[]; grou
   return (
     <Section
       ground={ground}
-      heading="The stack, with the model kept replaceable"
-      lede="Tools are chosen per engagement and swapped when something measures better. Model access sits behind one interface, so changing provider is a configuration change, and the eval suite tells you whether the new one holds up."
+      heading="The tools we use, with no lock-in to one AI supplier"
+      lede="We choose the tools for each project and change them when something works better. The AI model can be switched to another supplier's with a settings change, and the quality checks show whether the new one holds up."
     >
       <ul className="mt-10 flex flex-wrap gap-3">
         {tools.map((t) => (
@@ -423,7 +424,8 @@ export function FaqSection({
           <h2 className="text-3xl text-text">{heading}</h2>
           {aside ?? (
             <p className="mt-5 max-w-measure text-md text-text-2">
-              Ownership, lock-in, data residency and running cost are answered in the{" "}
+              Who owns the work, where your data is kept and what it costs to run are answered in
+              the{" "}
               <Link href="/#faq" className="font-semibold text-link underline underline-offset-4 hover:no-underline">
                 main FAQ
               </Link>
@@ -456,7 +458,7 @@ export function FaqSection({
 /* Related services, industries and insights                           */
 /* ------------------------------------------------------------------ */
 export function RelatedSection({
-  heading = "Related services, industries and reading",
+  heading = "Related services, industries and articles",
   services,
   industries,
   insights,
@@ -510,7 +512,7 @@ export function RelatedSection({
         )}
         {insights.length > 0 && (
           <div>
-            <h3 className="text-lg text-text">Reading</h3>
+            <h3 className="text-lg text-text">Articles</h3>
             <ul className={`mt-4 border-t ${rule}`}>
               {insights.map((p) => {
                 const inner = (

@@ -4,7 +4,7 @@ import { PageHero } from "@/components/sections/PageHero";
 import { Section } from "@/components/ui/Section";
 import { Container } from "@/components/ui/Container";
 import { Photo } from "@/components/ui/Photo";
-import { CtaBlock } from "@/components/sections/FaqCta";
+import { CtaBlock, CLOSING } from "@/components/sections/FaqCta";
 import { photoFor } from "@/components/sections/InsightsRow";
 import { blogs } from "@/data/blogs";
 import { formatDate } from "@/lib/utils";
@@ -12,10 +12,10 @@ import { allInsights, BLOG_HOST, type Insight } from "@/lib/insights";
 import { buildMetadata, breadcrumbJsonLd, itemListJsonLd } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "AI engineering insights: agents, RAG, cost",
+  title: "AI Insights for Business Owners",
   path: "/blogs",
   description:
-    "Articles on agentic AI, RAG and hybrid retrieval, voice AI, LLM cost, on-premise models and compliance, written by the QentrixAI engineering team.",
+    "Plain-English articles on putting AI to work in an established business: what pays, what fails, what it costs and what the law requires.",
 });
 
 /**
@@ -109,7 +109,7 @@ export default function BlogsPage() {
 
       <PageHero
         title="Insights"
-        lede="Notes from building and running AI in production: agents, retrieval, voice, inference cost and compliance. Written by our engineers."
+        lede="What we've learned from building AI for businesses: what pays, what fails, what it costs to run, and what the law asks of you. Written by the people who build it."
       >
         <p className="mt-3 text-sm text-muted">
           {localCount} articles here, {insights.length - localCount} more on {BLOG_HOST}.
@@ -176,7 +176,7 @@ export default function BlogsPage() {
         </ul>
       </Section>
 
-      <CtaBlock />
+      <CtaBlock {...CLOSING.articles} />
     </>
   );
 }

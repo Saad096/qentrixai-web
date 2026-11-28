@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Check } from "lucide-react";
 import { Section } from "@/components/ui/Section";
-import { CtaBlock } from "@/components/sections/FaqCta";
+import { CtaBlock, CLOSING } from "@/components/sections/FaqCta";
 import { DetailHero } from "@/components/sections/detail/DetailHero";
 import { CaseCard, ProductCard } from "@/components/sections/detail/Cards";
 import { photoPicker } from "@/components/sections/detail/photoPicker";
@@ -20,13 +20,41 @@ export function generateStaticParams() {
   return caseStudies.map((c) => ({ slug: c.slug }));
 }
 
+/** Title and meta per case study, from docs/seo-plan.md (2026-11-27). */
+const SEO: Record<string, { title: string; meta: string }> = {
+  "multi-agent-ai-platform": {
+    title: "Case Study: AI Agents for Back-Office Work",
+    meta: "How a set of AI agents took over repeat back-office tasks, with approvals and an audit trail. Problem, build, checks and outcome.",
+  },
+  "enterprise-document-intelligence": {
+    title: "Case Study: AI Document Search, Regulated Firm",
+    meta: "A regulated firm needed answers from its own documents, with the source shown and access rules kept. What we built and how it was tested.",
+  },
+  "voice-recruitment-automation": {
+    title: "Case Study: AI Voice Agent for Screening Calls",
+    meta: "A voice agent that runs first-round recruitment screening calls and passes candidates to recruiters, with recordings and scores to review.",
+  },
+  "meeting-intelligence-platform": {
+    title: "Case Study: AI Meeting Minutes with Approval",
+    meta: "AI that drafts minutes, decisions and actions from meetings, with a reviewer approving before anything is sent. How it was built and checked.",
+  },
+  "ai-ivr-platform": {
+    title: "Case Study: Replacing a Call Center IVR with AI",
+    meta: "A voice agent replaced press-1 phone menus, answered known requests and handed unsure calls to staff. Design, testing and rollout.",
+  },
+  "computer-vision-systems": {
+    title: "Case Study: On-Device Face Recognition",
+    meta: "Attendance tracking with face recognition that runs on the device, without sending images to the cloud. Accuracy checks and privacy design.",
+  },
+};
+
 export async function generateMetadata({ params }: { params: Promise<Params> }) {
   const { slug } = await params;
   const c = caseStudies.find((x) => x.slug === slug);
   if (!c) return buildMetadata({ title: "Case study not found", path: `/case-studies/${slug}` });
   return buildMetadata({
-    title: c.title,
-    description: c.problem,
+    title: SEO[c.slug]?.title ?? c.title,
+    description: SEO[c.slug]?.meta ?? c.problem,
     path: `/case-studies/${c.slug}`,
   });
 }
@@ -131,7 +159,7 @@ export default async function CaseStudyDetail({ params }: { params: Promise<Para
         title={study.title}
         sub={firstSentence}
         photo={heroPhoto}
-        secondary={{ label: "See case studies", href: "/case-studies" }}
+        secondary={{ label: "All client case studies", href: "/case-studies" }}
         facts={[
           { label: "Client", value: study.client },
           {
@@ -144,7 +172,7 @@ export default async function CaseStudyDetail({ params }: { params: Promise<Para
               study.category
             ),
           },
-          { label: "Stack", value: study.stack.join(", ") },
+          { label: "Built with", value: study.stack.join(", ") },
         ]}
       />
 
@@ -190,7 +218,7 @@ export default async function CaseStudyDetail({ params }: { params: Promise<Para
         )}
         {detail && measuredInBuild && (
           <div className="mt-6 rounded-lg bg-bg p-7 shadow-1 md:p-9">
-            <h3 className="text-xl text-text">What we instrumented</h3>
+            <h3 className="text-xl text-text">What we set up to measure</h3>
             <ul className="mt-5 grid gap-x-10 gap-y-4 md:grid-cols-2">
               {detail.measured.map((m) => (
                 <li key={m} className="flex gap-3 text-md text-text-2">
@@ -207,8 +235,8 @@ export default async function CaseStudyDetail({ params }: { params: Promise<Para
       {detail && (
         <Section
           ground="base"
-          heading="The decisions, and what we turned down"
-          lede="Each choice with the option we rejected, because that's the half that explains it."
+          heading="The choices we made, and what we turned down"
+          lede="Each choice with the option we rejected, because the rejected option explains the choice."
         >
           <ul className={`mt-10 border-t ${rule}`}>
             {detail.decisions.map((d) => (
@@ -248,7 +276,7 @@ export default async function CaseStudyDetail({ params }: { params: Promise<Para
           <div className="rounded-lg bg-bg p-7 shadow-1 md:p-9 lg:col-span-5">
             {owned.length > 0 ? (
               <>
-                <h3 className="text-xl text-text">What the team owns</h3>
+                <h3 className="text-xl text-text">What the client keeps</h3>
                 <ul className="mt-5 space-y-4">
                   {owned.map((o) => (
                     <li key={o} className="flex gap-3 text-md text-text">
@@ -261,7 +289,7 @@ export default async function CaseStudyDetail({ params }: { params: Promise<Para
             ) : (
               detail && (
                 <>
-                  <h3 className="text-xl text-text">What the team can see</h3>
+                  <h3 className="text-xl text-text">What the client&rsquo;s staff can see</h3>
                   <ul className="mt-5 space-y-4">
                     {detail.measured.map((m) => (
                       <li key={m} className="flex gap-3 text-md text-text">
@@ -279,7 +307,7 @@ export default async function CaseStudyDetail({ params }: { params: Promise<Para
 
       {/* Related services, products and industries */}
       {(used.length > 0 || built.length > 0 || domains.length > 0) && (
-        <Section ground="base" heading="Services and products behind this work">
+        <Section ground="base" heading="Services and prototypes behind this work">
           <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
             <div className={built.length > 0 ? "space-y-10 lg:col-span-4" : "grid gap-10 md:grid-cols-2 lg:col-span-12"}>
               {used.length > 0 && (
@@ -319,8 +347,8 @@ export default async function CaseStudyDetail({ params }: { params: Promise<Para
             </div>
             {built.length > 0 && (
               <div className="lg:col-span-8">
-                <h3 className="text-lg text-text">Built by us on the same stack</h3>
-                <p className="mt-1 text-sm text-muted">Internal showcases we built and run. They aren&rsquo;t for sale.</p>
+                <h3 className="text-lg text-text">Our prototypes using the same methods</h3>
+                <p className="mt-1 text-sm text-muted">Our own concept builds and working demos. None is for sale.</p>
                 <ul className={`mt-5 grid gap-6 ${built.length > 1 ? "md:grid-cols-2" : ""}`}>
                   {built.map((p) => (
                     <li key={p.slug}>
@@ -344,7 +372,7 @@ export default async function CaseStudyDetail({ params }: { params: Promise<Para
         </ul>
       </Section>
 
-      <CtaBlock />
+      <CtaBlock {...CLOSING.caseStudy} />
     </>
   );
 }

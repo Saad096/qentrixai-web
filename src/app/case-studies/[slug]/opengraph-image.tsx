@@ -15,5 +15,5 @@ export function generateStaticParams() {
 export default async function Image({ params }: { params: { slug: string } }) {
   const { slug } = await params;
   const c = caseStudies.find((x) => x.slug === slug);
-  return renderOg({ title: c?.title ?? "Selected work", label: "Case study" });
+  return renderOg({ title: c?.title ?? "Client case studies", label: "Client case study" });
 }

@@ -10,13 +10,13 @@ import { renderOg, OG_SIZE, OG_CONTENT_TYPE } from "@/lib/og";
  *
  * Node runtime (the default) so it is generated once at build time.
  */
-export const alt = "QentrixAI. AI systems your team can run, at a cost you can see.";
+export const alt = "QentrixAI. AI consultants who also build what they recommend.";
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
 export default async function Image() {
   return renderOg({
-    title: "AI systems your team can run, at a cost you can see.",
-    label: "Agentic AI / RAG / Voice AI",
+    title: "AI consultants who also build what they recommend",
+    label: "AI consultancy that also builds / US, UK and Germany",
   });
 }

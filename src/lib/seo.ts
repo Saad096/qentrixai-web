@@ -9,11 +9,10 @@ import { publicEnv } from "./env";
 
 /* Written to length (155 characters) so clamp() never has to touch it. */
 const defaultDescription =
-  "QentrixAI is an AI product studio. We build agentic AI, RAG and voice AI systems for production, then hand over the code, the eval harness and the runbook.";
+  "AI consultants for established businesses in the US, UK and Germany. We find where AI pays, build it into your systems and hand it over. Book a call.";
 
-/* The home title carries the category, not a slogan: "AI product studio"
-   plus the three capabilities people search for. 56 characters. */
-const defaultTitle = "QentrixAI \u2014 AI product studio: agentic AI, RAG, voice AI";
+/* The category the buyer searches for (docs/seo-plan.md, "/"). 43 characters. */
+const defaultTitle = "AI Consultancy That Also Builds | QentrixAI";
 
 /**
  * Entity facts, owner-confirmed 2026-11-27. Stated once here and read by
@@ -26,21 +25,21 @@ export const entity = {
   alternateName: ["QentrixAI", "Qentrix Inc"],
   foundingDate: "2026",
   disambiguatingDescription:
-    "QentrixAI (qentrix-ai.com, with a hyphen) is an AI product studio and the trading name of Qentrix, Inc., incorporated in 2026, with a registered office in Wilmington, Delaware and an engineering hub in Lahore, Pakistan. It is not affiliated with qentrixai.com.",
+    "QentrixAI (qentrix-ai.com, with a hyphen) is an AI consultancy that also builds, and the trading name of Qentrix, Inc., incorporated in 2026, with a registered office in Wilmington, Delaware and an engineering hub in Lahore, Pakistan. It is not affiliated with qentrixai.com.",
 };
 
 export const defaultKeywords = [
-  "AI product studio",
-  "agentic AI development",
-  "RAG development company",
-  "voice AI development",
-  "LLM application development",
-  "AI MVP development",
-  "MLOps and LLM observability",
-  "computer vision development",
-  "edge AI development",
-  "responsible AI consulting",
-  "AI consulting Pakistan",
+  "AI consultancy",
+  "AI consultant for business",
+  "AI implementation partner",
+  "AI strategy consulting",
+  "AI pilot",
+  "AI agents for business processes",
+  "AI voice agents",
+  "document processing automation",
+  "company document search",
+  "private AI deployment",
+  "EU AI Act readiness",
   "QentrixAI",
 ];
 

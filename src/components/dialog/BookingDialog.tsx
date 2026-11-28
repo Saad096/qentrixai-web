@@ -28,6 +28,7 @@
 import * as React from "react";
 import { Modal } from "./Modal";
 import { publicEnv } from "@/lib/env";
+import { PRIMARY_CTA } from "@/data/navigation";
 
 function hexFromToken(name: string, fallback: string) {
   if (typeof window === "undefined") return fallback;
@@ -79,8 +80,8 @@ export function BookingDialog({ open, onClose }: { open: boolean; onClose: () =>
       open={open}
       onClose={onClose}
       size="lg"
-      title="Book a strategy call"
-      description="Thirty minutes on your problem. Pick a time below and the meeting link arrives by email. If we're the wrong fit, we'll say so on the call."
+      title={PRIMARY_CTA.label}
+      description="Thirty minutes with a consultant on one problem in your business. Pick a time below; the calendar shows times in your own time zone, and the meeting link arrives by email."
     >
       <div className="relative">
         {/* Behind the frame, not instead of it: the iframe is in the DOM and
@@ -93,7 +94,8 @@ export function BookingDialog({ open, onClose }: { open: boolean; onClose: () =>
               <span className="qx-spinner" aria-hidden="true" />
               <p className="text-base font-semibold text-text">Loading available times</p>
               <p className="max-w-[34ch] text-base text-muted">
-                The calendar comes from Calendly and can take a few seconds on a slow connection.
+                The calendar comes from Calendly, our booking service, and can take a few seconds to
+                load.
               </p>
               {/* Skeleton of the month grid underneath, so the wait reads as
                   a calendar arriving rather than as a blank box. */}

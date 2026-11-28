@@ -5,9 +5,9 @@
 import { Container } from "@/components/ui/Container";
 
 const FACTS = [
-  { value: "6 weeks", label: "from kickoff to a first working release" },
-  { value: "NDA first", label: "signed before you share a single document" },
-  { value: "Yours", label: "the code, the data and the documentation, at handover" },
+  { value: "6 weeks", label: "from the first meeting to a first working version" },
+  { value: "NDA first", label: "signed before you share a single document with us" },
+  { value: "Yours", label: "the software, the data and the documentation, when we hand over" },
   { value: "US contract", label: "with Qentrix, Inc., a Delaware company" },
 ];
 

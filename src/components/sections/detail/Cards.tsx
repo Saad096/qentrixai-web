@@ -4,18 +4,13 @@
  */
 import Link from "next/link";
 import { Photo } from "@/components/ui/Photo";
-import { DeviceFrame, DevicePlaceholder } from "@/components/ui/DeviceFrame";
+import { DeviceFrame, DevicePlaceholder, StatusChip } from "@/components/ui/DeviceFrame";
 import type { CaseStudy } from "@/data/caseStudies";
 import type { Product } from "@/data/products";
 import { cn } from "@/lib/utils";
 
-export function StatusChip({ status }: { status: string }) {
-  return (
-    <span className="inline-flex items-center rounded-full border border-[color:var(--color-border-strong)] px-2.5 py-0.5 text-xs text-text-2">
-      {status}
-    </span>
-  );
-}
+/** One chip for every prototype status, so the labels can't drift apart. */
+export { StatusChip };
 
 const card =
   "group flex h-full flex-col overflow-hidden rounded-lg bg-bg shadow-1 transition-shadow duration-[var(--motion-base)] hover:shadow-3";

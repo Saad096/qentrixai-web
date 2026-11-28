@@ -111,19 +111,40 @@ export function DevicePlaceholder({
 }
 
 /**
- * A product's status, as a chip with a coloured dot. The dot carries the
+ * The three honest prototype states (docs/decisions.md #12). Older values
+ * from products.ts are shown under their new label until the data is
+ * relabelled, so no page can say "Live" or "Client Delivery" in the
+ * meantime.
+ */
+const STATUS_LABEL: Record<string, "Working demo" | "Prototype" | "Concept"> = {
+  "Working demo": "Working demo",
+  Prototype: "Prototype",
+  Concept: "Concept",
+  Live: "Working demo",
+  Beta: "Working demo",
+  "Client Delivery": "Working demo",
+  MVP: "Prototype",
+  "Internal Framework": "Prototype",
+  "Coming Soon": "Concept",
+};
+
+export function statusLabel(status: string) {
+  return STATUS_LABEL[status] ?? status;
+}
+
+/**
+ * A prototype's status, as a chip with a coloured dot. The dot carries the
  * state (semantic tokens only); the word carries the meaning, so colour is
- * never the only signal. Statuses are the truthful ones from products.ts.
+ * never the only signal.
  */
 export function StatusChip({ status, className }: { status: string; className?: string }) {
+  const label = statusLabel(status);
   const dot =
-    status === "Live"
+    label === "Working demo"
       ? "bg-success"
-      : status === "Beta" || status === "MVP"
+      : label === "Prototype"
         ? "bg-warn"
-        : status === "Client Delivery"
-          ? "bg-link"
-          : "bg-muted";
+        : "bg-muted";
   return (
     <span
       className={cn(
@@ -132,7 +153,7 @@ export function StatusChip({ status, className }: { status: string; className?: 
       )}
     >
       <span aria-hidden="true" className={cn("size-1.5 rounded-full", dot)} />
-      {status}
+      {label}
     </span>
   );
 }

@@ -14,15 +14,21 @@ import { FaqCta } from "@/components/sections/FaqCta";
 import { buildMetadata, faqJsonLd } from "@/lib/seo";
 import { faqs } from "@/data/faqs";
 
-export const metadata = buildMetadata({ path: "/" });
+/* Set here rather than inherited: seo.ts's defaults still say "AI product
+   studio" (decision 6 drops it). Title and meta from docs/seo-plan.md. */
+export const metadata = buildMetadata({
+  path: "/",
+  title: "AI Consultancy That Also Builds",
+  description:
+    "AI consultants for established businesses in the US, UK and Germany. We find where AI pays, build it into your systems and hand it over. Book a call.",
+});
 
 /**
- * Nine sections in the buyer's order (03-strategy.md §2.7): what we build and
- * the proof, what we build in detail, where it worked, the offer, the
- * products that prove we run things, the cost argument, writing, then FAQ.
- * The model radar sits with the cost section: choosing a model and paying for
- * it are one decision (owner, 2026-11-27). Industries, sovereign stats and
- * "why us" live on their own pages.
+ * Sections in the owner's order: what we do and for whom, four checkable
+ * facts, why pilots stall, what we build, client work, the six-week offer,
+ * our prototypes, what you keep, the running-cost argument, industries,
+ * articles, then FAQ. The model radar sits with the cost section: choosing
+ * a model and paying for it are one decision (owner, 2026-11-27).
  */
 export default function HomePage() {
   return (

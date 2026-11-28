@@ -1,5 +1,5 @@
 /**
- * "Case studies: the problem, the build, the result". Three engagements as
+ * "Work we've done for clients". Three engagements as
  * wide rows: a photograph of the setting, then problem, what we built and
  * what the team owns now. NDA client names are withheld; no figures appear
  * that the client hasn't agreed to publish.
@@ -24,8 +24,8 @@ export function SelectedWork() {
   return (
     <Section
       id="work"
-      heading="Case studies: the problem, the build, the result"
-      lede="Client names are withheld under NDA. Each study says what was broken, what we built and what the team runs today."
+      heading="Work we've done for clients"
+      lede="Our contracts keep client names private, so none is named here. Each case study says what was going wrong, what we built and what the client's staff use today."
     >
       <ul className="mt-12 space-y-6">
         {rows.map(({ c, photo }, i) => (

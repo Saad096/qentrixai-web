@@ -57,25 +57,27 @@ export function ModelRadar() {
       <Container>
         <div className="grid grid-cols-1 gap-x-12 gap-y-5 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <p className="mb-4 text-sm font-semibold text-muted">How we pick a model</p>
+            <p className="mb-4 text-sm font-semibold text-muted">How we choose an AI model</p>
             <h2 className="max-w-[24ch] text-3xl text-text">
-              The right model depends on what you weight.
+              The right AI model depends on what matters most to you
             </h2>
             <p className="mt-4 text-sm text-muted">
               Last reviewed: <time className="font-data text-text-2">{RADAR_UPDATED}</time>
             </p>
           </div>
           <p className="max-w-measure self-end text-md text-text-2 lg:col-span-5">
-            Move the weights and the shortlist rescores. Raise sovereignty on language and the
-            hosted frontier models drop out of Adopt. Do the same on vision and almost nothing
-            moves, because the strong vision models are already open and small.
+            The model we pick sets your monthly bill and decides where your data goes. Some models
+            are cheap but less capable. Some can run on your own servers, so your data never
+            reaches an outside supplier. Move the sliders and the shortlist reorders. Raise
+            Sovereignty (keeping data on your own servers) and the large hosted models drop
+            down the list.
           </p>
         </div>
 
         {/* Modality tabs. Each one is a different market with different
             physics, so the lede changes with the tab rather than trying to
             say one thing about all three. */}
-        <div className="mt-10 flex flex-wrap gap-2" role="tablist" aria-label="Model modality">
+        <div className="mt-10 flex flex-wrap gap-2" role="tablist" aria-label="Type of AI model">
           {MODALITIES.map((m) => {
             const active = m.key === modality;
             return (
@@ -102,7 +104,7 @@ export function ModelRadar() {
 
         <div className="mt-11 grid gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-4">
-            <h3 className="text-sm font-semibold text-muted">Start from a stance</h3>
+            <h3 className="text-sm font-semibold text-muted">Start from a priority</h3>
             <div className="mt-3 flex flex-wrap gap-2">
               {PRESETS.map((p) => {
                 const active = activePreset?.label === p.label;
@@ -130,7 +132,7 @@ export function ModelRadar() {
               })}
             </div>
 
-            <h3 className="mt-9 text-sm font-semibold text-muted">Then adjust the weights</h3>
+            <h3 className="mt-9 text-sm font-semibold text-muted">Then adjust what matters</h3>
             <div className="mt-4 space-y-6">
               {AXES.map((a) => (
                 <div key={a.key}>
@@ -155,10 +157,10 @@ export function ModelRadar() {
             </div>
 
             <p className="mt-8 border-t border-[color:var(--color-border)] pt-5 text-sm text-muted">
-              Our read as of {RADAR_UPDATED}, from published benchmarks, list pricing and what
-              practitioners report in production. We haven&rsquo;t run these benchmarks ourselves.
-              Every axis points the same way, so cost and latency are inverted: cheaper and faster
-              score higher.
+              Our own assessment as of {RADAR_UPDATED}, from published test results, suppliers&rsquo;
+              list prices and what other engineers report from live use. We haven&rsquo;t run these
+              tests ourselves. On every slider a higher score is better, so a cheaper or faster
+              model scores higher.
             </p>
           </div>
 
@@ -172,7 +174,7 @@ export function ModelRadar() {
                   </div>
 
                   {models.length === 0 ? (
-                    <p className="pt-3 text-sm text-muted">No model lands here at these weights.</p>
+                    <p className="pt-3 text-sm text-muted">No model falls in this group with these settings.</p>
                   ) : (
                     <ul className="pt-2">
                       {models.map((m) => (

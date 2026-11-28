@@ -1,16 +1,17 @@
 /**
- * "What you own when we hand over". The handover list is the offer itself,
- * so it can be stated without a single invented number.
+ * "What you keep when we hand over". The handover list is the offer itself,
+ * so it can be stated without a single invented number. Written for the
+ * owner's real fear: being locked in to one supplier.
  */
 import { Section } from "@/components/ui/Section";
 import { Photo } from "@/components/ui/Photo";
 
 const ITEMS: { item: string; detail: string }[] = [
-  { item: "The code", detail: "In your repository, under your organisation, with the prompts and configs." },
-  { item: "An eval suite", detail: "Runs in your CI on every change, so a model swap that drops quality fails the build." },
-  { item: "Tracing", detail: "Every model call and tool call, searchable, so a bad answer can be explained." },
-  { item: "A cost view", detail: "Spend per route, per model and per day, so the bill has no surprises." },
-  { item: "The runbook", detail: "How to deploy, roll back and respond when it pages. Your team runs both before we leave." },
+  { item: "The software", detail: "All of the code, kept in your company's own accounts, with the instructions it gives the AI." },
+  { item: "Automatic quality checks", detail: "Tests built from real examples of your work. A change that makes the answers worse is stopped before it goes live." },
+  { item: "A record of every answer", detail: "What the system did and why, searchable, so any wrong answer can be traced and explained." },
+  { item: "A running-cost view", detail: "Spend per task, per day and per AI supplier, so the monthly bill holds no surprises." },
+  { item: "Written operating instructions", detail: "How to release an update, how to undo one and what to do when something fails. Your staff do both before we step back." },
 ];
 
 export function Handover() {
@@ -18,10 +19,10 @@ export function Handover() {
     <Section ground="base">
       <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14">
         <div className="lg:sticky lg:top-28 lg:col-span-5">
-          <h2 className="text-3xl text-text">What you own when we hand over</h2>
+          <h2 className="text-3xl text-text">What you keep when we hand over</h2>
           <p className="mt-5 max-w-measure text-md text-text-2">
-            Whatever we build, the same five things are yours at the end. Nothing stays locked in our
-            accounts.
+            Whatever we build, the same five things are yours at the end. Your own staff or another
+            supplier can run it without us.
           </p>
           <Photo slug="code-desk" small aspect="aspect-[4/3]" sizes="(min-width: 1024px) 38vw, 100vw" className="mt-9 rounded-lg" />
         </div>

@@ -54,10 +54,10 @@ export const CASE_PHOTOS: Record<string, string[]> = {
 
 /** The four service groups on /services. */
 export const GROUP_PHOTOS: Record<string, string> = {
-  "Build AI products": "code-desk",
-  "Launch fast": "product-sprint",
-  "Run in production": "datacentre",
-  "Models, data and reach": "network",
+  "Plan, pilot and staff": "product-sprint",
+  "Automate the routine work": "ops-monitoring",
+  "Put your documents and data to work": "documents",
+  "Run it safely": "datacentre",
 };
 
 /** Index-page heroes. */

@@ -1,23 +1,16 @@
 /**
- * "Built by us". Internal products made to prove and test our engineering;
- * none is for sale, and each carries its true status from products.ts.
- * One product large, two beside it, so the screens are big enough to read.
+ * "Prototypes" (docs/decisions.md #11). Concept builds and working demos
+ * made to test our methods; none is for sale and none has customers. Each
+ * carries its honest status. One large, two beside it, so the screens are
+ * big enough to read.
  */
 import Link from "next/link";
-import { DeviceFrame, DevicePlaceholder } from "@/components/ui/DeviceFrame";
+import { DeviceFrame, DevicePlaceholder, StatusChip } from "@/components/ui/DeviceFrame";
 import { Section } from "@/components/ui/Section";
 import { products } from "@/data/products";
 import { SectionCta } from "@/components/ui/SectionCta";
 
 const FEATURED = ["minutely", "neuromesh", "voxroute"];
-
-function StatusChip({ status }: { status: string }) {
-  return (
-    <span className="inline-flex items-center rounded-full border border-[color:var(--color-border-strong)] px-2.5 py-0.5 text-xs text-text-2">
-      {status}
-    </span>
-  );
-}
 
 export function ProductsRow() {
   const shown = FEATURED.map((slug) => products.find((p) => p.slug === slug)).filter(
@@ -35,7 +28,7 @@ export function ProductsRow() {
           <DeviceFrame
             src={shot}
             orientation={p.orientation}
-            alt={`${p.name} interface`}
+            alt={`${p.name} prototype screen, showing demo data`}
             sizes={large ? "(min-width: 1024px) 58vw, 100vw" : "(min-width: 1024px) 33vw, 100vw"}
           />
         ) : (
@@ -52,9 +45,9 @@ export function ProductsRow() {
 
   return (
     <Section
-      eyebrow="Built by us"
-      heading="Products we built to test our own engineering."
-      lede={`${products.length} internal products across meetings, agents, voice, sales and documents. They aren't for sale; they're where we try an architecture before a client depends on it.`}
+      eyebrow="Built by us, not for sale"
+      heading="Prototypes we built to test our methods"
+      lede={`${products.length} working demos and concept builds, covering meeting minutes, phone calls, sales research and document search. None is for sale and none has customers. We build them to try an approach before a client relies on it.`}
       ground="band"
     >
       <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-8">
@@ -70,7 +63,7 @@ export function ProductsRow() {
         </div>
       </div>
 
-      <SectionCta href="/products">{`All ${products.length} products`}</SectionCta>
+      <SectionCta href="/products">{`See all ${products.length} prototypes`}</SectionCta>
     </Section>
   );
 }

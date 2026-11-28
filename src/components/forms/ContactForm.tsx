@@ -16,19 +16,22 @@ import { BrandIcon } from "@/components/ui/BrandIcon";
 import { publicEnv } from "@/lib/env";
 import { cn } from "@/lib/utils";
 
+/* In the owner's words, not service names: the email to us carries the
+   choice, so any wording works on our side. */
 const problems = [
- "Ship an LLM product or copilot",
- "Automate a workflow with agents",
- "Search and answer over our documents",
- "Automate calls with voice AI",
- "Computer vision or document AI",
- "Launch an AI MVP",
- "Cloud, MLOps or AI infrastructure",
- "Something else",
+ "Find out where AI would pay in our business",
+ "Answer phone calls or customer emails",
+ "Read invoices, orders or other paperwork",
+ "Search our own documents and policies",
+ "Take a repeated process off our staff",
+ "Check quality or safety with cameras",
+ "A first working version in six weeks",
+ "Look after AI we already use",
+ "Something else, or not sure",
 ];
 
 const budgets = [
- "< $5k (exploration)",
+ "Under $5k (exploring)",
  "$5k – $15k",
  "$15k – $40k",
  "$40k – $100k",
@@ -80,7 +83,7 @@ export function ContactForm({
           status: "error",
           message:
             json?.message ||
-            `Your brief didn't send. Try again, or email it to ${publicEnv.profile.email}.`,
+            `Your message didn't send. Please try again, or email it to ${publicEnv.profile.email}.`,
         });
         return;
       }
@@ -92,7 +95,7 @@ export function ContactForm({
     } catch {
       setState({
         status: "error",
-        message: `Your brief didn't send because the connection dropped. Try again, or email it to ${publicEnv.profile.email}.`,
+        message: `Your message didn't send because the connection dropped. Please try again, or email it to ${publicEnv.profile.email}.`,
       });
     }
   }
@@ -115,18 +118,18 @@ export function ContactForm({
       </div>
       <div className={pair}>
         <Field label="Company" optional name="company" type="text" autoComplete="organization" />
-        <Field label="Phone or WhatsApp" optional name="phone" type="tel" autoComplete="tel" inputMode="tel" placeholder="+1 555 000 0000" />
+        <Field label="Phone" optional name="phone" type="tel" autoComplete="tel" inputMode="tel" placeholder="+1 555 000 0000" />
       </div>
       <div className={pair}>
-        <Select label="What do you need?" optional name="service" options={problems} />
+        <Select label="What would you like help with?" optional name="service" options={problems} />
         <Select label="Budget range" optional name="budget" options={budgets} />
       </div>
       <Field
-        label="The brief"
+        label="Describe the problem"
         name="message"
         type="textarea"
         required
-        hint="What you're building, what's in the way, and when you need it."
+        hint="What takes your staff too long today, what you've tried, and when you'd like it solved."
       />
 
       {/* Left-aligned with the fields; full width on a phone, where a
@@ -140,18 +143,18 @@ export function ContactForm({
         >
           {state.status === "submitting" ? (
             <>
-              <Loader2 aria-hidden="true" className="size-4 animate-spin" /> Sending the brief…
+              <Loader2 aria-hidden="true" className="size-4 animate-spin" /> Sending…
             </>
           ) : state.status === "success" ? (
             <>
-              <Check aria-hidden="true" className="size-4" /> Brief sent
+              <Check aria-hidden="true" className="size-4" /> Message sent
             </>
           ) : (
-            "Send the brief"
+            "Send my message"
           )}
         </Button>
         <p className="text-sm text-muted">
-          A person replies within one business day.
+          A consultant replies within one business day.
         </p>
       </div>
 
@@ -187,7 +190,7 @@ export function ContactForm({
 }
 
 const SUCCESS =
-  "Brief sent. A person replies within one business day, by email, with questions or a time to talk.";
+  "Thank you, your message has arrived. A consultant will reply by email within one business day, with any questions and a few times to talk.";
 
 const inputClass =
   "w-full min-h-[48px] rounded-sm border border-[color:var(--color-border-strong)] bg-bg px-3.5 py-3 text-base text-text placeholder:text-muted transition-[border-color,box-shadow] duration-[var(--motion-fast)] hover:border-text/50 focus:border-brand focus-visible:shadow-[0_0_0_1px_rgb(var(--color-brand))]";

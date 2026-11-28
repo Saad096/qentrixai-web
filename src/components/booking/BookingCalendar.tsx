@@ -1,11 +1,19 @@
 "use client";
 
 /**
- * Custom-built scheduling calendar for /book. No third-party calendar
- * embed — a month grid plus hourly slots that match the site's own
- * design language (glass cards, accent gradient selection, semantic
- * tokens). Booking a slot submits straight to /api/booking, which emails
- * the request the same way the contact form does.
+ * Custom-built scheduling calendar for /book: a month grid plus hourly
+ * slots. Booking a slot submits straight to /api/booking, which emails the
+ * request the same way the contact form does.
+ *
+ * Time zones (audit §3.6). Our team takes calls Monday to Saturday, 9:00 to
+ * 19:00 Pakistan time (PKT, UTC+5, no daylight saving). That is mostly
+ * overnight for a US visitor, so every slot is shown in the visitor's own
+ * zone: the grid is the visitor's calendar, and a day lists every PKT slot
+ * that falls on it locally. The API contract is unchanged: `dateLabel`,
+ * `timeLabel` and `timezone: "PKT"` still carry the canonical Pakistan time,
+ * exactly as before. The visitor's local date, time and zone go as extra
+ * fields, which the API currently ignores (it reads named fields only).
+ * All of this runs after mount, never during SSR (see BookingCalendar).
  */
 import * as React from "react";
 import { ChevronLeft, ChevronRight, Loader2, Check, Mail, Clock } from "lucide-react";
@@ -19,10 +27,10 @@ const MONTH_NAMES = [
  "January", "February", "March", "April", "May", "June",
  "July", "August", "September", "October", "November", "December",
 ];
-const TIME_SLOTS = [
- "09:00", "10:00", "11:00", "12:00", "13:00",
- "14:00", "15:00", "16:00", "17:00", "18:00",
-];
+/** Call hours in Pakistan time (PKT): 9:00 to 18:00 starts, Monday to Saturday. */
+const PKT_HOURS = [9, 10, 11, 12, 13, 14, 15, 16, 17, 18];
+const PKT_OFFSET_HOURS = 5; // Asia/Karachi is UTC+5 all year.
+const PKT_ZONE = "Asia/Karachi";
 
 function isSameDay(a: Date, b: Date) {
   return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
@@ -35,8 +43,60 @@ function formatTime12h(hhmm: string) {
   return `${hour12}:${String(m).padStart(2, "0")} ${period}`;
 }
 
+/** A date in the visitor's own zone (the browser default). */
 function formatDateLabel(d: Date) {
   return d.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
+}
+
+/** A time in the visitor's own zone, e.g. "11:00 PM". */
+function formatLocalTime(d: Date) {
+  return d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+}
+
+/** The canonical labels the API has always received: the slot in PKT. */
+function pktLabels(slot: Date) {
+  const dateLabel = slot.toLocaleDateString("en-US", {
+    timeZone: PKT_ZONE,
+    weekday: "long",
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+  });
+  const pktHour = (slot.getUTCHours() + PKT_OFFSET_HOURS) % 24;
+  const timeLabel = formatTime12h(`${String(pktHour).padStart(2, "0")}:${String(slot.getUTCMinutes()).padStart(2, "0")}`);
+  return { dateLabel, timeLabel };
+}
+
+/**
+ * Every bookable slot that falls on `day` in the visitor's zone. A local day
+ * can hold slots from the PKT day before, the same day or the day after, so
+ * all three are checked. Sundays in Pakistan and past times are left out.
+ */
+function slotsOnLocalDay(day: Date, now: Date) {
+  const out: Date[] = [];
+  for (const shift of [-1, 0, 1]) {
+    const pktDay = new Date(Date.UTC(day.getFullYear(), day.getMonth(), day.getDate() + shift));
+    if (pktDay.getUTCDay() === 0) continue; // no calls on Sunday, Pakistan time
+    for (const h of PKT_HOURS) {
+      const slot = new Date(
+        Date.UTC(pktDay.getUTCFullYear(), pktDay.getUTCMonth(), pktDay.getUTCDate(), h - PKT_OFFSET_HOURS)
+      );
+      if (slot > now && isSameDay(slot, day)) out.push(slot);
+    }
+  }
+  return out.sort((a, b) => a.getTime() - b.getTime());
+}
+
+/** "Eastern Standard Time" where the browser knows it, else the IANA name. */
+function zoneName(tz: string, at: Date) {
+  try {
+    const part = new Intl.DateTimeFormat("en-US", { timeZone: tz, timeZoneName: "long" })
+      .formatToParts(at)
+      .find((p) => p.type === "timeZoneName");
+    return part?.value ?? tz;
+  } catch {
+    return tz;
+  }
 }
 
 type State =
@@ -73,7 +133,7 @@ function CalendarSkeleton() {
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-12" aria-busy="true">
       <div className="lg:col-span-6">
         <p className="flex min-h-[44px] items-center text-lg font-semibold text-muted">
-          Loading the calendar
+          Loading times in your time zone
         </p>
         <div className="mt-4 grid grid-cols-7 gap-1 text-center text-xs font-semibold text-muted">
           {WEEKDAYS.map((w) => (
@@ -106,8 +166,24 @@ function Calendar({ today }: { today: Date }) {
   const [viewYear, setViewYear] = React.useState(today.getFullYear());
   const [viewMonth, setViewMonth] = React.useState(today.getMonth());
   const [selectedDate, setSelectedDate] = React.useState<Date | null>(null);
-  const [selectedTime, setSelectedTime] = React.useState<string | null>(null);
+  /** The chosen slot, as an instant. Shown in local time, sent as PKT. */
+  const [selectedTime, setSelectedTime] = React.useState<Date | null>(null);
   const [state, setState] = React.useState<State>({ status: "idle" });
+
+  // Calendar only mounts in the browser, so these are safe to read here.
+  const now = React.useMemo(() => new Date(), []);
+  const visitorZone = React.useMemo(() => {
+    try {
+      return Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+    } catch {
+      return "";
+    }
+  }, []);
+  const zoneLabel = visitorZone ? zoneName(visitorZone, now) : "your local time";
+  const daySlots = React.useMemo(
+    () => (selectedDate ? slotsOnLocalDay(selectedDate, now) : []),
+    [selectedDate, now]
+  );
 
   const isCurrentMonth = viewYear === today.getFullYear() && viewMonth === today.getMonth();
 
@@ -151,9 +227,12 @@ function Calendar({ today }: { today: Date }) {
     const data = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
 
     if (data.honeypot) {
-      setState({ status: "success", message: "Thanks, we'll confirm your slot shortly." });
+      setState({ status: "success", message: "Thank you. We'll confirm your time by email shortly." });
       return;
     }
+
+    const { dateLabel, timeLabel } = pktLabels(selectedTime);
+    const localWhen = `${formatDateLabel(selectedTime)} at ${formatLocalTime(selectedTime)}`;
 
     try {
       const res = await fetch("/api/booking", {
@@ -161,28 +240,40 @@ function Calendar({ today }: { today: Date }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...data,
-          dateLabel: formatDateLabel(selectedDate),
-          timeLabel: formatTime12h(selectedTime),
+          // Canonical, unchanged: the slot in Pakistan time.
+          dateLabel,
+          timeLabel,
           timezone: "PKT",
+          // Extra context for the confirmation email; ignored by the API today.
+          localDateLabel: formatDateLabel(selectedTime),
+          localTimeLabel: formatLocalTime(selectedTime),
+          visitorTimezone: visitorZone,
+          slotUtc: selectedTime.toISOString(),
         }),
       });
       const json = await res.json().catch(() => ({}));
       if (!res.ok) {
         setState({
           status: "error",
-          message: json?.message || "We couldn't send that right now. Please email or WhatsApp us instead.",
+          message: json?.message || "We couldn't send your request just now. Please email or call us instead.",
         });
         return;
       }
+      // The API's success message names the time in PKT, which would read
+      // as a different time to this visitor, so we confirm in their own
+      // zone. A 202 with ok:false (mail not configured) keeps its own text.
       setState({
         status: "success",
-        message: json?.message || "Thanks. We will confirm your slot by email within one business day.",
+        message:
+          json?.ok === false && json?.message
+            ? json.message
+            : `Thank you. We have your request for ${localWhen} (${zoneLabel}) and will confirm it by email within one business day.`,
       });
       form.reset();
       setSelectedDate(null);
       setSelectedTime(null);
     } catch {
-      setState({ status: "error", message: "Network issue. Please email or WhatsApp us instead." });
+      setState({ status: "error", message: "Your connection dropped before the request went through. Please try again, or email or call us instead." });
     }
   }
 
@@ -223,9 +314,8 @@ function Calendar({ today }: { today: Date }) {
         <div className="mt-1.5 grid grid-cols-7 gap-1.5">
           {cells.map((d, i) => {
             if (!d) return <div key={i} />;
-            const isSunday = d.getDay() === 0;
             const isPast = d < today;
-            const disabled = isSunday || isPast;
+            const disabled = isPast || slotsOnLocalDay(d, now).length === 0;
             const selected = selectedDate && isSameDay(d, selectedDate);
             const isToday = isSameDay(d, today);
             return (
@@ -249,7 +339,9 @@ function Calendar({ today }: { today: Date }) {
         </div>
 
         <p className="mt-4 text-sm text-muted">
-          Monday to Saturday, 9:00 AM to 7:00 PM Pakistan time (PKT). No calls on Sundays.
+          Times shown in your time zone ({zoneLabel}). Our team works from Lahore, so for
+          the US some times fall early in the morning or late in the evening. If none suits you,
+          email us a few times that do.
         </p>
 
         {selectedDate && (
@@ -257,13 +349,17 @@ function Calendar({ today }: { today: Date }) {
             <p className="flex items-center gap-2 text-sm font-semibold text-text">
               <Clock className="size-3.5" /> Pick a time on {formatDateLabel(selectedDate)}
             </p>
+            {daySlots.length === 0 && (
+              <p className="mt-3 text-sm text-muted">No times left on this day. Please pick another.</p>
+            )}
             <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-4">
-              {TIME_SLOTS.map((t) => {
-                const selected = t === selectedTime;
+              {daySlots.map((t) => {
+                const selected = selectedTime !== null && t.getTime() === selectedTime.getTime();
                 return (
                   <button
-                    key={t}
+                    key={t.toISOString()}
                     type="button"
+                    aria-pressed={selected}
                     onClick={() => setSelectedTime(t)}
                     className={cn(
                       "min-h-[44px] rounded-sm border px-3 font-data text-sm transition-[background-color,border-color,color,transform] duration-[var(--motion-fast)] active:scale-[0.97] motion-reduce:active:scale-100",
@@ -272,7 +368,7 @@ function Calendar({ today }: { today: Date }) {
                         : "border-[color:var(--color-border-strong)] text-text hover:bg-text/[0.06]"
                     )}
                   >
-                    {formatTime12h(t)}
+                    {formatLocalTime(t)}
                   </button>
                 );
               })}
@@ -286,29 +382,31 @@ function Calendar({ today }: { today: Date }) {
           <div className="flex h-full min-h-[220px] flex-col items-center justify-center rounded-md border border-dashed border-[color:var(--color-border-strong)] bg-bg p-8 text-center">
             <Clock className="size-6 text-muted" />
             <p className="mt-3 max-w-[32ch] text-base text-text-2">
-              Pick a date and time on the left, then leave your details here.
+              Pick a date and a time, then leave your details here. You&rsquo;ll speak with one of our
+              consultants, not a salesperson.
             </p>
           </div>
         ) : (
           <form onSubmit={onSubmit} className="grid gap-4">
             <div className="rounded-sm border-l-[3px] border-brand bg-surface-2 px-4 py-3">
-              <p className="text-sm font-semibold text-muted">Your slot</p>
+              <p className="text-sm font-semibold text-muted">Your time</p>
               <p className="mt-1 text-base font-semibold text-text">
-                {formatDateLabel(selectedDate)} · {formatTime12h(selectedTime)} PKT
+                {formatDateLabel(selectedTime)} · {formatLocalTime(selectedTime)}
               </p>
+              <p className="mt-0.5 text-sm text-muted">{zoneLabel}</p>
             </div>
 
             <input type="text" name="honeypot" autoComplete="off" tabIndex={-1} className="hidden" />
 
             <div className="grid gap-4 sm:grid-cols-2">
               <Field label="Name" name="name" type="text" required placeholder="Your full name" />
-              <Field label="Email" name="email" type="email" required placeholder="you@company.com" />
+              <Field label="Work email" name="email" type="email" required placeholder="you@company.com" />
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
-              <Field label="Company (optional)" name="company" type="text" placeholder="Company / project" />
-              <Field label="Phone / WhatsApp (optional)" name="phone" type="text" placeholder="+1 555 …" />
+              <Field label="Company (optional)" name="company" type="text" placeholder="Company name" />
+              <Field label="Phone (optional)" name="phone" type="text" placeholder="+1 555 …" />
             </div>
-            <Field label="Anything we should know? (optional)" name="note" type="textarea" placeholder="Goal, timeline, or a link to what you're building." />
+            <Field label="What would you like to discuss? (optional)" name="note" type="textarea" placeholder="The problem, who it affects, and when you'd like it solved." />
 
             <Button
               type="submit"
@@ -324,7 +422,7 @@ function Calendar({ today }: { today: Date }) {
                   <Check className="size-4" /> Requested
                 </>
               ) : (
-                <>Request this slot</>
+                <>Request this time</>
               )}
             </Button>
 

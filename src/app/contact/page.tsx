@@ -1,7 +1,7 @@
 import { Mail, Phone, Linkedin, Github, Instagram, Facebook, ShieldCheck } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { ContactForm } from "@/components/forms/ContactForm";
-import { FaqCta } from "@/components/sections/FaqCta";
+import { FaqCta, CLOSING } from "@/components/sections/FaqCta";
 import { BrandIcon } from "@/components/ui/BrandIcon";
 import { publicEnv, getBookingUrl } from "@/lib/env";
 import { formatPhone, telHref, whatsappHref } from "@/lib/phone";
@@ -9,10 +9,10 @@ import { offices } from "@/data/company";
 import { buildMetadata, breadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "Contact",
+  title: "Contact an AI Consultant",
   path: "/contact",
   description:
-    "Talk to QentrixAI about your AI project. Send a brief or book a strategy call. A person replies within one business day.",
+    "Tell us what slows your business down. A consultant replies by email within one business day, and we can sign an NDA before you share anything.",
 });
 
 /** A contact line: the whole row is the target, 48px tall. */
@@ -20,9 +20,9 @@ const LINE =
   "flex min-h-[48px] flex-1 items-center text-text underline-offset-4 hover:text-link hover:underline";
 
 const NEXT = [
-  "A person reads your brief and replies within one business day, by email.",
-  "If it's a fit, we suggest a time for a 30-minute strategy call.",
-  "On the call we sketch an architecture and a realistic timeline with you.",
+  "A consultant reads your message and replies by email within one business day.",
+  "If AI could help, we suggest a time for a 30-minute call.",
+  "On the call we talk through the problem and give you a rough cost and timeline.",
 ];
 
 /**
@@ -57,11 +57,11 @@ export default function ContactPage() {
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-14 lg:gap-y-0">
             <div className="lg:col-span-5">
               <h1 className="max-w-[14ch] text-[clamp(2.5rem,5vw,4.5rem)] leading-[1.03] text-text">
-                Tell us what you&rsquo;re building.
+                Talk to an AI consultant
               </h1>
               <p className="mt-6 max-w-[48ch] text-md text-text-2">
-                A few lines on the problem, your stack and your timeline are enough to start. A
-                person reads every brief.
+                A few lines on what takes your staff too long, and when you&rsquo;d like it
+                solved, are enough to start. A consultant reads every message.
               </p>
             </div>
 
@@ -81,15 +81,15 @@ export default function ContactPage() {
               <p className="mt-8 flex items-start gap-3 rounded-lg bg-surface p-4 text-base text-text-2">
                 <ShieldCheck aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-success" />
                 <span>
-                  We sign NDAs routinely, before you share anything sensitive. You own the code we
-                  write for you.
+                  We sign an NDA before you share anything sensitive. Everything we build for you
+                  is yours.
                 </span>
               </p>
             </div>
 
             <div className="lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1">
               <div className="rounded-lg bg-surface p-6 shadow-2 md:p-9">
-                <h2 className="text-2xl text-text">Send a brief</h2>
+                <h2 className="text-2xl text-text">Describe your problem</h2>
                 <div className="mt-6">
                   <ContactForm />
                 </div>
@@ -100,7 +100,7 @@ export default function ContactPage() {
                   href={booking}
                   className="inline-flex min-h-[44px] items-center font-semibold text-link underline underline-offset-4 hover:text-text"
                 >
-                  Book a 30-minute strategy call
+                  Book a 30-minute call
                 </a>
               </p>
             </div>
@@ -111,7 +111,7 @@ export default function ContactPage() {
       {/* Trust: two real offices, direct lines and the profiles. */}
       <section className="section rule">
         <Container>
-          <h2 className="text-2xl text-text">Where to find us</h2>
+          <h2 className="text-2xl text-text">Offices and phone numbers</h2>
           <div className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {offices.map((o) => (
               <div key={o.city}>
@@ -126,7 +126,7 @@ export default function ContactPage() {
               </div>
             ))}
             <div>
-              <h3 className="text-sm font-semibold text-muted">Direct lines</h3>
+              <h3 className="text-sm font-semibold text-muted">Email and phone</h3>
               <ul className="mt-1 text-base">
                 <li className="flex items-center gap-3">
                   <Mail aria-hidden="true" className="size-4 shrink-0 text-muted" />
@@ -138,6 +138,7 @@ export default function ContactPage() {
                   <Phone aria-hidden="true" className="size-4 shrink-0 text-muted" />
                   <a href={telHref(p.phone)} className={LINE}>
                     {formatPhone(p.phone)}
+                    <span className="sr-only"> (United States)</span>
                   </a>
                 </li>
                 <li className="flex items-center gap-3">
@@ -155,8 +156,7 @@ export default function ContactPage() {
                       rel="noopener noreferrer"
                       className={LINE}
                     >
-                      {formatPhone(p.whatsapp)}
-                      <span className="sr-only"> on WhatsApp</span>
+                      Message us on WhatsApp
                     </a>
                   </li>
                 )}
@@ -193,7 +193,7 @@ export default function ContactPage() {
       </section>
 
       {/* form={false}: this page already opens with the form. */}
-      <FaqCta form={false} />
+      <FaqCta form={false} closing={CLOSING.default} />
     </>
   );
 }

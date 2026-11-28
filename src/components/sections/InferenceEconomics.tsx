@@ -25,36 +25,36 @@ type Step = { technique: string; detail: string; cost: number; p99: number };
 
 const STEPS: Step[] = [
   {
-    technique: "Baseline",
-    detail: "One large model, one request at a time. Every token billed at list price.",
+    technique: "Starting point",
+    detail: "One large AI model answers every request, one at a time, at the supplier's list price.",
     cost: 100,
     p99: 100,
   },
   {
-    technique: "Continuous batching",
+    technique: "Handle requests together",
     detail:
-      "Requests share a forward pass instead of queueing one behind another, so the GPU stops idling. Queued requests wait a little longer, which is why tail latency rises here before it falls.",
+      "The server works on many requests at once instead of queuing them one by one, so the hardware you pay for is never idle. The slowest answers get a little slower at this step, which is why that figure rises before it falls.",
     cost: 62,
     p99: 118,
   },
   {
-    technique: "KV-cache reuse",
+    technique: "Reuse repeated work",
     detail:
-      "Shared prefixes, such as system prompts and retrieved context, are computed once and reused across requests.",
+      "Text that appears in every request, such as the standing instructions and the same policy extracts, is processed once and reused.",
     cost: 48,
     p99: 86,
   },
   {
-    technique: "Quantisation",
+    technique: "Use a compressed model",
     detail:
-      "Weights are served at lower precision, gated on the eval suite. If quality drops below the bar, the change doesn't ship.",
+      "The model is stored in a compressed form that needs less hardware. It goes live only if the automatic quality checks still pass.",
     cost: 31,
     p99: 64,
   },
   {
-    technique: "Model routing",
+    technique: "Send easy questions to a small model",
     detail:
-      "A small model answers first and escalates to a large one only when it fails a confidence check. Most traffic never needs the large one.",
+      "A small, cheap model answers first and passes the question to a large one only when it isn't confident. Most requests never need the large one.",
     cost: 18,
     p99: 52,
   },
@@ -136,8 +136,8 @@ export function InferenceEconomics() {
   return (
     <Section
       id="inference"
-      heading="Four engineering changes that cut the inference bill."
-      lede="Past a certain volume, the API bill overtakes the cost of running models yourself. These are the changes that make self-hosting pay, in the order we usually make them."
+      heading="Four ways we lower the monthly AI bill"
+      lede="Every question your staff or customers put to an AI system is billed by the supplier. At high volume, running the AI on servers you rent can cost less. These four changes are what make that pay, in the order we usually make them."
       ground="base"
     >
       <div ref={rootRef} className="mt-12 grid items-center gap-12 lg:grid-cols-12">
@@ -159,18 +159,18 @@ export function InferenceEconomics() {
             </svg>
             <div className="absolute grid place-items-center text-center">
               <span className="font-data text-3xl text-text">{delta(cost)}</span>
-              <span className="mt-1 text-sm text-muted">cost against baseline</span>
+              <span className="mt-1 text-sm text-muted">running cost vs. start</span>
               <span className="mt-1 text-sm text-muted">
-                index <span className="font-data text-text-2">{cost}</span>
+                <span className="font-data text-text-2">{cost}</span> where start = 100
               </span>
               <span className="mt-4 text-sm text-muted">
-                p99 latency <span className="font-data text-text">{delta(p99)}</span>
+                slowest answers <span className="font-data text-text">{delta(p99)}</span>
               </span>
             </div>
           </div>
           <p className="mx-auto mt-6 max-w-[40ch] text-sm text-muted">
-            Illustrative figures, indexed to a baseline of 100. They show the shape of the
-            change. They are not a measured client result.
+            Illustrative figures, with the starting point set to 100. They show the shape of
+            the change. They are not a measured client result.
           </p>
         </div>
 
@@ -197,7 +197,7 @@ export function InferenceEconomics() {
                 <span className="shrink-0 text-right text-sm">
                   <span className="block font-data font-semibold text-link">{delta(s.cost)}</span>
                   <span className="mt-1 block text-muted">
-                    p99 <span className="font-data">{delta(s.p99)}</span>
+                    slowest <span className="font-data">{delta(s.p99)}</span>
                   </span>
                 </span>
               </button>
