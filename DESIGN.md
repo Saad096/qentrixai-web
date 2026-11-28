@@ -4,7 +4,7 @@
 
 ## The idea
 
-**A serious engineering studio, shown with real work.** Three layers:
+**An AI consultancy that also builds, shown with real work.** It is written for owners and senior managers of established businesses in the US, UK and Germany, so it should be calm, legible and easy to trust. Three layers:
 - **White and warm-stone pages** for reading.
 - **Deep petrol** for the brand moments: the hero, the MVP band and the footer.
 - **Copper** for anything you can act on.
@@ -13,9 +13,9 @@ Imagery is **real licensed photography** (`src/data/photos.ts`, credits in `docs
 
 ## Colour
 
-Authored in OKLCH, stored as RGB triplets in `src/app/globals.css`. Components use semantic tokens only.
+Authored in OKLCH, stored as RGB triplets in `src/app/globals.css`. Components use semantic tokens only. **There is one theme.** The dark theme and its toggle were removed on 2026-11-28 (owner brief, rule 5). Petrol is a brand band, not a theme.
 
-| Role | Light (default) | Petrol surfaces (`.on-petrol`, `.footer-deep`, dark theme) |
+| Role | Page (the only theme) | Petrol bands (`.on-petrol`, `.footer-deep`) |
 |---|---|---|
 | `bg` | #FFFFFF | #0E2E33 |
 | `surface` | #F6F4F0 stone | #133840 |
@@ -32,7 +32,7 @@ Authored in OKLCH, stored as RGB triplets in `src/app/globals.css`. Components u
 
 **Rules:**
 - Use petrol for at most three bands per page; everything else sits on white or stone.
-- Copper is for actions and small highlights only, never body text on the light theme.
+- Copper is for actions and small highlights only, never body text on white or stone.
 - Photos are never tinted brand colours.
 
 ## Type
@@ -46,7 +46,8 @@ Both load through `next/font/google` (self-hosted, swap). Line length 64ch max f
 
 ## Layout
 
-- **Container:** 1440 px max, 20 px gutters on phones, 32 px from 640 px up. 12-column grid from `lg`.
+- **Container:** 1440 px max, 20 px gutters on phones, 32 px from 640 px up. 12-column grid from `lg`. The header uses the same container, so the logo lines up with every heading.
+- **Header:** a contact strip (`md` and up) with both phone numbers and the email as `tel:`/`mailto:` links, then a flat sticky bar of 68 px: logo, five links (Services, Industries, Case studies, Prototypes, About) and one action, "Book a 30-minute call". It doesn't change shape on scroll.
 - **No dead halves.** Every two-column row puts content or a real image on both sides. A page hero is either full content width, or a split with a real photo or product screen. A small drawing floating in an empty box is never acceptable.
 - **Section rhythm:** 72 px on phones, 104–112 px from `md`. Bands alternate white → stone → petrol to mark a change of subject.
 - **Cards** for things you open (service, case study, industry, article, product): image on top or beside, title, one line, action. Hairline plus a hover lift.
@@ -71,6 +72,7 @@ Both load through `next/font/google` (self-hosted, swap). Line length 64ch max f
 - **`.photo-settle`:** a photo eases into frame once.
 - **`.rule-fill`:** a timeline fills when revealed.
 - **`.live-dot`:** status pulse.
+- **Industry scenes** (`components/scenes/`): interactive illustrations on four industry pages, each labelled "Interactive illustration". Every page gets the still version first. The interactive one loads on its own only at 768 px and wider without reduced motion, has a Pause button, and stops off screen.
 
 `prefers-reduced-motion` disables all of them. The `<h1>` is never animated.
 
@@ -84,6 +86,8 @@ Both load through `next/font/google` (self-hosted, swap). Line length 64ch max f
 | Photo tiles | `CapabilityCards.tsx`, `IndustriesGrid.tsx` |
 | Case rows | `SelectedWork.tsx` |
 | Petrol sequence band | `MvpOffer.tsx` |
+| Header and contact strip | `layout/Header.tsx`, `layout/NavMenu.tsx` |
+| Industry scene | `scenes/IndustryScene.tsx` |
 | Checklist with photo | `Handover.tsx` |
 | Insight cards | `InsightsRow.tsx` |
 | Buttons | `ui/Button.tsx`: primary copper, secondary outline, ghost link; 44 px targets; press scale |
