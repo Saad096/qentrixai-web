@@ -45,3 +45,11 @@ Real, licensed photography replacing the vector illustrations. Sourced 2026-11-2
 - `ind-regulated-industries` is the US Supreme Court portico; `ind-public-sector` is the US Capitol. Both are US landmarks; swap if a Gulf/EU-neutral image is preferred.
 - `ind-agriculture-and-agritech` is the heaviest file (~550 KB at 2400px) because of fine crop texture; use `srcSmall` for tiles.
 - `edge-device` shows a Raspberry Pi (its logo is visible on the board). `ind-ai-automation` is a real production-line robot, not CGI.
+
+## Added 2026-11-28 (new industry pages)
+
+| Slug | Files | Size | Source | Author | Licence | Alt | Notes |
+|---|---|---|---|---|---|---|---|
+| `ind-manufacturing` | `/images/photos/ind-manufacturing-{2400,1200}.webp` | 2400×1600 | [worker-inspects-large-metal-pipes-in-factory-XZVHCe9B2wY](https://unsplash.com/photos/worker-inspects-large-metal-pipes-in-factory-XZVHCe9B2wY) | [xing bowen](https://unsplash.com/@pipesteel) | [Unsplash License](https://unsplash.com/license) | Inspector in a red hard hat checking large steel pipes on a factory floor | Face turned away |
+| `ind-property-and-real-estate` | `/images/photos/ind-property-and-real-estate-{2400,1200}.webp` | 2400×1600 (centre crop of a portrait original) | [modern-apartment-building-with-glass-balconies-and-brick-facade-qkoP3LPuUJE](https://unsplash.com/photos/modern-apartment-building-with-glass-balconies-and-brick-facade-qkoP3LPuUJE) | [Sijmen van Hooff](https://unsplash.com/@sijmen89) | [Unsplash License](https://unsplash.com/license) | Brick and glass apartment building with rows of windows and balconies | No people |
+| `ind-construction` | `/images/photos/ind-construction-{2400,1200}.webp` | 2400×1600 | [construction-workers-in-hard-hats-and-safety-vests-on-site-fBtNXtM4o3k](https://unsplash.com/photos/construction-workers-in-hard-hats-and-safety-vests-on-site-fBtNXtM4o3k) | [Wasif Ali](https://unsplash.com/@wasifboi) | [Unsplash License](https://unsplash.com/license) | Two workers in hard hats and hi-vis vests tying steel reinforcement on a building site | Faces under helmet brims |
