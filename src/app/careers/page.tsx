@@ -26,8 +26,8 @@ const principles = [
     body: "We write things down, meet when a meeting is the fastest way to decide, and work across time zones. The core team is in Lahore; collaborators are remote.",
   },
   {
-    title: "A share of the upside",
-    body: "Senior engineers and product operators can share in project-level upside on partnership-style engagements.",
+    title: "Advise and build",
+    body: "The people who advise a client also build the system, so you hear the problem from the person who has it, not from a ticket.",
   },
 ];
 

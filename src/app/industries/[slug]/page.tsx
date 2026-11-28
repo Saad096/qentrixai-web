@@ -288,7 +288,7 @@ export default async function IndustryPage({ params }: { params: Promise<Params>
         title={title}
         sub={ind.line}
         photo={industryPhoto(ind.slug)}
-        secondary={{ label: cases.length > 0 ? "See client case studies" : "See the closest work we've done", href: cases.length > 0 ? "#work" : "/case-studies" }}
+        secondary={{ label: shipped ? "See client case studies" : "See the closest work we've done", href: cases.length > 0 ? "#work" : "/case-studies" }}
         facts={[
           {
             label: "Our work here",

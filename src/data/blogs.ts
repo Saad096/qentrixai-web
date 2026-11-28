@@ -367,7 +367,7 @@ const drafts: Draft[] = [
     content: [
       "Many businesses start with AI by buying licenses for a general chatbot and hoping staff find uses for it. Some do, but few of those uses change how the business runs. A more reliable route is to pick one process, prove AI helps there, and grow from that.",
       "## Month 1: one process, one small group",
-      "Choose one process that hurts and that your team understands thoroughly: quotes that take days, invoices typed in by hand, the same customer questions answered all day. Build the simplest AI solution that could help, and give it to a handful of the people who do that work.",
+      "Choose one process that hurts and that your team understands thoroughly: quotes that take days, invoices typed in by hand, the same customer questions answered all day. Build the simplest AI system that could help, and give it to a handful of the people who do that work.",
       "Keeping it simple is deliberate. You're testing whether AI helps with this process at all, before paying for polish.",
       "## Months 2 and 3: measure it",
       "Record how the system is used and where it goes wrong. Build a set of real test cases, so you can tell whether each change makes it better or worse. Talk to the people using it every week.",

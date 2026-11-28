@@ -60,7 +60,7 @@ function titleSize(title: string) {
 export async function renderOg({ title, label }: { title: string; label: string }) {
   const brand = "QentrixAI";
   const domain = "qentrix-ai.com";
-  const tagline = "AI product studio";
+  const tagline = "AI consultancy that also builds";
   const display = await googleFont(
     "Instrument Sans",
     // wdth 88 is the narrowed setting the site uses for headings.
