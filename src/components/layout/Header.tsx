@@ -228,7 +228,7 @@ export function Header() {
                       setCallOpen((v) => !v);
                     }}
                     aria-expanded={callOpen}
-                    aria-controls="call-menu"
+                    aria-controls={callOpen ? "call-menu" : undefined}
                     className="inline-flex min-h-[44px] items-center gap-2 rounded-sm px-3 text-sm font-semibold text-text transition-[background-color,transform] duration-[var(--motion-fast)] hover:bg-text/[0.06] active:scale-[0.94] motion-reduce:active:scale-100"
                   >
                     <Phone aria-hidden="true" className="size-4" />
@@ -268,7 +268,7 @@ export function Header() {
                   setOpen((v) => !v);
                 }}
                 aria-expanded={open}
-                aria-controls="mobile-menu"
+                aria-controls={open ? "mobile-menu" : undefined}
                 aria-label={open ? "Close menu" : "Open menu"}
                 className="grid size-11 place-items-center rounded-sm text-text transition-[background-color,transform] duration-[var(--motion-fast)] hover:bg-text/[0.06] active:scale-[0.94] motion-reduce:active:scale-100 lg:hidden"
               >

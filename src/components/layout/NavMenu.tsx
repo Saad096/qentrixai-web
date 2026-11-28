@@ -95,7 +95,7 @@ export function NavMenu({
         ref={triggerRef}
         type="button"
         aria-expanded={open}
-        aria-controls={id}
+        aria-controls={open ? id : undefined}
         onClick={() => {
           if (openedByHover.current) {
             openedByHover.current = false;
