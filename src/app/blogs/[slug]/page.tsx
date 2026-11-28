@@ -4,7 +4,6 @@ import { PageHero } from "@/components/sections/PageHero";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
-import { Photo } from "@/components/ui/Photo";
 import { blogs, getBlog } from "@/data/blogs";
 import { services } from "@/data/services";
 import { formatDate } from "@/lib/utils";
@@ -249,25 +248,16 @@ export default async function BlogDetail({ params }: { params: Promise<Params> }
       </article>
 
       <Section heading="More articles" ground="band">
-        <ul className="mt-10 grid gap-6 md:grid-cols-3">
+        <ul className="mt-10 grid gap-4 md:grid-cols-3 md:gap-6">
           {more.map((b) => (
             <li key={b.slug}>
               <Link
                 href={`/blogs/${b.slug}`}
-                className="group flex h-full flex-col overflow-hidden rounded-lg bg-bg shadow-1 transition-shadow duration-[var(--motion-fast)] hover:shadow-3"
+                className="group flex h-full flex-col gap-2 rounded-lg bg-bg p-6 shadow-1 transition-shadow duration-[var(--motion-fast)] hover:shadow-3"
               >
-                <Photo
-                  slug={b.photo}
-                  small
-                  aspect="aspect-[16/9]"
-                  sizes="(min-width: 768px) 30vw, 100vw"
-                  decorative
-                />
-                <div className="flex flex-1 flex-col gap-2 p-6">
-                  <p className="text-sm font-semibold text-link">{b.category}</p>
-                  <h3 className="text-xl text-text underline-offset-4 group-hover:underline">{b.title}</h3>
-                  <p className="mt-auto pt-2 text-sm text-muted">{formatDate(b.date)}, {b.readingTime}</p>
-                </div>
+                <p className="text-sm font-semibold text-link">{b.category}</p>
+                <h3 className="text-xl text-text underline-offset-4 group-hover:underline">{b.title}</h3>
+                <p className="mt-auto pt-2 text-sm text-muted">{formatDate(b.date)}, {b.readingTime}</p>
               </Link>
             </li>
           ))}

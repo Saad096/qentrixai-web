@@ -7,16 +7,24 @@
  * as they are here even where their style differs from this site's. The
  * summaries are written for this listing, in plain words for owners and
  * senior managers, and say when a piece is written for IT teams or when a
- * title's figure comes from sources cited in the article. /blogs lists these
- * under "On our blog". `service` links each post to the service page it
- * supports (hub and spoke).
+ * title's figure comes from sources cited in the article. `plainTitle` says
+ * what each piece covers in plain words; /blogs shows it first and the
+ * published title beneath it. /blogs lists these after the site's own
+ * articles, under "On our blog (written for IT teams)". They are kept out of
+ * the home row and the related-article lists, which carry only on-site
+ * articles. `service` links each post to the service page it supports.
  *
  * Source: https://blog.qentrix-ai.com/sitemap.xml, read 2026-11-27. Add new
  * posts here when they are published.
  */
 export type ExternalPost = {
   slug: string;
+  /** Sentence-case, plain-English line shown first on /blogs. */
+  plainTitle: string;
+  /** The title exactly as published on the blog, shown second. */
   title: string;
+  /** Shown under the published title when it carries a figure we didn't measure. */
+  note?: string;
   date: string; // ISO date
   summary: string;
   url: string;
@@ -28,6 +36,7 @@ const BASE = "https://blog.qentrix-ai.com/blog";
 export const externalPosts: ExternalPost[] = [
   {
     slug: "human-in-the-loop",
+    plainTitle: "Keeping people in charge of AI decisions as volumes grow",
     title: "Human in the Loop: From Flight Sims to AI Oversight at Scale",
     date: "2026-10-08",
     summary:
@@ -37,6 +46,7 @@ export const externalPosts: ExternalPost[] = [
   },
   {
     slug: "hybrid-retrieval",
+    plainTitle: "When document search needs both meaning and exact words",
     title: "Five Enterprise Criteria to Choose Hybrid Retrieval for Engineers",
     date: "2026-10-07",
     summary:
@@ -46,6 +56,7 @@ export const externalPosts: ExternalPost[] = [
   },
   {
     slug: "elastic-vs-opensearch",
+    plainTitle: "A two-week trial for choosing a search system",
     title: "Choose Elastic or OpenSearch in Two Weeks: SRE Benchmark Plan",
     date: "2026-10-06",
     summary:
@@ -55,6 +66,7 @@ export const externalPosts: ExternalPost[] = [
   },
   {
     slug: "zero-data-retention",
+    plainTitle: "How to check that an AI supplier really deletes your data",
     title: "Audit Rights and Local Inference Make Enterprise Zero Data Retention Verifiable",
     date: "2026-10-05",
     summary:
@@ -64,6 +76,7 @@ export const externalPosts: ExternalPost[] = [
   },
   {
     slug: "crm-ai-integration",
+    plainTitle: "Adding AI to your CRM in six to twelve weeks",
     title: "Ship Enterprise CRM AI Integration in 6–12 Weeks With NIST Governance",
     date: "2026-10-04",
     summary:
@@ -73,6 +86,8 @@ export const externalPosts: ExternalPost[] = [
   },
   {
     slug: "llm-cost-optimization",
+    plainTitle: "How to cut a growing AI bill",
+    note: "The range in the published title is an estimate from industry guidance the article cites, not a result we measured.",
     title: "Cut LLM Bills 10–40% with Pareto First Enterprise Cost Optimization",
     date: "2026-10-03",
     summary:
@@ -82,6 +97,7 @@ export const externalPosts: ExternalPost[] = [
   },
   {
     slug: "bank-statement-parsing",
+    plainTitle: "Reading bank statements automatically, and refusing ones that don't add up",
     title: "Tech & Ops: 7 Step Reconcile or Refuse Bank Statement Parsing",
     date: "2026-10-02",
     summary:
@@ -91,6 +107,7 @@ export const externalPosts: ExternalPost[] = [
   },
   {
     slug: "on-premise-llm",
+    plainTitle: "When running AI on your own servers pays off",
     title: "Breakeven Rules and NIST Governance for Enterprise On Premise LLMs",
     date: "2026-10-01",
     summary:
@@ -100,6 +117,7 @@ export const externalPosts: ExternalPost[] = [
   },
   {
     slug: "call-recording-compliance",
+    plainTitle: "Recording and transcribing phone calls within the law",
     title: "10 Critical Fixes for Call Recording Compliance in 2026",
     date: "2026-09-30",
     summary:
@@ -109,6 +127,7 @@ export const externalPosts: ExternalPost[] = [
   },
   {
     slug: "hipaa-compliant-ai",
+    plainTitle: "A checklist for AI that handles US patient data",
     title: "Deploy HIPAA Compliant AI in Healthcare IT in 12 Steps",
     date: "2026-09-29",
     summary:
@@ -118,6 +137,7 @@ export const externalPosts: ExternalPost[] = [
   },
   {
     slug: "contract-review-automation",
+    plainTitle: "AI contract review with a lawyer checking the output",
     title: "Security First Contract Review Automation for Legal and Procurement Teams",
     date: "2026-09-28",
     summary:
