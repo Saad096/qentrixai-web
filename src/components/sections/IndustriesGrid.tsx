@@ -34,7 +34,7 @@ export function IndustriesGrid() {
   );
   return (
     <Section
-      ground="band"
+      ground="base"
       heading="What AI can do in your industry"
       lede="A factory, a letting agency and an accountancy firm share the same problems: paperwork typed in twice, phones that ring out, and know-how held by a few people. What changes by sector is the rules on data and who has to sign off. Each page covers both."
     >

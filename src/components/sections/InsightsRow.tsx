@@ -27,20 +27,34 @@ export function photoFor(topic: string, i: number) {
   return TOPIC_PHOTO[topic] ?? FALLBACK[i % FALLBACK.length];
 }
 
+/** One photo per card: when two articles share a topic, the second takes
+ *  the next unused photo, so a row never shows the same image twice. */
+function distinctPhotos(topics: string[]) {
+  const used = new Set<string>();
+  const pool = [...FALLBACK, "product-sprint", "ops-monitoring", "datacentre"];
+  return topics.map((t, i) => {
+    let slug = photoFor(t, i);
+    if (used.has(slug)) slug = pool.find((x) => !used.has(x)) ?? slug;
+    used.add(slug);
+    return slug;
+  });
+}
+
 export function InsightsRow() {
   const latest = allInsights().slice(0, 3);
+  const photos = distinctPhotos(latest.map((p) => p.scene));
 
   return (
     <Section
       heading="Recent articles"
       lede="What we've learned from building AI for businesses: what pays, what fails, and what it costs to keep running."
-      ground="base"
+      ground="wash"
     >
       <ul className="mt-11 grid gap-6 md:grid-cols-3">
         {latest.map((post, i) => {
           const body = (
             <>
-              <Photo slug={photoFor(post.scene, i)} small aspect="aspect-[16/10]" sizes="(min-width: 768px) 30vw, 100vw" decorative />
+              <Photo slug={photos[i]} small aspect="aspect-[16/10]" sizes="(min-width: 768px) 30vw, 100vw" decorative />
               <div className="flex flex-1 flex-col gap-3 p-6">
                 <span className="text-sm text-muted">
                   {formatDate(post.date)}

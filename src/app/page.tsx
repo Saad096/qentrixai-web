@@ -6,7 +6,6 @@ import { SelectedWork } from "@/components/sections/SelectedWork";
 import { MvpOffer } from "@/components/sections/MvpOffer";
 import { ProductsRow } from "@/components/sections/ProductsRow";
 import { Handover } from "@/components/sections/Handover";
-import { InferenceEconomics } from "@/components/sections/InferenceEconomics";
 import { ModelRadar } from "@/components/sections/ModelRadar";
 import { IndustriesGrid } from "@/components/sections/IndustriesGrid";
 import { InsightsRow } from "@/components/sections/InsightsRow";
@@ -41,13 +40,12 @@ export default function HomePage() {
       <ProofStrip />
       <PilotGap />
       <CapabilityCards />
+      <IndustriesGrid />
       <SelectedWork />
       <MvpOffer />
       <ProductsRow />
       <Handover />
-      <InferenceEconomics />
       <ModelRadar />
-      <IndustriesGrid />
       <InsightsRow />
       <FaqCta />
     </>

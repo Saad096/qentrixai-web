@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { InferenceEconomics } from "@/components/sections/InferenceEconomics";
 import { ModelRadar } from "@/components/sections/ModelRadar";
 import { CtaBlock, CLOSING } from "@/components/sections/FaqCta";
 import { DetailHero } from "@/components/sections/detail/DetailHero";
@@ -191,7 +192,12 @@ export default async function ServiceDetail({ params }: { params: Promise<Params
 
       <ProofSection cases={casePhotos} products={built} ground="band" />
 
-      {service.slug === "inference-engineering" && <ModelRadar />}
+      {service.slug === "inference-engineering" && (
+        <>
+          <InferenceEconomics />
+          <ModelRadar />
+        </>
+      )}
 
       <div id="engagement">
         <EngagementSection steps={copy?.steps} ground="base" />

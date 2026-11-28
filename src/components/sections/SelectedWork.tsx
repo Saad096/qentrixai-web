@@ -24,6 +24,7 @@ export function SelectedWork() {
   return (
     <Section
       id="work"
+      ground="band"
       heading="Work we've done for clients"
       lede="Our contracts keep client names private, so none is named here. Each case study says what was going wrong, what we built and what the client's staff use today."
     >
