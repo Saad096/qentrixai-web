@@ -310,14 +310,19 @@ export function serviceJsonLd(s: {
   slug: string;
   /** The capability group this belongs to, used as `serviceType`. */
   group?: string;
+  /** Page URL when it isn't /services/<slug> (industry pages). */
+  path?: string;
+  /** The sector a service is offered to (industry pages). */
+  audience?: string;
 }) {
   return {
     "@context": "https://schema.org",
     "@type": "Service",
     name: s.title,
     description: s.description,
-    url: abs(`/services/${s.slug}`),
+    url: abs(s.path ?? `/services/${s.slug}`),
     provider: { "@id": `${base()}/#organization` },
+    ...(s.audience ? { audience: { "@type": "BusinessAudience", name: s.audience } } : {}),
     areaServed: "Worldwide",
     /* Google lists serviceType as recommended and it was absent. The group
        from services.ts is the honest value -- it is the category we already
@@ -328,24 +333,18 @@ export function serviceJsonLd(s: {
 }
 
 export function productJsonLd(p: { name: string; tagline: string; slug: string; image?: string }) {
+  /* CreativeWork, not SoftwareApplication or Product (docs/seo-plan.md §6):
+     these are prototypes built to test our methods, not for sale, so no
+     type that implies an offer or a price. */
   return {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
+    "@type": "CreativeWork",
     name: p.name,
     description: p.tagline,
     url: abs(`/products/${p.slug}`),
-    applicationCategory: "BusinessApplication",
-    /* Every one of these runs in a browser. Factual, and it was the other
-       recommended field the schema audit found missing. */
-    operatingSystem: "Web browser",
     ...(p.image ? { image: abs(p.image) } : {}),
-    publisher: { "@id": `${base()}/#organization` },
-    /* `offers` is the third field Google recommends here, and it is
-       deliberately absent. We publish no prices for these products, so any
-       value would be invented -- and an invented price is the one kind of
-       structured data that can reach a search result and mislead a buyer
-       directly. A missing optional field costs a non-critical warning;
-       a wrong one costs trust. Add it here when there is a real price. */
+    creator: { "@id": `${base()}/#organization` },
+    creativeWorkStatus: "Prototype",
   };
 }
 

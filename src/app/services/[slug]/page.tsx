@@ -33,12 +33,39 @@ export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
 }
 
+/**
+ * Search titles from docs/seo-plan.md: the phrase a buyer types, which is
+ * not always the page's H1 (the H1 speaks to someone already on the page).
+ */
+const SEO_TITLE: Record<string, string> = {
+  "generative-ai": "Custom AI Assistants for Business",
+  "agentic-ai": "AI Agents for Business Processes",
+  "rag-enterprise-search": "AI Search Across Your Company Documents",
+  "nlp-document-ai": "Automate Document Processing with AI",
+  "voice-ai": "AI Phone Answering and Voice Agents",
+  "computer-vision": "AI Visual Inspection and Computer Vision",
+  "ai-saas-and-mobile": "AI App and Software Development",
+  "ai-mvp-development": "Six-Week AI Pilot on Your Own Data",
+  "ai-strategy-consulting": "AI Strategy and Readiness Assessment",
+  "hire-ai-engineers": "Hire Senior AI Engineers",
+  "inference-engineering": "Cut Your AI Running Costs",
+  "cloud-devops-mlops": "Monitoring and Operations for AI Systems",
+  "managed-ai-services": "Managed AI Support and Maintenance",
+  "edge-ai": "Edge AI That Runs On-Site and Offline",
+  "model-training": "Custom AI Models Trained on Your Data",
+  "data-science-ml": "AI Demand and Sales Forecasting",
+  "responsible-ai": "AI Governance and EU AI Act Readiness",
+  "aeo-and-geo": "Get Your Business Cited by AI Search",
+  "no-code-automation": "AI Workflow Automation (n8n, Make, Zapier)",
+  "blockchain-web3": "Blockchain and Smart Contract Development",
+};
+
 export async function generateMetadata({ params }: { params: Promise<Params> }) {
   const { slug } = await params;
   const s = services.find((x) => x.slug === slug);
   if (!s) return buildMetadata({ title: "Service not found", path: `/services/${slug}` });
   return buildMetadata({
-    title: serviceCopy[s.slug]?.h1 ?? s.title,
+    title: SEO_TITLE[s.slug] ?? serviceCopy[s.slug]?.h1 ?? s.title,
     description: s.description,
     path: `/services/${s.slug}`,
   });

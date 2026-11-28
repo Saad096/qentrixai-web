@@ -15,7 +15,7 @@ import { products } from "@/data/products";
 import { services } from "@/data/services";
 import { CASE_PHOTOS, SERVICE_PHOTOS, SUPPORT_PHOTOS } from "@/data/servicePhotos";
 import { allInsights } from "@/lib/insights";
-import { buildMetadata, breadcrumbJsonLd } from "@/lib/seo";
+import { buildMetadata, breadcrumbJsonLd, serviceJsonLd } from "@/lib/seo";
 
 /**
  * The four target sectors carry an interactive illustration: a working
@@ -259,6 +259,22 @@ export default async function IndustryPage({ params }: { params: Promise<Params>
               { name: "Industries", path: "/industries" },
               { name: ind.name, path: `/industries/${ind.slug}` },
             ])
+          ),
+        }}
+      />
+      <script
+        id="ld-service"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            serviceJsonLd({
+              title: SEO[ind.slug]?.title ?? domainTitle,
+              description: SEO[ind.slug]?.meta ?? ind.line,
+              slug: ind.slug,
+              path: `/industries/${ind.slug}`,
+              audience: ind.name,
+              group: "AI consulting and implementation",
+            })
           ),
         }}
       />
