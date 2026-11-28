@@ -77,7 +77,7 @@ const SEO: Record<string, { title: string; meta: string; h1: string }> = {
   },
   "property-and-real-estate": {
     title: "AI for Property Management and Real Estate",
-    meta: "AI for property managers and estate agents: tenant and maintenance calls answered, leases read, and enquiries followed up. Off-the-shelf or custom.",
+    meta: "AI for property managers and real estate agents: tenant and maintenance calls answered, leases read, and inquiries followed up. Off-the-shelf or custom.",
     h1: "AI for property management and real estate",
   },
   "customer-operations": {
@@ -122,7 +122,7 @@ const SEO: Record<string, { title: string; meta: string; h1: string }> = {
   },
   "public-sector": {
     title: "AI for the Public Sector",
-    meta: "AI for public bodies: document handling, enquiries and case work, with transparency, accessibility and data-protection duties designed in.",
+    meta: "AI for public bodies: document handling, inquiries and case work, with transparency, accessibility and data-protection duties designed in.",
     h1: "AI for the public sector",
   },
   "agriculture-and-agritech": {

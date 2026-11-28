@@ -46,8 +46,8 @@ export function DetailHero({
             >
               {title}
             </h1>
-            <p className="hero-in hero-in-1 mt-6 max-w-[52ch] text-md text-text-2">{sub}</p>
-            <div className="hero-in hero-in-2 mt-8 flex flex-col gap-3 sm:flex-row">
+            <p className="mt-6 max-w-[52ch] text-md text-text-2">{sub}</p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Button href={PRIMARY_CTA.href} size="lg">
                 {primaryLabel}
               </Button>
@@ -58,7 +58,7 @@ export function DetailHero({
               )}
             </div>
             {facts && facts.length > 0 && (
-              <dl className="hero-in hero-in-3 mt-10 grid max-w-[60ch] grid-cols-1 gap-x-8 gap-y-4 border-t border-[color:var(--color-border)] pt-6 sm:grid-cols-[auto_1fr]">
+              <dl className="mt-10 grid max-w-[60ch] grid-cols-1 gap-x-8 gap-y-4 border-t border-[color:var(--color-border)] pt-6 sm:grid-cols-[auto_1fr]">
                 {facts.map((f) => (
                   <div key={f.label} className="contents">
                     <dt className="text-sm text-muted">{f.label}</dt>
