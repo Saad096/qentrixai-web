@@ -174,34 +174,43 @@ From `docs/seo-plan.md`; titles, descriptions and H1s are implemented. No search
 
 The three new industry pages target "AI consulting for manufacturers", "AI for property management and real estate" and "AI consulting for construction companies" (plan rows marked NEW).
 
-## 4. Needs you
+## 4. Needs you (updated 2026-11-29 after the owner's decisions 31–37)
 
-**Decisions and facts**
-1. **Booking hours.** Calls are now offered 6 PM–12 AM Lahore time, Monday to Friday (decision 23). Confirm the team can staff them. Los Angeles visitors get 5–11 AM.
-2. **Case studies.** Confirm each of the six is real client work, and send whatever you can: year, duration, one outcome figure, client permission or a reference. This is the biggest remaining trust gap. Also check the new "Before / Now" lines with each client.
-3. **Lead sectors with no client work.** Manufacturing, property and construction say "taking first clients". Real work or a reference there lifts those pages most.
-4. **Legal.**
-   - A GDPR / UK GDPR privacy policy: lawful bases, processing in Pakistan with transfer safeguards (Pakistan has no adequacy decision), retention periods, and an EU/UK representative.
-   - An Impressum for German visitors.
-   - A data processing agreement template.
-   - Verify the EU AI Act dates on the governance page (February 2, 2025 and December 2, 2027) against the Official Journal.
-5. **Prices.** No price indication appears anywhere. The contact form's budget bands (under 25k to 300k or more) need your confirmation.
-6. **People and references.** No team size, faces or references are shown; the "no people named" rule is yours. A team size, or one named reference, would help.
+**Done since the first version of this report:**
+- **Booking:** open 24/7, including weekends.
+- **Prices:** 5k–300k+.
+- **Manufacturing and property:** they say we've built MVPs for companies in those sectors, under NDA.
+- **Case studies:** each has an anonymized client profile.
+- **New content:** the home section on reliability, evaluation, governance, cost and confidentiality, and the "Standards we hold ourselves to" block on About.
+- **Legal pages:** privacy, terms and /ai-governance are written in full.
+- **Email sign-up:** the timed prompt is live on the site.
+- **The qentrixai.com lines** are removed.
+- **Phone numbers:** they share one aligned layout.
+- **EU AI Act dates:** verified against Regulation (EU) 2026/1744 and the AI Act Service Desk.
 
-**Smaller confirmations**
-7. Medaculous's audience is changed to students, educators and training programs.
-8. Two tool-tag changes (LlamaIndex, LangGraph) and the case-study category "Business process agents".
-9. The illustrative figures inside the scenes ($4,820 invoice, $2,350–$2,500 rent estimate).
-10. Whether to retitle the blog.qentrix-ai.com posts on the blog itself.
-11. Whether the Recent articles row should return to the home page. It was removed for length.
-
-**Before going live**
-12. **Deploy soon.** Production still serves the unredacted product screenshots (the redactions are in commit `2626d7a`).
-13. **Git history.** Purging the originals from history is destructive and needs your approval.
-14. **Vercel.** Bot Protection returns 429 to crawlers and Lighthouse; check it isn't blocking search and AI crawlers.
-15. **Off-site.** The off-site profiles and the blog subdomain still say "104 systems", carry "Qentrix" variants and a "— Dominik" signature.
-16. **Logo.** It needs a vector redraw.
-17. **Preview checks.** Re-run Lighthouse on the Vercel preview, and test the scenes in Safari and Firefox (checked in Chromium only).
+**Still for you:**
+1. **Impressum** for German visitors. It usually names the legal representative, which conflicts with the no-names rule. Decide whether to name one.
+2. **Make the legal pages true before launch.** They state these as fact:
+   - no analytics scripts are on (check `NEXT_PUBLIC_GA_ID` / `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` on Vercel)
+   - the forms inbox is Google-hosted (change it if not)
+   - the retention periods (inquiries 24 months, contracts 6 years, unconfirmed sign-ups 30 days)
+   - SCCs plus the UK Addendum with the Lahore team
+   - written terms with each processor
+   - honoring Global Privacy Control
+3. **Email sign-ups:** send a confirmation email (double opt-in) before any marketing, especially to German addresses.
+4. **Calendly:** the embed hides Calendly's cookie banner. Have a lawyer check that and the US$100 liability cap.
+5. **Case-study figures.** Real outcome ranges, a year or duration, or one reference, if you can share them. We don't invent them.
+6. **Smaller confirmations:**
+   - Medaculous's audience.
+   - Two tool tags (LlamaIndex, LangGraph) and the category "Business process agents".
+   - The illustrative figures in the scenes.
+   - Retitling the blog.qentrix-ai.com posts on the blog itself.
+7. **Housekeeping:**
+   - Purge the unredacted screenshots from git history (destructive; needs your approval).
+   - Check that Vercel Bot Protection doesn't block crawlers.
+   - Fix the off-site profiles and the blog subdomain ("104 systems", "Qentrix" variants, the "— Dominik" signature).
+   - Redraw the logo as a vector.
+   - Re-run Lighthouse on the Vercel preview, and test the scenes in Safari and Firefox.
 
 ## 5. Where things are
 
