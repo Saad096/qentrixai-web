@@ -10,6 +10,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { DialogHost } from "@/components/dialog/DialogHost";
+import { EmailCapture } from "@/components/capture/EmailCapture";
 import { buildMetadata, organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 import { publicEnv } from "@/lib/env";
 
@@ -79,6 +80,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <ScrollReveal />
         <DialogHost />
+        {/* Timed email sign-up (decision 37). Renders nothing until the
+            visitor has engaged; the card itself loads on demand. */}
+        <EmailCapture />
       </body>
     </html>
   );
