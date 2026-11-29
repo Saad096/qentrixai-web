@@ -7,8 +7,8 @@
  * Review round 1 (defect 5): every service page used to repeat the full
  * five-stage process, the five handover items and the cost-tracking list,
  * word for word. Those shared blocks are now compact here and link to the
- * one full explanation (/about#how-we-work and the six-week pilot page),
- * so each page's length goes to what is unique to that service.
+ * one full explanation (/about#how-we-work), so each page's length goes
+ * to what is unique to that service.
  */
 import Link from "next/link";
 import { Check, Plus, X } from "lucide-react";
@@ -18,7 +18,6 @@ import { Button } from "@/components/ui/Button";
 import { Photo } from "@/components/ui/Photo";
 import { CaseCard, ProductCard, cardGrid, lastRowSpan } from "@/components/sections/detail/Cards";
 import { StatusChip } from "@/components/ui/DeviceFrame";
-import { phases } from "@/data/company";
 import { PRIMARY_CTA } from "@/data/navigation";
 import type { CaseStudy } from "@/data/caseStudies";
 import type { Product } from "@/data/products";
@@ -90,7 +89,9 @@ export function ProblemsSection({
   intro,
   problems,
   photo,
-  heading = "Problems this solves",
+  /* The items are the buyer's own questions, so the band says so
+     (review round 3, defect 11). */
+  heading = "Questions owners ask",
   ground = "band",
   children,
 }: {
@@ -143,8 +144,13 @@ export function BuildSection({
   outcomes,
   tools,
   heading = "What we build",
+  id,
+  note,
   ground = "base",
 }: {
+  id?: string;
+  /** One honest closing line, e.g. when no published work covers this service. */
+  note?: React.ReactNode;
   lede?: string;
   stages?: { title: string; body: string }[];
   scope: string[];
@@ -159,7 +165,7 @@ export function BuildSection({
   ground?: Ground;
 }) {
   return (
-    <Section ground={ground} heading={heading} lede={lede}>
+    <Section id={id} ground={ground} heading={heading} lede={lede}>
       {stages && stages.length > 0 && (
         /* The stages are the order the work happens in, so they're numbered. */
         <ol className={cn("mt-12 grid gap-8", stages.length >= 3 ? "md:grid-cols-3" : "md:grid-cols-2")}>
@@ -215,6 +221,7 @@ export function BuildSection({
           </ul>
         </div>
       )}
+      {note && <p className="mt-12 max-w-[68ch] text-base text-text-2">{note}</p>}
     </Section>
   );
 }
@@ -242,7 +249,10 @@ export function ProofSection({
    */
   compactProducts?: boolean;
 }) {
-  const none = cases.length === 0 && products.length === 0;
+  /* Nothing to show means no band at all: a heading over a "we haven't
+     done this yet" box left half a row empty (review round 3, defect 4).
+     Pages with no related work say so in one line elsewhere. */
+  if (cases.length === 0 && products.length === 0) return null;
   return (
     <Section
       id="work"
@@ -250,26 +260,11 @@ export function ProofSection({
       heading={heading}
       lede={
         lede ??
-        (none
-          ? undefined
-          : "Our contracts keep client names private. The prototypes are our own builds, made to test a method, and not for sale.")
+        (cases.length > 0
+          ? "Our contracts keep client names private. The prototypes are our own builds, made to test a method, and not for sale."
+          : "These are our own prototypes, built to test a method and not for sale. No client case study covers this service yet.")
       }
     >
-      {none && (
-        <div className={`mt-10 rounded-lg border ${rule} p-7 md:p-9`}>
-          <p className="max-w-measure text-md text-text-2">
-            We haven&rsquo;t published a case study for this service yet. The same way of working
-            (quality checks, a record of every answer, cost tracking and a full handover) runs
-            through every case study we have.
-          </p>
-          <div className="mt-6">
-            <Button href="/case-studies" variant="secondary">
-              Read our case studies
-            </Button>
-          </div>
-        </div>
-      )}
-
       {cases.length > 0 && (
         <>
           {products.length > 0 && <h3 className="mt-12 text-xl text-text">Case studies</h3>}
@@ -325,14 +320,6 @@ export function ProofSection({
 /* ------------------------------------------------------------------ */
 /* How the engagement runs, and what you own                           */
 /* ------------------------------------------------------------------ */
-const HANDOVER = [
-  { item: "The software", detail: "All the code, in your company's own accounts." },
-  { item: "Quality checks", detail: "Tests that stop a change making answers worse." },
-  { item: "A record of every answer", detail: "What the system did and why, searchable." },
-  { item: "A running-cost view", detail: "Spend per task, per day and per supplier." },
-  { item: "Operating instructions", detail: "How to update it and undo an update. Your staff do both before we step back." },
-];
-
 const textLink = "font-semibold text-link underline underline-offset-4 hover:no-underline";
 
 /** The one line that stands in for the shared process block. */
@@ -347,90 +334,32 @@ export function ProcessLink({ className }: { className?: string }) {
   );
 }
 
+/**
+ * A service's own steps (strategy, staffing, managed support), which differ
+ * from the five project stages. The five stages themselves are spelled out
+ * once, on /about#how-we-work; every other service page links there
+ * (review round 3, defect 6).
+ */
 export function EngagementSection({
   steps,
-  full = false,
   ground = "base",
 }: {
-  /** Overrides the five build phases for staffing, operations and strategy work. */
   steps?: { title: string; body: string }[];
-  /**
-   * The full timeline with the handover panel. Only the six-week pilot page
-   * uses it: it is the one place the whole process is spelled out for a
-   * service. Every other page shows the compact version and links there.
-   */
-  full?: boolean;
   ground?: Ground;
 }) {
-  const seq = steps
-    ? steps.map((s) => ({ title: s.title, body: s.body, keep: undefined as string | undefined }))
-    : phases.map((p) => ({ title: p.title, body: p.body, keep: p.artifact }));
-  const cols = seq.length === 5 ? "lg:grid-cols-5" : "lg:grid-cols-4";
-
-  if (!full) {
-    /* The shared five stages were the same block on 23 pages (review
-       round 2, defect 9). Pages without their own steps now carry a
-       one-line link in CostSection instead, and render nothing here. */
-    if (!steps) return null;
-    return (
-      <Section ground={ground} heading="How this kind of work runs">
-        {/* This service's own steps are unique to the page, so they keep
-            their one-line descriptions. */}
-        <ol className={cn("mt-8 grid gap-6 md:grid-cols-2", cols)}>
-          {seq.map((p, i) => (
-            <li key={p.title} className={`border-t-2 border-[color:var(--color-border-strong)] pt-4`}>
-              <span className="font-data text-sm font-semibold text-link">Step {i + 1}</span>
-              <h3 className="mt-1 text-lg text-text">{p.title}</h3>
-              <p className="mt-2 text-base text-text-2">{p.body}</p>
-            </li>
-          ))}
-        </ol>
-        <ProcessLink className="mt-6" />
-      </Section>
-    );
-  }
-
+  if (!steps) return null;
   return (
-    <Section
-      ground={ground}
-      heading="How a project runs"
-      lede="You see it working on your own data every week, measured against a target we agree with you in week one."
-    >
-      <div className="relative mt-12">
-        <div aria-hidden="true" className="absolute left-0 right-0 top-[15px] hidden h-px bg-[color:var(--color-border-strong)] lg:block" />
-        <div aria-hidden="true" data-reveal className="rule-fill absolute left-0 right-0 top-[15px] hidden h-px bg-brand lg:block" />
-        <ol className={cn("relative grid gap-8 md:grid-cols-2 lg:gap-6", cols)}>
-          {seq.map((p, i) => (
-            <li key={p.title}>
-              <span className="relative z-10 grid size-8 place-items-center rounded-full bg-brand text-sm font-semibold text-on-brand">
-                {i + 1}
-              </span>
-              <h3 className="mt-5 text-xl text-text">{p.title}</h3>
-              <p className="mt-2 text-base text-text-2">{p.body}</p>
-              {p.keep && (
-                <p className="mt-3 text-sm text-muted">
-                  You keep <span className="text-text">{p.keep}</span>
-                </p>
-              )}
-            </li>
-          ))}
-        </ol>
-      </div>
-
-      <div className="mt-14 rounded-lg bg-surface p-7 md:p-9">
-        <h3 className="text-xl text-text">What you keep at handover</h3>
-        <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
-          {HANDOVER.map((h) => (
-            <li key={h.item} className="flex gap-3">
-              <Check aria-hidden className="mt-1 size-5 shrink-0 text-link" />
-              <div>
-                <p className="text-md font-semibold text-text">{h.item}</p>
-                <p className="mt-1 text-sm text-text-2">{h.detail}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </div>
+    <Section ground={ground} heading="How this kind of work runs">
+      <ol className={cn("mt-8 grid gap-6 md:grid-cols-2", steps.length === 5 ? "lg:grid-cols-5" : "lg:grid-cols-4")}>
+        {steps.map((p, i) => (
+          <li key={p.title} className={`border-t-2 border-[color:var(--color-border-strong)] pt-4`}>
+            <span className="font-data text-sm font-semibold text-link">Step {i + 1}</span>
+            <h3 className="mt-1 text-lg text-text">{p.title}</h3>
+            <p className="mt-2 text-base text-text-2">{p.body}</p>
+          </li>
+        ))}
+      </ol>
+      <ProcessLink className="mt-6" />
     </Section>
   );
 }
@@ -475,10 +404,6 @@ export function CostSection({
           <div className="h-full rounded-lg bg-bg p-6 shadow-1 md:p-9">
             <h3 className="text-xl text-text">How you keep track of the cost</h3>
             <p className="mt-4 max-w-measure text-md text-text-2">{COST_SUMMARY}</p>
-            <p className="mt-4 max-w-measure text-base text-text-2">
-              Bring rough monthly volumes to a call and we&rsquo;ll talk through the cost to build
-              and to run.
-            </p>
             <div className="mt-6">
               <Button href={PRIMARY_CTA.href}>{PRIMARY_CTA.label}</Button>
             </div>
@@ -528,6 +453,9 @@ export function FaqSection({
   aside?: React.ReactNode;
   ground?: Ground;
 }) {
+  /* A "1 more" link hides one answer behind a click it isn't worth
+     (review round 3, defect 11), so a lone extra question is shown. */
+  const shown = faqs.length === FAQ_SHOWN + 1 ? faqs.length : FAQ_SHOWN;
   return (
     <Section id="faq" ground={ground}>
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
@@ -546,21 +474,21 @@ export function FaqSection({
         </div>
         <div className="lg:col-span-7">
           <ul>
-            {faqs.slice(0, FAQ_SHOWN).map((f, i) => (
+            {faqs.slice(0, shown).map((f, i) => (
               <FaqItem key={f.question} f={f} open={i === 0} />
             ))}
           </ul>
           {/* Three questions, then the rest on request (review round 2,
               defect 9). Native details: keyboard and screen reader for free,
               and the answers stay on the page for the FAQ schema. */}
-          {faqs.length > FAQ_SHOWN && (
+          {faqs.length > shown && (
             <details className="group/more">
               <summary className="my-2 inline-flex min-h-[44px] cursor-pointer list-none items-center text-base font-semibold text-link underline underline-offset-4 marker:content-none hover:no-underline [&::-webkit-details-marker]:hidden">
-                <span className="group-open/more:hidden">{`More questions (${faqs.length - FAQ_SHOWN})`}</span>
+                <span className="group-open/more:hidden">{`${faqs.length - shown} more questions`}</span>
                 <span className="hidden group-open/more:inline">Fewer questions</span>
               </summary>
               <ul>
-                {faqs.slice(FAQ_SHOWN).map((f) => (
+                {faqs.slice(shown).map((f) => (
                   <FaqItem key={f.question} f={f} />
                 ))}
               </ul>

@@ -9,7 +9,9 @@ export const contentType = OG_CONTENT_TYPE;
 
 /* The same slugs the page pre-renders, so every card is built once. */
 export function generateStaticParams() {
-  return services.map((s) => ({ slug: s.slug }));
+  /* sovereign-ai has its own page and card; prerendering it here too
+     overwrote that route's output in the production build. */
+  return services.filter((s) => s.slug !== "sovereign-ai").map((s) => ({ slug: s.slug }));
 }
 
 export default async function Image({ params }: { params: { slug: string } }) {

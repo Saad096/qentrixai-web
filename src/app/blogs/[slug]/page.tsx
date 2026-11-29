@@ -175,15 +175,25 @@ export default async function BlogDetail({ params }: { params: Promise<Params> }
         <Container>
           <div className="grid grid-cols-1 gap-14 lg:grid-cols-12">
             <div className="max-w-[68ch] lg:col-span-8">
-              {/* A paragraph starting "## " is a subheading (blogs.ts). */}
-              {blog.content.map((para, i) =>
-                para.startsWith("## ") ? (
+              {/* A paragraph starting "## " is a subheading, and a run of
+                  paragraphs starting "1. " is a numbered list (blogs.ts;
+                  review round 3, defect 14). */}
+              {toBlocks(blog.content).map((block, i) =>
+                Array.isArray(block) ? (
+                  <ol key={i} className="mt-6 list-decimal space-y-3 pl-6 text-md leading-relaxed text-text-2 marker:font-semibold marker:text-text">
+                    {block.map((item) => (
+                      <li key={item} className="pl-1">
+                        {item}
+                      </li>
+                    ))}
+                  </ol>
+                ) : block.startsWith("## ") ? (
                   <h2 key={i} className="mt-12 text-2xl text-text first:mt-0">
-                    {para.slice(3)}
+                    {block.slice(3)}
                   </h2>
                 ) : (
                   <p key={i} className="mt-6 text-md leading-relaxed text-text-2 first:mt-0 first:text-text">
-                    {para}
+                    {block}
                   </p>
                 )
               )}
@@ -271,4 +281,17 @@ export default async function BlogDetail({ params }: { params: Promise<Params> }
 
     </>
   );
+}
+
+/** Groups consecutive "1. " paragraphs into one list; everything else passes through. */
+function toBlocks(content: string[]): (string | string[])[] {
+  const out: (string | string[])[] = [];
+  for (const para of content) {
+    if (para.startsWith("1. ")) {
+      const last = out[out.length - 1];
+      if (Array.isArray(last)) last.push(para.slice(3));
+      else out.push([para.slice(3)]);
+    } else out.push(para);
+  }
+  return out;
 }

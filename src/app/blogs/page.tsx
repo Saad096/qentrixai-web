@@ -98,7 +98,7 @@ export default function BlogsPage() {
         <Section
           ground="band"
           heading="On our blog (written for IT teams)"
-          lede={`Longer, more technical pieces on ${BLOG_HOST}, for the IT teams our clients work with. Each line says what the piece covers; the title it was published under is beneath. Each opens on the blog.`}
+          lede={`Longer, more technical pieces on ${BLOG_HOST}, for the IT teams our clients work with. Each line says in plain words what the piece covers, and opens it on the blog.`}
         >
           <BlogList posts={external} />
         </Section>
@@ -142,7 +142,11 @@ function PostGrid({ posts }: { posts: Insight[] }) {
   );
 }
 
-/** Off-site posts: a compact list, text only. Plain line first, published title second. */
+/**
+ * Off-site posts: a compact list, text only, in our plain wording. The
+ * published titles are written for search and read as hype to this buyer,
+ * so they are left to the blog itself (review round 3, defect 12).
+ */
 function BlogList({ posts }: { posts: Insight[] }) {
   return (
     <ul className="mt-8 grid border-t border-[color:var(--color-border)] md:mt-10 lg:grid-cols-2 lg:gap-x-10">
@@ -152,10 +156,6 @@ function BlogList({ posts }: { posts: Insight[] }) {
             <span className="block text-lg font-semibold text-text underline-offset-4 group-hover:text-link group-hover:underline">
               {post.plainTitle ?? post.title}
             </span>
-            {post.plainTitle && (
-              <span className="mt-1 block text-sm text-text-2">Published as &ldquo;{post.title}&rdquo;</span>
-            )}
-            {post.note && <span className="mt-1 block text-sm text-text-2">{post.note}</span>}
             <span className="mt-1 flex items-center gap-1.5 text-sm text-muted">
               {formatDate(post.date)}, on our blog
               <ExternalLink aria-hidden="true" className="size-3.5" />

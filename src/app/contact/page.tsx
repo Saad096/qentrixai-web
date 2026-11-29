@@ -138,13 +138,16 @@ export default function ContactPage() {
                   <Phone aria-hidden="true" className="size-4 shrink-0 text-muted" />
                   <a href={telHref(p.phone)} className={LINE}>
                     {formatPhone(p.phone)}
-                    <span className="sr-only"> (United States)</span>
+                    <span className="ml-2 text-sm text-muted">United States</span>
                   </a>
                 </li>
                 <li className="flex items-center gap-3">
                   <Phone aria-hidden="true" className="size-4 shrink-0 text-muted" />
+                  {/* Labelled like the first number, everywhere it appears
+                      (review round 3, defect 16). */}
                   <a href={telHref(p.phone2)} className={LINE}>
                     {formatPhone(p.phone2)}
+                    <span className="ml-2 text-sm text-muted">Lahore, engineering hub</span>
                   </a>
                 </li>
                 {p.whatsapp && (

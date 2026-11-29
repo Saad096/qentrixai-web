@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { InferenceEconomics } from "@/components/sections/InferenceEconomics";
 import { ModelRadar } from "@/components/sections/ModelRadar";
@@ -28,9 +29,72 @@ import { buildMetadata, serviceJsonLd, breadcrumbJsonLd, faqJsonLd } from "@/lib
 
 type Params = { slug: string };
 
+/**
+ * Services with a hand-built page of their own. A static folder wins the
+ * route, but if the template also prerendered the slug its HTML overwrote
+ * the hand-built page in the production build: /services/sovereign-ai
+ * shipped as the bare template (review round 3, defect 5).
+ */
+const OWN_PAGE = new Set(["sovereign-ai"]);
+
 export function generateStaticParams() {
-  return services.map((s) => ({ slug: s.slug }));
+  return services.filter((s) => !OWN_PAGE.has(s.slug)).map((s) => ({ slug: s.slug }));
 }
+
+/**
+ * Services with no case study or prototype of their own. Where related
+ * work exists it is shown under its own heading and labelled as related;
+ * where none does, the page says so in one line instead of showing an
+ * empty band (review round 3, defect 4). Slugs only: the cards come from
+ * caseStudies.ts and products.ts, so nothing here can invent work.
+ */
+const CLOSEST: Record<string, { cases: string[]; products: string[]; why: string }> = {
+  "edge-ai": {
+    cases: ["computer-vision-systems"],
+    products: [],
+    why: "The case study is face recognition that runs on the device at each site and keeps working when the network drops.",
+  },
+  "inference-engineering": {
+    cases: ["computer-vision-systems"],
+    products: ["voicebot"],
+    why: "Both had to answer fast on limited hardware: one on a device at each site, one in a live conversation.",
+  },
+  "model-training": {
+    cases: ["computer-vision-systems"],
+    products: [],
+    why: "The case study is a vision system that runs on site hardware and is tested against photos held up to the camera.",
+  },
+  "managed-ai-services": {
+    cases: ["ai-ivr-platform", "multi-agent-ai-platform"],
+    products: [],
+    why: "Both run every working day, with dashboards that show what they did: the kind of system we'd look after.",
+  },
+  "cloud-devops-mlops": {
+    cases: ["enterprise-document-intelligence", "ai-ivr-platform"],
+    products: [],
+    why: "Both were handed over with quality checks and dashboards that show how the system is doing.",
+  },
+  "responsible-ai": {
+    cases: ["enterprise-document-intelligence", "multi-agent-ai-platform"],
+    products: [],
+    why: "Between them they show access limited by role, a person approving important actions, and a record of every answer and every run.",
+  },
+  "nlp-document-ai": {
+    cases: ["enterprise-document-intelligence"],
+    products: ["documentai"],
+    why: "Both read contracts, procedures and manuals and pull out the details that matter.",
+  },
+  "no-code-automation": {
+    cases: ["multi-agent-ai-platform"],
+    products: [],
+    why: "The case study automates multi-step procedures across a CRM, a helpdesk and back-office tools.",
+  },
+  "generative-ai": {
+    cases: ["enterprise-document-intelligence"],
+    products: ["ala", "fintelia"],
+    why: "Each one answers from approved sources and shows where its answer came from.",
+  },
+};
 
 /**
  * Search titles from docs/seo-plan.md: the phrase a buyer types, which is
@@ -112,16 +176,24 @@ export default async function ServiceDetail({ params }: { params: Promise<Params
   const photos = photoPicker();
   const heroPhoto = photos.pick(SERVICE_PHOTOS[service.slug] ?? SUPPORT_PHOTOS);
 
-  const cases = rank(
+  const ownCases = rank(
     caseStudies,
     (c) => ({ named: namedBy(c.category, service.title), n: overlap(service.technologies, c.stack) }),
     3
   );
-  const built = rank(
+  const ownBuilt = rank(
     products,
     (p) => ({ named: namedBy(p.category, service.title), n: overlap(service.technologies, p.techStack) }),
     3
   );
+  const closest = ownCases.length === 0 && ownBuilt.length === 0 ? CLOSEST[service.slug] : undefined;
+  const cases = closest
+    ? closest.cases.map((s) => caseStudies.find((c) => c.slug === s)).filter((c): c is (typeof caseStudies)[number] => Boolean(c))
+    : ownCases;
+  const built = closest
+    ? closest.products.map((s) => products.find((p) => p.slug === s)).filter((p): p is (typeof products)[number] => Boolean(p))
+    : ownBuilt;
+  const nothing = cases.length === 0 && built.length === 0;
   /* One photo per page, in the hero. Case cards, the problems section and
      the related rows are text-only, so the same pictures don't repeat
      across the site (review round 2, defect 3). */
@@ -192,9 +264,19 @@ export default async function ServiceDetail({ params }: { params: Promise<Params
         sub={service.short}
         photo={heroPhoto}
         secondary={
-          copy?.mvp
-            ? { label: "What the six weeks include", href: service.slug === "ai-mvp-development" ? "#engagement" : "/services/ai-mvp-development" }
-            : { label: "See client case studies", href: cases.length > 0 ? "#work" : "/case-studies" }
+          /* The label names what the link opens (review round 3, defect 4):
+             client work, related work, prototypes, or how a project runs. */
+          service.slug === "ai-mvp-development"
+            ? { label: "The six weeks, step by step", href: "#build" }
+            : copy?.mvp
+              ? { label: "How the six-week pilot works", href: "/services/ai-mvp-development" }
+              : nothing
+                ? { label: "How a project runs", href: "/about#how-we-work" }
+                : closest
+                  ? { label: "See related work", href: "#work" }
+                  : cases.length > 0
+                    ? { label: "See client case studies", href: "#work" }
+                    : { label: "See our prototypes", href: "#work" }
         }
       />
 
@@ -209,6 +291,17 @@ export default async function ServiceDetail({ params }: { params: Promise<Params
       )}
 
       <BuildSection
+        id="build"
+        note={
+          nothing ? (
+            <>
+              We haven&rsquo;t published a case study for this service yet.{" "}
+              <Link href="/case-studies" className="font-semibold text-link underline underline-offset-4 hover:no-underline">
+                Read the case studies we have
+              </Link>
+            </>
+          ) : undefined
+        }
         lede={service.description}
         stages={detail?.stages}
         scope={service.bullets}
@@ -217,7 +310,20 @@ export default async function ServiceDetail({ params }: { params: Promise<Params
         ground="base"
       />
 
-      <ProofSection cases={casePhotos} products={built} ground="band" compactProducts />
+      <ProofSection
+        cases={casePhotos}
+        products={built}
+        ground="band"
+        compactProducts
+        {...(closest && {
+          heading: "The closest work we've done",
+          lede: `No published work covers this exact service yet, so these are related projects rather than examples of it. ${closest.why} ${
+            built.length > 0
+              ? "Client names stay private, and the prototypes are our own builds, not for sale."
+              : "Client names stay private under our contracts."
+          }`,
+        })}
+      />
 
       {service.slug === "inference-engineering" && (
         <>
@@ -226,25 +332,14 @@ export default async function ServiceDetail({ params }: { params: Promise<Params
         </>
       )}
 
-      <div id="engagement">
-        {/* The six-week pilot page is the one service page that spells the
-            whole process out. Pages with their own steps (strategy,
-            staffing, managed support) show those; every other page gets a
-            one-line link under "What it costs" (review round 2, defect 9). */}
-        <EngagementSection
-          steps={copy?.steps}
-          full={service.slug === "ai-mvp-development"}
-          ground="base"
-        />
-      </div>
+      {/* Pages with their own steps (strategy, staffing, managed support)
+          show those. The five project stages are spelled out once, on
+          /about; every other page links there from "What it costs". The
+          pilot page keeps only its week-by-week steps under "What we
+          build" (review round 3, defect 6). */}
+      <EngagementSection steps={copy?.steps} ground="base" />
 
-      {copy && (
-        <CostSection
-          drivers={copy.cost}
-          process={!copy.steps && service.slug !== "ai-mvp-development"}
-          ground="band"
-        />
-      )}
+      {copy && <CostSection drivers={copy.cost} process={!copy.steps} ground="band" />}
 
       {faqs.length > 0 && <FaqSection heading={`Questions about ${lower}`} faqs={faqs} ground="base" />}
 

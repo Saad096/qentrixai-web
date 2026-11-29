@@ -11,7 +11,8 @@
  *
  * Review round 1, defect 16: budget bands start at 25k and are shown in the
  * visitor's currency (USD, GBP or EUR, guessed from their time zone after
- * mount; the chosen text, symbol included, is what the email carries).
+ * mount, and changeable beside the field; the chosen text, symbol included,
+ * is what the email carries).
  * Validation is our own: each error is written under its field, linked by
  * `aria-describedby`, and focus moves to the first invalid field.
  */
@@ -188,7 +189,7 @@ export function ContactForm({
       </div>
       <div className={pair}>
         <Select label="What would you like help with?" optional name="service" options={problems} />
-        <Select label={`Budget range (${currency.code})`} optional name="budget" options={budgetsIn(currency)} />
+        <BudgetField currency={currency} onCurrency={setCurrency} />
       </div>
       <Field
         label="Describe the problem"
@@ -334,6 +335,70 @@ function Field({
         </span>
       )}
     </label>
+  );
+}
+
+const CURRENCIES = [USD, GBP, EUR];
+
+/**
+ * The budget bands with the currency beside them. The currency starts as a
+ * guess from the visitor's time zone, and the visitor can change it, so a
+ * UK or German buyer isn't asked to think in dollars (review round 3,
+ * defect 9). Only the band is sent, with its symbol in the text.
+ */
+function BudgetField({
+  currency,
+  onCurrency,
+}: {
+  currency: Currency;
+  onCurrency: (c: Currency) => void;
+}) {
+  const id = React.useId();
+  return (
+    <div>
+      <label htmlFor={`${id}-band`} className={cn(labelClass, "block")}>
+        Budget range
+        {optionalTag}
+      </label>
+      <div className="mt-2 flex gap-2">
+        <span className="relative block w-[6.5rem] shrink-0">
+          <select
+            aria-label="Currency"
+            value={currency.code}
+            onChange={(e) => onCurrency(CURRENCIES.find((c) => c.code === e.target.value) ?? USD)}
+            className={cn(inputClass, "appearance-none pr-9")}
+          >
+            {CURRENCIES.map((c) => (
+              <option key={c.code} value={c.code} className="bg-surface text-text">
+                {c.code}
+              </option>
+            ))}
+          </select>
+          <ChevronDown
+            aria-hidden="true"
+            className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-muted"
+          />
+        </span>
+        <span className="relative block min-w-0 flex-1">
+          <select id={`${id}-band`} name="budget" defaultValue="" className={cn(inputClass, "appearance-none pr-10")}>
+            <option value="" disabled className="bg-surface text-text">
+              Choose one
+            </option>
+            {/* Keyed by position, so a chosen band stays chosen when the
+                currency changes. */}
+            {budgetsIn(currency).map((o, i) => (
+              <option key={i} value={o} className="bg-surface text-text">
+                {o}
+              </option>
+            ))}
+          </select>
+          <ChevronDown
+            aria-hidden="true"
+            className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-muted"
+          />
+        </span>
+      </div>
+    </div>
   );
 }
 

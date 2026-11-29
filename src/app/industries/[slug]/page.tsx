@@ -295,7 +295,7 @@ export default async function IndustryPage({ params }: { params: Promise<Params>
         title={title}
         sub={ind.line}
         photo={industryPhoto(ind.slug)}
-        secondary={{ label: shipped ? "See client case studies" : "See the closest work we've done", href: cases.length > 0 ? "#work" : "/case-studies" }}
+        secondary={{ label: shipped ? "See client case studies" : "Our closest work", href: cases.length > 0 ? "#work" : "/case-studies" }}
         facts={[
           {
             label: "Our work here",
@@ -370,9 +370,15 @@ export default async function IndustryPage({ params }: { params: Promise<Params>
         </Section>
       )}
 
+      {/* Prototypes as a linked list, not screenshot cards: at phone width
+          a full window shot can't be read, and DocumentAI's only screen is
+          a redacted identity document, which has no place on a sector page
+          (review round 3, defect 7). The prototype's own page shows its
+          screens full size. */}
       <ProofSection
         cases={cases}
         products={owned}
+        compactProducts
         ground="base"
         heading={shipped ? `Client work ${inDomain}` : "The closest work we've done"}
         lede={

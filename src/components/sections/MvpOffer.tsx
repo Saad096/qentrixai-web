@@ -41,7 +41,7 @@ export function MvpOffer() {
           <div className="flex flex-col items-start gap-3 sm:flex-row lg:col-span-5 lg:items-end lg:justify-end">
             <Button href={PRIMARY_CTA.href}>{PRIMARY_CTA.label}</Button>
             <Button href="/services/ai-mvp-development" variant="secondary">
-              What the six weeks include
+              What the pilot includes
             </Button>
           </div>
         </div>

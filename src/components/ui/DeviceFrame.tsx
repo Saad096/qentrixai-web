@@ -55,7 +55,8 @@ export function DeviceFrame({
             className="absolute left-1/2 top-3 z-10 h-1 w-10 -translate-x-1/2 rounded-full bg-text/25"
           />
           <div className="relative size-full overflow-hidden rounded-[1.2rem]">
-            <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className="object-cover object-top" />
+            <Image src={src} alt={alt} fill sizes={sizes} priority={priority}
+            fetchPriority={priority ? "high" : undefined} className="object-cover object-top" />
           </div>
         </div>
       </div>
@@ -80,6 +81,7 @@ export function DeviceFrame({
             fill
             sizes={sizes}
             priority={priority}
+            fetchPriority={priority ? "high" : undefined}
             className="object-cover object-top"
           />
         </div>

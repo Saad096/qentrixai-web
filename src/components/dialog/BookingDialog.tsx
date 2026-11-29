@@ -81,7 +81,7 @@ export function BookingDialog({ open, onClose }: { open: boolean; onClose: () =>
       onClose={onClose}
       size="lg"
       title={PRIMARY_CTA.label}
-      description="Thirty minutes with a consultant on one problem in your business. Pick a time below; the calendar shows times in your own time zone, and the meeting link arrives by email."
+      description="Thirty minutes with a consultant on one problem in your business. Pick a time below, and the meeting link arrives by email."
     >
       <div className="relative">
         {/* Behind the frame, not instead of it: the iframe is in the DOM and

@@ -19,13 +19,15 @@ export function ProofStrip() {
           {FACTS.map((f, i) => (
             <div
               key={f.label}
-              className={`pr-6 ${i % 2 === 1 ? "border-l border-[color:var(--color-border)] pl-6" : ""} ${
+              className={`pr-4 min-[400px]:pr-6 ${i % 2 === 1 ? "border-l border-[color:var(--color-border)] pl-4 min-[400px]:pl-6" : ""} ${
                 i === 2 ? "lg:border-l lg:pl-6" : ""
               }`}
             >
               {/* The short fact is the term and the caption its description,
                   so each is read once (review round 1, defect 14). */}
-              <dt className="block font-display text-2xl font-semibold text-text">{f.value}</dt>
+              {/* One line each: at 360 the 2xl size broke "NDA first" and "US
+                  contract" in two (review round 3, defect 8). */}
+              <dt className="block whitespace-nowrap font-display text-xl font-semibold text-text min-[400px]:text-2xl">{f.value}</dt>
               <dd className="mt-2 block max-w-[26ch] text-sm text-muted">{f.label}</dd>
             </div>
           ))}

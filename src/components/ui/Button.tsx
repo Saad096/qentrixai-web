@@ -41,7 +41,9 @@ type Common = {
 };
 
 const shell = cn(
-  "inline-flex select-none items-center justify-center gap-2 rounded-sm font-semibold leading-none",
+  // A label that wraps on a narrow phone stays centred and keeps its line
+  // spacing (review round 3, defect 8).
+  "inline-flex select-none items-center justify-center gap-2 rounded-sm py-2 text-center font-semibold leading-tight [text-wrap:balance]",
   "transition-[background-color,border-color,color,transform] duration-[var(--motion-fast)] ease-[var(--ease-out)]",
   "active:scale-[0.97] motion-reduce:transition-colors motion-reduce:active:scale-100",
   "disabled:cursor-default disabled:active:scale-100"

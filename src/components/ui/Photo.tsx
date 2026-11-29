@@ -39,6 +39,10 @@ export function Photo({
         fill
         sizes={sizes}
         priority={priority}
+        /* `priority` preloads but doesn't mark the <img> itself, so
+           Lighthouse found the LCP image "not discoverable" (review
+           round 3, defect 13). */
+        fetchPriority={priority ? "high" : undefined}
         className={cn("photo-tone photo-zoom object-cover", imgClassName)}
       />
     </div>

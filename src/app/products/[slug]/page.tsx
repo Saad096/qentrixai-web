@@ -7,7 +7,7 @@ import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
-import { DeviceFrame, StatusChip } from "@/components/ui/DeviceFrame";
+import { StatusChip } from "@/components/ui/DeviceFrame";
 import { CtaBlock, CLOSING } from "@/components/sections/FaqCta";
 import { ScreenGallery } from "@/components/sections/product/ScreenGallery";
 import { products } from "@/data/products";
@@ -195,12 +195,15 @@ export default async function ProductDetail({ params }: { params: Promise<Params
 
             <div className="lg:col-span-7">
               {shots[0] ? (
-                <DeviceFrame
-                  src={shots[0]}
-                  alt={`${product.name} prototype screen, showing demo data`}
+                /* Enlargeable, like the screens further down: at phone
+                   width a whole window can't be read in place. */
+                <ScreenGallery
+                  name={product.name}
+                  shots={[shots[0]]}
                   orientation={product.orientation}
-                  sizes="(min-width: 1024px) 56vw, 100vw"
+                  startAt={1}
                   priority
+                  sizes="(min-width: 1024px) 56vw, 100vw"
                 />
               ) : art ? (
                 <Illustration

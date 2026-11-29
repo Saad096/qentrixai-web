@@ -121,7 +121,11 @@ export default function ServicesPage() {
                     >
                       <h3 className="text-xl text-text">{s.title}</h3>
                       <p className="mt-2 text-base text-text-2">{s.short}</p>
-                      <span className="mt-auto pt-5 text-sm font-semibold text-link group-hover:underline group-hover:underline-offset-4">
+                      {/* The whole card is the link, named by the service's
+                          title and summary; the cue is visual only, so a
+                          screen reader's links list doesn't read 21 identical
+                          labels (review round 3, defect 11). */}
+                      <span aria-hidden="true" className="mt-auto pt-5 text-sm font-semibold text-link group-hover:underline group-hover:underline-offset-4">
                         What this involves
                       </span>
                     </Link>

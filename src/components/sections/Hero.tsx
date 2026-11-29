@@ -32,7 +32,7 @@ export function Hero() {
             <p className="mt-7 max-w-[54ch] text-md text-text-2">
               For owners and managers of established businesses in the US, UK and Germany. We find
               the work AI can safely take off your staff, build it into the systems you already
-              use, and hand everything over to you. The first working version takes six weeks.
+              use, and hand everything over to you.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <Button href={PRIMARY_CTA.href} size="lg" className={CTA_FIT}>

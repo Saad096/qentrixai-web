@@ -136,8 +136,8 @@ export const products: Product[] = [
       "A full record of every run",
     ],
     targetUsers: [
-      "Our own engineers on agent projects",
-      "Client agent systems we build and hand over",
+      "Firms with a multi-step back-office process that needs sign-offs",
+      "Operations teams who copy details between their CRM, helpdesk and back-office tools",
     ],
     techStack: ["LangGraph", "LangChain", "Python", "FastAPI", "Postgres", "Redis", "Langfuse"],
     roadmap: [

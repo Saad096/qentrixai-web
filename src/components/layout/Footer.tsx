@@ -198,12 +198,14 @@ export function Footer() {
                 href={telHref(publicEnv.profile.phone)}
                 className={LINK}
               >
+                <span className="mr-2 text-muted">US</span>
                 {formatPhone(publicEnv.profile.phone)}
               </a>
               <a
                 href={telHref(publicEnv.profile.phone2)}
                 className={LINK}
               >
+                <span className="mr-2 text-muted">Lahore</span>
                 {formatPhone(publicEnv.profile.phone2)}
               </a>
             </p>
@@ -229,9 +231,12 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="grid size-11 place-items-center rounded-sm text-text-2 shadow-1 transition-[background-color,color,transform] duration-[var(--motion-fast)] hover:bg-text/[0.08] hover:text-text active:scale-[0.94] motion-reduce:active:scale-100"
+                  className="grid size-11 place-items-center rounded-sm text-text-2 shadow-1 transition-[background-color,color,transform] duration-[var(--motion-fast)] hover:bg-text/[0.08] hover:text-link active:scale-[0.94] motion-reduce:active:scale-100"
                 >
-                  <BrandIcon name={label} className="size-[18px]" />
+                  {/* One colour on petrol, copper on hover: the platforms' own
+                      blues, greens and pinks drifted off the palette
+                      (review round 3, defect 17). */}
+                  <BrandIcon name={label} tone="current" className="size-[18px]" />
                 </a>
               </li>
             ))}

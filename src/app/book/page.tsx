@@ -56,8 +56,8 @@ export default function BookPage() {
                 Book a <span className="whitespace-nowrap">30-minute</span> AI consultation
               </h1>
               <p className="mt-6 text-md text-text-2">
-                Free, by video call, with a consultant from our team rather than a salesperson. We
-                talk about one problem in your business, without a sales deck.
+                Free, by video call, with one of our consultants rather than a salesperson. We talk
+                about one problem in your business.
               </p>
 
               <h2 className="mt-9 text-lg text-text">You leave with</h2>
@@ -83,7 +83,6 @@ export default function BookPage() {
                 <h2 className="text-2xl text-text">Pick a date and time</h2>
                 <p className="mt-2 max-w-measure text-base text-text-2">
                   Calls run Monday to Friday, in the US morning and the UK and German afternoon.
-                  Every time below is shown in your own time zone.
                 </p>
                 <div className="mt-6">
                   <BookingCalendar />
@@ -134,13 +133,16 @@ export default function BookPage() {
                   <Phone aria-hidden="true" className="size-4 shrink-0 text-muted" />
                   <a href={telHref(p.phone)} className={LINE}>
                     {formatPhone(p.phone)}
-                    <span className="sr-only"> (United States)</span>
+                    <span className="ml-2 text-sm text-muted">United States</span>
                   </a>
                 </li>
                 <li className="flex items-center gap-3">
                   <Phone aria-hidden="true" className="size-4 shrink-0 text-muted" />
+                  {/* Labelled like the first number, everywhere it appears
+                      (review round 3, defect 16). */}
                   <a href={telHref(p.phone2)} className={LINE}>
                     {formatPhone(p.phone2)}
+                    <span className="ml-2 text-sm text-muted">Lahore, engineering hub</span>
                   </a>
                 </li>
                 {p.whatsapp && (

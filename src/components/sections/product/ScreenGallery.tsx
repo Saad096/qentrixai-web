@@ -18,17 +18,29 @@ export function ScreenGallery({
   name,
   shots,
   orientation = "desktop",
+  startAt = 2,
+  priority = false,
+  sizes = "(min-width: 768px) 50vw, 100vw",
   className,
 }: {
   name: string;
-  /** Screens after the first, which the page shows in its hero. */
   shots: string[];
   orientation?: "desktop" | "mobile";
+  /**
+   * The number of the first screen shown. The gallery band starts at 2;
+   * the page hero uses the same component for screen 1, so the hero shot
+   * can be enlarged too (at phone width its text is about 3px high;
+   * review round 3, defect 7).
+   */
+  startAt?: number;
+  priority?: boolean;
+  sizes?: string;
   className?: string;
 }) {
   const [open, setOpen] = React.useState<number | null>(null);
   const opener = React.useRef<HTMLButtonElement | null>(null);
-  const alt = (i: number) => `${name} prototype, screen ${i + 2}, showing demo data`;
+  const n = (i: number) => i + startAt;
+  const alt = (i: number) => `${name} prototype, screen ${n(i)}, showing demo data`;
 
   const close = () => {
     setOpen(null);
@@ -47,11 +59,11 @@ export function ScreenGallery({
                 opener.current = e.currentTarget;
                 setOpen(i);
               }}
-              aria-label={`Enlarge screen ${i + 2} of ${name}`}
+              aria-label={`Enlarge screen ${n(i)} of ${name}`}
               aria-haspopup="dialog"
               className="group block w-full rounded-lg text-left"
             >
-              <DeviceFrame src={src} alt="" orientation={orientation} sizes="(min-width: 768px) 50vw, 100vw" />
+              <DeviceFrame src={src} alt="" orientation={orientation} sizes={sizes} priority={priority} />
               <span className="mt-3 inline-flex min-h-[44px] items-center gap-2 text-base font-semibold text-link underline-offset-4 group-hover:underline">
                 <Maximize2 aria-hidden="true" className="size-4" />
                 Enlarge
@@ -64,7 +76,7 @@ export function ScreenGallery({
       <Modal
         open={open !== null}
         onClose={close}
-        title={open !== null ? `${name}, screen ${open + 2}` : name}
+        title={open !== null ? `${name}, screen ${n(open)}` : name}
         description="Demo data, not a client's."
         size="xl"
       >

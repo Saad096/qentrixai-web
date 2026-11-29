@@ -58,6 +58,12 @@ export default function ProductsPage() {
       {/* The lead product, large: screen left, what it is right. */}
       <section className="pb-4">
         <Container>
+          {/* At phone width a whole window is too small to read; each
+              prototype's own page opens its screens full size (review
+              round 3, defect 7). */}
+          <p className="mb-5 text-base text-text-2 md:hidden">
+            Open a prototype to see its screens full size.
+          </p>
           <Link
             href={`/products/${lead.slug}`}
             className="group grid items-center gap-8 lg:grid-cols-12 lg:gap-12"

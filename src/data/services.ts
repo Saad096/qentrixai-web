@@ -93,7 +93,7 @@ export const services: Service[] = [
     slug: "ai-mvp-development",
     group: "Plan, pilot and staff",
     title: "Six-week AI pilot",
-    short: "One process, built on your real data in six weeks and measured against the work it replaces.",
+    short: "One process, built on your real data and measured against the work it replaces.",
     description:
       "A fixed-scope first release in six weeks, built on your real data and measured against the work it replaces. You keep the code either way.",
     icon: Rocket,

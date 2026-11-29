@@ -4,12 +4,13 @@ import { ImageResponse } from "next/og";
  * The one share-card renderer. Every opengraph-image.tsx route calls this,
  * so the card is the same object everywhere and only the words change.
  *
- * Runbook palette (DESIGN.md): paper ground, ink type, a bottle-green bar.
- * No gradients, no glow. The hexes live here rather than in tokens because
- * next/og renders outside the CSS cascade; they are the DESIGN.md
- * primitives, not new colours.
+ * Petrol palette (DESIGN.md): stone ground, ink type, a petrol bar with a
+ * copper rule. No gradients, no glow. The hexes live here rather than in
+ * tokens because next/og renders outside the CSS cascade; they are the
+ * DESIGN.md values, not new colours. (The bar was the old Runbook green,
+ * #1E4D3B, until review round 3, defect 17.)
  *
- * Fonts: Instrument Sans (display) and Hanken Grotesk (text) are fetched
+ * Fonts: Funnel Display (headings) and Funnel Sans (text) are fetched
  * from Google Fonts, subset to the card's own characters, when the card is
  * generated -- at build time for every statically generated route. If the
  * fetch fails (offline build, Google unreachable) the card still renders
@@ -19,11 +20,13 @@ import { ImageResponse } from "next/og";
 export const OG_SIZE = { width: 1200, height: 630 };
 export const OG_CONTENT_TYPE = "image/png";
 
-const PAPER = "#F4F5F3";
-const INK = "#17201C";
-const MUTED = "#56615B";
-const BOTTLE = "#1E4D3B";
-const RULE = "#D3D8D5";
+const STONE = "#F6F4F0";
+const INK = "#12191B";
+const MUTED = "#5B6365";
+const PETROL = "#0E2E33";
+const ON_PETROL = "#F3F1EC";
+const COPPER = "#B9592A";
+const RULE = "#DCDAD5";
 
 type FontWeight = 400 | 600;
 type Font = { name: string; data: ArrayBuffer; weight: FontWeight; style: "normal" };
@@ -61,18 +64,12 @@ export async function renderOg({ title, label }: { title: string; label: string 
   const brand = "QentrixAI";
   const domain = "qentrix-ai.com";
   const tagline = "AI consultancy that also builds";
-  const display = await googleFont(
-    "Instrument Sans",
-    // wdth 88 is the narrowed setting the site uses for headings.
-    "wdth,wght@88,600",
-    600,
-    `${brand}${title}`
-  );
-  const text = await googleFont("Hanken Grotesk", "wght@400", 400, `${label.toUpperCase()}${domain}${tagline}`);
+  const display = await googleFont("Funnel Display", "wght@600", 600, `${brand}${title}`);
+  const text = await googleFont("Funnel Sans", "wght@400", 400, `${label}${domain}${tagline}`);
   const fonts = [display, text].filter((f): f is Font => f !== null);
 
-  const displayFamily = display ? "Instrument Sans" : "sans-serif";
-  const textFamily = text ? "Hanken Grotesk" : "sans-serif";
+  const displayFamily = display ? "Funnel Display" : "sans-serif";
+  const textFamily = text ? "Funnel Sans" : "sans-serif";
 
   return new ImageResponse(
     (
@@ -82,7 +79,7 @@ export async function renderOg({ title, label }: { title: string; label: string 
           height: "100%",
           display: "flex",
           flexDirection: "column",
-          background: PAPER,
+          background: STONE,
           color: INK,
         }}
       >
@@ -112,8 +109,6 @@ export async function renderOg({ title, label }: { title: string; label: string 
                 fontFamily: textFamily,
                 fontSize: 24,
                 color: MUTED,
-                letterSpacing: "0.06em",
-                textTransform: "uppercase",
               }}
             >
               {label}
@@ -144,8 +139,9 @@ export async function renderOg({ title, label }: { title: string; label: string 
             justifyContent: "space-between",
             height: 72,
             padding: "0 80px",
-            background: BOTTLE,
-            color: PAPER,
+            background: PETROL,
+            borderTop: `6px solid ${COPPER}`,
+            color: ON_PETROL,
             fontFamily: textFamily,
             fontSize: 24,
           }}

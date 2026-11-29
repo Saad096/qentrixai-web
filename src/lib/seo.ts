@@ -100,9 +100,13 @@ function clamp(text: string, max: number): string {
  * the covers are regenerated without bylines, if the cover is preferred.
  */
 const ROUTE_CARD = /^\/(services|case-studies|products|industries|blogs)\/[^/]+\/?$/;
+/** Hubs with a card of their own (review round 3, defect 17). */
+const HUB_CARD = /^\/(services|industries|case-studies|products|blogs|about|contact)\/?$/;
 
 function routeCard(path: string): string | undefined {
-  return ROUTE_CARD.test(path) ? abs(`${path.replace(/\/$/, "")}/opengraph-image`) : undefined;
+  return ROUTE_CARD.test(path) || HUB_CARD.test(path)
+    ? abs(`${path.replace(/\/$/, "")}/opengraph-image`)
+    : undefined;
 }
 
 export function buildMetadata({

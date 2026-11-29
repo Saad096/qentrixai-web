@@ -17,7 +17,7 @@ export const faqs: Faq[] = [
   {
     question: "How much does it cost, and how is it priced?",
     answer:
-      "There are three ways to work with us: a fixed-price assessment, a fixed-scope six-week pilot, or engineers by the month. Each is quoted in writing after a scoping call, before any work starts. We also estimate the monthly running cost, so you know both numbers before you commit.",
+      "There are three ways to work with us: a fixed-price assessment, a fixed-scope pilot, or engineers by the month. Each is quoted in writing after a scoping call, before any work starts. We also estimate the monthly running cost, so you know both numbers before you commit.",
   },
   {
     question: "How long does a first project take?",
@@ -25,9 +25,9 @@ export const faqs: Faq[] = [
       "An assessment usually takes two to three weeks. A first working release takes six weeks from kickoff. Larger projects are split into phases, and each phase goes live on its own.",
   },
   {
-    question: "What is in the six-week pilot?",
+    question: "What is in the pilot?",
     answer:
-      "One process, built on your real data and set up in your own accounts. You get the working system, the code, quality tests, monitoring and written instructions for running it. The week-by-week plan is on the six-week AI pilot page.",
+      "One process, built on your real data and set up in your own accounts. You get the working system, the code, quality tests, monitoring and written instructions for running it. The week-by-week plan is on the pilot page.",
   },
   {
     question: "Who owns what you build?",

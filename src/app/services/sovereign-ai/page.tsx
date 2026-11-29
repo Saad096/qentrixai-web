@@ -15,7 +15,6 @@ import {
 } from "@/components/sections/service/ServiceSections";
 import { services } from "@/data/services";
 import { caseStudies } from "@/data/caseStudies";
-import { products } from "@/data/products";
 import { industries } from "@/data/industries";
 import { industryDetail } from "@/data/industryDetail";
 import { faqs } from "@/data/faqs";
@@ -256,12 +255,8 @@ export default function SovereignAiPage() {
   const related = ["inference-engineering", "edge-ai", "responsible-ai", "model-training"]
     .map((slug) => services.find((s) => s.slug === slug))
     .filter((s): s is (typeof services)[number] => Boolean(s));
-  // Industries whose page names this service, and the products we built there.
+  // Industries whose page names this service.
   const domains = industries.filter((i) => industryDetail[i.slug]?.services.includes("sovereign-ai"));
-  const built = Array.from(new Set(domains.flatMap((d) => d.products ?? [])))
-    .map((slug) => products.find((p) => p.slug === slug))
-    .filter((p): p is (typeof products)[number] => Boolean(p))
-    .slice(0, 3);
   const reading = allInsights()
     .filter((p) => p.external && p.scene === "sovereign-ai")
     .slice(0, 4);
@@ -310,7 +305,7 @@ export default function SovereignAiPage() {
         title={H1}
         sub="AI that runs on servers you control: on your premises, in your own cloud account or in a cloud region in your country. Your documents, and the questions staff ask about them, stay where your rules say they must."
         photo={heroPhoto}
-        secondary={{ label: "See client case studies", href: "#work" }}
+        secondary={{ label: "See the client work", href: "#work" }}
       />
 
       <FitSection fits={FITS} notFit={NOT_FIT} ground="base" />
@@ -321,19 +316,22 @@ export default function SovereignAiPage() {
         ground="band"
       >
         {/* Other people's research, attributed on the page. */}
-        <dl className={`mt-16 grid grid-cols-1 border-y ${rule} md:grid-cols-3`}>
+        <dl className={`mt-10 grid grid-cols-1 border-y ${rule} md:mt-16 md:grid-cols-3`}>
           {EVIDENCE.map((e, i) => (
             <div
               key={e.stat}
-              className={`py-7 md:pr-8 ${i > 0 ? `border-t ${rule} md:border-l md:border-t-0 md:pl-8` : ""}`}
+              className={`py-5 md:py-7 md:pr-8 ${i > 0 ? `border-t ${rule} md:border-l md:border-t-0 md:pl-8` : ""}`}
             >
               <dt className="sr-only">{e.line}</dt>
-              <dd>
-                <span className="font-data block font-display text-3xl font-semibold text-text">{e.stat}</span>
-                {/* The term above already says this to a screen reader, so
-                    the visible copy is hidden from it (round 2, defect 21). */}
-                <span aria-hidden="true" className="mt-2 block text-base text-text-2">{e.line}</span>
-                <span className="mt-3 block text-sm text-muted">{e.source}</span>
+              {/* Figure beside its line on a phone, above it from md. */}
+              <dd className="flex items-baseline gap-4 md:block">
+                <span className="font-data block w-[4.5rem] shrink-0 font-display text-2xl font-semibold text-text md:w-auto md:text-3xl">{e.stat}</span>
+                <span className="block">
+                  {/* The term above already says this to a screen reader, so
+                      the visible copy is hidden from it (round 2, defect 21). */}
+                  <span aria-hidden="true" className="block text-base text-text-2 md:mt-2">{e.line}</span>
+                  <span className="mt-1 block text-sm text-muted md:mt-3">{e.source}</span>
+                </span>
               </dd>
             </div>
           ))}
@@ -346,9 +344,9 @@ export default function SovereignAiPage() {
         lede="Most private AI projects are document search: an openly licensed model reads your documents when a question is asked and shows where each answer came from. Every step runs on hardware you control."
       >
         {/* Six stages in order, so they carry numbers. */}
-        <ol className="mt-12 grid gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
+        <ol className="mt-10 grid gap-x-8 gap-y-7 md:mt-12 md:grid-cols-2 md:gap-y-10 lg:grid-cols-3">
           {STAGES.map((st, i) => (
-            <li key={st.title} className="border-t-2 border-[color:var(--color-border-strong)] pt-6">
+            <li key={st.title} className="border-t-2 border-[color:var(--color-border-strong)] pt-4 md:pt-6">
               <span className="font-data text-sm font-semibold text-link">Step {i + 1}</span>
               <h3 className="mt-2 text-xl text-text">{st.title}</h3>
               <p className="mt-3 text-base text-text-2">{st.body}</p>
@@ -380,7 +378,7 @@ export default function SovereignAiPage() {
       >
         <ul className={`mt-10 grid border-t ${rule} md:grid-cols-2 md:gap-x-10`}>
           {DEPLOYMENTS.map(({ title, body, fit, href }) => (
-            <li key={title} className={`border-b ${rule} py-6`}>
+            <li key={title} className={`border-b ${rule} py-5 md:py-6`}>
               <h3 className="text-xl text-text">{title}</h3>
               <p className="mt-2 text-base text-text-2">{body}</p>
               <p className="mt-2 text-sm text-muted">
@@ -470,18 +468,20 @@ export default function SovereignAiPage() {
         </details>
       </Section>
 
+      {/* The one client system that works this way. The prototypes that
+          used to sit beside it came from the same sectors but don't run
+          privately, so they weren't evidence for this page. */}
       <ProofSection
         cases={shipped ? [{ study: shipped }] : []}
-        products={built}
+        products={[]}
         ground="base"
-        lede="One client system works this way: face recognition that never leaves the device. The prototypes come from sectors where private hosting matters, and none is for sale."
+        heading="Where we've done this for a client"
+        lede="Face recognition that runs on the device at each site, so no readable face data leaves it. The client's name stays private under our contract."
       />
 
+      {/* "Owning the servers pays only when they stay busy" is answered
+          once, under the buyer questions above. */}
       <CostSection drivers={COST_DRIVERS} ground="band">
-        <p className="mt-12 max-w-measure text-base text-text-2">
-          Owning the servers pays only when they stay busy. We measure your real workload first and
-          show you where the break-even point sits.
-        </p>
         <p className="mt-8">
           <Link
             href="/services/inference-engineering"

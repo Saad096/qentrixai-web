@@ -61,9 +61,23 @@ function formatDateLabel(d: Date) {
   return d.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
 }
 
-/** A time in the visitor's own zone, e.g. "11:00 PM". */
+/**
+ * A time in the visitor's own zone and their own clock: "11:00 PM" in the
+ * US, "23:00" in Germany (review round 3, defect 10). The calendar mounts
+ * only in the browser, so the browser's locale is safe to use here.
+ */
 function formatLocalTime(d: Date) {
-  return d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+  return d.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
+}
+
+/** Whether the visitor's locale uses a 12-hour clock. */
+function uses12h() {
+  try {
+    const hc = new Intl.DateTimeFormat(undefined, { hour: "numeric" }).resolvedOptions().hourCycle;
+    return hc === "h11" || hc === "h12";
+  } catch {
+    return true;
+  }
 }
 
 /** The canonical labels the API has always received: the slot in PKT. */
@@ -249,7 +263,11 @@ function Calendar({ today }: { today: Date }) {
      three reference cities already. */
   const yourHours = REFERENCE_ZONES.some((z) => z.tz === visitorZone)
     ? null
-    : `That is ${timeRange(hours.start, hours.end)} where you are.`;
+    : `That is ${
+        uses12h()
+          ? timeRange(hours.start, hours.end)
+          : `${formatLocalTime(hours.start)}\u2013${formatLocalTime(hours.end)}`
+      } where you are.`;
   const daySlots = React.useMemo(
     () => (selectedDate ? slotsOnLocalDay(selectedDate, now) : []),
     [selectedDate, now]
@@ -486,8 +504,7 @@ function Calendar({ today }: { today: Date }) {
               </>
             ) : (
               <p className="mt-1 text-base text-text-2">
-                {selectedDate ? `Pick a time on ${formatDateLabel(selectedDate)}.` : "Pick a date and a time."}{" "}
-                You&rsquo;ll speak with one of our consultants, not a salesperson.
+                {selectedDate ? `Pick a time on ${formatDateLabel(selectedDate)}.` : "Pick a date and a time."}
               </p>
             )}
           </div>
