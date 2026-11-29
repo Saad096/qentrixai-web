@@ -105,6 +105,7 @@ const STATIC_SOURCES: Record<string, string[]> = {
   "/book": ["src/components/booking/BookingCalendar.tsx"],
   "/privacy": [],
   "/terms": [],
+  "/ai-governance": [],
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {
