@@ -21,13 +21,14 @@
  *   background_color / text_color /    so it is our palette, not Calendly's
  *   primary_color                      white. Hex without the #.
  *
- * The colours are read from the live tokens rather than hard-coded, so the
+ * The colors are read from the live tokens rather than hard-coded, so the
  * embed follows the theme. Changing theme remounts the iframe by key, which
  * is the only way -- Calendly reads these once at load.
  */
 import * as React from "react";
 import { Modal } from "./Modal";
 import { publicEnv } from "@/lib/env";
+import { PRIMARY_CTA } from "@/data/navigation";
 
 function hexFromToken(name: string, fallback: string) {
   if (typeof window === "undefined") return fallback;
@@ -79,8 +80,8 @@ export function BookingDialog({ open, onClose }: { open: boolean; onClose: () =>
       open={open}
       onClose={onClose}
       size="lg"
-      title="Book a strategy call"
-      description="Thirty minutes, no pitch deck. If we are not the right fit, we will say so on the call."
+      title={PRIMARY_CTA.label}
+      description="Thirty minutes with a consultant on one problem in your business. Pick a time below, and the meeting link arrives by email."
     >
       <div className="relative">
         {/* Behind the frame, not instead of it: the iframe is in the DOM and
@@ -91,10 +92,10 @@ export function BookingDialog({ open, onClose }: { open: boolean; onClose: () =>
           <div className="qx-calendly absolute inset-0 grid place-items-center gap-4 p-6">
             <div className="flex flex-col items-center gap-4 text-center">
               <span className="qx-spinner" aria-hidden="true" />
-              <p className="text-base font-semibold text-text">Loading the calendar</p>
+              <p className="text-base font-semibold text-text">Loading available times</p>
               <p className="max-w-[34ch] text-base text-muted">
-                Fetching live availability from Calendly. This takes a moment on a slow
-                connection.
+                The calendar comes from Calendly, our booking service, and can take a few seconds to
+                load.
               </p>
               {/* Skeleton of the month grid underneath, so the wait reads as
                   a calendar arriving rather than as a blank box. */}

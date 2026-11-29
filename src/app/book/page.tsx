@@ -1,24 +1,30 @@
-import { Mail, Phone, MapPin, Clock } from "lucide-react";
+import { Check } from "lucide-react";
 import { Container } from "@/components/ui/Container";
-import { PageHeading } from "@/components/ui/PageHeading";
+import { ContactLines } from "@/components/ui/ContactLines";
 import { BookingCalendar } from "@/components/booking/BookingCalendar";
-import { BrandIcon } from "@/components/ui/BrandIcon";
-import { publicEnv } from "@/lib/env";
-import { formatPhone, telHref, whatsappHref } from "@/lib/phone";
-import { company } from "@/data/company";
+import { offices } from "@/data/company";
 import { buildMetadata, breadcrumbJsonLd } from "@/lib/seo";
+import Link from "next/link";
 
 export const metadata = buildMetadata({
-  title: "Book a strategy call",
+  title: "Book a Free AI Consultation",
   path: "/book",
   description:
-    "Book a free 30-minute strategy call with QentrixAI. Pick a date and time, tell us what you're building, and we'll confirm by email.",
+    "Book a 30-minute call with a senior consultant. We look at one problem in your business and tell you straight whether AI is worth it.",
 });
 
-export default function BookPage() {
-  const p = publicEnv.profile;
-  const s = publicEnv.socials;
+const YOU_GET = [
+  "A plain view of whether AI would help with your problem",
+  "A rough cost and timeline, and what a first working version would include",
+  "A straight answer if we're the wrong fit, or AI is",
+];
 
+/**
+ * One goal: pick a slot. The calendar is in the first viewport on desktop
+ * and straight after the promise on a phone. What the call gives you and
+ * what happens after you book sit beside it, where the hesitation is.
+ */
+export default function BookPage() {
   return (
     <>
       <script
@@ -33,102 +39,83 @@ export default function BookPage() {
           ),
         }}
       />
-      <section className="pt-16 md:pt-24 pb-12">
-        <Container>
-          <PageHeading
-            eyebrow="Book a call"
-            title="Pick a slot. We'll take it from there."
-            lede="A free 30-minute strategy call. No pitch deck, no pressure. Bring a goal, leave with a candid architecture and a realistic timeline."
-            art="index-book"
-          />
-        </Container>
-      </section>
 
-      <section className="pb-20">
+      <section className="pb-20 pt-8 md:pb-24 md:pt-12">
         <Container>
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+            <div className="lg:col-span-4">
+              <h1 className="max-w-[16ch] text-balance text-[clamp(2.5rem,4.4vw,4rem)] leading-[1.03] text-text">
+                Book a <span className="whitespace-nowrap">30-minute</span> AI consultation
+              </h1>
+              <p className="mt-6 text-md text-text-2">
+                Free, by video call, with one of our consultants rather than a salesperson. We talk
+                about one problem in your business.
+              </p>
+
+              <h2 className="mt-9 text-lg text-text">You leave with</h2>
+              <ul className="mt-3 space-y-3">
+                {YOU_GET.map((t) => (
+                  <li key={t} className="flex items-start gap-3 text-base text-text">
+                    <Check aria-hidden="true" className="mt-1 size-4 shrink-0 text-link" />
+                    {t}
+                  </li>
+                ))}
+              </ul>
+
+              <h2 className="mt-9 text-lg text-text">After you request a time</h2>
+              <p className="mt-2 text-base text-text-2">
+                It isn&rsquo;t booked until we reply. We confirm it by email before the call and
+                send the meeting link. If you
+                want an NDA in place first, we&rsquo;ll sign one before the call.
+              </p>
+            </div>
+
             <div className="lg:col-span-8">
-              <div className="rounded-lg border border-[color:var(--color-border)] bg-surface p-6 md:p-8">
-                <h2 className=" text-xl font-semibold text-text">Choose a date & time</h2>
-                <p className="mt-1 text-sm text-muted">
-                  All times shown in Pakistan Standard Time (PKT). We'll confirm the meeting link by email.
+              <div className="rounded-lg bg-surface p-5 shadow-2 md:p-8">
+                <h2 className="text-2xl text-text">Pick a date and time</h2>
+                <p className="mt-2 max-w-measure text-base text-text-2">
+                  Any day of the week, weekends included. Times are shown in your own time zone.
                 </p>
                 <div className="mt-6">
                   <BookingCalendar />
                 </div>
               </div>
+              <p className="mt-5 text-base text-text-2">
+                Prefer to write?{" "}
+                <Link
+                  href="/contact"
+                  className="inline-flex min-h-[44px] items-center font-semibold text-link underline underline-offset-4 hover:text-text"
+                >
+                  Describe your problem in writing instead
+                </Link>
+              </p>
             </div>
+          </div>
+        </Container>
+      </section>
 
-            <aside className="lg:col-span-4 space-y-4">
-              <div className="rounded-lg border border-[color:var(--color-border)] bg-surface p-6">
-                <h3 className=" text-lg font-semibold text-text">Direct lines</h3>
-                <ul className="mt-4 space-y-3 text-sm text-muted">
-                  <li className="flex items-start gap-3">
-                    <Mail className="mt-0.5 size-4 text-muted" />
-                    <a href={`mailto:${p.email}`} className="flex min-h-[44px] items-center hover:text-text">
-                      {p.email}
-                    </a>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <Phone className="mt-0.5 size-4 text-muted" />
-                    <a href={telHref(p.phone)} className="flex min-h-[44px] items-center hover:text-text">
-                      {formatPhone(p.phone)}
-                    </a>
-                  </li>
-                  {p.whatsapp && (
-                    <li className="flex items-start gap-3">
-                      <BrandIcon name="WhatsApp" className="mt-0.5 size-4 shrink-0" />
-                      <a
-                        href={whatsappHref(p.whatsapp)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex min-h-[44px] items-center hover:text-text"
-                      >
-                        {formatPhone(p.whatsapp)}
-                        <span className="sr-only">on WhatsApp</span>
-                      </a>
-                    </li>
-                  )}
-                  <li className="flex items-start gap-3">
-                    <MapPin className="mt-0.5 size-4 text-muted" />
-                    <span>{p.location}</span>
-                  </li>
-                  {/* Was "Mon - Sat . 9:00 - 19:00 PKT", hardcoded here while
-                      company.hours had already been rewritten. A buyer in
-                      another timezone reads an opening-hours line as a closed
-                      door; this says when a person replies instead. */}
-                  <li className="flex items-start gap-3">
-                    <Clock className="mt-0.5 size-4 shrink-0 text-muted" />
-                    <span>{company.hours}</span>
-                  </li>
-                </ul>
+      <section className="section rule">
+        <Container>
+          <h2 className="text-2xl text-text">Other ways to reach us</h2>
+          <div className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {offices.map((o) => (
+              <div key={o.city}>
+                <h3 className="text-sm font-semibold text-muted">{o.kind}</h3>
+                <address className="mt-2 not-italic text-base text-text">
+                  {o.lines.map((l) => (
+                    <span key={l} className="block">
+                      {l}
+                    </span>
+                  ))}
+                </address>
               </div>
-
-              <div className="rounded-lg border border-[color:var(--color-border)] bg-gradient-to-br from-brand/15 via-transparent to-accent/10 p-6">
-                <h3 className=" text-lg font-semibold text-text">Prefer to skip the calendar?</h3>
-                <p className="mt-1 text-sm text-muted">
-                  Send a brief instead, or ping us on WhatsApp. Same response time.
-                </p>
-                <div className="mt-4 grid gap-2">
-                  {s.whatsapp && (
-                    <a
-                      href={s.whatsapp}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-brand to-brand px-5 py-2.5 text-sm font-medium text-white  transition-all hover:scale-[1.02] hover:brightness-110"
-                    >
-                      <BrandIcon name="WhatsApp" tone="current" className="size-4" /> WhatsApp us
-                    </a>
-                  )}
-                  <a
-                    href="/contact"
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[color:var(--color-border)] bg-surface px-5 py-2.5 text-sm font-medium text-text transition-colors hover:bg-surface"
-                  >
-                    Send a brief instead
-                  </a>
-                </div>
-              </div>
-            </aside>
+            ))}
+            <div>
+              <h3 className="text-sm font-semibold text-muted">Email and phone</h3>
+              {/* One compact block, level with the address columns
+                  (owner, 2026-11-29). */}
+              <ContactLines className="mt-2" whatsapp />
+            </div>
           </div>
         </Container>
       </section>

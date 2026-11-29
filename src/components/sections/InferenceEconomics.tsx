@@ -25,36 +25,36 @@ type Step = { technique: string; detail: string; cost: number; p99: number };
 
 const STEPS: Step[] = [
   {
-    technique: "Baseline",
-    detail: "One large model, one request at a time. Every token billed at list price.",
+    technique: "Starting point",
+    detail: "One large AI model answers every request, one at a time, at the supplier's list price.",
     cost: 100,
     p99: 100,
   },
   {
-    technique: "Continuous batching",
+    technique: "Handle requests together",
     detail:
-      "Requests share a forward pass instead of queueing behind one another. The GPU stops idling -- and queued requests wait a little longer, so tail latency goes up before it comes down.",
+      "The server works on many requests at once instead of queuing them one by one, so the hardware you pay for is never idle. The slowest answers get a little slower at this step, which is why that figure rises before it falls.",
     cost: 62,
     p99: 118,
   },
   {
-    technique: "KV-cache reuse",
+    technique: "Reuse repeated work",
     detail:
-      "Shared prefixes -- system prompts, retrieved context -- are computed once and reused across requests.",
+      "Text that appears in every request, such as the standing instructions and the same policy extracts, is processed once and reused.",
     cost: 48,
     p99: 86,
   },
   {
-    technique: "Quantisation",
+    technique: "Use a compressed model",
     detail:
-      "Weights served at lower precision, gated on the eval suite. If quality drops below the bar, the change does not ship.",
+      "The model is stored in a compressed form that needs less hardware. It goes live only if the automatic quality checks still pass.",
     cost: 31,
     p99: 64,
   },
   {
-    technique: "Model routing",
+    technique: "Send easy questions to a small model",
     detail:
-      "A small model answers first and escalates to a large one only when it fails a confidence check. Most traffic never needs the large one.",
+      "A small, cheap model answers first and passes the question to a large one only when it isn't confident. Most requests never need the large one.",
     cost: 18,
     p99: 52,
   },
@@ -136,14 +136,23 @@ export function InferenceEconomics() {
   return (
     <Section
       id="inference"
-      eyebrow="What we actually do to the bill"
-      heading="Inference cost is engineering, not a pricing tier."
-      lede="Past a certain volume the API bill overtakes the cost of running it yourself. This is the work that makes the crossover pay."
+      heading="Four ways we lower the monthly AI bill"
+      lede="Every question your staff or customers put to an AI system is billed by the supplier. At high volume, running the AI on servers you rent can cost less. These four changes are what make that pay, in the order we usually make them."
       ground="base"
     >
-      <div ref={rootRef} className="mt-12 grid items-center gap-12 lg:grid-cols-12">
+      <div ref={rootRef} className="mt-8 grid items-center gap-6 md:mt-12 md:gap-12 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <div className="relative mx-auto grid aspect-square w-full max-w-[320px] place-items-center">
+          {/* On a phone the dial is a screen tall and repeats the list
+              beside it, so the summary figure stands in for it (review
+              round 2, defect 9). */}
+          <p className="text-md text-text-2 md:hidden">
+            After all four steps, the running cost is{" "}
+            <span className="font-data font-semibold text-text">{100 - STEPS[STEPS.length - 1].cost}%</span>{" "}
+            lower than at the start, and the slowest answers take{" "}
+            <span className="font-data font-semibold text-text">{100 - STEPS[STEPS.length - 1].p99}%</span>{" "}
+            less time.
+          </p>
+          <div className="relative mx-auto hidden aspect-square w-full max-w-[320px] place-items-center md:grid">
             <svg viewBox="0 0 120 120" className="size-full -rotate-90" aria-hidden="true">
               <circle cx="60" cy="60" r="52" fill="none" strokeWidth="9"
                 className="stroke-[color:var(--color-border)]" />
@@ -159,18 +168,19 @@ export function InferenceEconomics() {
               />
             </svg>
             <div className="absolute grid place-items-center text-center">
-              <span className="text-3xl font-bold tabular-nums text-text">{delta(cost)}</span>
-              <span className="mt-1 font-mono text-xs text-muted">cost vs baseline</span>
-              <span className="mt-1 font-mono text-xs text-muted">
-                index <span className="tabular-nums text-text-2">{cost}</span>
+              <span className="font-data text-3xl text-text">{delta(cost)}</span>
+              <span className="mt-1 text-sm text-muted">running cost vs. start</span>
+              <span className="mt-1 text-sm text-muted">
+                <span className="font-data text-text-2">{cost}</span> where start = 100
               </span>
-              <span className="mt-4 font-mono text-xs text-muted">
-                p99 latency <span className="tabular-nums text-text">{delta(p99)}</span>
+              <span className="mt-4 text-sm text-muted">
+                slowest answers <span className="font-data text-text">{delta(p99)}</span>
               </span>
             </div>
           </div>
-          <p className="mt-6 font-mono text-xs text-muted">
-            Illustrative. Indexed to a baseline of 100, not a measured client result.
+          <p className="mt-3 max-w-[40ch] text-sm text-muted md:mx-auto md:mt-6">
+            Illustrative figures, with the starting point set to 100. They show the shape of
+            the change. They are not a measured client result.
           </p>
         </div>
 
@@ -185,18 +195,20 @@ export function InferenceEconomics() {
                 }}
                 aria-current={i === active ? "step" : undefined}
                 className={cn(
-                  "flex w-full items-baseline gap-4 py-4 text-left transition-colors",
-                  i === active ? "text-text" : "text-muted hover:text-text"
+                  "-mx-3 flex min-h-[60px] w-[calc(100%+1.5rem)] items-baseline gap-4 rounded-sm px-3 py-4 text-left transition-colors duration-[var(--motion-fast)]",
+                  i === active ? "text-text" : "text-text-2 hover:bg-text/[0.04] hover:text-text"
                 )}
               >
-                <span className="font-mono text-xs tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                <span className="font-data text-sm text-muted">{String(i + 1).padStart(2, "0")}</span>
                 <span className="flex-1">
                   <span className="block text-md font-semibold">{s.technique}</span>
-                  {i === active && <span className="mt-2 block text-base text-muted">{s.detail}</span>}
+                  {i === active && <span className="mt-2 block text-base text-text-2">{s.detail}</span>}
                 </span>
-                <span className="text-right font-mono text-xs tabular-nums">
-                  <span className="block text-link">{delta(s.cost)}</span>
-                  <span className="mt-1 block text-muted">p99 {delta(s.p99)}</span>
+                <span className="shrink-0 text-right text-sm">
+                  <span className="block font-data font-semibold text-link">{delta(s.cost)}</span>
+                  <span className="mt-1 block text-muted">
+                    slowest <span className="font-data">{delta(s.p99)}</span>
+                  </span>
                 </span>
               </button>
             </li>

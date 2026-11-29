@@ -39,7 +39,7 @@ export function Section({
       id={id}
       className={cn(
         "section",
-        ground === "wash" && "ground-wash grain",
+        ground === "wash" && "ground-wash",
         ground === "band" && "ground-band",
         className
       )}
@@ -66,18 +66,15 @@ export function Section({
             )}
           >
             <div className={cn(!headerClassName && lede && heading && "lg:col-span-7")}>
-              {/* Not mono. A section label was 13px, monospaced and muted --
-                  three legibility penalties on the same four words, and mono
-                  is meant to be reserved for figures, identifiers and machine
-                  strings. Uppercase sans with tracking reads as a label
-                  without any of that. */}
+              {/* Sentence case, text face, no tracking (DESIGN.md › Banned).
+                  Pass one only when it says something the heading doesn't. */}
               {eyebrow && (
-                <p className="mb-4 text-xs font-semibold uppercase tracking-[0.1em] text-text-2">
+                <p className="mb-4 text-sm font-semibold text-muted">
                   {eyebrow}
                 </p>
               )}
               {heading && (
-                <Heading className="max-w-measure text-3xl font-bold text-text">{heading}</Heading>
+                <Heading className="max-w-measure text-3xl text-text">{heading}</Heading>
               )}
               {/* Stacked layout keeps the lede under the heading. */}
               {lede && (!heading || headerClassName) && (

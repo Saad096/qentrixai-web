@@ -1,0 +1,164 @@
+/*
+ * Motion for the industry scenes. Transform and opacity only, so every moving
+ * thing stays on the compositor. A scene sets data-paused="true" on its root
+ * when it is off screen, the tab is hidden or the visitor pressed Pause, and
+ * every running animation inside it holds where it is.
+ */
+
+.cq {
+  container-type: inline-size;
+}
+
+.cqs {
+  container-type: size;
+}
+
+.root[data-paused="true"] .anim,
+.root[data-paused="true"] .anim::before,
+.root[data-paused="true"] .anim::after {
+  animation-play-state: paused;
+}
+
+/* ---- Manufacturing ------------------------------------------------------ */
+
+/* The belt surface: a strip twice the belt's width slides one tile and
+   repeats, so the belt reads as moving without anything being redrawn. */
+.beltSurface {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 200%;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgb(var(--color-text) / 0.16) 0 2px,
+    transparent 2px 5cqw
+  );
+  animation: belt 0.5s linear infinite;
+  animation-duration: calc(var(--tick) / 2);
+  will-change: transform;
+}
+
+@keyframes belt {
+  to {
+    transform: translateX(5cqw);
+  }
+}
+
+/* A part rides the belt at 10cqw per tick. It starts just off the left edge
+   and reaches the camera (56cqw) on tick 6. */
+.part {
+  position: absolute;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+  will-change: transform, opacity;
+}
+
+.partPass {
+  animation-name: partPass;
+  animation-duration: calc(var(--tick) * 11);
+}
+
+@keyframes partPass {
+  from {
+    transform: translate(-4cqw, 0);
+  }
+  to {
+    transform: translate(106cqw, 0);
+  }
+}
+
+/* Held back at the camera: rides to 56cqw, then drops into the review bin. */
+.partDivert {
+  animation-name: partDivert;
+  animation-duration: calc(var(--tick) * 8);
+}
+
+@keyframes partDivert {
+  0% {
+    transform: translate(-4cqw, 0);
+    opacity: 1;
+  }
+  75% {
+    transform: translate(56cqw, 0);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.55, 0, 0.45, 1);
+  }
+  92% {
+    transform: translate(62cqw, 13cqw);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(62cqw, 13cqw);
+    opacity: 0;
+  }
+}
+
+/* ---- Shared ------------------------------------------------------------- */
+
+/* A ring that spreads once from a spot that just changed. */
+.ping::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: inherit;
+  border: 2px solid rgb(var(--color-brand));
+  animation: ping 1.4s cubic-bezier(0.22, 1, 0.36, 1) 2;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@keyframes ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+/* A new row or note settles in. */
+.enter {
+  animation: enter 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* Opacity only, for things whose transform is already in use. */
+.fade {
+  animation: fade 320ms ease both;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Something traveling between two places (a document, a board card). */
+.travel {
+  transition:
+    transform 700ms cubic-bezier(0.65, 0, 0.35, 1),
+    opacity 320ms ease;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim,
+  .anim::before,
+  .anim::after,
+  .ping::after,
+  .enter,
+  .fade,
+  .beltSurface {
+    animation: none !important;
+  }
+  .travel {
+    transition: opacity 200ms ease;
+  }
+}

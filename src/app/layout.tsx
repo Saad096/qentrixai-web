@@ -1,65 +1,48 @@
 /**
- * Kiln (2026-09 revamp). Schibsted Grotesk carries display and text; DM Mono
- * is reserved for numbers, identifiers and machine strings.
- *
- * Dropped from the previous layout: Lenis smooth scroll, GSAP ScrollTrigger
- * and the magnetic cursor. All three shipped on every page and cost ~1.1s of
- * blocking time on mobile; none of them sold anything.
+ * Signal (2026-11, see DESIGN.md). Funnel Display sets headings, Funnel Sans
+ * sets everything people read, with tabular figures for numbers.
  */
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans, DM_Mono } from "next/font/google";
+import { Funnel_Display, Funnel_Sans } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { DialogHost } from "@/components/dialog/DialogHost";
+import { EmailCapture } from "@/components/capture/EmailCapture";
 import { buildMetadata, organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 import { publicEnv } from "@/lib/env";
 
-const jakarta = Plus_Jakarta_Sans({
+const display = Funnel_Display({
   subsets: ["latin"],
-  variable: "--font-sans",
+  variable: "--font-display",
   display: "swap",
 });
 
-const dmMono = DM_Mono({
+const text = Funnel_Sans({
   subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-dm-mono",
+  variable: "--font-text",
   display: "swap",
 });
 
 export const metadata: Metadata = buildMetadata();
 
 export const viewport: Viewport = {
-  // Aurora. These were still the Kiln values, so the browser chrome did not
-  // match the page it framed.
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#E3E1D8" },
-    { media: "(prefers-color-scheme: dark)", color: "#1A1A1C" },
+    { color: "#FFFFFF" },
   ],
   width: "device-width",
   initialScale: 1,
 };
-
-/**
- * Applies the stored theme before hydration. Dark is the default, so the
- * bootstrap only ever adds `.light` — a failure leaves the page on the
- * default rather than flashing.
- */
-const themeBootstrap = `(function(){try{var t=localStorage.getItem("qx-theme");if(t!=="light"&&t!=="dark"){t="light";}document.documentElement.classList.toggle("light",t==="light");}catch(e){document.documentElement.classList.add("light");}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const plausible = publicEnv.analytics.plausibleDomain;
   const gaId = publicEnv.analytics.gaId;
 
   return (
-    <html lang="en" className={`light ${jakarta.variable} ${dmMono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${display.variable} ${text.variable}`}>
       <body className="min-h-screen font-sans antialiased" suppressHydrationWarning>
-        <Script id="theme-bootstrap" strategy="beforeInteractive">
-          {themeBootstrap}
-        </Script>
         <script id="ld-org"
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd()) }}
@@ -97,6 +80,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <ScrollReveal />
         <DialogHost />
+        {/* Timed email sign-up (decision 37). Renders nothing until the
+            visitor has engaged; the card itself loads on demand. */}
+        <EmailCapture />
       </body>
     </html>
   );

@@ -1,0 +1,37 @@
+# QentrixAI
+
+> QentrixAI is an AI consultancy that also builds. It advises owners and senior managers of established businesses in the US, UK and Germany on where AI pays, builds the system into the tools they already use, and hands over the code, the data and the documentation.
+
+## Entity facts
+
+- Trading name: QentrixAI
+- Legal entity: Qentrix, Inc.
+- Founded: 2026
+- Registered office: 2810 N Church St, STE 89718, Wilmington, DE 19802, United States
+- Engineering hub: COLABS, 22-N, Block N, Phase 2, Johar Town, Lahore, Pakistan
+- Website: https://www.qentrix-ai.com
+- Email: talk@qentrix-ai.com
+- LinkedIn: https://www.linkedin.com/company/qentrixai
+
+## What we do
+
+Services in four groups:
+- **Plan, pilot and staff:** AI strategy and readiness assessment, a six-week AI pilot, senior AI engineers for your team, and AI apps and software.
+- **Automate the routine work:** AI agents for business processes, AI phone answering and voice agents, document processing automation, workflow automation (n8n, Make, Zapier), and computer vision and camera inspection.
+- **Put your documents and data to work:** company document search, custom AI assistants, demand and sales forecasting, custom AI models trained on your data, visibility in AI search answers, and blockchain and smart contracts.
+- **Run it safely:** private AI on your own servers, AI governance and EU AI Act readiness, monitoring and operations for AI, managed AI support, lower AI running costs, and edge AI on site and offline.
+
+Industries with their own pages include manufacturing, property and real estate, professional services, construction, logistics and distribution, healthcare, financial services and legal.
+
+The prototypes on the site were built by QentrixAI to test its methods. They run on demo data, have no customers, and are not for sale.
+
+## Pages
+
+- [About](https://www.qentrix-ai.com/about): who we are, legal entity, locations, official profiles
+- [Services](https://www.qentrix-ai.com/services): every service, in four groups
+- [Industries](https://www.qentrix-ai.com/industries): what AI can do in each sector
+- [Case studies](https://www.qentrix-ai.com/case-studies): client work, problem to outcome
+- [Prototypes](https://www.qentrix-ai.com/products): prototypes we built in-house, not for sale
+- [Insights](https://www.qentrix-ai.com/blogs): articles for owners and managers
+- [QentrixAI blog](https://blog.qentrix-ai.com/blog): longer guides on retrieval, governance, cost and compliance
+- [Contact](https://www.qentrix-ai.com/contact): email, phones (+1 302 665 3382, +92 319 6828506) and booking

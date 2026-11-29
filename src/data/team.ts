@@ -17,7 +17,7 @@ export const team: TeamMember[] = [
     name: "Saad Alam",
     role: "CEO & AI Lead",
     background: "AI & Data Science",
-    bio: "AI & Data Science Consultant specialising in GenAI, Agentic AI, RAG systems, Voice AI, MLOps and production AI platforms. 5+ years across enterprise AI delivery, multi-agent frameworks, voice automation, document intelligence and meeting AI.",
+    bio: "AI & Data Science Consultant specializing in GenAI, Agentic AI, RAG systems, Voice AI, MLOps and production AI platforms. 5+ years across enterprise AI delivery, multi-agent frameworks, voice automation, document intelligence and meeting AI.",
     image: "/team/saad-alam.jpeg",
     linkedin: publicEnv.team.saadLinkedIn || publicEnv.socials.linkedin,
     skills: [

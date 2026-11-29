@@ -4,6 +4,22 @@
 
 ---
 
+## Project facts and rules (read first; current as of 2026-11-28)
+
+- **Design system:** `DESIGN.md` (Petrol + copper, light only) is the single source of truth for colour, type, spacing, motion and banned patterns. It supersedes the palette and font guidance in §6 below.
+- **Revamp state:** `docs/revamp/LOG.md` holds the current phase, the decisions and the open questions. Read it after any context reset.
+- **Company facts:** the brand is **QentrixAI** in all copy. The legal entity is **Qentrix, Inc.** (schema `legalName` and legal pages only), founded **2026**, registered office in Wilmington DE, engineering hub in Lahore. The 2024 founding year is wrong and must not reappear. qentrixai.com / ai-search-intelligence-frontend.vercel.app is **not** ours.
+- **No people named on the site.** No founders or team names, and no Person schema.
+- **Pages:** never remove or merge services or industries. Organise them and keep each page's content distinct. Hidden products (e.g. RoseNode) stay hidden.
+- **Products** are internal showcases ("Built by us"), not for sale. Their status must be honest.
+- **No invented numbers.** Case-study outcomes are qualitative unless the owner supplies figures; mark gaps `[NEEDS: …]`.
+- **AI crawlers:** allow search, answer and training crawlers (owner, 2026-11-27).
+- **Audience and positioning (round 3, 2026-11-28):** the site is for owners and senior managers of established businesses in the US, UK and Germany, often non-technical. QentrixAI is "an AI consultancy that also builds". Never call it an "AI agency", "AI studio" or "AI solutions". The decisions are logged in `docs/decisions.md`.
+- **Removed facts:** the three client names (TriggerX, Grow9X, TechForge) and the counts "5+ years", "25+ systems" and "12 geographies" are gone. Do not bring them back, even though §1 rule 6 below still lists the old stats.
+- **Light theme only.** There is no dark theme.
+- **Phones:** +1 302 665 3382 (US) and +92 319 6828506 (second). Both appear as `tel:` links wherever a phone appears.
+- **Branch** `revamp/v2`. Never push or deploy without the owner's go-ahead.
+
 ## 0. Who you are and what you are doing
 
 You are acting as a combined **Senior Solutions Architect, CTO, CEO-level product owner, brand designer, and conversion copywriter** for QentrixAI, an AI product studio (GenAI, agentic AI / LangGraph, RAG, voice AI, computer vision, edge AI, responsible AI, blockchain, cloud/MLOps).

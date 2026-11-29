@@ -1,21 +1,8 @@
 import { cn } from "@/lib/utils";
 
 /**
- * An unDraw illustration, themed.
- *
- * unDraw art is drawn for light grounds -- figures in #2f2e41, fills in
- * #f2f2f2 -- so it used to sit on a light plate in both themes. On a
- * near-black page that reads as a near-white rectangle with a hard seam
- * against the card body, which is what it looked like: a bug.
- *
- * Every file therefore has a `-dark` twin whose greyscale ramp is swapped end
- * for end (figures go light, fills go dark) while the brand accent and the
- * skin tones are left alone. Generated at build-prep time, not at runtime.
- *
- * The two variants are swapped with a CSS custom property rather than two
- * <img> tags, because a browser only fetches the background-image it actually
- * resolves -- so the inactive theme's file is never downloaded. next/image
- * passes SVGs through unoptimised anyway, so nothing is lost.
+ * An unDraw illustration on its plate. The site has one light theme
+ * (owner, 2026-11-27), so there is a single variant per file.
  */
 export function Illustration({
   src,
@@ -33,7 +20,6 @@ export function Illustration({
   sizes?: string;
   className?: string;
 }) {
-  const dark = src.replace(/\.svg$/, "-dark.svg");
 
   return (
     <div
@@ -42,7 +28,6 @@ export function Illustration({
       style={
         {
           "--illus-light": `url("${src}")`,
-          "--illus-dark": `url("${dark}")`,
           ...(scale ? { "--illus-scale": scale } : {}),
         } as React.CSSProperties
       }

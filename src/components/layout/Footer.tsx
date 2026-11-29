@@ -1,22 +1,23 @@
 import Link from "next/link";
-import { Mail, ArrowUpRight } from "lucide-react";
 import { BrandIcon } from "@/components/ui/BrandIcon";
 import { Logo } from "@/components/ui/Logo";
 import { Container } from "@/components/ui/Container";
+import { Button } from "@/components/ui/Button";
 import { PRIMARY_CTA } from "@/data/navigation";
-import { services } from "@/data/services";
+import { services, SERVICE_GROUPS } from "@/data/services";
 import { industries } from "@/data/industries";
 import { company, offices } from "@/data/company";
 import { publicEnv } from "@/lib/env";
-import { formatPhone, telHref } from "@/lib/phone";
+import { ContactLines } from "@/components/ui/ContactLines";
 
 /**
  * Footer, on the reference's structure: a brand column with the positioning
  * line and the two ways to make contact, then link columns, then the office
  * block, then the legal row.
  *
- * Navy in both themes, which is how the reference does it: the site is
- * light and the footer is the one deep band that closes it.
+ * An ink band in both themes (`.footer-deep`): the one deep band that closes
+ * the page. Its tokens are re-declared in globals.css, so `brand` here is
+ * the sage fill and the primary button reads ink on sage.
  *
  * What is deliberately NOT carried across from the reference: its two office
  * addresses. QentrixAI has two as of 2026-09-22, both supplied by the owner;
@@ -26,34 +27,41 @@ import { formatPhone, telHref } from "@/lib/phone";
  * whose whole argument is that the proof is real).
  */
 const COLUMNS = [
-  {
-    title: "Build",
+  /* The first and third service groups (build, run in production), read
+     from services.ts so the footer can never name a group that no longer
+     exists. */
+  ...[SERVICE_GROUPS[0], SERVICE_GROUPS[2]].map((group) => ({
+    title: group as string,
     links: services
-      .filter((s) => s.group === "Build")
+      .filter((s) => s.group === group)
       .slice(0, 6)
       .map((s) => ({ label: s.title, href: `/services/${s.slug}` })),
-  },
-  {
-    title: "Deploy and operate",
-    links: services
-      .filter((s) => s.group === "Deploy and operate")
-      .map((s) => ({ label: s.title, href: `/services/${s.slug}` })),
-  },
+  })),
   {
     title: "Industries",
     // Every one of these used to point at /#industries -- six labels, one
     // destination. They have their own pages now.
+    // The sectors the site leads with (docs/research-2026-11.md §C), then
+    // the first of the rest, so the column always holds five.
     links: [
-      ...industries.slice(0, 5).map((i) => ({ label: i.name, href: `/industries/${i.slug}` })),
+      ...[
+        ...["manufacturing", "property-and-real-estate", "professional-services", "construction"]
+          .map((slug) => industries.find((i) => i.slug === slug))
+          .filter((i): i is (typeof industries)[number] => Boolean(i)),
+        ...industries,
+      ]
+        .filter((i, idx, all) => all.findIndex((j) => j.slug === i.slug) === idx)
+        .slice(0, 5)
+        .map((i) => ({ label: i.name, href: `/industries/${i.slug}` })),
       { label: "All industries", href: "/industries" },
     ],
   },
   {
     title: "Company",
     links: [
-      { label: "How we work", href: "/about" },
+      { label: "About", href: "/about" },
       { label: "Case studies", href: "/case-studies" },
-      { label: "Products", href: "/products" },
+      { label: "Prototypes", href: "/products" },
       { label: "Insights", href: "/blogs" },
       { label: "Careers", href: "/careers" },
       { label: "Contact", href: "/contact" },
@@ -61,12 +69,16 @@ const COLUMNS = [
   },
 ];
 
+/** Footer link: a 44px row, hover underlines and brightens. No surface chip. */
+const LINK =
+  "flex min-h-[44px] items-center py-1.5 text-base leading-snug text-text-2 underline-offset-4 transition-colors duration-[var(--motion-fast)] hover:text-text hover:underline";
+
 const SOCIALS = [
-  /* WhatsApp first: it is the only one of these that is a way to reach us
-     rather than a place to read about us, and on a phone it is one tap. */
-  { label: "WhatsApp", href: publicEnv.socials.whatsapp },
+  /* LinkedIn first: it is where an owner checks a firm is real. WhatsApp
+     stays, but no longer leads (audit §3.7: it reads as informal to this
+     buyer). */
   { label: "LinkedIn", href: publicEnv.socials.linkedin },
-  { label: "GitHub", href: publicEnv.socials.github },
+  { label: "WhatsApp", href: publicEnv.socials.whatsapp },
   { label: "Instagram", href: publicEnv.socials.instagram },
   { label: "Facebook", href: publicEnv.socials.facebook },
 ].filter((s) => s.href);
@@ -77,78 +89,64 @@ export function Footer() {
   return (
     <footer className="footer-deep border-t border-[color:var(--color-border)]">
       <Container width="footer">
-        {/* Brand block above the columns, not beside them. Sharing the row
-            left the four link columns about 300px each, and every label here
-            is a sentence rather than a word, so they kept wrapping to two
-            lines however the split was tuned. Full width, four columns, and
-            they fit on one line each.
-
-            Centred, and the positioning line runs the width of the footer
-            rather than being capped at 46ch on the left: at full width a
-            left-pinned block with the whole footer empty beside it was the
-            one thing in here that did not line up with anything. The two
-            ways to make contact sit under it as a centred pair. */}
-        <div className="py-14 text-center md:py-16">
-          <div className="flex justify-center">
-            <Logo />
+        {/* Brand block, left-aligned like every other block on the site
+            (DESIGN.md: content is never centred except the final CTA band).
+            The mission on the left, the two ways to act on the right. */}
+        <div className="py-14 md:py-16">
+          <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+            <div>
+              <Logo />
+              <p className="mt-5 max-w-[60ch] text-base text-text-2">{company.mission}</p>
+            </div>
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+              <Button href={PRIMARY_CTA.href}>{PRIMARY_CTA.label}</Button>
+              {/* .footer-deep re-declares --color-border but not -strong, so
+                  the outline is set from the footer's own text colour. */}
+              <Button
+                href={`mailto:${publicEnv.profile.email}`}
+                variant="secondary"
+                className="border-text/40 hover:border-text/70"
+              >
+                Email us
+              </Button>
+            </div>
           </div>
-          <p className="mx-auto mt-5 max-w-[70ch] text-base text-muted">{company.mission}</p>
 
-          <ul className="mt-7 flex flex-col items-center gap-2 sm:flex-row sm:justify-center sm:gap-8">
-              <li>
-                <a
-                  href={`mailto:${publicEnv.profile.email}`}
-                  className="inline-flex min-h-[44px] items-center gap-3 rounded-full px-3 text-base text-text-2 transition-[background-color,color,box-shadow] hover:bg-surface hover:text-text hover:shadow-1"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="grid size-8 shrink-0 place-items-center rounded-md bg-surface ring-1 ring-[color:var(--color-border)]"
-                  >
-                    <Mail className="size-4" />
-                  </span>
-                  {publicEnv.profile.email}
-                </a>
-              </li>
-              <li>
-                <Link
-                  href={PRIMARY_CTA.href}
-                  className="inline-flex min-h-[44px] items-center gap-3 rounded-full px-3 text-base font-semibold text-text transition-[background-color,box-shadow] hover:bg-surface hover:shadow-1"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="grid size-8 shrink-0 place-items-center rounded-md bg-surface ring-1 ring-[color:var(--color-border)]"
-                  >
-                    <ArrowUpRight className="size-4" />
-                  </span>
-                  {PRIMARY_CTA.label}
-                </Link>
-              </li>
-            </ul>
-
-          {/* text-left, because the brand block above is centred and the
-              centring was cascading down here: the column headings sat in
-              the middle of columns whose links were left-aligned under
-              them. */}
-          {/* Four equal columns, so this row and the office row below line up
-              with each other. Content-sized columns spread with
-              justify-between fixed the dead space on the right and broke
-              that alignment instead -- the two rows have different content
-              widths, so their columns landed at different x positions. The
-              dead space is handled by the container width rather than by
-              the column template. */}
-          <div className="mt-14 grid grid-cols-2 gap-x-10 gap-y-8 text-left lg:grid-cols-4">
+          {/* Phones: each column is a tap-to-open group, which takes about
+              1,000px off every page. The desktop grid below is display:none
+              on phones, so links are never in the accessibility tree twice. */}
+          <div className="mt-10 divide-y divide-[color:var(--color-border)] border-y border-[color:var(--color-border)] md:hidden">
             {COLUMNS.map((col) => (
-              <div key={col.title}>
-                <h2 className="text-xs font-semibold uppercase tracking-[0.1em] text-text">
+              <details key={col.title} className="group">
+                <summary className="flex min-h-[52px] cursor-pointer list-none items-center justify-between text-base font-semibold text-text [&::-webkit-details-marker]:hidden">
                   {col.title}
-                </h2>
-                <ul className="mt-3">
+                  <span aria-hidden="true" className="text-xl leading-none text-muted transition-transform duration-[var(--motion-fast)] group-open:rotate-45">
+                    +
+                  </span>
+                </summary>
+                <ul className="pb-3">
                   {col.links.map((link) => (
                     <li key={col.title + link.label}>
-                      <Link
-                        href={link.href}
-                        className="-mx-2.5 flex min-h-[44px] items-center rounded-md px-2.5 py-1.5 text-base leading-snug text-text-2 transition-[background-color,color,box-shadow] hover:bg-surface hover:text-text hover:shadow-1"
-                      >
+                      <Link href={link.href} className={LINK}>
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            ))}
+          </div>
+
+          {/* Four equal columns, so this row and the office row below line
+              up with each other. */}
+          <div className="mt-14 hidden grid-cols-2 gap-x-10 gap-y-8 md:grid lg:grid-cols-4">
+            {COLUMNS.map((col) => (
+              <div key={col.title}>
+                <h2 className="text-sm font-semibold text-muted">{col.title}</h2>
+                <ul className="mt-2">
+                  {col.links.map((link) => (
+                    <li key={col.title + link.label}>
+                      <Link href={link.href} className={LINK}>
                         {link.label}
                       </Link>
                     </li>
@@ -164,9 +162,7 @@ export function Footer() {
         <div className="grid grid-cols-2 gap-x-10 gap-y-8 border-t border-[color:var(--color-border)] py-10 lg:grid-cols-4">
           {offices.map((o) => (
             <div key={o.city}>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.1em] text-text">
-                {o.kind}
-              </h2>
+              <h2 className="text-sm font-semibold text-muted">{o.kind}</h2>
               <address className="mt-2 not-italic text-base text-text-2">
                 {o.lines.map((l) => (
                   <span key={l} className="block">
@@ -176,45 +172,30 @@ export function Footer() {
               </address>
             </div>
           ))}
-          <div>
-            <h2 className="text-xs font-semibold uppercase tracking-[0.1em] text-text">Response time</h2>
+          {/* Full width on phones, so a number never wraps mid-group
+              (owner, 2026-11-29). */}
+          <div className="col-span-2 sm:col-span-1">
+            <h2 className="text-sm font-semibold text-muted">Response time</h2>
             <p className="mt-2 max-w-[24ch] text-base text-text-2">{company.hours}</p>
           </div>
-          <div>
-            <h2 className="text-xs font-semibold uppercase tracking-[0.1em] text-text">Talk to us</h2>
-            <p className="mt-2 text-base text-text-2">
-              {/* min-h rather than a bare line box. These were 26px tall,
-                  which is a thumb-sized miss on a phone. */}
-              <a
-                href={`mailto:${publicEnv.profile.email}`}
-                className="-mx-2.5 flex min-h-[44px] items-center rounded-md px-2.5 transition-[background-color,color,box-shadow] hover:bg-surface hover:text-text hover:shadow-1"
-              >
-                {publicEnv.profile.email}
-              </a>
-              {/* Grouped for reading, E.164 in the href. "+13026653382" is
-                  what a database stores; nobody reads a ten-digit run. */}
-              <a
-                href={telHref(publicEnv.profile.phone)}
-                className="-mx-2.5 flex min-h-[44px] items-center rounded-md px-2.5 transition-[background-color,color,box-shadow] hover:bg-surface hover:text-text hover:shadow-1"
-              >
-                {formatPhone(publicEnv.profile.phone)}
-              </a>
-              {/* No WhatsApp line here. The mark in the social row below
-                  already carries that number, and a second number under
-                  "Talk to us" reads as a choice to make rather than a way
-                  to get in touch. */}
-            </p>
+          <div className="col-span-2 sm:col-span-1">
+            <h2 className="text-sm font-semibold text-muted">Talk to us</h2>
+            {/* Three lines, level with the three address lines beside it. */}
+            <ContactLines className="mt-2" valueClassName="text-text-2" />
           </div>
         </div>
 
         <div className="flex flex-col gap-5 border-t border-[color:var(--color-border)] py-7 sm:flex-row sm:items-center sm:justify-between">
-          <p className="flex flex-wrap items-center gap-x-6 gap-y-1 text-xs text-text-2">
-            <span>{year} QentrixAI. All rights reserved.</span>
-            <Link href="/privacy" className="inline-flex min-h-[44px] items-center hover:text-text">
+          <p className="flex flex-wrap items-center gap-x-6 gap-y-1 text-sm text-text-2">
+            <span>© {year} Qentrix, Inc. QentrixAI is a trading name of Qentrix, Inc.</span>
+            <Link href="/privacy" className="inline-flex min-h-[44px] items-center underline-offset-4 hover:text-text hover:underline">
               Privacy
             </Link>
-            <Link href="/terms" className="inline-flex min-h-[44px] items-center hover:text-text">
+            <Link href="/terms" className="inline-flex min-h-[44px] items-center underline-offset-4 hover:text-text hover:underline">
               Terms
+            </Link>
+            <Link href="/ai-governance" className="inline-flex min-h-[44px] items-center underline-offset-4 hover:text-text hover:underline">
+              AI governance
             </Link>
           </p>
 
@@ -226,9 +207,12 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="grid size-11 place-items-center rounded-full ring-1 ring-[color:var(--color-border)] transition-[background-color,box-shadow] hover:bg-surface hover:shadow-1"
+                  className="grid size-11 place-items-center rounded-sm text-text-2 shadow-1 transition-[background-color,color,transform] duration-[var(--motion-fast)] hover:bg-text/[0.08] hover:text-link active:scale-[0.94] motion-reduce:active:scale-100"
                 >
-                  <BrandIcon name={label} className="size-[18px]" />
+                  {/* One colour on petrol, copper on hover: the platforms' own
+                      blues, greens and pinks drifted off the palette
+                      (review round 3, defect 17). */}
+                  <BrandIcon name={label} tone="current" className="size-[18px]" />
                 </a>
               </li>
             ))}

@@ -53,7 +53,7 @@ function resendSender(): { email: string; name: string; header: string } {
 
 function sendgridSender(): { email: string; name: string } {
   return {
-    email: process.env.SENDGRID_FROM_EMAIL ?? "noreply@qentrixai.com",
+    email: process.env.SENDGRID_FROM_EMAIL ?? "noreply@qentrix-ai.com",
     name: process.env.SENDGRID_FROM_NAME ?? "QentrixAI",
   };
 }
@@ -174,7 +174,7 @@ function buildHtml(p: ContactPayload) {
             <tr>
               <td style="padding:16px 30px 22px 30px;border-top:1px solid #e5e7eb;background:#fafafa;">
                 <div style="font-size:11px;color:#9ca3af;line-height:1.6;">
-                  Sent via the QentrixAI website contact form · qentrixai.com<br>
+                  Sent via the QentrixAI website contact form · qentrix-ai.com<br>
                   This message was relayed by an authenticated sender. Replies route back to ${escapeHtml(p.email)}.
                 </div>
               </td>
@@ -263,7 +263,7 @@ async function deliverEmail(args: {
           : undefined,
       });
       await transporter.sendMail({
-        from: process.env.MAIL_FROM ?? `QentrixAI <${process.env.SMTP_USER ?? "noreply@qentrixai.com"}>`,
+        from: process.env.MAIL_FROM ?? `QentrixAI <${process.env.SMTP_USER ?? "noreply@qentrix-ai.com"}>`,
         to: TO,
         subject,
         text,
@@ -281,10 +281,12 @@ async function deliverEmail(args: {
 }
 
 export async function sendContactEmail(
-  payload: ContactPayload
+  payload: ContactPayload,
+  /** Overrides the subject, e.g. for email sign-ups that reuse this sender. */
+  subjectOverride?: string
 ): Promise<{ ok: boolean; provider: string; reason?: string; id?: string }> {
   return deliverEmail({
-    subject: `[QentrixAI] New brief from ${payload.name}`,
+    subject: subjectOverride ?? `[QentrixAI] New brief from ${payload.name}`,
     text: buildPlainText(payload),
     html: buildHtml(payload),
     replyToEmail: payload.email,
@@ -386,7 +388,7 @@ function buildBookingHtml(p: BookingPayload) {
             <tr>
               <td style="padding:16px 30px 22px 30px;border-top:1px solid #e5e7eb;background:#fafafa;">
                 <div style="font-size:11px;color:#9ca3af;line-height:1.6;">
-                  Sent via the QentrixAI booking calendar · qentrixai.com<br>
+                  Sent via the QentrixAI booking calendar · qentrix-ai.com<br>
                   This message was relayed by an authenticated sender. Replies route back to ${escapeHtml(p.email)}.
                 </div>
               </td>

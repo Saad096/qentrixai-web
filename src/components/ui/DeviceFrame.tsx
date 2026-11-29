@@ -2,13 +2,13 @@ import Image from "next/image";
 import { cn } from "@/lib/utils";
 
 /**
- * A product screenshot on a gradient plate.
+ * A product screenshot on a plate.
  *
  * Two layers, and each does a job:
  *
- * The plate is a brand gradient with padding, so the shot sits inset rather
+ * The plate is a flat band-colored ground with padding, so the shot sits inset rather
  * than running to the card edge. Flush to the edge a screenshot reads as "an
- * image we had lying around"; floating on a coloured ground with air around
+ * image we had lying around"; floating on a colored ground with air around
  * it reads as a product shot. The inset is also what lets the shot have its
  * own corner radius -- a rounded image needs something behind it to be
  * rounded against.
@@ -55,7 +55,8 @@ export function DeviceFrame({
             className="absolute left-1/2 top-3 z-10 h-1 w-10 -translate-x-1/2 rounded-full bg-text/25"
           />
           <div className="relative size-full overflow-hidden rounded-[1.2rem]">
-            <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className="object-cover object-top" />
+            <Image src={src} alt={alt} fill sizes={sizes} priority={priority}
+            fetchPriority={priority ? "high" : undefined} className="object-cover object-top" />
           </div>
         </div>
       </div>
@@ -80,6 +81,7 @@ export function DeviceFrame({
             fill
             sizes={sizes}
             priority={priority}
+            fetchPriority={priority ? "high" : undefined}
             className="object-cover object-top"
           />
         </div>
@@ -92,7 +94,7 @@ export function DeviceFrame({
  * The same plate for a product with no screenshot yet (`coverMode: "dark"`).
  *
  * It has to be the same object as DeviceFrame or the grid goes ragged: a
- * flat panel beside two gradient plates reads as one that failed to load.
+ * bare panel beside two plated shots reads as one that failed to load.
  */
 export function DevicePlaceholder({
   name,
@@ -104,8 +106,56 @@ export function DevicePlaceholder({
   return (
     <div className={cn("product-plate rounded-lg p-3 md:p-4", className)}>
       <div className="grid aspect-[16/10] w-full place-items-center rounded-md bg-surface shadow-2">
-        <span className="text-xl font-bold text-muted">{name}</span>
+        <span className="text-xl text-muted">{name}</span>
       </div>
     </div>
+  );
+}
+
+/**
+ * The three honest prototype states (docs/decisions.md #12). Older values
+ * from products.ts are shown under their new label until the data is
+ * relabeled, so no page can say "Live" or "Client Delivery" in the
+ * meantime.
+ */
+const STATUS_LABEL: Record<string, "Working demo" | "Prototype" | "Concept"> = {
+  "Working demo": "Working demo",
+  Prototype: "Prototype",
+  Concept: "Concept",
+  Live: "Working demo",
+  Beta: "Working demo",
+  "Client Delivery": "Working demo",
+  MVP: "Prototype",
+  "Internal Framework": "Prototype",
+  "Coming Soon": "Concept",
+};
+
+export function statusLabel(status: string) {
+  return STATUS_LABEL[status] ?? status;
+}
+
+/**
+ * A prototype's status, as a chip with a colored dot. The dot carries the
+ * state (semantic tokens only); the word carries the meaning, so color is
+ * never the only signal.
+ */
+export function StatusChip({ status, className }: { status: string; className?: string }) {
+  const label = statusLabel(status);
+  const dot =
+    label === "Working demo"
+      ? "bg-success"
+      : label === "Prototype"
+        ? "bg-warn"
+        : "bg-muted";
+  return (
+    <span
+      className={cn(
+        "inline-flex items-center gap-2 rounded-full border border-[color:var(--color-border-strong)] bg-bg px-2.5 py-0.5 text-xs font-semibold text-text-2",
+        className
+      )}
+    >
+      <span aria-hidden="true" className={cn("size-1.5 rounded-full", dot)} />
+      {label}
+    </span>
   );
 }

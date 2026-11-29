@@ -1,149 +1,227 @@
-# 03 — Strategy, positioning, and information architecture
+# 03 — Strategy, brand and design system (Phase 3)
 
-**Date:** 2026-09-19
-**Inputs:** `01-audit.md`, `02-inspiration.md`, owner decisions of 2026-09-19 (full reset; testimonials pulled; TriggerX / Grow9X / TechForge nameable; **URLs unchanged**), plus 2026 market research cited in §1.2.
-
----
+Status: positioning, IA and the identity board are done. **Identity set A (Logbook) is recommended.** The owner delegated the pick, so A is used unless the owner objects. Tokens and DESIGN.md follow.
 
 ## 1. Positioning
 
-### 1.1 Who we are for
+Measured against the startup-studio set (`research/competitors-startups.md`). The large-firm set is background only.
 
-| Persona | What they fear | What they want |
+### What the category already says (so we don't lead with it)
+
+| Line | Studios using it (of 10) |
+|---|---|
+| "Not a demo" / "production, not prototypes" | 8 |
+| "We run our own products" | 6 |
+| Published fixed prices | 5 |
+
+The current site's "ships, not demos" is the most common line in the category. It gets said once, on the MVP section, and never as the headline.
+
+### Statement
+
+**QentrixAI builds AI systems that a team can run after we leave: agents, retrieval and voice, delivered with the evals, the cost controls and the runbook that keep them working.**
+
+Promise (hero-length, under 12 words): **AI systems your team can run, at a cost you can see.**
+
+### Who it's for
+
+| Buyer | What they fear | What they want |
 |---|---|---|
-| **Technical buyer** — CTO, Head of Engineering, Platform Lead | Inheriting a prototype nobody can maintain, and a vendor they cannot leave. 2026 procurement now treats lock-in as accumulating across five layers — model, orchestration, data, governance evidence, and team knowledge. | Clean typed repos, an eval harness, tracing already wired, a runbook, and portability: prompts, eval sets and audit logs they can export on day one. |
-| **Business buyer** — Head of Product, Ops Director, COO | Funding a second pilot that dies like the first. "Pilot purgatory" is the named failure mode of the category. | One number moved inside a quarter, and a straight answer on what it costs to run each month. |
-| **Founder / scale-up CEO** | Burning two quarters of runway to find out the idea doesn't hold. | Something real in six weeks that can be shown to a customer or an investor, owned outright. |
+| CTO / head of engineering | Inheriting a black box nobody can debug or afford | Code, evals and observability their own team can run |
+| Founder / head of product | Burning a quarter on an AI feature that never ships | A working MVP in 6 weeks with a clear handover |
+| Ops leader | Automation that breaks quietly and creates more work | Systems with reviewers in the loop and an audit trail |
 
-All three sign the same contract. The technical buyer kills the deal; the business buyer funds it; the founder is often both.
+### Three pillars, each with its proof
 
-### 1.2 Category: keep "AI product studio" — and start earning it
+1. **Built to be run, not just shipped.** Every engagement ends with an eval suite in your CI, tracing, a runbook and a rollback your team has used once.
+   *Proof:* the five-phase artifacts (`company.ts` phases) and the 6-week MVP handover list (new page content). No competitor in the set lists its handover artifacts.
+2. **Cost and control you can see.** Private and self-hosted LLM deployment, plus inference cost engineering (routing, batching, quantisation).
+   *Proof:* the sovereign-AI and inference-engineering pages and the inference-cost explainer (figures labelled illustrative). No studio in the set leads with either (gap 2).
+3. **Proven on products we build ourselves.** Eleven internal products across voice, meetings, sales, documents and health, each a working showcase rather than a pitch.
+   *Proof:* the "Built by us" pages, with architecture and honest status. The set's studios show one to four small apps.
 
-The 2026 market has settled into three labels with real structural differences:
+**Stated once, as a fact, not a pillar:** Qentrix, Inc. is a US company (Delaware) with its engineering hub in Lahore, serving the US, EU and Gulf. No studio in the set states that set-up cleanly (gap 1). It answers procurement ("who do we contract with?") without making cost the pitch.
 
-- **AI consultancy** — ships strategy, hands off delivery.
-- **Applied AI agency / engineering firm** — builds AI into an existing product and takes it to governed production.
-- **AI product studio** — strategy, design and engineering from one team with no consultant-to-developer handoff; typical output is a production-ready product plus architecture and UX as one package.
+**Anti-positioning, said once:** we're not a slide-deck consultancy and not a staff-augmentation pool.
 
-**Recommendation: keep "AI product studio."** Not because it is the safest label, but because QentrixAI is one of the few firms using it that can actually back it: **nine internal products** (Minutely, NeuroMesh, SalesPire, ALA, MultiAgent Chatbot, DocumentAI, VoxRoute, Realtime Voice Bot, Fintelia) with 21 real screenshots already in the repo. Most "studios" are agencies with a nicer word. We ship and operate our own software.
+### Voice rules (written from the positioning and buyers, not from the old copy)
 
-"Applied AI engineering firm" is the sharper technical label but throws away the product proof and reads narrower to a business buyer. "AI product engineering partner" is a committee phrase.
+1. **Lead with the outcome a buyer can check.** "Agents that file the ticket and log why" beats "intelligent automation".
+2. **Use the buyer's search words in titles and H1s:** "agentic AI development", "RAG development", "AI voice agents". Slogans go in subheads, never in place of the query.
+3. **Every claim gets a proof neighbour:** an artifact, a stack name, a case study or a product. With no proof, the claim is cut or marked `[NEEDS]`.
+4. **One idea per section, said once on the site.** Shared facts live in one data source and are linked, never re-worded.
+5. **Sentences average 20 words or fewer; paragraphs run 3 sentences or fewer.** Contractions are fine.
+6. **No reveal constructions** ("not X, it's Y"), **no triplet negations** ("no X, no Y, no Z"), and no "rather than" as a habit. These were measured at 93, 3 and 105 uses (`audit/copy.md`).
+7. **No hype words:** cutting-edge, seamless, unlock, transform, revolutionary, leverage, empower, next-generation, AI-powered.
+8. **No people named.** Write "our engineers", "the team".
+9. **Brand forms:** "QentrixAI" in all copy; "Qentrix, Inc." only in legal text and schema `legalName`.
 
-**The gap in our current positioning is not the noun — it is the qualifier.** Today the site says "AI product studio" and then describes capabilities. The strongest firms in this space in 2026 qualify by *domain* (e.g. NOOMA: "production AI systems for law firms and the agencies that serve them"). We have no vertical. Until we pick one, the honest qualifier is the **operating standard**, not a market.
+## 2. Information architecture
 
-### 1.3 One-line promise
+Every structural decision has one line of reasoning and its evidence.
 
-**Recommended:** *AI systems that survive real users, real load, and handover.* (9 words)
+### 2.1 Primary navigation
 
-Alternates:
-- *We build the AI that makes it past the pilot.* (10)
-- *Production AI in six weeks, with the runbook included.* (9)
-
-Each is outcome-first, under 12 words, and every one of them can be proven on the page: "survive real load" → case studies; "handover" → process step artifacts; "six weeks" → the existing 6-week MVP stat.
-
-### 1.4 Three proof pillars
-
-| Pillar | Claim | What on the site proves it |
-|---|---|---|
-| **1. Production discipline** | Evals, tracing and a rollback path are wired before launch, not after. | `company.process` steps 03/06; Langfuse · LangSmith · Grafana · Prometheus in the stack; the MLOps and production-readiness articles; case-study outcome numbers. |
-| **2. We run our own products** | We operate the kind of systems we sell, so we live with our own decisions. | 9 internal products, 21 real product screenshots, `/products`. **This is the pillar nobody else on the shortlist has.** |
-| **3. Senior-only, one team** | The people who scope it are the people who build it. No handoff loss, no junior bench. | 4 named seniors in `team.ts` (AI lead, CTO, platform, product); `whyUs` "One team, full path"; the 6-week MVP window is only credible because of it. |
-
-Pillar 3 is currently **unprovable on the live site** — `/team` redirects to `/` and no faces or names appear anywhere. Either publish the team or drop the pillar; an unbacked seniority claim is exactly the kind of thing this rebuild is supposed to remove. **Owner decision needed (GATE 2).**
-
-### 1.5 Anti-positioning
-
-Said **once**, on the homepage, in the gap section — then never again:
-
-> We are not a slide-deck consultancy, an offshore body shop, or a demo factory.
-
-The audit found this idea restated six times across the current homepage (B-02). One placement, one sentence.
-
----
-
-## 2. Sitemap and navigation
-
-### 2.1 Route map — **existing URLs preserved** (owner decision)
-
-No renames, no 301s. The only additions are detail pages *underneath* paths that already exist, so nothing currently indexed moves.
-
-```
-/                          Home
-/services                  What we build (hub)
-/services/[slug]           NEW — 14 capability pages (agentic-ai, rag-enterprise-search, voice-ai, …)
-/products                  Products hub
-/products/[slug]           NEW — 9 product pages (modal stays as a shortcut)
-/case-studies              Selected work  (NOT renamed to /work)
-/case-studies/[slug]       NEW — 6 case-study pages
-/about                     Story, principles, how we work, team (if published)
-/blogs                     Insights       (NOT renamed to /insights)
-/blogs/[slug]              Article
-/contact                   Contact
-/book                      Booking
-/careers  /privacy  /terms
-/team                      Currently 307 → /. Keep, publish, or delete — GATE 2.
-```
-
-That is **+29 indexable pages** from content already written and sitting in `src/data/`, with zero redirect risk (B-04). All of them go into `sitemap.ts`, which today also silently omits `/team`.
-
-### 2.2 Navigation
-
-Five items plus one CTA, ordered by the buyer's journey rather than the org chart:
-
-| Slot | Label | Href | Job |
+| Position | Label | URL | Why |
 |---|---|---|---|
-| 1 | What we build | `/services` | What do you do? |
-| 2 | Case studies | `/case-studies` | Has it worked? |
-| 3 | Products | `/products` | Can you prove you operate software? |
-| 4 | How we work | `/about` | What is it like to buy from you? |
-| 5 | Insights | `/blogs` | Do you know what you're talking about? |
-| CTA | **Book a strategy call** | `/book` | — |
+| 1 | Services | `/services` | Matches the page name and the query vocabulary ("AI development services"). "What we build" made the label, URL and H1 disagree (`audit/copy.md` #8). |
+| 2 | Case studies | `/case-studies` | It's what buyers type. The H1 changes from "Selected work" to match. |
+| 3 | Built by us | `/products` | The products are internal showcases, not for sale (owner, 2026-11-27). "Products" implies a catalogue, and "Labs"/"Ventures" read as experiments or investing (`02-research.md` §7). The URL stays to keep its equity. |
+| 4 | Insights | `/blogs` | The label stays. The URL stays under the 2026-09-19 keep-URLs decision; a /blogs → /insights move would 301 twelve indexed posts for no ranking gain. |
+| 5 | About | `/about` | The entity home (§2.5). "How we work" was a section of About and hid the page that should answer "what is QentrixAI". |
+| CTA | Book a strategy call | `/book` | Unchanged; already consistent across 13 placements. |
 
-Changes from today: "Our story" becomes "How we work" (buyers care about the engagement, not our history — the story still lives on the page); Case studies moves up to slot 2; and the nav CTA text becomes **identical** to the hero CTA and the footer CTA, fixing the three-way split in B-03. One verb phrase, one destination, everywhere.
+Industries move out of the top level into a column of the Services menu and the footer. That keeps the nav at 5 items while every industry stays one click from anywhere.
 
-The duplicated-in-DOM nav (B-10) is fixed in the build: one nav, `inert` when the mobile panel is closed.
+### 2.2 Services: all 21 stay, organised into 4 groups with no overlap
 
----
+Owner, 2026-11-27: no page is removed or merged, and no information is duplicated. The topical overlaps measured in `audit/seo-geo.md` §2 are fixed by giving each page its own job and its own content. Folding pages together is off the table.
 
-## 3. Homepage blueprint
+| Group (menu column and index section) | Pages, each with its distinct job |
+|---|---|
+| **Build AI products** | `generative-ai`: custom LLM applications · `agentic-ai`: agents that take actions · `rag-enterprise-search`: answering from your knowledge base · `nlp-document-ai`: turning documents into structured data · `voice-ai`: voice agents on calls · `computer-vision`: vision in the cloud · `ai-saas-and-mobile`: the product shell around the model |
+| **Launch fast** | `ai-mvp-development`: the fixed-scope 6-week offer (handover list, no price) · `ai-strategy-consulting`: decide before you build · `hire-ai-engineers`: senior engineers inside your team |
+| **Run in production** | `sovereign-ai`: private and sovereign deployment · `inference-engineering`: inference cost · `cloud-devops-mlops`: LLMOps and observability · `managed-ai-services`: we operate it after launch · `edge-ai`: models on devices |
+| **Models, data and reach** | `model-training`: fine-tuning on your data · `data-science-ml`: classic ML and forecasting · `responsible-ai`: evals and governance · `aeo-and-geo`: getting cited by AI answer engines · `no-code-automation`: workflow automation · `blockchain-web3`: on-chain systems |
 
-**Ten sections.** Down from 17. Target ≤ 9,000 px at 1440 and ≤ 14,000 px at 390 — shorter than both reference sites, roughly half of today's 29,141 px mobile.
+**Rules that stop the overlapping pairs from repeating each other:**
+- **RAG vs document AI.** RAG covers retrieval and answering. Document AI covers extraction to fields. Each links to the other for the half it doesn't cover.
+- **Computer vision vs edge AI.** Computer vision is about what the model sees. Edge AI is about where the model runs (hardware, latency, offline). Edge AI may use CV examples but explains them from the deployment side.
+- **MVP vs AI SaaS and mobile.** The MVP page is the 6-week offer. AI SaaS and mobile covers the full product build (tenancy, billing, apps) after an MVP.
+- **Managed AI vs MLOps.** Managed AI is "we run it for you". MLOps is "we set it up so your team can run it".
+- **Model training vs data science.** Training covers LLM and vision fine-tunes. Data science covers tabular forecasting and classification.
+- **One source per shared fact.** Stack lists, the five phases, FAQs and stats live in one data source each. Pages link to them and never restate them in new words.
 
-| # | Section | The one job it does | Content source | Notes |
-|---|---|---|---|---|
-| 1 | **Hero** | Answer what / for whom / why in 7 seconds, and prove it in the same screen | New headline; `company.stats`; `clients.ts` | Statement headline, **one** CTA ("Book a strategy call"), four stat chips pinned at the base, and one line: "Trusted by TriggerX, Grow9X and TechForge." One real system visual, not a blob. |
-| 2 | **Selected work** | Has this worked before? | `caseStudies.ts` — 3 of 6 | Promoted from position 12 to position 2. Each: problem → what we built → the number. Links to the new `/case-studies/[slug]`. |
-| 3 | **The gap** | Why AI stalls after the demo — said **once** | `Problem` section, condensed | Carries the anti-positioning line (§1.5). If we cite the industry "most pilots never reach production" figure, it gets a named source or it does not ship. |
-| 4 | **What we build** | The offer, scannable | `services.ts` — 6 of 14, one outcome line each | Links into the new `/services/[slug]` pages. Kills the 13-item marquee. |
-| 5 | **Products** | We operate our own software (pillar 2) | `products.ts` — 3 featured | Real screenshots, arrows-only carousel, no autoplay. |
-| 6 | **How we work** | De-risk the engagement | `company.process`, compressed 6 → 4–5 | Staggered numbered cards; **each step names the artifact it hands over** (problem framing → architecture doc → eval harness → runbook). |
-| 7 | **Industries** | Domain range without a wall of tiles | `industries.ts` — 10 → 6 tabs | Tabbed; each tab shows the matching case study's outcome, not a stock photo. Any industry without a case study is cut. |
-| 8 | **Why us** | The three pillars, once each | `company.whyUs` — 6 → 3 | Pillar 3 only if the team is published. |
-| 9 | **Insights** | Show we're current | `blogs.ts` — 3 latest | Blocked until the blog is refreshed (B-17); newest post is 2026-07-15. |
-| 10 | **FAQ + final CTA** | Handle the objection, then book | `faqs.ts`, rewritten and extended | New questions from 2026 procurement reality: who owns the IP and the fine-tuned weights, model portability and exit format, eval/regression practice, monthly run cost, data residency vs sovereignty, on-prem/VPC, what a 6-week MVP actually contains. |
+**AEO/GEO stays.** Its wording explicitly ties it to qentrix-ai.com and the studio's other services, as one service among many and never as a standalone product, so AI engines don't confuse it with qentrixai.com. The page also carries the disambiguation line from §2.5.
 
-### 3.1 What leaves the homepage
+### 2.3 Industries: all 16 stay, organised by how much proof each has
 
-| Section today | Where it goes | Why |
+| Group on `/industries` | Pages |
+|---|---|
+| **Where we've shipped** (case study or product attached) | customer-operations · healthcare · financial-services · legal-tech · sales-and-revenue · saas-and-platform · enterprise-it-and-workforce · professional-services · education-and-learning · insurance-tech · consumer-ai · ai-automation · regulated-industries |
+| **Where we're ready to build** | public-sector · agriculture-and-agritech · logistics |
+
+**How the three "ready to build" pages are handled:**
+- **Wording.** The blunt "No published engagement yet" goes. Each page leads with the domain problem and the system we'd build, says plainly that we're "taking first engagements in this sector", and links to the closest proof we do have (e.g. logistics → document AI and the document-intelligence case study). This is honest without reading as an apology.
+- **Structure.** The same page template as the other industries, so the user experience is consistent. A "Closest work we've shipped" block replaces the empty case-study slot.
+
+**Overlap rules:**
+- **regulated-industries** is the hub. It states the compliance requirements once (audit trails, data residency, reviewer-in-the-loop). The legal, insurance and financial pages link to it instead of restating them.
+- **ai-automation** and **consumer-ai** are cross-industry pages. Each opens with "applies across industries" and lists the industries it serves, so it doesn't compete with the sector pages.
+
+### 2.4 Products ("Built by us")
+
+- **All visible product URLs stay.** Hidden products (e.g. RoseNode) stay hidden, and the existing 301 remains.
+- **Each product page gets enough content to stand alone (400+ words)** across five parts: the problem it was built to test, how it works, stack, an architecture diagram, and true status (Live, Beta, Pilot, Internal).
+- **The index states plainly that these products aren't for sale.** They are built to show capability, and each one links to the service it demonstrates.
+
+### 2.5 About: the entity home
+
+`/about` becomes the single page holding every canonical fact, in plain server-rendered text:
+- **Name and status:** "QentrixAI is the trading name of Qentrix, Inc., incorporated in 2026."
+- **Locations:** registered office in Wilmington, Delaware; engineering hub in Lahore.
+- **What we do,** with links to the 15 services.
+- **How we work:** the five phases.
+- **Official profiles:** LinkedIn, GitHub, Instagram, Facebook, and directory profiles once corrected.
+- **A disambiguation line:** "QentrixAI (qentrix-ai.com) is not affiliated with qentrixai.com."
+
+Founders and team members are not named (owner, 2026-11-27). Organization schema on every page points here.
+
+### 2.6 Hub-and-spoke linking
+
+- **Service → case studies, products and insights:** each service links to the case studies that used it, the product that demonstrates it, and 2–3 insights.
+- **Case study → services and product:** each case study links back to its services and any related product.
+- **Product → service:** each product links to the service it demonstrates.
+- **Insight → service:** each insight links to one service (a contextual link in the body plus an end CTA).
+- **Industry → services, case studies and product:** each industry links to its services, case studies and anchor product.
+- **Fixes the orphans:** `ai-mvp-development` and `ai-strategy-consulting` get links from the homepage, About and the footer, and the 8 legacy posts get service links (`audit/seo-geo.md` M-09).
+
+### 2.7 Homepage: 14 → 9 sections
+
+| # | Section | Job |
 |---|---|---|
-| Capabilities (13-item marquee) | **Deleted** | Padding; worst single performance offender (A-05). |
-| Clients (3 logos × 4 loops) | Folded into the hero, shown once | B-13. |
-| Stats (standalone band) | Folded into the hero | Proof belongs above the fold (A-07). |
-| AboutPreview | `/about` | Third restatement of the anti-demo message. |
-| Problem | Merged into #3 | Duplicate of the hero. |
-| TechStack (28 items) | `/services` (+ optional 4-tab strip) | Wall of logos; use the tabbed pattern from §4.6 of `02-inspiration.md`. |
-| Testimonials | **Deleted** | Placeholders presented as real quotes (A-01). Returns when signed quotes exist. |
+| 1 | Hero | What we build, for whom, and why trust it, in 7 seconds. Primary CTA plus "See case studies". |
+| 2 | Proof strip | 3 named clients (TriggerX, Grow9X, TechForge) and the facts that hold: 25+ systems shipped, 12 client geographies, 6-week MVP. |
+| 3 | Services | 6 featured capabilities plus a link to all 15. |
+| 4 | Case studies | 3 NDA cases, framed as problem → system → handover. No invented numbers. |
+| 5 | The 6-week MVP | The fixed-scope offer and handover list. This replaces "The gap" and states the anti-demo message once. |
+| 6 | Built by us | 3–4 products as working proof, with honest status. |
+| 7 | Inference cost | A condensed version of InferenceEconomics, labelled illustrative. Our differentiator. |
+| 8 | Insights | 3 latest posts. |
+| 9 | FAQ and final CTA | Buyer-risk questions and the booking CTA. |
 
-### 3.2 Definition of "done" for this blueprint
+Moved off the homepage:
+- **Model radar** → `/services/inference-engineering` and its own insight, with a "last reviewed" date.
+- **Industries grid** → `/industries`.
+- **Sovereign stats** → `/services/sovereign-ai`.
+- **How we work** → About and the MVP page.
+- **WhyUs** → folded into the proof strip and About.
 
-Carried from CLAUDE.md §8 and measured against the `01-audit.md` baseline: one `<h1>` per page, clean heading ladder, zero axe violations, Lighthouse mobile ≥ 90 / a11y ≥ 95 / BP ≥ 95 / SEO ≥ 95, LCP < 2.5 s on simulated 4G with a **server-rendered** H1, CLS < 0.1, no horizontal overflow at any tested viewport, ≥ 44 px hit areas, reduced motion respected, and **no infinite animations** — Speed Index has to come down from 42.3 s.
+The page target is about 7,000 px at desktop, down from 18,150 px.
 
----
+**Proof-strip caveat.** The company was founded in 2026, so "25+ systems shipped" and "12 client geographies" can only be team-level history. They will be worded as "our engineers have shipped…", not as company age. `[NEEDS: owner confirms both figures are still accurate as team history]`
 
-## 4. Decisions needed at GATE 2
+## 3. Identity
 
-1. **Team visibility.** Publish the four real photos and names (unlocks proof pillar 3), or keep `/team` hidden and drop the seniority claim from the site? *Recommendation: publish.*
-2. **One-line promise.** "AI systems that survive real users, real load, and handover" — accept, pick an alternate, or brief me differently?
-3. **Vertical.** Stay horizontal across 6 industries, or start qualifying by domain (the sharpest 2026 positioning move, and the one that would most change the homepage)? *Recommendation: stay horizontal now, revisit after the rebuild ships.*
-4. **Blog refresh.** Section 9 needs current posts. Do you want new articles written in Phase 5, or should the section ship with the existing three newest?
-5. **Nav wording.** "Our story" → "How we work" — agreed?
+Built with the brand-identity skill. The competitor map is the 7 startup studios the scan could measure (Tezeract blocks bots). No colour is taken from the current logo (owner, 2026-11-27).
+
+Files:
+- `brand/identity-board.png`: the board.
+- `brand/identity-table.md`: the comparison.
+- `brand/identity-sets.json`: the full specification.
+- `brand/preview-*-{desktop,mobile}.png`: each set's type on the current site.
+
+### Competitor map (measured)
+
+| Dimension | Values in use | Crowded | Open |
+|---|---|---|---|
+| Ground | #F7F6F3, #FAF8F5, #FAF8F2, #FBFAF5, #FAFAF7; near-black #060708, #000, #0B0A08 | warm off-white, neutral black | cool porcelain, green-black |
+| Accent | #FF6B35, #E94B26, #CF3B18 (orange-red); #2376FF, #1D90F9, #1D4FD7 (blue); #00E2ED, #32C1F2, #24B2C5, #22C99B (cyan/teal/mint); #C99B3D (ochre, Vision Nexera) | orange, blue, cyan, ochre | green, lime, oxblood, rose |
+| Type | Geist, Inter, Plus Jakarta Sans, Manrope, DM Sans, Outfit, Mona Sans, plus JetBrains/Geist Mono | geometric/neo-grotesk sans plus code mono | editorial serif plus mono (only Itamih uses a serif) |
+
+**Rejected during the build** (measured ΔE2000 to the nearest competitor colour):
+- Brick #B8432B: 5.2 from #CF3B18
+- Cobalt #2346B8: 4.7 from #1D4FD7
+- Amber #F0A830: 8.1 from #C99B3D
+
+### The three sets
+
+#### A — Logbook ← recommended
+- **Mechanism:** an engineer's logbook. Bottle-green cloth, porcelain pages, a serif for what was decided, a mono where something was measured, and one lime highlighter stroke on the line that matters.
+- **Where it differs:** it's the only set with a cool ground, a green-and-lime palette and a serif + mono pairing. All three cells are empty in the competitor map.
+- **Type:** Newsreader (display, opsz 72, weight 560) · Hanken Grotesk (text, 400/600, tabular figures) · Martian Mono (metrics only).
+- **Colour:** Bottle Green #14402F · Highlighter Lime #C6E05A · porcelain ground #F2F3EF · dark ground #0E1512.
+- **Checks:** all gates pass. Warnings:
+  - Lime fails as a fill against the page (1.33:1). By design it's a highlight behind dark text only, never text and never a lone UI boundary.
+  - The kept logo is raster, so no logo variants could be built.
+
+#### B — Oxblood Grid
+- **Mechanism:** a drafting sheet in one ink. Oxblood on cool grid paper, one large and tight grotesk family, ruled hairlines.
+- **Where it differs:** oxblood (ΔE 25.9 from the nearest competitor) and one loud grotesk.
+- **Type:** Familjen Grotesk 700 / 400–600.
+- **Colour:** Oxblood #6B1E2A on #F4F4F2.
+- **Checks:** all gates pass. Seven warnings:
+  - The builder-derived accent #FB7281 sits too close to the primary in dark mode and under colour-blind simulation.
+  - Links need underlines.
+  - It reads more design studio than engineering studio.
+
+#### C — Control Room
+- **Mechanism:** an operations control room at night. A green-black ground, wide instrument mono for headlines, one alarm-rose signal.
+- **Where it differs:** green-black rather than neutral black, and rose rather than blue, cyan or mint.
+- **Type:** Martian Mono 500 (wide) display + Hanken Grotesk text.
+- **Colour:** Deep Panel #16302A · Alarm Rose #D64561.
+- **Checks:** all gates pass. Warnings:
+  - Rose is a mid-lightness trap (white text 4.30:1), so it needs a darker variant for text-bearing buttons.
+  - A mono display sits close to the "terminal" look most studios use.
+
+### Why A
+
+1. It's the only set where every component sits in an empty cell of the measured map: cool ground, a green family, a serif + mono pairing.
+2. Its lightness structure is strong. Dark bottle green (L 0.34) against light lime (L 0.86) is the "green + yellow" direction rated harmonious (`references/color.md`). B and C each carry a warning on their accent.
+3. The serif reads as written down and considered, and the mono marks measured facts. That's the "exact, candid" voice, and it gives the site a visible rule: **serif = decisions, mono = measurements**. *(This is judgement.)*
+4. It's the quietest of the three, which suits buyers evaluating risk. The single loud thing is the headline face.
+
+### The logo
+
+The owner's mark stays. It's a 512 px raster with a gradient and a four-point spark, the spark being the category cliché noted in `ai-defaults.md` §B. No flat or one-colour version exists, so it can't be recoloured cleanly to bottle green or reproduced at 16 px.
+
+**Follow-up (owner decision):** commission or approve a flat vector redraw of the same mark in Bottle Green, with a one-colour version. Until then the raster stays, and the wordmark is set in Newsreader next to it.

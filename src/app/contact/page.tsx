@@ -1,34 +1,31 @@
-import {
-  Mail,
-  Phone,
-  MapPin,
-  Clock,
-  Linkedin,
-  Github,
-  Instagram,
-  Facebook,
-  CalendarClock,
-} from "lucide-react";
+import { Linkedin, Github, Instagram, Facebook, ShieldCheck } from "lucide-react";
 import { Container } from "@/components/ui/Container";
-import { PageHeading } from "@/components/ui/PageHeading";
-import { Button } from "@/components/ui/Button";
+import { ContactLines } from "@/components/ui/ContactLines";
 import { ContactForm } from "@/components/forms/ContactForm";
-import { FaqCta } from "@/components/sections/FaqCta";
-import { BrandIcon } from "@/components/ui/BrandIcon";
+import { FaqCta, CLOSING } from "@/components/sections/FaqCta";
 import { publicEnv, getBookingUrl } from "@/lib/env";
-import { formatPhone, telHref, whatsappHref } from "@/lib/phone";
-import { company } from "@/data/company";
+import { offices } from "@/data/company";
 import { buildMetadata, breadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "Contact",
+  title: "Contact an AI Consultant",
   path: "/contact",
   description:
-    "Talk to QentrixAI about your AI project. Book a strategy call, send a brief, or reach us on email or WhatsApp.",
+    "Tell us what slows your business down. A consultant replies by email within one business day, and we can sign an NDA before you share anything.",
 });
 
+const NEXT = [
+  "A consultant reads your message and replies by email within one business day.",
+  "If AI could help, we suggest a time for a 30-minute call.",
+  "On the call we talk through the problem and give you a rough cost and timeline.",
+];
+
+/**
+ * One goal: send the brief. The form sits in the first viewport beside the
+ * promise and the three steps that follow it, so nobody scrolls to find
+ * out what happens. Booking is the alternative, offered once, quietly.
+ */
 export default function ContactPage() {
-  const p = publicEnv.profile;
   const s = publicEnv.socials;
   const booking = getBookingUrl();
 
@@ -46,154 +43,120 @@ export default function ContactPage() {
           ),
         }}
       />
-      <section className="pt-16 md:pt-24 pb-12">
-        <Container>
-          <PageHeading
-            eyebrow="Contact"
-            title="Tell us about the problem. We'll tell you straight."
-            lede="A 30-minute strategy call, a brief by email, or a quick WhatsApp ping, whichever fits how you work. We read every message and respond within one business day."
-            art="index-contact"
-          />
-        </Container>
-      </section>
 
-      <section className="pb-20">
+      <section className="pb-20 pt-8 md:pb-24 md:pt-12">
         <Container>
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <div className="rounded-lg border border-[color:var(--color-border)] bg-surface p-6 md:p-8">
-                <h2 className=" text-xl font-semibold text-text">Send a brief</h2>
-                <p className="mt-1 text-sm text-muted">
-                  Anything you can share helps: problem, timeline, stack constraints, success metric.
-                </p>
+          {/* Three blocks so a phone gets the form straight after the promise:
+              intro, form, then the steps. On desktop the form spans both rows. */}
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-14 lg:gap-y-0">
+            <div className="lg:col-span-5">
+              <h1 className="max-w-[14ch] text-[clamp(2.5rem,5vw,4.5rem)] leading-[1.03] text-text">
+                Talk to an AI consultant
+              </h1>
+              <p className="mt-6 max-w-[48ch] text-md text-text-2">
+                A few lines on what takes your staff too long, and when you&rsquo;d like it
+                solved, are enough to start. A consultant reads every message.
+              </p>
+            </div>
+
+            <div className="lg:col-span-5 lg:col-start-1 lg:row-start-2">
+              <h2 className="text-lg text-text lg:mt-10">What happens next</h2>
+              <ol className="mt-4 space-y-4">
+                {NEXT.map((step, i) => (
+                  <li key={step} className="flex gap-4">
+                    <span className="grid size-8 shrink-0 place-items-center rounded-full bg-surface-2 text-sm font-semibold text-text">
+                      {i + 1}
+                    </span>
+                    <span className="pt-1 text-base text-text-2">{step}</span>
+                  </li>
+                ))}
+              </ol>
+
+              <p className="mt-8 flex items-start gap-3 rounded-lg bg-surface p-4 text-base text-text-2">
+                <ShieldCheck aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-success" />
+                <span>
+                  We sign an NDA before you share anything sensitive. Everything we build for you
+                  is yours.
+                </span>
+              </p>
+            </div>
+
+            <div className="lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1">
+              <div className="rounded-lg bg-surface p-6 shadow-2 md:p-9">
+                <h2 className="text-2xl text-text">Describe your problem</h2>
                 <div className="mt-6">
                   <ContactForm />
                 </div>
               </div>
+              <p className="mt-5 text-base text-text-2">
+                Rather talk it through?{" "}
+                <a
+                  href={booking}
+                  className="inline-flex min-h-[44px] items-center font-semibold text-link underline underline-offset-4 hover:text-text"
+                >
+                  Book a 30-minute call
+                </a>
+              </p>
             </div>
+          </div>
+        </Container>
+      </section>
 
-            <aside className="lg:col-span-5 space-y-4">
-              <div className="rounded-lg border border-[color:var(--color-border)] bg-surface p-6">
-                <h3 className=" text-lg font-semibold text-text">Direct lines</h3>
-                <ul className="mt-4 space-y-3 text-sm text-muted">
-                  {/* The two that are links get a 44px box; the address
-                      below them is not tappable and keeps its line box. */}
-                  <li className="flex items-center gap-3">
-                    <Mail className="size-4 shrink-0 text-muted" />
-                    <a
-                      href={`mailto:${p.email}`}
-                      className="flex min-h-[44px] items-center hover:text-text"
-                    >
-                      {p.email}
-                    </a>
-                  </li>
-                  <li className="flex items-center gap-3">
-                    <Phone className="size-4 shrink-0 text-muted" />
-                    <a
-                      href={telHref(p.phone)}
-                      className="flex min-h-[44px] items-center hover:text-text"
-                    >
-                      {formatPhone(p.phone)}
-                    </a>
-                  </li>
-                  {p.whatsapp && (
-                    <li className="flex items-center gap-3">
-                      <BrandIcon name="WhatsApp" className="size-4 shrink-0" />
-                      <a
-                        href={whatsappHref(p.whatsapp)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex min-h-[44px] items-center hover:text-text"
-                      >
-                        {formatPhone(p.whatsapp)}
-                        <span className="sr-only">on WhatsApp</span>
-                      </a>
-                    </li>
-                  )}
-                  <li className="flex items-start gap-3">
-                    <MapPin className="mt-0.5 size-4 text-muted" />
-                    <span>{p.location}</span>
-                  </li>
-                  {/* Was "Mon - Sat . 9:00 - 19:00 PKT", hardcoded here while
-                      company.hours had already been rewritten. A buyer in
-                      another timezone reads an opening-hours line as a closed
-                      door; this says when a person replies instead. */}
-                  <li className="flex items-start gap-3">
-                    <Clock className="mt-0.5 size-4 shrink-0 text-muted" />
-                    <span>{company.hours}</span>
-                  </li>
+      {/* Trust: two real offices, direct lines and the profiles. */}
+      <section className="section rule">
+        <Container>
+          <h2 className="text-2xl text-text">Offices and phone numbers</h2>
+          <div className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {offices.map((o) => (
+              <div key={o.city}>
+                <h3 className="text-sm font-semibold text-muted">{o.kind}</h3>
+                <address className="mt-2 not-italic text-base text-text">
+                  {o.lines.map((l) => (
+                    <span key={l} className="block">
+                      {l}
+                    </span>
+                  ))}
+                </address>
+              </div>
+            ))}
+            <div>
+              <h3 className="text-sm font-semibold text-muted">Email and phone</h3>
+              {/* One compact block, level with the address columns
+                  (owner, 2026-11-29). */}
+              <ContactLines className="mt-2" whatsapp />
+            </div>
+            {(s.linkedin || s.github || s.instagram || s.facebook) && (
+              <div>
+                <h3 className="text-sm font-semibold text-muted">Elsewhere</h3>
+                <ul className="mt-3 flex flex-wrap gap-2">
+                  {[
+                    { label: "LinkedIn", href: s.linkedin, Icon: Linkedin },
+                    { label: "GitHub", href: s.github, Icon: Github },
+                    { label: "Instagram", href: s.instagram, Icon: Instagram },
+                    { label: "Facebook", href: s.facebook, Icon: Facebook },
+                  ]
+                    .filter((l) => l.href)
+                    .map(({ label, href, Icon }) => (
+                      <li key={label}>
+                        <a
+                          href={href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex min-h-[44px] items-center gap-2 rounded-sm px-4 text-sm font-semibold text-text-2 shadow-1 transition-[background-color,color,transform] duration-[var(--motion-fast)] hover:bg-text/[0.06] hover:text-text active:scale-[0.97] motion-reduce:active:scale-100"
+                        >
+                          <Icon aria-hidden="true" className="size-4" /> {label}
+                        </a>
+                      </li>
+                    ))}
                 </ul>
               </div>
-
-              <div className="rounded-lg border border-[color:var(--color-border)] bg-gradient-to-br from-brand/15 via-transparent to-accent/10 p-6">
-                <h3 className=" text-lg font-semibold text-text">Skip the form</h3>
-                <p className="mt-1 text-sm text-muted">
-                  Book a 30-minute strategy call, or ping us on WhatsApp. Same response time.
-                </p>
-                <div className="mt-4 grid gap-2">
-                  <Button href={booking} className="w-full">
-                    <CalendarClock className="size-4" /> Book a strategy call
-                  </Button>
-                  {s.whatsapp && (
-                    <Button href={s.whatsapp} variant="secondary" className="w-full">
-                      <BrandIcon name="WhatsApp" tone="current" className="size-4" /> WhatsApp
-                    </Button>
-                  )}
-                </div>
-              </div>
-
-              <div className="rounded-lg border border-[color:var(--color-border)] bg-surface p-6">
-                <h3 className=" text-lg font-semibold text-text">Elsewhere</h3>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {s.linkedin && (
-                    <a
-                      href={s.linkedin}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[color:var(--color-border)] bg-surface px-4 text-sm text-text-2 hover:border-brand"
-                    >
-                      <Linkedin className="size-3.5" /> LinkedIn
-                    </a>
-                  )}
-                  {s.github && (
-                    <a
-                      href={s.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[color:var(--color-border)] bg-surface px-4 text-sm text-text-2 hover:border-brand"
-                    >
-                      <Github className="size-3.5" /> GitHub
-                    </a>
-                  )}
-                  {s.instagram && (
-                    <a
-                      href={s.instagram}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[color:var(--color-border)] bg-surface px-4 text-sm text-text-2 hover:border-brand"
-                    >
-                      <Instagram className="size-3.5" /> Instagram
-                    </a>
-                  )}
-                  {s.facebook && (
-                    <a
-                      href={s.facebook}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[color:var(--color-border)] bg-surface px-4 text-sm text-text-2 hover:border-brand"
-                    >
-                      <Facebook className="size-3.5" /> Facebook
-                    </a>
-                  )}
-                </div>
-              </div>
-            </aside>
+            )}
           </div>
         </Container>
       </section>
 
       {/* form={false}: this page already opens with the form. */}
-      <FaqCta form={false} />
+      <FaqCta form={false} closing={CLOSING.default} />
     </>
   );
 }

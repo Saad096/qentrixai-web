@@ -20,7 +20,7 @@ const PLANS: Record<string, number[]> = {
   /* NANP: area code, exchange, line. */
   "1": [3, 3, 4],
   /* Pakistan mobile: 3-digit operator prefix, then 7 digits. */
-  "92": [3, 3, 4],
+  "92": [3, 7],
   "44": [4, 6],
   "91": [5, 5],
   "971": [2, 3, 4],

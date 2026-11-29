@@ -27,7 +27,10 @@ export function Logo({ className, size = "md" }: { className?: string; size?: "s
         alt=""
         width={dim}
         height={dim}
-        priority
+        /* Eager, not priority: a preload for a 32px mark competed with
+           the hero image for the first requests (review round 3,
+           defect 13). */
+        loading="eager"
         className="shrink-0 object-contain"
         style={{ width: dim, height: dim }}
       />

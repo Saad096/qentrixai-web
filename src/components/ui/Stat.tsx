@@ -1,16 +1,17 @@
 /**
- * No opacity on the label. Ink at 80% over verdigris measures 4.19:1 --
- * the same alpha-text mistake the old site made 41 times.
+ * A figure and its label. The figure uses tabular numbers (`font-data`); the
+ * label is ordinary text. No opacity on the label: alpha text over a band
+ * fails contrast.
  */
 import { CountUp } from "@/components/motion/CountUp";
 
 export function Stat({ value, label }: { value: string; label: string }) {
   return (
     <div>
-      <div className="text-2xl font-bold leading-none">
+      <div className="font-data text-2xl leading-none">
         <CountUp value={value} />
       </div>
-      <div className="mt-2.5 max-w-[16ch] font-mono text-xs leading-snug">{label}</div>
+      <div className="mt-2.5 max-w-[18ch] text-sm leading-snug">{label}</div>
     </div>
   );
 }

@@ -1,99 +1,79 @@
 /**
- * Promoted from position 12 to position 2. Each card carries a metric slot
- * that stays empty until the owner supplies real figures -- no placeholder
- * numbers ship (copy deck section 5).
+ * "Work we've done for clients". Three engagements as
+ * wide rows: a photograph of the setting, then problem, what we built and
+ * what the team owns now. NDA client names are withheld; no figures appear
+ * that the client hasn't agreed to publish.
+ *
+ * The photo sits beside the text only from lg, and isn't shown below that
+ * (review round 2, defect 7); the problem/result columns get the full card
+ * width (review round 1, defect 8: at 768 they were 150px wide).
  */
 import Link from "next/link";
-import { Card } from "@/components/ui/Card";
 import { Section } from "@/components/ui/Section";
-import { Illustration } from "@/components/ui/Illustration";
-import { caseStudies } from "@/data/caseStudies";
-import Image from "next/image";
-import { CASE_ART, CASE_PHOTO } from "@/data/illustrations";
+import { Photo } from "@/components/ui/Photo";
 import { SectionCta } from "@/components/ui/SectionCta";
+import { caseStudies } from "@/data/caseStudies";
+import { ClientLine } from "@/components/sections/detail/Cards";
 
-const HOME_SLUGS = [
-  "multi-agent-ai-platform",
-  "enterprise-document-intelligence",
-  "voice-recruitment-automation",
+const HOME: { slug: string; photo: string }[] = [
+  { slug: "multi-agent-ai-platform", photo: "ind-enterprise-it-and-workforce" },
+  { slug: "enterprise-document-intelligence", photo: "ind-legal-tech" },
+  { slug: "voice-recruitment-automation", photo: "ind-customer-operations" },
 ];
 
-/**
- * Thumbnails are the case study's unDraw illustration, not photography.
- *
- * Three abstract renders keyed by category used to fill these, and they said
- * nothing about the engagements -- one of them was a dark-only PNG that
- * disappeared on the light theme. The illustrations at least depict the shape
- * of the work.
- *
- * All three take the same treatment on purpose. One real screenshot beside
- * two illustration plates makes the row look half-finished, so the screenshot
- * we do have is not used here.
- *
- * Never substitute another client's interface here.
- */
-
 export function SelectedWork() {
-  const shown = HOME_SLUGS.map((slug) => caseStudies.find((c) => c.slug === slug)).filter(
-    (c): c is (typeof caseStudies)[number] => Boolean(c)
+  const rows = HOME.map((h) => ({ ...h, c: caseStudies.find((c) => c.slug === h.slug) })).filter(
+    (r): r is typeof r & { c: (typeof caseStudies)[number] } => Boolean(r.c)
   );
 
   return (
     <Section
       id="work"
-      eyebrow="Selected work"
-      heading="Six systems in production. Here are three."
-      lede="Problem, what we built, what changed. Names are withheld where the contract says so."
       ground="band"
+      heading="Work we've done for clients"
+      lede="Clients are not named: every engagement runs under NDA. Each case study describes the kind of company, what was going wrong, what we built and what the client's staff use today."
     >
-      <ul className="mt-12 grid gap-5 md:grid-cols-3">
-        {shown.map((study, i) => (
-          <Card as="li" key={study.slug} interactive className="overflow-hidden">
-            <div data-reveal data-reveal-delay={i * 70} className="h-full">
-              <Link
-                href={`/case-studies/${study.slug}`}
-                className="flex h-full flex-col"
-              >
-                {/* A supplied render wins over the unDraw plate. The plate
-                    is still the fallback for any case study without one. */}
-                {CASE_PHOTO[study.slug] ? (
-                  <div className="relative aspect-[16/9] w-full overflow-hidden bg-surface-2">
-                    <Image
-                      src={CASE_PHOTO[study.slug].src}
-                      alt={CASE_PHOTO[study.slug].alt}
-                      fill
-                      className="object-cover"
-                      sizes="(min-width: 768px) 33vw, 100vw"
-                    />
+      <ul className="mt-12 space-y-6">
+        {rows.map(({ c, photo }, i) => (
+          <li key={c.slug}>
+            <Link
+              href={`/case-studies/${c.slug}`}
+              className="group grid overflow-hidden rounded-lg bg-surface shadow-1 transition-shadow duration-[var(--motion-base)] hover:shadow-3 lg:grid-cols-12"
+            >
+              {/* From lg only: on a phone the photo added a screen of height
+                  per row (review round 2, defect 7). */}
+              <Photo
+                slug={photo}
+                small
+                aspect="lg:aspect-auto lg:h-full"
+                sizes="42vw"
+                className={`hidden lg:col-span-5 lg:block ${i % 2 === 1 ? "lg:order-2" : ""}`}
+                decorative
+              />
+              <div className="flex flex-col gap-4 p-7 md:p-10 lg:col-span-7">
+                <span className="text-sm font-semibold text-link">{c.category}</span>
+                <h3 className="text-2xl text-text">{c.title}</h3>
+                <ClientLine study={c} className="-mt-1" />
+                <dl className="grid gap-5 sm:grid-cols-2">
+                  <div>
+                    <dt className="text-sm text-muted">The problem</dt>
+                    <dd className="mt-1 text-base text-text-2">{c.problem}</dd>
                   </div>
-                ) : (
-                  <Illustration
-                    src={CASE_ART[study.slug]}
-                    sizes="(min-width: 768px) 33vw, 100vw"
-                  />
-                )}
-
-                <div className="flex flex-1 flex-col gap-4 p-7">
-                <span className="font-mono text-xs text-link">{study.category}</span>
-                <h3 className="text-lg font-semibold text-text">{study.title}</h3>
-                <p className="text-base text-text-2">{study.problem}</p>
-                {/* No metric slot here. One of the three has a published
-                    figure and two do not, so the row rendered at three
-                    different heights and the two without read as the weak
-                    ones. Inventing the other two is out, so none of them
-                    leads with a number on this row -- the outcome line does
-                    the work and the figure still leads its own page. */}
-                <p className="mt-auto border-t border-[color:var(--color-border)] pt-5 text-base text-text-2">
-                  {study.outcome}
-                </p>
-                </div>
-              </Link>
-            </div>
-          </Card>
+                  <div>
+                    <dt className="text-sm text-muted">The result</dt>
+                    {/* What changed; the handover list is on the study's page. */}
+                    <dd className="mt-1 text-base text-text-2">{c.outcome.split(" Handed over:")[0]}</dd>
+                  </div>
+                </dl>
+                <span className="mt-auto text-sm font-semibold text-link group-hover:underline group-hover:underline-offset-4">
+                  Read the case study
+                </span>
+              </div>
+            </Link>
+          </li>
         ))}
       </ul>
-
-      <SectionCta href="/case-studies">All six case studies</SectionCta>
+      <SectionCta href="/case-studies">{`All ${caseStudies.length} case studies`}</SectionCta>
     </Section>
   );
 }

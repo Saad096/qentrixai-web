@@ -1,4 +1,4 @@
-import { Boxes, Clock4, Globe2, Rocket, ShieldCheck, UserCheck } from "lucide-react";
+import { Boxes, Clock4, ShieldCheck, UserCheck } from "lucide-react";
 import Link from "next/link";
 import { Section } from "@/components/ui/Section";
 import { reasons } from "@/data/company";
@@ -20,20 +20,22 @@ import { reasons } from "@/data/company";
  * 01/02/03 markers on content that is not ordered.
  */
 const MARKS: Record<string, typeof Boxes> = {
-  "Senior-only delivery": UserCheck,
-  "We run our own products": Boxes,
-  "Evals before launch": ShieldCheck,
-  "25+ systems shipped": Rocket,
-  "12 client geographies": Globe2,
-  "Six weeks to an MVP": Clock4,
+  "Advice and build from one team": UserCheck,
+  "Prototypes, not promises": Boxes,
+  "Tested before it goes live": ShieldCheck,
+  "Six weeks to a first release": Clock4,
 };
 
+/** Spelled out, so the heading can never claim a count the data doesn't hold. */
+const COUNT_WORDS = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight"];
+
 export function WhyUs() {
+  const count = COUNT_WORDS[reasons.length] ?? String(reasons.length);
   return (
     <Section
-      eyebrow="Why clients choose us"
-      heading="Six reasons, and the receipts for each."
-      lede="Every one of these points at something on this site you can check, not an adjective."
+      eyebrow="Why work with us"
+      heading={`${count} ${reasons.length === 1 ? "reason" : "reasons"}, and what backs each one`}
+      lede="Each one points at something on this site you can check for yourself."
       ground="band"
     >
       {/* The rules are drawn per cell rather than by a `gap-px` grid over a

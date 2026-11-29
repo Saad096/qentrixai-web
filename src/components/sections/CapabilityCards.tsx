@@ -1,102 +1,60 @@
-import Link from "next/link";
-import { Card } from "@/components/ui/Card";
-import { Section } from "@/components/ui/Section";
-import { services } from "@/data/services";
-import { caseStudies } from "@/data/caseStudies";
-import { products } from "@/data/products";
-import { SectionCta } from "@/components/ui/SectionCta";
-
 /**
- * Six capability cards, on the pattern the owner supplied from the
- * reference: an icon chip, the capability, two sentences, then a rule and a
- * concrete example under it.
+ * "What we're asked to build most". Six featured services as a linked
+ * list, then the link to all of them. Each row names the outcome in one
+ * line from services.ts.
  *
- * The example line is the part that matters and the part that is easy to
- * fake. Each one points at a real case study or a product we operate, and
- * it is resolved from the data by slug -- so a card cannot cite work that
- * has been removed, and the link text is the thing's own name rather than a
- * sentence written about it.
- *
- * Six rather than four, because the previous row carried a bespoke diagram
- * per card and four diagrams was the honest limit of that. These cards lead
- * with type, so the row can be the width of the offer.
+ * Review round 2 (defects 3 and 24): these used to be six photo cards,
+ * about 2,000px on a phone, and their stock photos were the same ones that
+ * head the service pages. Each photo now appears once, as its own service
+ * page's hero, and this section is a compact list at every width.
  */
-const CARDS: { slug: string; example: { kind: "case" | "product"; slug: string } }[] = [
-  { slug: "generative-ai", example: { kind: "product", slug: "minutely" } },
-  { slug: "agentic-ai", example: { kind: "case", slug: "multi-agent-ai-platform" } },
-  { slug: "rag-enterprise-search", example: { kind: "case", slug: "enterprise-document-intelligence" } },
-  { slug: "voice-ai", example: { kind: "case", slug: "voice-recruitment-automation" } },
-  { slug: "computer-vision", example: { kind: "case", slug: "computer-vision-systems" } },
-  { slug: "sovereign-ai", example: { kind: "product", slug: "medaculous" } },
+import Link from "next/link";
+import { Section } from "@/components/ui/Section";
+import { SectionCta } from "@/components/ui/SectionCta";
+import { services } from "@/data/services";
+
+const FEATURED = [
+  "agentic-ai",
+  "rag-enterprise-search",
+  "voice-ai",
+  "ai-mvp-development",
+  "sovereign-ai",
+  "computer-vision",
 ];
 
 export function CapabilityCards() {
-  const cards = CARDS.map(({ slug, example }) => {
-    const service = services.find((s) => s.slug === slug);
-    if (!service) throw new Error(`CapabilityCards: no service "${slug}"`);
-
-    const ex =
-      example.kind === "case"
-        ? caseStudies.find((c) => c.slug === example.slug) &&
-          {
-            label: caseStudies.find((c) => c.slug === example.slug)!.title,
-            href: `/case-studies/${example.slug}`,
-          }
-        : products.find((p) => p.slug === example.slug) &&
-          {
-            label: products.find((p) => p.slug === example.slug)!.name,
-            href: `/products/${example.slug}`,
-          };
-    if (!ex) throw new Error(`CapabilityCards: no example "${example.slug}"`);
-    return { service, ex };
-  });
+  const tiles = FEATURED.map((slug) => services.find((s) => s.slug === slug)).filter(
+    (s): s is (typeof services)[number] => Boolean(s)
+  );
 
   return (
     <Section
-      eyebrow="What we build"
-      heading="Six things that start most engagements."
-      lede={`${services.length} capabilities in total. Each card below points at something we have actually shipped.`}
-      ground="base"
+      ground="band"
+      heading="What we're asked to build most"
+      lede={`Six of our ${services.length} services, from answering phones to reading paperwork. The rest run from a first assessment of where AI would pay to looking after the system once it's live.`}
     >
-      <ul className="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-        {cards.map(({ service, ex }, i) => {
-          const Icon = service.icon;
-          return (
-            <Card as="li" key={service.slug}>
-              <div
-                data-reveal
-                data-reveal-delay={i * 50}
-                className="flex h-full flex-col gap-4 p-7"
-              >
-                <span
-                  aria-hidden="true"
-                  className="grid size-11 place-items-center rounded-md bg-brand/12 text-link"
-                >
-                  <Icon className="size-5" />
+      <ul className="mt-10 grid border-t border-[color:var(--color-border)] md:mt-12 md:grid-cols-2 md:gap-x-10 lg:grid-cols-3">
+        {tiles.map((s) => (
+          <li key={s.slug} className="border-b border-[color:var(--color-border)]">
+            <Link href={`/services/${s.slug}`} className="group flex h-full gap-4 py-5 md:py-7">
+              <span className="flex-1">
+                <span className="block text-lg font-semibold text-text group-hover:text-link group-hover:underline group-hover:underline-offset-4 md:text-xl">
+                  {s.title}
                 </span>
-
-                <h3 className="text-lg font-semibold text-text">{service.title}</h3>
-                <p className="text-base text-text-2">{service.description.split(". ")[0]}.</p>
-
-                <p className="mt-auto border-t border-[color:var(--color-border)] pt-4 text-base text-muted">
-                  <span className="font-semibold text-text">Example: </span>
-                  <Link href={ex.href} className="text-link underline-offset-4 hover:underline">
-                    {ex.label}
-                  </Link>
-                </p>
-                <Link
-                  href={`/services/${service.slug}`}
-                  className="inline-flex min-h-[44px] items-center text-base font-semibold text-link underline-offset-4 hover:underline"
-                >
-                  {"How we build it →"}
-                </Link>
-              </div>
-            </Card>
-          );
-        })}
+                <span className="mt-1.5 block text-base text-text-2">{s.short}</span>
+              </span>
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                className="mt-1 size-5 shrink-0 text-link transition-transform duration-[var(--motion-fast)] group-hover:translate-x-1 motion-reduce:transition-none"
+              >
+                <path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </Link>
+          </li>
+        ))}
       </ul>
-
-      <SectionCta href="/services">{`All ${services.length} capabilities`}</SectionCta>
+      <SectionCta href="/services">{`See all ${services.length} services`}</SectionCta>
     </Section>
   );
 }
