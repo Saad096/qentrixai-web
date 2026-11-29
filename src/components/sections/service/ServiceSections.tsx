@@ -386,8 +386,9 @@ export function CostSection({
         <div className="lg:col-span-6">
           <h2 className="text-3xl text-text">What it costs</h2>
           <p className="mt-5 max-w-measure text-md text-text-2">
-            We agree the scope before we quote, so there&rsquo;s no rate card. These are the
-            things that move the price.
+            Projects range from about 5,000 for a focused assessment or a small build to 300,000
+            or more for a large program, in dollars, pounds or euros. Each is quoted at a fixed
+            price in writing after a scoping call. These are the things that move the price.
           </p>
           <ul className={`mt-8 border-t ${rule}`}>
             {drivers.map((d) => (

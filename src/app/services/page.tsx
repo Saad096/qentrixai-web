@@ -25,7 +25,7 @@ const GROUP_LINE: Record<string, string> = {
   "Put your documents and data to work":
     "Answers from your own files, forecasts from your own history, and AI tuned to how your business writes and works.",
   "Run it safely":
-    "Where the AI runs, what it costs each month, who checks it, and who looks after it once it's live.",
+    "AI governance, evaluation and cost control: where the AI runs, what it costs each month, who checks it, and who looks after it once it's live.",
 };
 
 
@@ -68,7 +68,7 @@ export default function ServicesPage() {
         size="index"
         trail={[{ name: "Home", href: "/" }, { name: "Services" }]}
         title="AI consulting and implementation services"
-        sub={`${services.length} services from one team: advice on where AI would pay, building it into your systems, and looking after it once it's live. At the end, the software, its quality checks and the operating instructions are yours.`}
+        sub={`${services.length} services from one team: advice on where AI would pay, building it into your systems, and looking after it once it's live. Every project is confidential under NDA, tested on your own examples before each release and measured against your current process. At the end, the software, its quality checks and the operating instructions are yours.`}
         photo={INDEX_PHOTOS.services}
         secondary={{ label: "See client case studies", href: "/case-studies" }}
       />

@@ -4,8 +4,9 @@
  * pages don't restate them (serviceDetail.ts).
  *
  * Written for owners and senior managers in the US, UK and Germany. Three
- * sentences or fewer per answer. No prices are given (no owner-approved
- * figure yet) and no compliance is claimed (docs/decisions.md #14).
+ * sentences or fewer per answer. The price range is the owner's
+ * (decision 33, 2026-11-29); no per-service prices are given, and no
+ * compliance is claimed (docs/decisions.md #14).
  *
  * Four question strings are looked up by exact text on
  * /services/sovereign-ai (PAGE_FAQ_SLUGS): the data, own-servers, ownership
@@ -17,7 +18,7 @@ export const faqs: Faq[] = [
   {
     question: "How much does it cost, and how is it priced?",
     answer:
-      "There are three ways to work with us: a fixed-price assessment, a fixed-scope pilot, or engineers by the month. Each is quoted in writing after a scoping call, before any work starts. We also estimate the monthly running cost, so you know both numbers before you commit.",
+      "Projects range from about 5,000 (in dollars, pounds or euros) for a focused assessment or a small build to 300,000 or more for a large program. Every project is quoted at a fixed price in writing after a scoping call, before any work starts. We also estimate the monthly running cost, so you know both numbers before you commit.",
   },
   {
     question: "How long does a first project take?",
@@ -67,7 +68,7 @@ export const faqs: Faq[] = [
   {
     question: "We're in the US, the UK or Germany. How do time zones work?",
     answer:
-      "Our engineering team in Lahore overlaps most of the UK and German working day, and we schedule calls in US mornings. Overlap hours are agreed in writing before work starts. A person replies to every message within one business day.",
+      "Calls can be booked any day of the week, weekends included, at a time that suits you. Our engineering team in Lahore overlaps most of the UK and German working day, and overlap hours for the project are agreed in writing before work starts. A person replies to every message within one business day.",
   },
   {
     question: "Will our AI be ready for the EU AI Act?",

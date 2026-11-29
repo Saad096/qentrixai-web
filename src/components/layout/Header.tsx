@@ -162,9 +162,15 @@ export function Header() {
     <>
       <aside aria-label="Contact" className="hidden border-b border-[color:var(--color-border)] bg-surface text-sm md:block">
         <Container className="flex h-10 items-center justify-between gap-6">
-          <div className="flex items-center gap-6">
+          {/* Both numbers on one line with a short hairline between them,
+              the same pairing as the footer and contact blocks. */}
+          <div className="flex items-center gap-5">
             {phoneLinks(
               "inline-flex min-h-[40px] items-center gap-2 text-text-2 underline-offset-4 hover:text-text hover:underline"
+            ).flatMap((link, i) =>
+              i === 0
+                ? [link]
+                : [<span key={`sep-${i}`} aria-hidden="true" className="h-4 w-px bg-[color:var(--color-border-strong)]" />, link]
             )}
           </div>
           <div className="flex items-center gap-6">

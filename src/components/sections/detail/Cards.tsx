@@ -25,6 +25,19 @@ export function caseNow(study: CaseStudy) {
   return caseStudyDetail[study.slug]?.change.now[0];
 }
 
+/**
+ * The anonymized client profile (decision 35), said as a plain fact:
+ * who the client is, by kind, and that the name is withheld under NDA.
+ */
+export function ClientLine({ study, className }: { study: CaseStudy; className?: string }) {
+  return (
+    <p className={cn("text-sm text-muted", className)}>
+      <span className="font-semibold text-text-2">Client: </span>
+      {study.profile}. Name withheld under NDA.
+    </p>
+  );
+}
+
 export function CaseCard({
   study,
   photo,
@@ -63,6 +76,7 @@ export function CaseCard({
         <div className={cn("flex flex-col gap-4 p-7 md:p-10", photo ? "md:col-span-7" : "md:col-span-12")}>
           <span className="text-sm font-semibold text-link">{study.category}</span>
           <H className="text-2xl text-text">{study.title}</H>
+          <ClientLine study={study} />
           <dl className={cn("grid gap-5 sm:grid-cols-2", now && "lg:grid-cols-3")}>
             <div>
               <dt className="text-sm text-muted">The problem</dt>
@@ -102,6 +116,7 @@ export function CaseCard({
       <div className="flex flex-1 flex-col p-6 md:p-7">
         <span className="text-sm font-semibold text-link">{study.category}</span>
         <H className="mt-2 text-xl text-text">{study.title}</H>
+        <ClientLine study={study} className="mt-3" />
         <p className="mt-3 text-base text-text-2">{study.problem}</p>
         {now && (
           <p className="mt-4 border-t border-[color:var(--color-border)] pt-4 text-base text-text">

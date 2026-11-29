@@ -9,7 +9,8 @@
  * so iOS doesn't zoom on focus, and the global focus ring. Optional fields
  * say so; required ones don't need a star.
  *
- * Review round 1, defect 16: budget bands start at 25k and are shown in the
+ * Owner, 2026-11-29 (decision 33): budget bands run from 5k to 300k+ and
+ * are shown in the
  * visitor's currency (USD, GBP or EUR, guessed from their time zone after
  * mount, and changeable beside the field; the chosen text, symbol included,
  * is what the email carries).
@@ -58,10 +59,10 @@ function guessCurrency(): Currency {
 
 function budgetsIn({ symbol: c }: Currency) {
   return [
-    `Under ${c}25k`,
-    `${c}25k \u2013 ${c}75k`,
-    `${c}75k \u2013 ${c}150k`,
-    `${c}150k \u2013 ${c}300k`,
+    `${c}5k \u2013 ${c}15k`,
+    `${c}15k \u2013 ${c}50k`,
+    `${c}50k \u2013 ${c}100k`,
+    `${c}100k \u2013 ${c}300k`,
     `${c}300k or more`,
     "Not sure yet",
   ];

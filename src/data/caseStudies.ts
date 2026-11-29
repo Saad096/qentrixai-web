@@ -27,6 +27,14 @@ export type CaseStudy = {
   title: string;
   category: string;
   client: string;
+  /**
+   * The anonymized client profile shown on cards and the study's page
+   * (owner, 2026-11-29, decision 35). Built only from what this file and
+   * caseStudyDetail.ts already say: the kind of company, its team and the
+   * setting. No region is given where the data doesn't state one, and no
+   * size, year, duration or result is added.
+   */
+  profile: string;
   problem: string;
   solution: string;
   outcome: string;
@@ -41,6 +49,7 @@ export const caseStudies: CaseStudy[] = [
     category: "Business process agents",
     client: "Large company, operations team (NDA)",
     // [NEEDS: owner to confirm a publishable figure for hours lost; an earlier draft said "200+ hours a month".]
+    profile: "A large company's operations team, working across a CRM, a helpdesk and back-office tools",
     problem:
       "An operations team ran the same multi-step procedures many times a day across a CRM, a helpdesk and back-office tools. A person carried the details from one system to the next by hand.",
     solution:
@@ -57,6 +66,7 @@ export const caseStudies: CaseStudy[] = [
     client: "Regulated company (NDA)",
     // [NEEDS: owner to confirm a publishable corpus size; an earlier draft said "100k+ documents".]
     // [NEEDS: owner to confirm the size of the test question set before it is quoted; an earlier draft said "500 questions".]
+    profile: "A regulated company whose legal and operations teams work from a large library of contracts, procedures and manuals",
     problem:
       "Contracts, procedures and manuals sat behind a keyword search that only found documents people already knew about. The legal and operations teams fielded a growing stream of questions the documents already answered.",
     solution:
@@ -71,6 +81,7 @@ export const caseStudies: CaseStudy[] = [
     title: "AI voice agent for recruitment screening calls",
     category: "Voice agents",
     client: "Recruitment agency (NDA)",
+    profile: "A recruitment agency whose recruiters run first-round screening calls",
     problem:
       "Recruiters spent hours on first-round screening calls: the same questions, the same note-taking, and follow-ups that slipped.",
     solution:
@@ -85,6 +96,7 @@ export const caseStudies: CaseStudy[] = [
     title: "Meeting minutes AI with reviewer approval",
     category: "Meeting minutes",
     client: "Consulting firm (NDA)",
+    profile: "A consulting firm that records client-meeting decisions in its CRM",
     problem:
       "Client meetings left scattered notes. Minutes arrived days late, actions were missed and decisions were disputed.",
     solution:
@@ -100,6 +112,7 @@ export const caseStudies: CaseStudy[] = [
     title: "Replacing a call center's phone menu with a voice agent",
     category: "Voice agents",
     client: "Mid-sized call center (NDA)",
+    profile: "A mid-sized call center whose calls mostly fall into a short list of known reasons",
     problem:
       "An old press-1 phone menu (IVR) resolved few calls and frustrated callers. Staff repeated the same handful of answers all day.",
     solution:
@@ -114,6 +127,7 @@ export const caseStudies: CaseStudy[] = [
     title: "On-device face recognition for attendance",
     category: "Computer vision",
     client: "Large company, IT department (NDA)",
+    profile: "A large company's IT department, responsible for attendance across several sites",
     problem:
       "Attendance was checked by hand across several sites. It was slow, inconsistent and hard to audit.",
     solution:

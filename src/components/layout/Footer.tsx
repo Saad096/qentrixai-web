@@ -8,7 +8,7 @@ import { services, SERVICE_GROUPS } from "@/data/services";
 import { industries } from "@/data/industries";
 import { company, offices } from "@/data/company";
 import { publicEnv } from "@/lib/env";
-import { formatPhone, telHref } from "@/lib/phone";
+import { ContactLines } from "@/components/ui/ContactLines";
 
 /**
  * Footer, on the reference's structure: a brand column with the positioning
@@ -172,43 +172,16 @@ export function Footer() {
               </address>
             </div>
           ))}
-          <div>
+          {/* Full width on phones, so a number never wraps mid-group
+              (owner, 2026-11-29). */}
+          <div className="col-span-2 sm:col-span-1">
             <h2 className="text-sm font-semibold text-muted">Response time</h2>
             <p className="mt-2 max-w-[24ch] text-base text-text-2">{company.hours}</p>
           </div>
-          <div>
+          <div className="col-span-2 sm:col-span-1">
             <h2 className="text-sm font-semibold text-muted">Talk to us</h2>
-            <p className="mt-1 text-base text-text-2">
-              {/* min-h rather than a bare line box. These were 26px tall,
-                  which is a thumb-sized miss on a phone. */}
-              <a
-                href={`mailto:${publicEnv.profile.email}`}
-                className={LINK}
-              >
-                {/* May break after the "@", never inside the domain's
-                    hyphen (review round 2, defect 25). */}
-                <span>
-                  {publicEnv.profile.email.split("@")[0]}@<wbr />
-                  <span className="whitespace-nowrap">{publicEnv.profile.email.split("@").slice(1).join("@")}</span>
-                </span>
-              </a>
-              {/* Grouped for reading, E.164 in the href. "+13026653382" is
-                  what a database stores; nobody reads a ten-digit run. */}
-              <a
-                href={telHref(publicEnv.profile.phone)}
-                className={LINK}
-              >
-                <span className="mr-2 text-muted">US</span>
-                {formatPhone(publicEnv.profile.phone)}
-              </a>
-              <a
-                href={telHref(publicEnv.profile.phone2)}
-                className={LINK}
-              >
-                <span className="mr-2 text-muted">Lahore</span>
-                {formatPhone(publicEnv.profile.phone2)}
-              </a>
-            </p>
+            {/* Three lines, level with the three address lines beside it. */}
+            <ContactLines className="mt-2" valueClassName="text-text-2" />
           </div>
         </div>
 
@@ -220,6 +193,9 @@ export function Footer() {
             </Link>
             <Link href="/terms" className="inline-flex min-h-[44px] items-center underline-offset-4 hover:text-text hover:underline">
               Terms
+            </Link>
+            <Link href="/ai-governance" className="inline-flex min-h-[44px] items-center underline-offset-4 hover:text-text hover:underline">
+              AI governance
             </Link>
           </p>
 

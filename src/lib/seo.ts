@@ -17,15 +17,15 @@ const defaultTitle = "AI Consultancy That Also Builds | QentrixAI";
 /**
  * Entity facts, owner-confirmed 2026-11-27. Stated once here and read by
  * the Organization node, the /about AboutPage node and (by hand) llms.txt.
- * qentrixai.com -- no hyphen -- is a different company selling an AI
- * search-visibility SaaS; the disambiguating line exists because of it.
+ * The disambiguating line names who we are without naming any other domain
+ * (owner, 2026-11-29, decision 32).
  */
 export const entity = {
   legalName: "Qentrix, Inc.",
   alternateName: ["QentrixAI", "Qentrix Inc"],
   foundingDate: "2026",
   disambiguatingDescription:
-    "QentrixAI (qentrix-ai.com, with a hyphen) is an AI consultancy that also builds, and the trading name of Qentrix, Inc., incorporated in 2026, with a registered office in Wilmington, Delaware and an engineering hub in Lahore, Pakistan. It is not affiliated with qentrixai.com.",
+    "QentrixAI is an AI consultancy that also builds, and the trading name of Qentrix, Inc., incorporated in 2026, with a registered office in Wilmington, Delaware and an engineering hub in Lahore, Pakistan. Its website is qentrix-ai.com.",
 };
 
 export const defaultKeywords = [

@@ -30,7 +30,11 @@ function evidence(ind: Industry) {
   const c = ind.cases.length;
   const p = ind.products?.length ?? 0;
   const parts = [
-    c > 0 ? `${c} client case ${c === 1 ? "study" : "studies"}` : "No client work in this sector yet",
+    c > 0
+      ? `${c} client case ${c === 1 ? "study" : "studies"}`
+      : ind.ndaMvps
+        ? "MVPs built for companies in this sector, under NDA"
+        : "No client work in this sector yet",
     p > 0 ? `${p} ${p === 1 ? "prototype" : "prototypes"} of our own` : "",
   ].filter(Boolean);
   return parts.join("; ");
@@ -115,7 +119,7 @@ export default function IndustriesPage() {
       <Section
         ground="base"
         heading="The sectors we focus on"
-        lede="Each card says what sits behind it: client case studies, prototypes of our own, or neither yet. Where we haven't worked in a sector, its page points to the closest work we have done."
+        lede="Each card says what sits behind it: client case studies, client MVPs under NDA, prototypes of our own, or none yet. Where we have nothing published in a sector, its page points to the closest work we have done."
       >
         <ul className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {focus.map((ind, i) => {

@@ -1,9 +1,7 @@
-import { Check, Mail, Phone } from "lucide-react";
+import { Check } from "lucide-react";
 import { Container } from "@/components/ui/Container";
+import { ContactLines } from "@/components/ui/ContactLines";
 import { BookingCalendar } from "@/components/booking/BookingCalendar";
-import { BrandIcon } from "@/components/ui/BrandIcon";
-import { publicEnv } from "@/lib/env";
-import { formatPhone, telHref, whatsappHref } from "@/lib/phone";
 import { offices } from "@/data/company";
 import { buildMetadata, breadcrumbJsonLd } from "@/lib/seo";
 import Link from "next/link";
@@ -14,10 +12,6 @@ export const metadata = buildMetadata({
   description:
     "Book a 30-minute call with a senior consultant. We look at one problem in your business and tell you straight whether AI is worth it.",
 });
-
-/** A contact line: the whole row is the target, 48px tall. */
-const LINE =
-  "flex min-h-[48px] flex-1 items-center text-text underline-offset-4 hover:text-link hover:underline";
 
 const YOU_GET = [
   "A plain view of whether AI would help with your problem",
@@ -31,8 +25,6 @@ const YOU_GET = [
  * what happens after you book sit beside it, where the hesitation is.
  */
 export default function BookPage() {
-  const p = publicEnv.profile;
-
   return (
     <>
       <script
@@ -72,8 +64,8 @@ export default function BookPage() {
 
               <h2 className="mt-9 text-lg text-text">After you request a time</h2>
               <p className="mt-2 text-base text-text-2">
-                It isn&rsquo;t booked until we reply. We confirm it by email within one business day
-                and send the meeting link. If you
+                It isn&rsquo;t booked until we reply. We confirm it by email before the call and
+                send the meeting link. If you
                 want an NDA in place first, we&rsquo;ll sign one before the call.
               </p>
             </div>
@@ -82,7 +74,7 @@ export default function BookPage() {
               <div className="rounded-lg bg-surface p-5 shadow-2 md:p-8">
                 <h2 className="text-2xl text-text">Pick a date and time</h2>
                 <p className="mt-2 max-w-measure text-base text-text-2">
-                  Calls run Monday to Friday, in the US morning and the UK and German afternoon.
+                  Any day of the week, weekends included. Times are shown in your own time zone.
                 </p>
                 <div className="mt-6">
                   <BookingCalendar />
@@ -120,45 +112,9 @@ export default function BookPage() {
             ))}
             <div>
               <h3 className="text-sm font-semibold text-muted">Email and phone</h3>
-              <ul className="mt-1 text-base">
-                <li className="flex items-center gap-3">
-                  <Mail aria-hidden="true" className="size-4 shrink-0 text-muted" />
-                  <a href={`mailto:${p.email}`} className={LINE}>
-                    {p.email}
-                  </a>
-                </li>
-                {/* The US line leads; the Lahore line follows as a plain
-                    number (audit §3.7). */}
-                <li className="flex items-center gap-3">
-                  <Phone aria-hidden="true" className="size-4 shrink-0 text-muted" />
-                  <a href={telHref(p.phone)} className={LINE}>
-                    {formatPhone(p.phone)}
-                    <span className="ml-2 text-sm text-muted">United States</span>
-                  </a>
-                </li>
-                <li className="flex items-center gap-3">
-                  <Phone aria-hidden="true" className="size-4 shrink-0 text-muted" />
-                  {/* Labelled like the first number, everywhere it appears
-                      (review round 3, defect 16). */}
-                  <a href={telHref(p.phone2)} className={LINE}>
-                    {formatPhone(p.phone2)}
-                    <span className="ml-2 text-sm text-muted">Lahore, engineering hub</span>
-                  </a>
-                </li>
-                {p.whatsapp && (
-                  <li className="flex items-center gap-3">
-                    <BrandIcon name="WhatsApp" className="size-4 shrink-0" />
-                    <a
-                      href={whatsappHref(p.whatsapp)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={LINE}
-                    >
-                      Message us on WhatsApp
-                    </a>
-                  </li>
-                )}
-              </ul>
+              {/* One compact block, level with the address columns
+                  (owner, 2026-11-29). */}
+              <ContactLines className="mt-2" whatsapp />
             </div>
           </div>
         </Container>

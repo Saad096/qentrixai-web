@@ -1,10 +1,9 @@
-import { Mail, Phone, Linkedin, Github, Instagram, Facebook, ShieldCheck } from "lucide-react";
+import { Linkedin, Github, Instagram, Facebook, ShieldCheck } from "lucide-react";
 import { Container } from "@/components/ui/Container";
+import { ContactLines } from "@/components/ui/ContactLines";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { FaqCta, CLOSING } from "@/components/sections/FaqCta";
-import { BrandIcon } from "@/components/ui/BrandIcon";
 import { publicEnv, getBookingUrl } from "@/lib/env";
-import { formatPhone, telHref, whatsappHref } from "@/lib/phone";
 import { offices } from "@/data/company";
 import { buildMetadata, breadcrumbJsonLd } from "@/lib/seo";
 
@@ -14,10 +13,6 @@ export const metadata = buildMetadata({
   description:
     "Tell us what slows your business down. A consultant replies by email within one business day, and we can sign an NDA before you share anything.",
 });
-
-/** A contact line: the whole row is the target, 48px tall. */
-const LINE =
-  "flex min-h-[48px] flex-1 items-center text-text underline-offset-4 hover:text-link hover:underline";
 
 const NEXT = [
   "A consultant reads your message and replies by email within one business day.",
@@ -31,7 +26,6 @@ const NEXT = [
  * out what happens. Booking is the alternative, offered once, quietly.
  */
 export default function ContactPage() {
-  const p = publicEnv.profile;
   const s = publicEnv.socials;
   const booking = getBookingUrl();
 
@@ -127,43 +121,9 @@ export default function ContactPage() {
             ))}
             <div>
               <h3 className="text-sm font-semibold text-muted">Email and phone</h3>
-              <ul className="mt-1 text-base">
-                <li className="flex items-center gap-3">
-                  <Mail aria-hidden="true" className="size-4 shrink-0 text-muted" />
-                  <a href={`mailto:${p.email}`} className={LINE}>
-                    {p.email}
-                  </a>
-                </li>
-                <li className="flex items-center gap-3">
-                  <Phone aria-hidden="true" className="size-4 shrink-0 text-muted" />
-                  <a href={telHref(p.phone)} className={LINE}>
-                    {formatPhone(p.phone)}
-                    <span className="ml-2 text-sm text-muted">United States</span>
-                  </a>
-                </li>
-                <li className="flex items-center gap-3">
-                  <Phone aria-hidden="true" className="size-4 shrink-0 text-muted" />
-                  {/* Labelled like the first number, everywhere it appears
-                      (review round 3, defect 16). */}
-                  <a href={telHref(p.phone2)} className={LINE}>
-                    {formatPhone(p.phone2)}
-                    <span className="ml-2 text-sm text-muted">Lahore, engineering hub</span>
-                  </a>
-                </li>
-                {p.whatsapp && (
-                  <li className="flex items-center gap-3">
-                    <BrandIcon name="WhatsApp" className="size-4 shrink-0" />
-                    <a
-                      href={whatsappHref(p.whatsapp)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={LINE}
-                    >
-                      Message us on WhatsApp
-                    </a>
-                  </li>
-                )}
-              </ul>
+              {/* One compact block, level with the address columns
+                  (owner, 2026-11-29). */}
+              <ContactLines className="mt-2" whatsapp />
             </div>
             {(s.linkedin || s.github || s.instagram || s.facebook) && (
               <div>

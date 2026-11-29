@@ -17,7 +17,7 @@ export const metadata = buildMetadata({
 const RULES = [
   {
     title: "The client's name stays private",
-    body: "Each project is covered by an NDA, so we describe the kind of business and leave the name out.",
+    body: "Every engagement runs under NDA. Each study describes the client by sector and kind of company, and leaves the name out.",
   },
   {
     title: "Only figures the client has agreed to share",
@@ -62,7 +62,7 @@ export default function CaseStudiesPage() {
         size="index"
         trail={[{ name: "Home", href: "/" }, { name: "Case studies" }]}
         title="AI case studies"
-        sub={`${caseStudies.length} systems we built for clients: what was going wrong, what we built, and what the client's staff use today.`}
+        sub={`${caseStudies.length} systems we built for clients: what was going wrong, what we built, and what the client's staff use today. Clients are not named; every engagement runs under NDA.`}
         photo={INDEX_PHOTOS.caseStudies}
         secondary={{ label: "How we write them", href: "#how-we-write" }}
       />

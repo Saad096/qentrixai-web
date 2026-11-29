@@ -13,6 +13,7 @@ import { Section } from "@/components/ui/Section";
 import { Photo } from "@/components/ui/Photo";
 import { SectionCta } from "@/components/ui/SectionCta";
 import { caseStudies } from "@/data/caseStudies";
+import { ClientLine } from "@/components/sections/detail/Cards";
 
 const HOME: { slug: string; photo: string }[] = [
   { slug: "multi-agent-ai-platform", photo: "ind-enterprise-it-and-workforce" },
@@ -30,7 +31,7 @@ export function SelectedWork() {
       id="work"
       ground="band"
       heading="Work we've done for clients"
-      lede="Our contracts keep client names private, so none is named here. Each case study says what was going wrong, what we built and what the client's staff use today."
+      lede="Clients are not named: every engagement runs under NDA. Each case study describes the kind of company, what was going wrong, what we built and what the client's staff use today."
     >
       <ul className="mt-12 space-y-6">
         {rows.map(({ c, photo }, i) => (
@@ -52,6 +53,7 @@ export function SelectedWork() {
               <div className="flex flex-col gap-4 p-7 md:p-10 lg:col-span-7">
                 <span className="text-sm font-semibold text-link">{c.category}</span>
                 <h3 className="text-2xl text-text">{c.title}</h3>
+                <ClientLine study={c} className="-mt-1" />
                 <dl className="grid gap-5 sm:grid-cols-2">
                   <div>
                     <dt className="text-sm text-muted">The problem</dt>

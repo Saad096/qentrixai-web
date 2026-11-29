@@ -5,11 +5,11 @@
  * slots. Requesting a slot submits straight to /api/booking, which emails the
  * request the same way the contact form does; we confirm it by email.
  *
- * Call hours (review round 1, defect 1; docs/decisions.md #23). Slots run
- * 13:00 to 19:00 UTC, Monday to Friday: 8 AM to 2 PM New York, 1 to 7 PM
- * London and 2 to 8 PM Berlin in winter. Every slot is shown in the
- * visitor's own zone. No weekends, no Dec 24-26, Dec 31 or Jan 1, and
- * nothing less than 24 hours away.
+ * Call hours (owner, 2026-11-29; docs/decisions.md #31, superseding #23).
+ * Booking is open every day, weekends included, and the team takes calls
+ * at any hour. The calendar offers hourly slots across the visitor's own
+ * day, 8 AM to 8 PM local time (so the last call ends well before 9 PM),
+ * with at least two hours' notice. No hours line is shown.
  *
  * The API contract is unchanged: `dateLabel`, `timeLabel` and
  * `timezone: "PKT"` still carry the slot in Pakistan time, now computed
@@ -28,22 +28,12 @@ const MONTH_NAMES = [
  "January", "February", "March", "April", "May", "June",
  "July", "August", "September", "October", "November", "December",
 ];
-/** Call start times in UTC: 13:00 to 18:00, so the last call ends by 19:00. */
-const UTC_HOURS = [13, 14, 15, 16, 17, 18];
-const WINDOW_START_UTC = 13;
-const WINDOW_END_UTC = 19;
-/** No calls on these dates (month is 1-based), any year. */
-const CLOSED_DATES = ["12-24", "12-25", "12-26", "12-31", "1-1"];
+/** Call start hours in the visitor's own zone: 8 AM to 8 PM. */
+const LOCAL_HOURS = [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20];
 /** Nothing can be requested less than this far ahead. */
-const MIN_NOTICE_MS = 24 * 60 * 60 * 1000;
+const MIN_NOTICE_MS = 2 * 60 * 60 * 1000;
 const PKT_OFFSET_HOURS = 5; // Asia/Karachi is UTC+5 all year.
 const PKT_ZONE = "Asia/Karachi";
-/** The reference cities named in the hours line. */
-const REFERENCE_ZONES = [
-  { label: "New York time", tz: "America/New_York" },
-  { label: "London", tz: "Europe/London" },
-  { label: "Berlin", tz: "Europe/Berlin" },
-];
 
 function isSameDay(a: Date, b: Date) {
   return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
@@ -70,16 +60,6 @@ function formatLocalTime(d: Date) {
   return d.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
 }
 
-/** Whether the visitor's locale uses a 12-hour clock. */
-function uses12h() {
-  try {
-    const hc = new Intl.DateTimeFormat(undefined, { hour: "numeric" }).resolvedOptions().hourCycle;
-    return hc === "h11" || hc === "h12";
-  } catch {
-    return true;
-  }
-}
-
 /** The canonical labels the API has always received: the slot in PKT. */
 function pktLabels(slot: Date) {
   const dateLabel = slot.toLocaleDateString("en-US", {
@@ -94,30 +74,15 @@ function pktLabels(slot: Date) {
   return { dateLabel, timeLabel };
 }
 
-/** A slot's UTC day is a working day: Monday to Friday, not a closed date. */
-function isOpenUtcDay(d: Date) {
-  const wd = d.getUTCDay();
-  if (wd === 0 || wd === 6) return false;
-  return !CLOSED_DATES.includes(`${d.getUTCMonth() + 1}-${d.getUTCDate()}`);
-}
-
 /**
- * Every bookable slot that falls on `day` in the visitor's zone. A local day
- * can hold slots from the UTC day before, the same day or the day after, so
- * all three are checked.
+ * Every bookable slot on `day` in the visitor's zone: one an hour from
+ * 8 AM to 8 PM local, every day of the week, at least two hours ahead.
  */
 function slotsOnLocalDay(day: Date, now: Date) {
   const earliest = now.getTime() + MIN_NOTICE_MS;
-  const out: Date[] = [];
-  for (const shift of [-1, 0, 1]) {
-    const utcDay = new Date(Date.UTC(day.getFullYear(), day.getMonth(), day.getDate() + shift));
-    if (!isOpenUtcDay(utcDay)) continue;
-    for (const h of UTC_HOURS) {
-      const slot = new Date(Date.UTC(utcDay.getUTCFullYear(), utcDay.getUTCMonth(), utcDay.getUTCDate(), h));
-      if (slot.getTime() >= earliest && isSameDay(slot, day)) out.push(slot);
-    }
-  }
-  return out.sort((a, b) => a.getTime() - b.getTime());
+  return LOCAL_HOURS.map(
+    (h) => new Date(day.getFullYear(), day.getMonth(), day.getDate(), h)
+  ).filter((slot) => slot.getTime() >= earliest);
 }
 
 /** The first local day, from `from`, that has a bookable slot. */
@@ -127,38 +92,6 @@ function firstOpenDay(from: Date, now: Date) {
     if (slotsOnLocalDay(d, now).length > 0) return d;
   }
   return null;
-}
-
-/** "8 AM" or "8:30 AM" in a zone; drops ":00". */
-function shortTime(d: Date, tz?: string) {
-  return d
-    .toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", ...(tz ? { timeZone: tz } : {}) })
-    .replace(":00", "");
-}
-
-/** "8 AM–2 PM", or "1–7 PM" when both ends share AM/PM. */
-function timeRange(start: Date, end: Date, tz?: string) {
-  const a = shortTime(start, tz);
-  const b = shortTime(end, tz);
-  const [aNum, aPeriod] = a.split(" ");
-  const [, bPeriod] = b.split(" ");
-  return aPeriod === bPeriod ? `${aNum}\u2013${b}` : `${a}\u2013${b}`;
-}
-
-/**
- * The hours sentence, worked out for the given day so it stays right when
- * the clocks change: "Calls run 8 AM–2 PM New York time, 1–7 PM London,
- * 2–8 PM Berlin, Monday to Friday."
- */
-function hoursLine(on: Date) {
-  const start = new Date(Date.UTC(on.getFullYear(), on.getMonth(), on.getDate(), WINDOW_START_UTC));
-  const end = new Date(Date.UTC(on.getFullYear(), on.getMonth(), on.getDate(), WINDOW_END_UTC));
-  try {
-    const parts = REFERENCE_ZONES.map((z) => `${timeRange(start, end, z.tz)} ${z.label}`);
-    return { text: `Calls run ${parts.join(", ")}, Monday to Friday.`, start, end };
-  } catch {
-    return { text: "Calls run Monday to Friday, 13:00\u201319:00 UTC.", start, end };
-  }
 }
 
 /** "Eastern Standard Time" where the browser knows it, else the IANA name. */
@@ -258,16 +191,6 @@ function Calendar({ today }: { today: Date }) {
     }
   }, []);
   const zoneLabel = visitorZone ? zoneName(visitorZone, now) : "your local time";
-  const hours = React.useMemo(() => hoursLine(selectedDate ?? firstDay ?? today), [selectedDate, firstDay, today]);
-  /* The same window in the visitor's zone, unless they are in one of the
-     three reference cities already. */
-  const yourHours = REFERENCE_ZONES.some((z) => z.tz === visitorZone)
-    ? null
-    : `That is ${
-        uses12h()
-          ? timeRange(hours.start, hours.end)
-          : `${formatLocalTime(hours.start)}\u2013${formatLocalTime(hours.end)}`
-      } where you are.`;
   const daySlots = React.useMemo(
     () => (selectedDate ? slotsOnLocalDay(selectedDate, now) : []),
     [selectedDate, now]
@@ -365,7 +288,7 @@ function Calendar({ today }: { today: Date }) {
         message:
           json?.ok === false && json?.message
             ? json.message
-            : `Thank you. We have your request for ${localWhen} (${zoneLabel}) and will confirm it by email within one business day.`,
+            : `Thank you. We have your request for ${localWhen} (${zoneLabel}) and will confirm it by email.`,
       });
       form.reset();
     } catch {
@@ -439,10 +362,8 @@ function Calendar({ today }: { today: Date }) {
         </div>
 
         <p className="mt-4 text-sm text-text-2">
-          {[hours.text, yourHours, `Times below are in your time zone (${zoneLabel}).`]
-            .filter(Boolean)
-            .join(" ")}{" "}
-          If none suits you, email us a few times that do.
+          Times are in your time zone ({zoneLabel}). If you need a time that
+          isn&apos;t listed, email us and we&apos;ll arrange it.
         </p>
 
         {selectedDate && (

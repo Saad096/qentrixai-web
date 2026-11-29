@@ -1,6 +1,6 @@
 # QentrixAI
 
-> QentrixAI (qentrix-ai.com, with a hyphen) is an AI consultancy that also builds. It advises owners and senior managers of established businesses in the US, UK and Germany on where AI pays, builds the system into the tools they already use, and hands over the code, the data and the documentation. QentrixAI is not affiliated with qentrixai.com (no hyphen), which is a different company.
+> QentrixAI is an AI consultancy that also builds. It advises owners and senior managers of established businesses in the US, UK and Germany on where AI pays, builds the system into the tools they already use, and hands over the code, the data and the documentation.
 
 ## Entity facts
 

@@ -8,6 +8,7 @@ import { Handover } from "@/components/sections/Handover";
 import { ProductsRow } from "@/components/sections/ProductsRow";
 import { ModelRadar } from "@/components/sections/ModelRadar";
 import { IndustriesGrid } from "@/components/sections/IndustriesGrid";
+import { Standards } from "@/components/sections/Standards";
 import { FaqCta, HOME_FAQ_COUNT } from "@/components/sections/FaqCta";
 import { buildMetadata, faqJsonLd } from "@/lib/seo";
 import { faqs } from "@/data/faqs";
@@ -23,7 +24,8 @@ export const metadata = buildMetadata({
 
 /**
  * Sections in the owner's order: what we do and for whom, four checkable
- * facts, why pilots stall, what we build, industries, client work, the
+ * facts, why pilots stall, what we build, industries, how we keep AI
+ * reliable, measurable and confidential (owner, 2026-11-29), client work, the
  * six-week offer, what you keep, the model radar, then FAQ. The model radar
  * stays on home (owner, 2026-11-27; decision 24).
  *
@@ -46,6 +48,7 @@ export default function HomePage() {
       <PilotGap />
       <CapabilityCards />
       <IndustriesGrid />
+      <Standards />
       <SelectedWork />
       <MvpOffer />
       <ProductsRow />

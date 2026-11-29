@@ -163,7 +163,7 @@ export default async function CaseStudyDetail({ params }: { params: Promise<Para
         photo={heroPhoto}
         secondary={{ label: "All client case studies", href: "/case-studies" }}
         facts={[
-          { label: "Client", value: study.client },
+          { label: "Client", value: `${study.profile}. Name withheld under NDA.` },
           {
             label: "Service",
             value: primary ? (

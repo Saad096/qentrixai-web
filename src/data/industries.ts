@@ -5,11 +5,14 @@
  * (NDA-anonymised case studies) and `products` holds our own prototypes,
  * which are not client work. The detail page renders its proof from them.
  *
- * Sectors with no client engagement yet (manufacturing, property and real
+ * Sectors with no published case study (manufacturing, property and real
  * estate, construction, logistics and distribution, public sector,
- * agriculture) keep both arrays empty. Their `line` leads with the problem
- * and the system we'd build, and their intro in industryDetail.ts says we're
- * taking first engagements and names the closest work we've done.
+ * agriculture) keep `cases` empty. Their `line` leads with the problem and
+ * the system we'd build. Manufacturing and property set `ndaMvps`: the
+ * owner confirmed (2026-11-29, decision 34) that QentrixAI has built MVPs
+ * for companies in those sectors, under NDA, so their pages say so without
+ * naming or describing them. The others say in industryDetail.ts that we're
+ * taking first engagements and name the closest work we've done.
  *
  * Order matters: the header menu shows the first six and the footer the
  * first five. The sectors this site is aimed at come first
@@ -39,6 +42,9 @@ export type Industry = {
   cases: string[];
   /** Slugs in products.ts. Prototypes we built ourselves, not client work. */
   products?: string[];
+  /** We have built MVPs for companies in this sector, under NDA (owner,
+      decision 34). Nothing more is said about them: no names, no details. */
+  ndaMvps?: boolean;
   /** Photograph for the tab panel. Optional: a domain with no honest photo
       renders a drawn pipeline instead, which is the better artwork anyway. */
   image?: string;
@@ -67,6 +73,7 @@ export const industries: Industry[] = [
     ],
     line: "Customer orders and supplier invoices keyed into your ERP, camera checks on the line and demand forecasts from your own history.",
     cases: [],
+    ndaMvps: true,
   },
   {
     slug: "property-and-real-estate",
@@ -80,6 +87,7 @@ export const industries: Industry[] = [
     ],
     line: "Tenant and maintenance calls answered, leases read and inquiries followed up, for property managers and real estate agents.",
     cases: [],
+    ndaMvps: true,
   },
   {
     slug: "professional-services",

@@ -175,7 +175,7 @@ const SEO: Record<string, { title: string; meta: string; h1: string }> = {
 };
 
 /**
- * Sectors with no client work yet. Their intro in industryDetail.ts names
+ * Sectors with no published case study. Their intro in industryDetail.ts names
  * the closest work; these are the same pointers, so the page can show that
  * work instead of only naming it.
  */
@@ -215,6 +215,9 @@ export default async function IndustryPage({ params }: { params: Promise<Params>
   if (!detail) notFound();
 
   const shipped = ind.cases.length > 0;
+  /* Client MVPs under NDA (decision 34): real client work, never named or
+     described, so the page shows the published work beside the statement. */
+  const ndaMvps = !shipped && Boolean(ind.ndaMvps);
   const closest = CLOSEST[ind.slug];
   const caseSlugs = shipped ? ind.cases : (closest?.cases ?? []);
   const productSlugs = (ind.products?.length ?? 0) > 0 ? ind.products! : (closest?.products ?? []);
@@ -295,14 +298,19 @@ export default async function IndustryPage({ params }: { params: Promise<Params>
         title={title}
         sub={ind.line}
         photo={industryPhoto(ind.slug)}
-        secondary={{ label: shipped ? "See client case studies" : "Our closest work", href: cases.length > 0 ? "#work" : "/case-studies" }}
+        secondary={{
+          label: shipped ? "See client case studies" : ndaMvps ? "See related work" : "Our closest work",
+          href: cases.length > 0 ? "#work" : "/case-studies",
+        }}
         facts={[
           {
             label: "Our work here",
             value: [
               shipped
                 ? `${ind.cases.length} client case ${ind.cases.length === 1 ? "study" : "studies"}`
-                : "Taking first clients in this sector",
+                : ndaMvps
+                  ? "MVPs built for companies in this sector, under NDA"
+                  : "Taking first clients in this sector",
               (ind.products?.length ?? 0) > 0
                 ? `${ind.products!.length} ${ind.products!.length === 1 ? "prototype" : "prototypes"} of our own`
                 : "",
@@ -380,11 +388,13 @@ export default async function IndustryPage({ params }: { params: Promise<Params>
         products={owned}
         compactProducts
         ground="base"
-        heading={shipped ? `Client work ${inDomain}` : "The closest work we've done"}
+        heading={shipped ? `Client work ${inDomain}` : ndaMvps ? "Related work we can show" : "The closest work we've done"}
         lede={
           shipped
             ? "Taken from our case studies and our own prototypes, so this page shows only work that exists. Our contracts keep client names private, and the prototypes are not for sale."
-            : "We haven't done client work in this sector yet. These projects use the methods we'd bring to it. The prototypes are our own builds and not for sale."
+            : ndaMvps
+              ? "Our MVPs in this sector run under NDA, so they stay private. These published projects use the same methods. The prototypes are our own builds and not for sale."
+              : "We haven't done client work in this sector yet. These projects use the methods we'd bring to it. The prototypes are our own builds and not for sale."
         }
       />
 

@@ -4,10 +4,9 @@ import { publicEnv } from "@/lib/env";
 /**
  * Owner decision 2026-11-27: AI crawlers are open to all -- search, answer
  * AND training. This supersedes the 2026-09-24 split that blocked training
- * crawlers. The reasoning: qentrixai.com (no hyphen) is a different company
- * using our name, and a model that never trains on our pages learns the
- * other company's version of "QentrixAI". Being in the corpus is part of
- * the disambiguation plan (audit/seo-geo.md §5d).
+ * crawlers. The reasoning: a model that never trains on our pages can only
+ * describe QentrixAI from what others write about it, so being in the
+ * corpus helps answer engines describe us accurately.
  *
  * Robots.txt is honour-system. The other half of "open to AI" is outside
  * this repo: Vercel Bot Protection / the Firewall challenge must let

@@ -214,6 +214,52 @@ export default function AboutPage() {
       </Section>
 
 
+      {/* Standards we hold ourselves to (owner, 2026-11-29). A short
+          version of the home section of the same name: it links there for
+          all six practices and to /ai-governance, rather than repeating
+          each line. No numbers, because none is sourced. */}
+      <Section id="standards" ground="base" className="rule">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
+          <div className="lg:col-span-5">
+            <h2 className="text-3xl text-text">Standards we hold ourselves to</h2>
+            <p className="mt-5 max-w-measure text-md text-text-2">
+              Before work starts, we put three things in writing: who may see your data, how
+              we&rsquo;ll know the AI gives the right answer, and what it will cost to run. The
+              rest follows from keeping those promises.
+            </p>
+            <div className="mt-6 flex flex-col gap-1 sm:flex-row sm:gap-8">
+              <Link
+                href="/ai-governance"
+                className="inline-flex min-h-[44px] items-center font-semibold text-link underline underline-offset-4 hover:no-underline"
+              >
+                Our approach to AI governance
+              </Link>
+              <Link
+                href="/#standards"
+                className="inline-flex min-h-[44px] items-center font-semibold text-link underline underline-offset-4 hover:no-underline"
+              >
+                All six standards
+              </Link>
+            </div>
+          </div>
+          <ul className="space-y-4 lg:col-span-7 lg:pt-2">
+            {[
+              "We sign an NDA before we see anything, and your data stays in your own accounts and region.",
+              "Your data is never used to train another company's AI model.",
+              "Nothing is released until it passes a test set built from your own examples.",
+              "We report results against your current process, in time, errors and money.",
+              "A person approves anything the system isn't sure about.",
+              "Where a simpler or non-AI option does the job, we recommend it.",
+            ].map((c) => (
+              <li key={c} className="flex items-start gap-3 text-md text-text">
+                <Check aria-hidden="true" className="mt-1.5 size-4 shrink-0 text-link" />
+                {c}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Section>
+
       <Testimonials />
 
       <Section heading="Four areas where we go deepest" ground="band">
@@ -255,11 +301,7 @@ export default function AboutPage() {
               QentrixAI is the trading name of {company.legalName}, incorporated
               in {company.founded}. The registered office is in Wilmington,
               Delaware. The engineering hub is in Lahore, Pakistan. Our website
-              is qentrix-ai.com, with a hyphen.
-            </p>
-            <p className="mt-5 max-w-measure text-md text-text-2">
-              QentrixAI (qentrix-ai.com) is not affiliated with qentrixai.com,
-              which is a different company.
+              is qentrix-ai.com.
             </p>
           </div>
 

@@ -13,7 +13,8 @@
  *   arrays in industries.ts, so a page can't claim work that isn't in the
  *   data. Products are our own prototypes, never client work.
  * - Sectors with no client engagement say "We're taking first engagements"
- *   in the intro and name the closest work we've done.
+ *   in the intro and name the closest work we've done. Manufacturing and
+ *   property say instead that we've built MVPs there under NDA (decision 34).
  * - Market figures come only from docs/research-2026-11.md §B, each with its
  *   source and year (docs/decisions.md #16).
  *
@@ -42,7 +43,7 @@ export type IndustryDetail = {
 export const industryDetail: Record<string, IndustryDetail> = {
   manufacturing: {
     intro:
-      "Manufacturers rarely need a chatbot. They need customer orders and supplier invoices entered without retyping, defects caught before they ship, and forecasts that don't live in one planner's spreadsheet. We're taking first engagements in this sector. The closest work we've done is document reading in our document search case study and DocumentAI prototype, and on-device camera work in our attendance case study.",
+      "Manufacturers rarely need a chatbot. They need customer orders and supplier invoices entered without retyping, defects caught before they ship, and forecasts that don't live in one planner's spreadsheet. We have built MVPs for manufacturing companies. They are under NDA, so we don't name the companies or describe the work. The published work closest to it is document reading in our document search case study and DocumentAI prototype, and on-device camera work in our attendance case study.",
     pressures: [
       {
         title: "Orders arrive in every format",
@@ -76,7 +77,7 @@ export const industryDetail: Record<string, IndustryDetail> = {
 
   "property-and-real-estate": {
     intro:
-      "Property businesses run on phone calls, documents and follow-ups: tenants reporting repairs, buyers asking about showings, leases with dates buried in the small print. That holds for property managers and real estate agents in the US, and for estate agents and property managers in the UK. Many firms have tried AI tools, but few have seen the results they wanted. We're taking first engagements in this sector. The closest work we've done is the phone-menu replacement in our call center case study, plus our VoxRoute, NurtureHQ and DocumentAI prototypes.",
+      "Property businesses run on phone calls, documents and follow-ups: tenants reporting repairs, buyers asking about showings, leases with dates buried in the small print. That holds for property managers and real estate agents in the US, and for estate agents and property managers in the UK. Many firms have tried AI tools, but few have seen the results they wanted. We have built MVPs for property companies. They are under NDA, so we don't name the companies or describe the work. The published work closest to it is the phone-menu replacement in our call center case study, plus our VoxRoute, NurtureHQ and DocumentAI prototypes.",
     pressures: [
       {
         title: "Pilots everywhere, results rarely",
